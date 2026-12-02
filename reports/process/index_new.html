@@ -10728,6 +10728,14 @@
       docBodyEl.innerHTML = entry.html;
       docPathEl.textContent = entry.path;
       if (!docDialog.open) docDialog.showModal();
+      return true;
+    }
+
+    if (docDialog) {
+      docDialog.querySelectorAll('[data-close-doc-viewer]').forEach(btn => {
+        btn.addEventListener('click', () => docDialog.close());
+      });
+      docDialog.addEventListener('close', () => {
         if (lastDocTrigger && typeof lastDocTrigger.focus === 'function') lastDocTrigger.focus();
       });
       docDialog.addEventListener('click', e => {
