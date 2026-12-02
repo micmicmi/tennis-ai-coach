@@ -9272,10 +9272,10 @@
                     <h5>2. החלפת גלאי הכדור</h5>
                     <span class="badge badge-neutral">נכשל כחלופה</span>
                   </div>
-                  <p>בדקנו מודלים חלופיים: <code>TrackNet</code> קרס (<span class="mono">2.0%</span>) ו־<code>YOLO11n</code> זיהה רק
-                    <span class="mono">3/27</span>.
+                  <p>בדקנו מודלים חלופיים: <code>TrackNet</code> קרס בחדר (<span class="mono">2.0%</span>) ו־<code>YOLO11n</code> זיהה רק
+                    <span class="mono">1/27</span> פגיעות קיר.
                   </p>
-                  <div class="ch09-ev">TrackNet 2.0% · YOLO 11.1%</div>
+                  <div class="ch09-ev">TrackNet 2.0% · YOLO 1/27 קיר</div>
                 </div>
                 <div class="ch09-suspect">
                   <div class="ch09-suspect-top">
@@ -10133,7 +10133,7 @@
               </tbody>
             </table>
           </div>
-          <p><strong>סטטוס:</strong> ב־<code>YouTube 05</code> דווח זוג אחד (<span class="mono">177</span> ← <span class="mono">194</span>) וב־<code>YouTube 06</code> דווחו 8 מגעים ו־0 פגיעות קיר (ללא תיוג אמת). המודל החדש לא הותקן באפליקציה.</p>
+          <p><strong>סטטוס:</strong> ב־<code>YouTube 05</code> דווח זוג אחד (<span class="mono">177</span> ← <span class="mono">194</span>) וב־<code>YouTube 06</code> דווחו 8 מגעים ו־0 פגיעות קיר (ללא תיוג אמת). מודל הביניים (13 אפוקים) לא הותקן באפליקציה — בהמשך הוחלף בגרסת <code>v2</code> (<code>174/60</code>) המשודרגת יחד עם <span class="mono">Fix #1+#2</span>.</p>
         `
       },
       'HARD_FRAMES_V2_RETRAIN_2026-11-30.md': {
@@ -10171,7 +10171,7 @@
           <p>בסריקת <span class="mono">412</span> פריימי <code>YouTube 06</code> עם המשקל הקודם (<span class="mono">c294220b</span>) התקבלו 8 מגעים משוערים ו־0 פגיעות קיר. עצם בהיר וקבוע ליד הגדר סומן ככדור ב־<strong class="mono">191</strong> פריימים ונבחר ככדור המוביל ב־<strong class="mono">92</strong> מהם. גם בביטול NMS הזמני של הקיר התוצאה נותרה 0 פגיעות.</p>
           <p>נבחרו <strong class="mono">37</strong> מועמדים (<span class="mono">12</span> מ־<code>YouTube 01</code>, <span class="mono">13</span> מ־<code>02</code>, <span class="mono">12</span> מ־<code>03</code>), וכולם תויגו ואושרו על ידי מיכל (<strong class="mono">37/37</strong>) לתוך מערך <code>youtube_hard_frames_combined_v2</code> (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות; <code>YouTube 03</code> נשאר באימות בלבד ו־<code>youtube_07.mp4</code> נשמר כמבחן עצמאי).</p>
           <p><strong>אימון v2 הושלם (30.11.2026):</strong> אומן מקומית ממשקלי המקור (<span class="mono">71f7d65c</span>, מזהי <span class="mono">1–3</span>) עם עצירה מוקדמת באפוק <span class="mono">17/20</span>, שיא EMA <span class="mono">mAP@50:95 = 0.7729</span> (<span class="mono">mAP@50 = 98.07%</span>, <span class="mono">F1 = 96.89%</span>), משקל <span class="mono">checkpoint_best_total.pth</span> בגיבוב <span class="mono">2fed23dd</span>.</p>
-          <p><strong>הערכת שלב 4 (01.12.2026):</strong> בפריימי האימות הקשים ב־<code>YouTube 03</code> התקבלו <strong class="mono">0 FP</strong> (<span class="mono">9/11</span> כדורים, אפס זיהויי שווא של סימון הקיר); בסשנים <code>01–03</code> נשמרה אפס רגרסיה; ב־<code>YouTube 01–03</code> מגעי <code>Raw</code> עלו ל־<span class="mono">22/5/4</span> וב־<code>YouTube 06</code> ריבוי המועמדים ירד מ־<span class="mono">112</span> ל־<span class="mono">87</span>. פגיעות הקיר ב־YouTube נותרו החסם (<span class="mono">0/0/6</span> ב־<code>04</code>), ולכן המשקל טרם שולב באפליקציה.</p>
+          <p><strong>הערכת שלב 4 (01.12.2026):</strong> בפריימי האימות הקשים ב־<code>YouTube 03</code> התקבלו <strong class="mono">0 FP</strong> (<span class="mono">9/11</span> כדורים, אפס זיהויי שווא של סימון הקיר); בסשנים <code>01–03</code> נשמרה אפס רגרסיה; ב־<code>YouTube 01–03</code> מגעי <code>Raw</code> עלו ל־<span class="mono">22/5/4</span> וב־<code>YouTube 06</code> ריבוי המועמדים ירד מ־<span class="mono">112</span> ל־<span class="mono">87</span>. בשלב 4 בלבד (קודם ל־<code>Fix #1/#2</code>) פגיעות הקיר ב־YouTube נותרו חסומות (<span class="mono">0/0/6</span> ב־<code>04</code>); מיד לאחר הוספת <span class="mono">Fix #1</span> ו־<span class="mono">Fix #2</span> שולב משקל <code>v2</code> כברירת המחדל באפליקציה.</p>
           <p style="font-size:0.8rem; color:var(--text-muted);">ראיות: <code>reports/process/stages/24-ball-diagnostics/</code> · <code>reports/process/stages/25-exact-original-retrain/stage4-v2-eval.json</code> · <code>outputs/exact_original_hard_frames_v2_train_20261130/</code></p>
         `
       },

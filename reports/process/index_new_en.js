@@ -60,7 +60,19 @@
     'הגדרת בעיה מצומצמת ובת-ביצוע: שחקן יחיד, קיר יחיד, טלפון חכם סטנדרטי וסרטון אימון קצר.': 'A focused, tractable problem scope: single player, single wall, standard smartphone, and a short practice video.',
     'שאלת המחקר': 'Research Question',
     'שאלת המחקר המרכזית': 'Core Research Question',
-    'האם ניתן להפיק ממצלמה מונוקולרית אחת (סמארטפון סטנדרטי) ספירת חבטות מדויקת, סיווג סוג החבטה (Forehand/Backhand), מיפוי מדויק של נקודת הפגיעה בקיר, ומהירות ממוצעת שימושית, תוך שמירה על סנכרון חזותי קפדני וגבולות טענה כנים?': 'Can a single monocular camera (a standard smartphone) yield accurate stroke counts, Forehand/Backhand classification, precise wall impact mapping, and a useful average flight speed while maintaining strict visual sync and honest claim boundaries?',
+    'האם מצלמת סמארטפון אחת יכולה להפיק מדדי אימון אמינים על קיר טניס — <strong>ספירת חבטות</strong>, <strong>סיווג (כף יד / גב יד)</strong>, <strong>מיקום פגיעה בקיר</strong> ו<strong>מהירות מעוף ממוצעת</strong> — בלי להסתיר את מגבלות הדיוק?': 'Can a single smartphone camera produce reliable wall-tennis practice metrics—<strong>stroke count</strong>, <strong>Forehand / Backhand classification</strong>, <strong>wall impact location</strong>, and <strong>average flight speed</strong>—without hiding accuracy limits?',
+    'נמדד ישירות · נתוני גלם וחיזויי גלאים': 'Directly Measured · Raw Data &amp; Detector Predictions',
+    'פריימים, FPS וחותמות זמן ישירות מהווידאו': 'Frames, FPS, and timestamps directly from video',
+    'תיבות זיהוי (שחקן, כדור, מחבט), 33 נקודות שלד ופריימי מגע/קיר': 'Detection boxes (player, ball, racket), 33 pose landmarks, and contact/wall frames',
+    'בקרה: סף ביטחון גלאי (&gt; 0.50) והשוואה מול תיוג אמת.': 'Control: detector confidence threshold (&gt; 0.50) and comparison against ground-truth labels.',
+    'מוערך בקירוב · חישוב פיזיקלי': 'Approximated · Computed Physics',
+    'זמן מעוף בין מגע לפגיעה ומהירות ממוצעת (מרחק ÷ זמן)': 'Flight time between contact and impact, plus average speed (distance ÷ time)',
+    'אומדן מסלול, כבידה ווקטורי תנועה — לא מהירות רגעית': 'Trajectory estimate, gravity braking, and motion vectors — not instantaneous velocity',
+    'בקרה: פסילה אוטומטית מעל 250 קמ״ש (חריג פיזיקלי).': 'Control: automatic rejection above 250 km/h (non-physical outlier).',
+    'מוסק · היוריסטיקה וספים אלגוריתמיים': 'Inferred · Heuristics &amp; Algorithmic Thresholds',
+    'סיווג כף יד / גב יד וזוויות כתפיים ואגן': 'Forehand / Backhand classification plus shoulder and hip angles',
+    'דגלי טכניקה והמלצות האימון הסופיות': 'Technique flags and conservative coaching cues',
+    'בקרה: באי־ודאות המערכת נמנעת מסיווג (unknown).': 'Control: on uncertainty, the system abstains (unknown).',
     'האפליקציה המחוברת': 'Connected Web App',
     'חוויית המוצר שמומשה מקצה לקצה': 'End-to-End Product Experience',
     'התהליך הפעיל באפליקציה: <strong>העלאת סרטון אימון + בחירת יד וכיול קיר ← ניתוח אוטומטי אסינכרוני (FastAPI + SSE) ← צפייה בנגן או בחלון מוגדל עם דשבורד ותובנות אימון</strong>, כאשר המדדים מתעדכנים מסונכרנים לציר הזמן של הסרטון תוך הצגת ספי אמינות ברורים לכל ערך.': 'The live workflow in the app: <strong>Upload practice video + select hand &amp; calibrate wall → Asynchronous automated analysis (FastAPI + SSE) → Watch in the player or expanded modal with live dashboard &amp; coaching insights</strong>, with metrics synchronized to the video timeline and explicit reliability thresholds for every value.',
@@ -420,6 +432,8 @@
     '<span class="acc-left"><span class="acc-stage">שלבים 19-20</span><span class="acc-title"><bdi dir="ltr">Blind Final Test</bdi> (Session 05) וחיבור אפליקציית ה-Web</span></span> <span class="acc-chevron">▾</span>': '<span class="acc-left"><span class="acc-stage">Stages 19-20</span><span class="acc-title"><bdi dir="ltr">Blind Final Test</bdi> (Session 05) &amp; Live Web App Integration</span></span> <span class="acc-chevron">▾</span>',
     'פתחנו את <code>session05</code> פעם אחת עם <code>--allow-test</code> בלי לשנות אף פרמטר: קיר 4/7 (P 100%), מגעים 6/9 ב-±5 (F1 75.0%), זיווג 4/4 ב-±5 (P 100%), סיווג 100% (5/5) ושגיאת מהירות של 0.00-1.20 קמ״ש. אחר כך חיברנו הכול ל-FastAPI + SSE, אשף 4 שלבים, העלאה מדורגת ווידאו מסונכרן.': 'Unsealed <code>session05</code> once with <code>--allow-test</code> without changing any parameters: wall 4/7 (100% P), contacts 6/9 at ±5 (75.0% F1), pairing 4/4 at ±5 (100% P), 100% stroke classification (5/5), and 0.00-1.20 km/h speed error. Then wired everything into FastAPI + SSE, 4-step wizard, chunked upload, and synced video.',
     '<strong>ההישג:</strong> אימות מלא מקצה לקצה ומוצר Web עובד בלייב.': '<strong>Achievement:</strong> full end-to-end validation and live working web product.',
+    '<span>מפל התפשטות השגיאות בין שכבות המערכת · תפיסה <span class="arrow-rtl">←</span> תובנות אימון</span>': '<span>Error Propagation Cascade Across Layers · Perception <span class="arrow-rtl">→</span> Coaching Insights</span>',
+    'זמינות נמוכה בשכבת התפיסה מצמצמת את האירועים השורדים עד לזיווג, לסיווג ולהמלצה — גם כשכל שלב פועל באופן שמרני.': 'Low perception availability shrinks surviving events all the way through pairing, classification, and coaching recommendations—even when every stage operates conservatively.',
     '<strong>הגבול:</strong> עיבוד Batch לאחר העלאה וכיסוי הכדור בטשטוש תנועה.': '<strong>Boundary:</strong> post-upload batch processing and ball coverage under motion blur.',
     '<span class="acc-left"><span class="acc-stage">שלבים 21-22</span><span class="acc-title">סריקה במעבר אחד (SSE) וסבב אימון YouTube מקומי</span></span> <span class="acc-chevron">▾</span>': '<span class="acc-left"><span class="acc-stage">Stages 21-22</span><span class="acc-title">Single-Pass Streaming (SSE) &amp; Local YouTube Training Round</span></span> <span class="acc-chevron">▾</span>',
     'בשלב 21 אוחדה הסריקה למעבר יחיד (<code>StreamingSessionAnalyzer</code>) עם העלאה מדורגת ב־<code>4MB chunks</code> והזרמת חבטות ב־SSE. בשלב 22 אומן מקומית גלאי <code>RF-DETR Small</code> חדש (19 אפוקים) על מערך משולב של <span class="mono">149</span> תמונות אימון ו־<span class="mono">48</span> אימות עם סרטוני YouTube.': 'Stage 21 unified scanning into a single pass (<code>StreamingSessionAnalyzer</code>) with <code>4MB chunks</code> upload and SSE stroke streaming. Stage 22 locally trained a new <code>RF-DETR Small</code> detector (19 epochs) on a combined <span class="mono">149</span> train / <span class="mono">48</span> val YouTube dataset.',
@@ -503,14 +517,17 @@
     'כשקיבל זמני אמת נקיים, שייך נכון את כל <span class="mono">31/31</span> הזוגות. הוא לא מקור הכשל.': 'Given clean GT timestamps, correctly matched all <span class="mono">31/31</span> pairs. Not the failure source.',
     '2. החלפת גלאי הכדור': '2. Swapping the Detector',
     'נכשל כחלופה': 'Rejected Drop-In',
-    'בדקנו מודלים חלופיים: <code>TrackNet</code> קרס (<span class="mono">2.0%</span>) ו־<code>YOLO11n</code> זיהה רק <span class="mono">3/27</span>.': 'Alternative benchmarks: <code>TrackNet</code> collapsed indoors (<span class="mono">2.0%</span>) and <code>YOLO11n</code> hit only <span class="mono">3/27</span>.',
+    'בדקנו מודלים חלופיים: <code>TrackNet</code> קרס בחדר (<span class="mono">2.0%</span>) ו־<code>YOLO11n</code> זיהה רק <span class="mono">1/27</span> פגיעות קיר.': 'Alternative benchmarks: <code>TrackNet</code> collapsed indoors (<span class="mono">2.0%</span>) and <code>YOLO11n</code> hit only <span class="mono">1/27</span> wall impacts.',
+    'TrackNet 2.0% · YOLO 1/27 קיר': 'TrackNet 2.0% · YOLO 1/27 wall',
     '3. זיהוי הכדור וסף הפגיעה': '3. Ball Scale &amp; Wall Threshold',
     'מקור הכשל': 'Root Bottleneck',
     'הכדור זעיר (<span class="mono">4×6px</span>) ונבלע ב־<span class="mono">191/412</span> מסיחי רקע, וסף <span class="mono">-4.0 px/fr</span> מסנן פגיעות אמת ב־<span class="mono">-2.65…-3.14</span>.': 'Tiny ball (<span class="mono">4×6px</span>) lost amid <span class="mono">191/412</span> distractors, while <span class="mono">-4.0 px/fr</span> rejects real hits at <span class="mono">-2.65…-3.14</span>.',
-    'הכדור קטן מדי ונעלם ברעש (<span class="mono" dir="ltr">4×6 px</span> בפריים <span class="mono" dir="ltr">512×512</span>)': 'Ball Shrinks &amp; Disappears (<span class="mono" dir="ltr">4×6 px</span> inside <span class="mono" dir="ltr">512×512</span>)',
+    '19/33 בלי כדור · 12/33 נפסלו בסף': '19/33 no ball · 12/33 threshold-rejected',
+    '<span class="badge badge-err">1</span> הכדור קטן מדי ונעלם ברעש (<span class="mono" dir="ltr">4×6 px</span> בפריים <span class="mono" dir="ltr">512×512</span>)': '<span class="badge badge-err">1</span> Ball Shrinks &amp; Disappears (<span class="mono" dir="ltr">4×6 px</span> inside <span class="mono" dir="ltr">512×512</span>)',
+    '3/33 → 17/33 ב־YT': '3/33 → 17/33 on YT',
     'הקטנת הפריים לגלאי מעלימה את הכדור: <strong>19/33</strong> פגיעות קיר הגיעו בלי זיהוי כדור. בנוסף, ב־<strong>92</strong> פריימים עצמים ברקע (נעליים, פרק יד) קיבלו ציון גבוה מהכדור המטושטש.': 'Downscaling erases the distant ball: <strong>19/33</strong> wall impacts lacked detections, and background objects (shoes, wrist) outscored the blurred ball in <strong>92</strong> frames.',
     'מסיח 0.92': 'Distractor 0.92',
-    'סף בלימה מחמיר מדי (<span class="mono" dir="ltr">−4.0 px/fr</span>)': 'Unnormalized Impulse Threshold (<span class="mono" dir="ltr">−4.0 px/fr</span>)',
+    '<span class="badge badge-warn">2</span> סף בלימה מחמיר מדי (<span class="mono" dir="ltr">−4.0 px/fr</span>)': '<span class="badge badge-warn">2</span> Unnormalized Impulse Threshold (<span class="mono" dir="ltr">−4.0 px/fr</span>)',
     'כדי לזהות פגיעה בקיר נדרשה ירידת מהירות חדה שהותאמה לחדר קטן. במגרש רחב פגיעות האמת נמדדו רק ב־<strong>−2.65</strong> עד <strong>−3.14 px/fr</strong> — ולכן <strong>12/33</strong> פגיעות אמיתיות נפסלו.': 'The indoor-calibrated vertical braking threshold rejected wider-court wall impacts measured at only <strong>−2.65</strong> to <strong>−3.14 px/fr</strong>—discarding <strong>12/33</strong> real wall hits.',
     '−4.0 סף': '−4.0 thresh',
     '−2.65…−3.14 אמת': '−2.65…−3.14 GT',
@@ -1074,7 +1091,7 @@
             </tbody>
           </table>
         </div>
-        <p><strong>Status:</strong> On <code>YouTube 05</code> one pair was reported (<span class="mono">177→194</span>) and on <code>YouTube 06</code> 8 contacts and 0 wall impacts (unlabeled). The retrained weights are not installed in the app.</p>
+        <p><strong>Status:</strong> On <code>YouTube 05</code> one pair was reported (<span class="mono">177→194</span>) and on <code>YouTube 06</code> 8 contacts and 0 wall impacts (unlabeled). This interim 13-epoch weight was not installed as default—it was subsequently replaced by the upgraded <code>v2</code> (<span class="mono">174/60</span>) checkpoint integrated with <span class="mono">Fix #1+#2</span>.</p>
       `
     },
     'HARD_FRAMES_V2_RETRAIN_2026-11-30.md': {
@@ -1111,6 +1128,7 @@
       html: `
         <p>Scanning all <span class="mono">412</span> frames of <code>YouTube 06</code> with the retrained checkpoint produced 8 estimated contacts and 0 wall impacts. A bright static object near the fence was predicted as a ball in <strong class="mono">191</strong> frames and selected via <code>max(conf)</code> in <strong class="mono">92</strong>. Disabling temporal wall NMS likewise yielded 0 impacts.</p>
         <p><strong class="mono">37</strong> hard-frame candidates were curated for clean labeling (<span class="mono">12</span> from <code>YouTube 01</code>, <span class="mono">13</span> from <code>02</code>, <span class="mono">12</span> from <code>03</code>) after confirming shoe false positives in 01/02 and a fixed wall marking in 03. Clip 03 remains reserved for validation.</p>
+        <p><strong>Local <code>v2</code> Training &amp; App Integration:</strong> All <span class="mono">37/37</span> frames trained into <code>v2</code> (<span class="mono">174/60</span>, <span class="mono">2fed23dd</span>, <span class="mono">98.07% mAP@50</span>); Stage 4 cleared hard wall-mark false positives (<span class="mono">0 FP</span> on <code>YouTube 03</code>), and <code>v2</code> was then wired as the live app default together with <span class="mono">Fix #1</span> and <span class="mono">Fix #2</span>.</p>
       `
     },
     'PAIRING_STAGE_DIAGNOSIS_2026-11-29.md': {
