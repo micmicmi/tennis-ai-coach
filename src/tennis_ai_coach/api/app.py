@@ -85,8 +85,8 @@ def health():
     }
 
 
-@app.get("/", include_in_schema=False)
-@app.get("/app", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/app", methods=["GET", "HEAD"], include_in_schema=False)
 def product_page():
     """Serve the main wizard interface."""
     return FileResponse(WEB_ROOT / "app_modern.html")
