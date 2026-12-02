@@ -1,0 +1,314 @@
+{
+  "status": "user_selected_green_proposals_not_pipeline_compatible",
+  "method": "SIFT and RANSAC partial affine from frame 0",
+  "video_sha256": "9be37e17ebc0434f91e06705ce8ad9396067b09365f7e5a5c6583095ec3b06ac",
+  "source_calibration": "data/calibration/youtube_video_02.wall.v1.json",
+  "warning": "Selected proposals have off-frame reference points and fail the current WallHomography validator; not active in the pipeline. Accuracy and interpolation between frames have not been verified.",
+  "frames": [
+    {
+      "frame": 330,
+      "points": [
+        [
+          91.07499694824219,
+          471.8380126953125
+        ],
+        [
+          1150.3370361328125,
+          411.72900390625
+        ],
+        [
+          1160.343994140625,
+          1010.6110229492188
+        ],
+        [
+          102.66999816894531,
+          1007.0789794921875
+        ]
+      ],
+      "matrix": [
+        [
+          0.9937217191368024,
+          0.016604332909200166,
+          78.7795704551
+        ],
+        [
+          -0.016604332909200166,
+          0.9937217191368024,
+          53.23891339932077
+        ]
+      ],
+      "matches": 47,
+      "inliers": 24,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    },
+    {
+      "frame": 360,
+      "points": [
+        [
+          93.4219970703125,
+          476.8559875488281
+        ],
+        [
+          1145.4620361328125,
+          419.8940124511719
+        ],
+        [
+          1153.8570556640625,
+          1014.6320190429688
+        ],
+        [
+          103.55699920654297,
+          1008.4000244140625
+        ]
+      ],
+      "matrix": [
+        [
+          0.9868447216960643,
+          0.013928814224821527,
+          82.2904759240376
+        ],
+        [
+          -0.013928814224821527,
+          0.9868447216960643,
+          61.14038056147261
+        ]
+      ],
+      "matches": 40,
+      "inliers": 23,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    },
+    {
+      "frame": 390,
+      "points": [
+        [
+          82.8550033569336,
+          479.6180114746094
+        ],
+        [
+          1133.801025390625,
+          422.8039855957031
+        ],
+        [
+          1142.135986328125,
+          1016.9219970703125
+        ],
+        [
+          92.93399810791016,
+          1010.6069946289062
+        ]
+      ],
+      "matrix": [
+        [
+          0.9858151228098627,
+          0.013830691253521026,
+          71.77014578261871
+        ],
+        [
+          -0.013830691253521026,
+          0.9858151228098627,
+          64.33505128405916
+        ]
+      ],
+      "matches": 38,
+      "inliers": 24,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    },
+    {
+      "frame": 420,
+      "points": [
+        [
+          70.97699737548828,
+          484.5889892578125
+        ],
+        [
+          1127.572021484375,
+          425.1130065917969
+        ],
+        [
+          1137.281982421875,
+          1022.4769897460938
+        ],
+        [
+          82.29900360107422,
+          1018.4749755859375
+        ]
+      ],
+      "matrix": [
+        [
+          0.9912027338406777,
+          0.016111433151112648,
+          58.90226613595227
+        ],
+        [
+          -0.016111433151112648,
+          0.9912027338406777,
+          67.04890823079923
+        ]
+      ],
+      "matches": 48,
+      "inliers": 26,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    },
+    {
+      "frame": 450,
+      "points": [
+        [
+          53.62300109863281,
+          483.50201416015625
+        ],
+        [
+          1107.363037109375,
+          428.0260009765625
+        ],
+        [
+          1114.8800048828125,
+          1023.6890258789062
+        ],
+        [
+          62.97800064086914,
+          1015.8759765625
+        ]
+      ],
+      "matrix": [
+        [
+          0.9883798173722785,
+          0.012473642958733771,
+          43.09625050090459
+        ],
+        [
+          -0.012473642958733771,
+          0.9883798173722785,
+          67.13119826146493
+        ]
+      ],
+      "matches": 46,
+      "inliers": 29,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    },
+    {
+      "frame": 480,
+      "points": [
+        [
+          40.00400161743164,
+          481.625
+        ],
+        [
+          1094.9339599609375,
+          426.3940124511719
+        ],
+        [
+          1102.2869873046875,
+          1022.7230224609375
+        ],
+        [
+          49.21500015258789,
+          1014.594970703125
+        ]
+      ],
+      "matrix": [
+        [
+          0.9894845777999065,
+          0.0122002241618461,
+          29.586976328590584
+        ],
+        [
+          -0.0122002241618461,
+          0.9894845777999065,
+          64.78774406542618
+        ]
+      ],
+      "matches": 38,
+      "inliers": 27,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    },
+    {
+      "frame": 510,
+      "points": [
+        [
+          31.309999465942383,
+          475.4389953613281
+        ],
+        [
+          1089.927001953125,
+          422.97900390625
+        ],
+        [
+          1095.633056640625,
+          1021.3250122070312
+        ],
+        [
+          39.058998107910156,
+          1010.218994140625
+        ]
+      ],
+      "matrix": [
+        [
+          0.9928311914871278,
+          0.009468508561933516,
+          22.026093891157323
+        ],
+        [
+          -0.009468508561933516,
+          0.9928311914871278,
+          57.1772427045965
+        ]
+      ],
+      "matches": 45,
+      "inliers": 20,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    },
+    {
+      "frame": 540,
+      "points": [
+        [
+          18.743000030517578,
+          465.5169982910156
+        ],
+        [
+          1078.177978515625,
+          416.0509948730469
+        ],
+        [
+          1082.177001953125,
+          1014.791015625
+        ],
+        [
+          24.966999053955078,
+          1000.656982421875
+        ]
+      ],
+      "matrix": [
+        [
+          0.9934854801377409,
+          0.006635687038199049,
+          10.648527181827614
+        ],
+        [
+          -0.006635687038199049,
+          0.9934854801377409,
+          46.96443601176163
+        ]
+      ],
+      "matches": 43,
+      "inliers": 25,
+      "pipeline_validation": "failed",
+      "validation_error": "Wall calibration points fall outside the video frame"
+    }
+  ],
+  "selection": "User requested green proposals for all eight frames",
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "point_order": [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+  ]
+}

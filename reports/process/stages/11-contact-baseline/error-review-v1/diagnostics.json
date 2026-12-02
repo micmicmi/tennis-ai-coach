@@ -1,0 +1,546 @@
+{
+  "cases": [
+    {
+      "frame_index": 320,
+      "classification": "unmatched_prediction_not_confirmed_false_positive",
+      "visual_review": "pending",
+      "annotation_changes": "none",
+      "frames": [
+        {
+          "frame_index": 315,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.907796323299408,
+          "raw_center_distance_px": 161.41665901075436,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 316,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9087473750114441,
+          "raw_center_distance_px": 160.23194422573414,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 317,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.8999141454696655,
+          "raw_center_distance_px": 155.32114018859744,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 318,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9261536598205566,
+          "raw_center_distance_px": 137.02393960337835,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 319,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9047316908836365,
+          "raw_center_distance_px": 116.4354649953613,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 320,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 2,
+          "raw_ball_confidence": 0.8791666626930237,
+          "raw_center_distance_px": 85.82666375720052,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 321,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.7863459587097168,
+          "raw_center_distance_px": 119.08796058098702,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 322,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9119105935096741,
+          "raw_center_distance_px": 131.81824051753122,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 323,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9338350892066956,
+          "raw_center_distance_px": 141.43493734264686,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 324,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9230016469955444,
+          "raw_center_distance_px": 150.40113131520042,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 325,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9384916424751282,
+          "raw_center_distance_px": 150.81279299567237,
+          "same_frame_ball_and_racket": true
+        }
+      ],
+      "candidate_groups": {
+        "raw": {
+          "candidates": [
+            {
+              "frame_index": 320,
+              "distance_px": 85.82666375720052,
+              "segment_id": 0,
+              "contact_score": 0.28477780202332903
+            }
+          ],
+          "groups": [
+            {
+              "frame_index": 320,
+              "distance_px": 85.82666375720052,
+              "segment_id": 0,
+              "contact_score": 0.28477780202332903,
+              "group_start": 320,
+              "group_end": 320,
+              "group_size": 1
+            }
+          ]
+        },
+        "kalman": {
+          "candidates": [
+            {
+              "frame_index": 320,
+              "distance_px": 92.29602190593671,
+              "segment_id": 3,
+              "contact_score": 0.23086648411719402
+            }
+          ],
+          "groups": [
+            {
+              "frame_index": 320,
+              "distance_px": 92.29602190593671,
+              "segment_id": 3,
+              "contact_score": 0.23086648411719402,
+              "group_start": 320,
+              "group_end": 320,
+              "group_size": 1
+            }
+          ]
+        },
+        "recovery": {
+          "candidates": [
+            {
+              "frame_index": 320,
+              "distance_px": 92.29602190593671,
+              "segment_id": 3,
+              "contact_score": 0.23086648411719402
+            }
+          ],
+          "groups": [
+            {
+              "frame_index": 320,
+              "distance_px": 92.29602190593671,
+              "segment_id": 3,
+              "contact_score": 0.23086648411719402,
+              "group_start": 320,
+              "group_end": 320,
+              "group_size": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame_index": 401,
+      "classification": "unmatched_reference",
+      "visual_review": "pending",
+      "annotation_changes": "none",
+      "frames": [
+        {
+          "frame_index": 396,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 397,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 398,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 399,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 400,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 401,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 402,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": 0.6564404368400574,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 403,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 404,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": 0.538265585899353,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 405,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 406,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        }
+      ],
+      "candidate_groups": {
+        "raw": {
+          "candidates": [],
+          "groups": []
+        },
+        "kalman": {
+          "candidates": [],
+          "groups": []
+        },
+        "recovery": {
+          "candidates": [],
+          "groups": []
+        }
+      }
+    },
+    {
+      "frame_index": 472,
+      "classification": "unmatched_prediction_not_confirmed_false_positive",
+      "visual_review": "pending",
+      "annotation_changes": "none",
+      "frames": [
+        {
+          "frame_index": 467,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.8948737382888794,
+          "raw_center_distance_px": 189.61666241336326,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 468,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.7787784337997437,
+          "raw_center_distance_px": 191.88989563333013,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 469,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.846889317035675,
+          "raw_center_distance_px": 176.1213802572955,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 470,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.8815643787384033,
+          "raw_center_distance_px": 155.6830822256718,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 471,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.8884469866752625,
+          "raw_center_distance_px": 123.29077201216685,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 472,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.8839971423149109,
+          "raw_center_distance_px": 60.06281465398923,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 473,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.8981461524963379,
+          "raw_center_distance_px": 70.23967320931715,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 474,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.8962200284004211,
+          "raw_center_distance_px": 82.49907000834405,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 475,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9351730346679688,
+          "raw_center_distance_px": 111.87213001468207,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 476,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9354716539382935,
+          "raw_center_distance_px": 141.291152285932,
+          "same_frame_ball_and_racket": true
+        },
+        {
+          "frame_index": 477,
+          "qualified_ball_count": 1,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": 0.9332955479621887,
+          "raw_center_distance_px": 168.65751973113817,
+          "same_frame_ball_and_racket": true
+        }
+      ],
+      "candidate_groups": {
+        "raw": {
+          "candidates": [
+            {
+              "frame_index": 472,
+              "distance_px": 60.06281465398923,
+              "segment_id": 0,
+              "contact_score": 0.4994765445500897
+            }
+          ],
+          "groups": [
+            {
+              "frame_index": 472,
+              "distance_px": 60.06281465398923,
+              "segment_id": 0,
+              "contact_score": 0.4994765445500897,
+              "group_start": 472,
+              "group_end": 472,
+              "group_size": 1
+            }
+          ]
+        },
+        "kalman": {
+          "candidates": [
+            {
+              "frame_index": 472,
+              "distance_px": 60.99329351028784,
+              "segment_id": 8,
+              "contact_score": 0.4917225540809347
+            }
+          ],
+          "groups": [
+            {
+              "frame_index": 509,
+              "distance_px": 37.87777812217185,
+              "segment_id": 9,
+              "contact_score": 0.6843518489819013,
+              "group_start": 472,
+              "group_end": 509,
+              "group_size": 3
+            }
+          ]
+        },
+        "recovery": {
+          "candidates": [
+            {
+              "frame_index": 472,
+              "distance_px": 60.99329351028784,
+              "segment_id": 8,
+              "contact_score": 0.4917225540809347
+            }
+          ],
+          "groups": [
+            {
+              "frame_index": 509,
+              "distance_px": 56.21297168282868,
+              "segment_id": 9,
+              "contact_score": 0.531558569309761,
+              "group_start": 472,
+              "group_end": 509,
+              "group_size": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame_index": 554,
+      "classification": "unmatched_reference",
+      "visual_review": "pending",
+      "annotation_changes": "none",
+      "frames": [
+        {
+          "frame_index": 549,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 550,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 551,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 552,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 553,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 554,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 555,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 556,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 557,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 0,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 558,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        },
+        {
+          "frame_index": 559,
+          "qualified_ball_count": 0,
+          "qualified_racket_count": 1,
+          "raw_ball_confidence": null,
+          "raw_center_distance_px": null,
+          "same_frame_ball_and_racket": false
+        }
+      ],
+      "candidate_groups": {
+        "raw": {
+          "candidates": [],
+          "groups": []
+        },
+        "kalman": {
+          "candidates": [],
+          "groups": []
+        },
+        "recovery": {
+          "candidates": [],
+          "groups": []
+        }
+      }
+    }
+  ]
+}

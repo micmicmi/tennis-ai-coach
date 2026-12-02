@@ -1,0 +1,11 @@
+{
+  "video": "video_03_validation_indoor.mp4",
+  "split": "validation",
+  "dominant_hand": "unknown",
+  "dominant_hand_source": "user_declaration",
+  "player_wall_distance_m": 4.5,
+  "player_wall_distance_source": "user_estimate",
+  "wall_calibration_status": "saved_at_selected_frame",
+  "wall_calibration_file": "data/calibration/youtube_video_03.wall.v1.json",
+  "wall_calibration_frame": 0
+}

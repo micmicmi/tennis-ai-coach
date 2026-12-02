@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "protocol_version": "wall-four-point-v1",
+  "session_id": "youtube_video_02",
+  "video_filename": "video_02_train_blue.mp4",
+  "video_sha256": "9BE37E17EBC0434F91E06705CE8AD9396067B09365F7E5A5C6583095EC3B06AC",
+  "split": "train",
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "calibration_frame": 0,
+  "point_order": [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+  ],
+  "points": [
+    [
+      5.0,
+      475.0
+    ],
+    [
+      1072.0,
+      425.0
+    ],
+    [
+      1072.0,
+      960.0
+    ],
+    [
+      5.0,
+      960.0
+    ]
+  ],
+  "calibrator": "fixed_wall_roi_visual_estimate",
+  "created_date": "2026-11-27",
+  "user_approved_date": "2026-11-27",
+  "quality": {
+    "geometry_check": "passed",
+    "coverage_ratio": 0.262428,
+    "shortest_edge_px": 485.0,
+    "diagonal_ratio": 1.0184,
+    "warnings": [],
+    "scope": "geometric_sanity_only"
+  },
+  "player_wall_distance_m": 3.7,
+  "player_wall_distance_source": "manual_user_input",
+  "reference_width_m": null,
+  "reference_height_m": null,
+  "notes": "Fixed broad image-space wall region selected by visual inspection of sampled frames. Camera or crop movement changes the physical wall area represented. Geometric validity is not physical-accuracy verification.",
+  "visually_sampled_frames": [
+    0,
+    330,
+    360,
+    390,
+    420,
+    450,
+    480,
+    510,
+    540,
+    570
+  ],
+  "source_calibration": "data/calibration/youtube_video_02.wall.v1.json"
+}

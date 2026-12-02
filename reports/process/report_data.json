@@ -1,0 +1,2658 @@
+{
+  "meta": {
+    "project": "Tennis AI Coach",
+    "title": "בונים מערכת, עם ראיות",
+    "updated": "2026-11-28",
+    "schema_version": 2
+  },
+  "executive": {
+    "purpose": "המערכת מנתחת אימון טניס מווידאו מונוקולרי יחיד ומחוברת במלואה לאפליקציית Web אינטראקטיבית (FastAPI + SSE): העלאת סרטון, כיול קיר דו-ממדי ב-4 פינות, זיהוי שחקן, כדור ומחבט, MediaPipe Pose (א נקו, זיהוי מגעי מחבט (Contact NMS) ופגיעות קיר (Wall Impulse), שיוך זוגות, ציון אמינות משוקלל ותובנות אימון.",
+    "verdict": "הפייפליין הקפוא אומת במלואו ב-Train, Validation (03, 04) וב-Final Test (05) ללא כוונון על Test ומחובר כעת מקצה לקצה לאפליקציית האימון: גלאי הקיר (RF-DETR Raw) שמר על Precision 100.0% בכל 6 הסשנים (41/41 TP, 0 FP); הזיווג האוטומטי ב-±5 השיג 100.0% Precision ב-Validation (8/8) וב-05 (4/4 TP, F1 72.7%); Contact NMS (ADR-027) שיפר F1 ב-05 ל-62.5% (±3) ו-75.0% (±5); כיסוי Pose על שחקן ב-05 הגיע ל-96.7% עם 100% דיוק (4/4 זוגות) בסיווג Forehand/Backhand; ואשף ה-Web מספק תוצאות ודוח מנותח בזמן אמת."
+  },
+  "pose_validation": {
+    "session_id": "session01",
+    "run_id": "20261114T132556Z",
+    "processed_frames": 660,
+    "player_detected_frames": 448,
+    "pose_detected_frames": 405,
+    "both_detected_frames": 404,
+    "pose_missing_with_player_frames": 44,
+    "pose_only_frames": 1,
+    "neither_detected_frames": 211,
+    "minimum_player_confidence": 0.5,
+    "minimum_visibility": 0.65,
+    "conditional_coverage_percent": "90.18",
+    "raw_coverage_percent": "61.36",
+    "scope": "cross_model_availability_not_ground_truth_accuracy",
+    "status": "הורץ ואומת בכל 6 הסשנים (88.3% עד 99.3% על שחקן) עם handedness תואם",
+    "summary": "על session01 עובדו 660 פריימים: Pose נמצא ב־405 (61.36%); ב־404 מתוך 448 פריימים עם player ברף הקפוא 0.50 התקבל Pose (90.18%). 44 פריימים עם player נשארו ללא Pose. מדדי הגוף הם 2D; איכות landmarks ושימוש ב־contact/coaching דורשים ולידציה נפרדת.",
+    "evidence_path": "stages/09-mediapipe-pose/manifest.json"
+  },
+  "ball_detection_coverage": {
+    "title": "כיסוי זיהוי הכדור לאורך הסרטון",
+    "intro": "הפס מציג באילו פריימים RF-DETR דיווח על tennis_ball ברף confidence של 0.50. ירוק מציין זיהוי שדווח ואפור מציין פריים ללא זיהוי כדור מדווח.",
+    "method_note": "זהו Coverage של פלט המודל ולא Recall: ללא תיבת אמת מידה בכל פריים, פריים אפור אינו בהכרח החמצה.",
+    "default_session_id": "session01",
+    "sessions": [
+      {
+        "session_id": "session01",
+        "label": "session01 · Train",
+        "split": "train",
+        "state": "available",
+        "total_frames": 660,
+        "fps": 30.0,
+        "detected_frames": 269,
+        "coverage": 0.4076,
+        "longest_gap_frames": 220,
+        "source_path": "artifacts/runs/tracking/session01/20261114T194135Z/tracks.csv",
+        "detected_runs": [
+          [
+            0,
+            15
+          ],
+          [
+            45,
+            67
+          ],
+          [
+            70,
+            71
+          ],
+          [
+            292,
+            377
+          ],
+          [
+            380,
+            383
+          ],
+          [
+            402,
+            402
+          ],
+          [
+            404,
+            404
+          ],
+          [
+            411,
+            415
+          ],
+          [
+            436,
+            436
+          ],
+          [
+            460,
+            491
+          ],
+          [
+            493,
+            547
+          ],
+          [
+            560,
+            567
+          ],
+          [
+            580,
+            585
+          ],
+          [
+            587,
+            587
+          ],
+          [
+            589,
+            598
+          ],
+          [
+            600,
+            617
+          ]
+        ]
+      },
+      {
+        "session_id": "session02",
+        "label": "session02 · Train",
+        "split": "train",
+        "state": "available",
+        "total_frames": 1085,
+        "fps": 30.004212573009482,
+        "detected_frames": 447,
+        "coverage": 0.412,
+        "longest_gap_frames": 220,
+        "source_path": "artifacts/roboflow/session02_ball_coverage/conf50/session02_rfdetr_conf50.summary.json",
+        "detected_runs": [
+          [
+            0,
+            46
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            57,
+            63
+          ],
+          [
+            151,
+            239
+          ],
+          [
+            397,
+            440
+          ],
+          [
+            470,
+            492
+          ],
+          [
+            495,
+            496
+          ],
+          [
+            717,
+            803
+          ],
+          [
+            805,
+            808
+          ],
+          [
+            827,
+            827
+          ],
+          [
+            829,
+            829
+          ],
+          [
+            835,
+            840
+          ],
+          [
+            860,
+            861
+          ],
+          [
+            885,
+            916
+          ],
+          [
+            918,
+            972
+          ],
+          [
+            985,
+            992
+          ],
+          [
+            1005,
+            1010
+          ],
+          [
+            1012,
+            1012
+          ],
+          [
+            1014,
+            1043
+          ]
+        ]
+      },
+      {
+        "session_id": "session03",
+        "label": "session03 · Validation",
+        "split": "validation",
+        "state": "available",
+        "total_frames": 682,
+        "fps": 29.965245587595618,
+        "detected_frames": 409,
+        "coverage": 0.5997,
+        "longest_gap_frames": 55,
+        "source_path": "artifacts/roboflow/session03_ball_coverage/conf50/session03_rfdetr_conf50.summary.json",
+        "detected_runs": [
+          [
+            0,
+            3
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            24,
+            31
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            40,
+            53
+          ],
+          [
+            55,
+            74
+          ],
+          [
+            77,
+            83
+          ],
+          [
+            85,
+            111
+          ],
+          [
+            121,
+            122
+          ],
+          [
+            129,
+            129
+          ],
+          [
+            139,
+            184
+          ],
+          [
+            197,
+            202
+          ],
+          [
+            205,
+            240
+          ],
+          [
+            242,
+            262
+          ],
+          [
+            266,
+            267
+          ],
+          [
+            274,
+            276
+          ],
+          [
+            278,
+            278
+          ],
+          [
+            280,
+            283
+          ],
+          [
+            286,
+            297
+          ],
+          [
+            300,
+            303
+          ],
+          [
+            305,
+            312
+          ],
+          [
+            314,
+            314
+          ],
+          [
+            317,
+            332
+          ],
+          [
+            352,
+            352
+          ],
+          [
+            367,
+            379
+          ],
+          [
+            381,
+            385
+          ],
+          [
+            391,
+            391
+          ],
+          [
+            404,
+            404
+          ],
+          [
+            408,
+            414
+          ],
+          [
+            429,
+            438
+          ],
+          [
+            440,
+            461
+          ],
+          [
+            463,
+            466
+          ],
+          [
+            469,
+            487
+          ],
+          [
+            489,
+            491
+          ],
+          [
+            508,
+            515
+          ],
+          [
+            521,
+            524
+          ],
+          [
+            528,
+            549
+          ],
+          [
+            551,
+            561
+          ],
+          [
+            563,
+            563
+          ],
+          [
+            565,
+            567
+          ],
+          [
+            623,
+            636
+          ]
+        ]
+      },
+      {
+        "session_id": "session04",
+        "label": "session04 · Internal Test",
+        "split": "validation",
+        "state": "available",
+        "total_frames": 510,
+        "fps": 29.98120785729729,
+        "detected_frames": 398,
+        "coverage": 0.7804,
+        "longest_gap_frames": 34,
+        "source_path": "artifacts/roboflow/session04_ball_coverage/conf50/session04_rfdetr_conf50.summary.json",
+        "detected_runs": [
+          [
+            0,
+            15
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            25,
+            84
+          ],
+          [
+            87,
+            117
+          ],
+          [
+            122,
+            130
+          ],
+          [
+            132,
+            174
+          ],
+          [
+            176,
+            236
+          ],
+          [
+            238,
+            242
+          ],
+          [
+            244,
+            272
+          ],
+          [
+            274,
+            275
+          ],
+          [
+            278,
+            283
+          ],
+          [
+            318,
+            389
+          ],
+          [
+            392,
+            424
+          ],
+          [
+            428,
+            441
+          ],
+          [
+            459,
+            460
+          ],
+          [
+            464,
+            467
+          ],
+          [
+            489,
+            490
+          ],
+          [
+            500,
+            500
+          ],
+          [
+            504,
+            504
+          ]
+        ]
+      },
+      {
+        "session_id": "session05",
+        "label": "session05 · Final Test",
+        "split": "test",
+        "state": "available",
+        "total_frames": 569,
+        "fps": 29.99838321543303,
+        "detected_frames": 278,
+        "coverage": 0.4886,
+        "longest_gap_frames": 129,
+        "source_path": "artifacts/roboflow/session05_external_test/conf50/session05_rfdetr_conf50.summary.json",
+        "detected_runs": [
+          [
+            0,
+            3
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            25,
+            51
+          ],
+          [
+            54,
+            59
+          ],
+          [
+            61,
+            69
+          ],
+          [
+            71,
+            95
+          ],
+          [
+            98,
+            135
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            140,
+            155
+          ],
+          [
+            159,
+            179
+          ],
+          [
+            182,
+            182
+          ],
+          [
+            184,
+            186
+          ],
+          [
+            202,
+            234
+          ],
+          [
+            236,
+            251
+          ],
+          [
+            253,
+            258
+          ],
+          [
+            274,
+            275
+          ],
+          [
+            305,
+            315
+          ],
+          [
+            318,
+            338
+          ],
+          [
+            349,
+            352
+          ],
+          [
+            390,
+            390
+          ],
+          [
+            520,
+            550
+          ]
+        ]
+      },
+      {
+        "session_id": "session06",
+        "label": "session06 · Train",
+        "split": "train",
+        "state": "available",
+        "total_frames": 1246,
+        "fps": 30.00562705847191,
+        "detected_frames": 668,
+        "coverage": 0.5361,
+        "longest_gap_frames": 310,
+        "source_path": "artifacts/roboflow/session06_ball_coverage/conf50/session06_rfdetr_conf50.summary.json",
+        "detected_runs": [
+          [
+            4,
+            16
+          ],
+          [
+            19,
+            23
+          ],
+          [
+            28,
+            47
+          ],
+          [
+            49,
+            71
+          ],
+          [
+            73,
+            115
+          ],
+          [
+            117,
+            121
+          ],
+          [
+            124,
+            130
+          ],
+          [
+            132,
+            159
+          ],
+          [
+            161,
+            170
+          ],
+          [
+            173,
+            243
+          ],
+          [
+            245,
+            308
+          ],
+          [
+            310,
+            318
+          ],
+          [
+            320,
+            390
+          ],
+          [
+            393,
+            393
+          ],
+          [
+            396,
+            396
+          ],
+          [
+            403,
+            409
+          ],
+          [
+            416,
+            416
+          ],
+          [
+            423,
+            462
+          ],
+          [
+            464,
+            473
+          ],
+          [
+            481,
+            482
+          ],
+          [
+            506,
+            507
+          ],
+          [
+            509,
+            509
+          ],
+          [
+            511,
+            513
+          ],
+          [
+            520,
+            526
+          ],
+          [
+            529,
+            540
+          ],
+          [
+            543,
+            586
+          ],
+          [
+            618,
+            620
+          ],
+          [
+            622,
+            626
+          ],
+          [
+            629,
+            646
+          ],
+          [
+            649,
+            650
+          ],
+          [
+            656,
+            658
+          ],
+          [
+            669,
+            670
+          ],
+          [
+            681,
+            688
+          ],
+          [
+            692,
+            694
+          ],
+          [
+            696,
+            696
+          ],
+          [
+            738,
+            753
+          ],
+          [
+            755,
+            787
+          ],
+          [
+            789,
+            790
+          ],
+          [
+            802,
+            804
+          ],
+          [
+            827,
+            828
+          ],
+          [
+            830,
+            863
+          ],
+          [
+            882,
+            895
+          ],
+          [
+            916,
+            916
+          ],
+          [
+            918,
+            935
+          ]
+        ]
+      }
+    ]
+  },
+  "tracking_test_review": {
+    "session_runs": {
+      "session01": {
+        "baseline": "artifacts/runs/tracking/session01/20261114T194135Z",
+        "recovery": "artifacts/runs/tracking/session01/recovery-render-v1"
+      },
+      "session02": {
+        "baseline": "artifacts/runs/tracking/session02/kalman-baseline-v1",
+        "recovery": "artifacts/runs/tracking/session02/kalman-recovery-v1"
+      },
+      "session06": {
+        "baseline": "artifacts/runs/tracking/session06/kalman-baseline-v1",
+        "recovery": "artifacts/runs/tracking/session06/kalman-recovery-v1"
+      },
+      "session03": {
+        "baseline": "artifacts/runs/tracking/session03/kalman-baseline-v1",
+        "recovery": "artifacts/runs/tracking/session03/kalman-recovery-v1"
+      },
+      "session04": {
+        "baseline": "artifacts/runs/tracking/session04/kalman-baseline-v1",
+        "recovery": "artifacts/runs/tracking/session04/kalman-recovery-v1"
+      },
+      "session05": {
+        "baseline": "artifacts/runs/tracking/session05/kalman-baseline-v1",
+        "recovery": "artifacts/runs/tracking/session05/kalman-recovery-v1"
+      }
+    },
+    "intro": "בדקנו מיקום כדור, לא זיהוי חבטות. מיכל תייגה 71 תמונות בשני סבבים ללא חפיפה: 43 עם כדור נראה, 23 ללא כדור נראה ו־5 שלא ניתן לתייג. כל מדגם נבדק בנפרד. שגיאה נמדדת בפיקסלים: פחות = מדויק יותר.",
+    "tests": [
+      {
+        "test": "1. בדיקת המצב המקורי",
+        "test_en": "Kalman Baseline",
+        "change": "Raw וקלמן מול המרכזים הידניים",
+        "finding": "קלמן המקורי היה פחות מדויק מהדיטקטור לבדו"
+      },
+      {
+        "test": "2. שינוי פרמטר יחיד",
+        "test_en": "One-Factor Ablation",
+        "change": "6 חלופות: מרחק שיוך 360/720; רעש תהליך 1/100; חיזוי חסר 0/2 פריימים",
+        "finding": "אמון רב יותר בזיהוי משפר מיקום; חיזוי בזמן חסר עדיין עלול לסטות"
+      },
+      {
+        "test": "3. שילוב שמרני",
+        "test_en": "Conservative Follow-up",
+        "change": "מרחק 360, רעש תהליך 100 וללא חיזוי חסר",
+        "finding": "6.34px במדגם האחיד מול Raw ‏6.33px; אין השלמת חסרים"
+      },
+      {
+        "test": "4. Recovery בלבד",
+        "test_en": "Recovery Ablation",
+        "change": "אותו קלמן מקורי; שני זיהויים עוקבים ועקביים מאפשרים אתחול מחדש",
+        "finding": "שיפור גדול במקרי הכשל, אך ללא שיפור במדגם האחיד"
+      },
+      {
+        "test": "5. מדגם המשך ללא שינוי פרמטרים",
+        "test_en": "Fresh Sample Check",
+        "change": "21 תמונות חדשות מאותו סרטון; ב־9 הכדור נראה",
+        "finding": "הזיהוי הישיר היה מדויק יותר משתי גרסאות קלמן; לא נמצא יתרון למנגנון ההתאוששות  במדגם זה"
+      }
+    ],
+    "comparison_title": "שגיאה ממוצעת: אותם פריימים בדיוק בכל שורה",
+    "comparisons": [
+      {
+        "sample": "מדגם אחיד, כדור נראה",
+        "frames": 8,
+        "raw": "6.33px",
+        "baseline": "21.40px",
+        "recovery": "25.24px",
+        "conclusion": "Raw מדויק יותר; Recovery לא עזר כאן"
+      },
+      {
+        "sample": "מקרי אי־שיוך, פלט בשתי גרסאות קלמן",
+        "frames": 22,
+        "raw": "4.02px",
+        "baseline": "595.43px",
+        "recovery": "47.51px",
+        "conclusion": "Recovery צמצם סטייה גדולה; Raw עדיין מדויק יותר"
+      },
+      {
+        "sample": "מדגם המשך חדש, כדור נראה",
+        "frames": 9,
+        "raw": "5.73px",
+        "baseline": "20.85px",
+        "recovery": "21.04px",
+        "conclusion": "הזיהוי הישיר מדויק יותר; שתי גרסאות קלמן דומות"
+      }
+    ],
+    "availability": "ב־26 התמונות שסומנו כמקרי כשל והכדור נראה בהן, קלמן המקורי סיפק מיקום ב־22 תמונות. עם מנגנון ההתאוששות  התקבל מיקום ב־25. השגיאה הממוצעת בכל 25 התמונות הייתה 42.63 פיקסלים. הטבלה משווה רק את 22 התמונות שבהן היה מיקום בשתי השיטות, ולכן הממוצע בה שונה. לאורך הסרטון המנגנון אתחל את המעקב מחדש ארבע פעמים.",
+    "code_checks": "עדכון 17.11.2026: הושלמה הערכת דיוק המיקום הידנית בכל שלושת סשני האימון (01, 02, 06). ב־Session06 (142 פריימים: 117 נראים, 21 ללא כדור, 4 לא ברורים): במדגם האחיד המשותף ל־3 השיטות (20 פריימים) RF-DETR ישיר 4.84px, קלמן 91.72px, Recovery ‏21.05px; במקרי אי־שיוך משותפים (86 פריימים) Raw ‏5.54px, קלמן 517.83px, Recovery ‏63.24px, והזמינות עלתה מ־86/99 ל־99/99. בדיקות קוד אינן הוכחת דיוק בווידאו.",
+    "session02_availability": "Session02 — השוואת זמינות (1,085 פריימים, סף 0.50) והערכת דיוק מיקום (79 תיוגים): RF-DETR דיווח כדור ב־447 (41.2%). Kalman שייך 404 תצפיות + 95 תחזיות (499 = 46.0%). Kalman + Recovery שייך 435 תצפיות + 78 תחזיות (513 = 47.3%, עם 10 אתחולי Recovery). בהערכת 79 הפריימים המתויגים (51 נראים, 27 ללא כדור, 1 לא ברור): במדגם האחיד (14 משותפים) Raw ‏4.72px, Kalman ‏98.67px, Recovery ‏27.03px; במקרי אי־שיוך (31 משותפים) Raw ‏5.14px, Kalman ‏557.86px, Recovery ‏64.55px (הזמינות עלתה מ־31/38 ל־37/38, עם ממוצע 55.14px וחציון 6.09px בכל 37 הפריימים).",
+    "session02_evaluation": {
+      "title": "Session02 · בדיקות זיהוי כדור ודיוק המעקב · 79 תיוגים",
+      "intro": "ב־Session02 נדגמו 79 פריימים מראש (38 במדגם האחיד, 43 במקרי אי־שיוך של הזיהוי הישיר, עם 2 פריימים חופפים): ב־51 הכדור נראה, ב־27 הכדור אינו נראה ופריים אחד סומן כלא ברור. כל שורה משווה את אותם פריימים שבהם היה פלט בשתי גרסאות קלמן.",
+      "comparison_title": "שגיאה ממוצעת בפיקסלים על אותם פריימים נראים עם פלט בשתי גרסאות קלמן",
+      "comparisons": [
+        {
+          "sample": "מדגם אחיד, כדור נראה",
+          "frames": 14,
+          "raw": "4.72px",
+          "baseline": "98.67px",
+          "recovery": "27.03px",
+          "conclusion": "Raw מדויק יותר; Recovery מנע סטיית חיזוי חדה בפריים חופף"
+        },
+        {
+          "sample": "מקרי אי־שיוך, פלט בשתי גרסאות קלמן",
+          "frames": 31,
+          "raw": "5.14px",
+          "baseline": "557.86px",
+          "recovery": "64.55px",
+          "conclusion": "Recovery צמצם בחדות את סטיית החיזוי; Raw עדיין מדויק יותר"
+        }
+      ],
+      "availability": "ב־38 הפריימים שסומנו כמקרי אי־שיוך והכדור נראה בהן, קלמן המקורי סיפק מיקום ב־31 פריימים (כולם תחזית בלבד בשגיאה ממוצעת של 557.86px). עם Recovery התקבל מיקום ב־37 מתוך 38 הפריימים, בשגיאה ממוצעת של 55.14px על כל 37 הפריימים (חציון 6.09px) ו־64.55px על 31 הפריימים המשותפים. במדגם האחיד (15 פריימים נראים) קלמן סיפק מיקום ב־14/15 (שגיאה ממוצעת 98.67px וחציון 15.14px בגלל פריים חופף אחד של חיזוי שסטה ב־1051.98px), ועם Recovery התקבל מיקום בכל 15/15 הפריימים בשגיאה ממוצעת של 25.91px (חציון 15.22px), לעומת 4.69px בזיהוי הישיר.",
+      "decision": "מסקנות בדיקת המיקום ב־Session02:",
+      "decision_bullets": [
+        "דיוק מיקום (Raw מול Kalman): הזיהוי הישיר של RF-DETR נותר המדויק ביותר (~5px: ‏4.72px במדגם האחיד ו־5.14px במקרי אי־שיוך).",
+        "השפעת Recovery במקרי אי־שיוך: צמצם בחדות סטיית חיזוי ממוצעת (מ־557.86px ל־64.55px ב־31 הפריימים המשותפים) והעלה זמינות מ־31/38 ל־37/38 (ממוצע 55.14px, חציון 6.09px).",
+        "החלטה הנדסית: Recovery מסייע בחילוץ מכשלי חיזוי אך אינו משפר את דיוק המיקום על פני הזיהוי הישיר, ולכן נשאר ניסויי וכבוי כברירת מחדל."
+      ],
+      "limitation": "המדגם הוא מסרטון האימון Session02 בלבד; התיוגים במצב annotated_pending_second_review וממתינים לסקירה שנייה."
+    },
+    "session06_availability": "Session06 — השוואת זמינות (1,246 פריימים, סף 0.50) והערכת דיוק מיקום (142 תיוגים): RF-DETR דיווח כדור ב־668 (53.6%). Kalman שייך 566 תצפיות + 191 תחזיות (757 = 60.8%). Kalman + Recovery שייך 648 תצפיות + 147 תחזיות (795 = 63.8%, עם 17 אתחולי Recovery). בהערכת 142 הפריימים המתויגים (117 נראים, 21 ללא כדור, 4 לא ברורים): במדגם האחיד (20 משותפים) Raw ‏4.84px, Kalman ‏91.72px, Recovery ‏21.05px; במקרי אי־שיוך (86 משותפים) Raw ‏5.54px, Kalman ‏517.83px, Recovery ‏63.24px (הזמינות עלתה מ־86/99 ל־99/99, עם ממוצע 56.12px וחציון 7.13px). Recovery נשאר ניסויי וכבוי כברירת מחדל. מקורות: artifacts/runs/tracking/session06/recovery-v1/ ו־reports/process/stages/10-kalman-baseline/session06_recovery.json.",
+    "session06_evaluation": {
+      "title": "Session06 · בדיקות זיהוי כדור ודיוק המעקב · 142 תיוגים",
+      "intro": "ב־Session06 נדגמו 142 פריימים מראש (43 במדגם האחיד, 102 במקרי אי־שיוך של הזיהוי הישיר, עם 3 פריימים חופפים): ב־117 הכדור נראה, ב־21 הכדור אינו נראה ו־4 סומנו כלא ברורים. כל שורה משווה בדיוק את אותם פריימים נראים שבהם היה פלט בכל שלוש השיטות.",
+      "comparison_title": "שגיאה ממוצעת בפיקסלים על אותם פריימים נראים בדיוק בכל שלוש השיטות (במדגם האחיד נגרע פריים 510 שבו Raw החמיץ וקלמן חזה 134.88px; על כל 21 הפריימים קלמן 93.78px מול Recovery ‏26.47px)",
+      "comparisons": [
+        {
+          "sample": "מדגם אחיד, פלט בשלוש השיטות",
+          "frames": 20,
+          "raw": "4.84px",
+          "baseline": "91.72px",
+          "recovery": "21.05px",
+          "conclusion": "Raw מדויק יותר; Recovery צמצם פי 4+ שגיאת חיזוי של קלמן"
+        },
+        {
+          "sample": "מקרי אי־שיוך, פלט בשלוש השיטות",
+          "frames": 86,
+          "raw": "5.54px",
+          "baseline": "517.83px",
+          "recovery": "63.24px",
+          "conclusion": "Recovery צמצם בחדות את סטיית החיזוי והחזיר תצפיות; Raw עדיין מדויק יותר"
+        }
+      ],
+      "availability": "ב־99 הפריימים שסומנו כמקרי אי־שיוך והכדור נראה בהם, קלמן המקורי סיפק מיקום ב־86/99 פריימים (כולם תחזית בלבד בשגיאה ממוצעת של 517.83px, ו־13 חסרים). עם Recovery התקבל מיקום בכל 99/99 הפריימים, בשגיאה ממוצעת של 56.12px וחציון 7.13px (וב־86 המשותפים ממוצע 63.24px וחציון 6.89px, לעומת 5.34px ב־Raw על כל 99 הפריימים). במדגם האחיד (21 פריימים נראים), Raw החמיץ פריים אחד (פריים 510, שבו תחזית קלמן ו־Recovery סטתה ב־134.88px); על כל 21 הפריימים קלמן טעה ב־93.78px (חציון 22.23px) ו־Recovery ב־26.47px (חציון 20.05px).",
+      "decision": "מסקנות בדיקת המיקום ב־Session06:",
+      "decision_bullets": [
+        "דיוק מיקום (Raw מול Kalman): הזיהוי הישיר של RF-DETR נותר המדויק ביותר (~5px: ‏4.84px במדגם האחיד ו־5.54px במקרי אי־שיוך).",
+        "השפעת Recovery במקרי אי־שיוך: צמצם סטיית חיזוי ממוצעת מ־517.83px ל־63.24px ב־86 הפריימים המשותפים, והחזיר כיסוי מלא של 99/99 פריימים נראים (לעומת 86/99 בקלמן; ממוצע 56.12px, חציון 7.13px).",
+        "השפעת Recovery במדגם האחיד: על 20 הפריימים המשותפים השגיאה ירדה מ־91.72px ל־21.05px (ועל כל 21 הפריימים מ־93.78px ל־26.47px).",
+        "החלטה הנדסית: הממצאים עקביים עם Session01 ו־Session02 — Recovery מסייע בחילוץ מכשלים ובזמינות, אך הזיהוי הישיר מדויק יותר מיקומית, ולכן Recovery נשאר ניסויי וכבוי כברירת מחדל."
+      ],
+      "limitation": "המדגם הוא מסרטון האימון Session06 בלבד; התיוגים במצב annotated_pending_second_review וממתינים לסקירה שנייה."
+    },
+    "decision": "המסקנה: מנגנון ההתאוששות עזר בחלק ממקרי הכשל, אבל גם במדגם החדש לא שיפר את דיוק המיקום לעומת הזיהוי הישיר. הוא נשאר אפשרות ניסויית שאינה מופעלת אוטומטית, והפרמטרים לא שונו.",
+    "decision_bullets": [
+      "דיוק מיקום: בכל המדגמים שנבדקו ב־Session01, הזיהוי הישיר של RF-DETR נשאר המדויק ביותר (6.33px במדגם האחיד ו־5.73px במדגם ההמשך).",
+      "השפעת Recovery במקרי כשל: צמצם סטייה גדולה ב־22 הפריימים המשותפים (מ־595.43px ל־47.51px) והעלה זמינות מ־22/26 ל־25/26.",
+      "החלטה הנדסית: Recovery נשאר ניסויי וכבוי כברירת מחדל; הפרמטרים המקוריים לא שונו."
+    ],
+    "limitation": "שני המדגמים הם מאותו סרטון פיתוח; זו אינה בדיקה בסרטון חדש. בכל 9 התמונות החדשות שבהן הכדור נראה, היה גם זיהוי ישיר, ולכן הן אינן בוחנות היטב השלמת זיהויים חסרים. מקרי הכשל מדווחים בנפרד, והסימונים הידניים עדיין ממתינים לביקורת נוספת."
+  },
+  "snapshot": [
+    {
+      "value": "187",
+      "label": "תמונות ב־Roboflow",
+      "detail": "111 train, ‏38 validation ו־38 test פנימי"
+    },
+    {
+      "value": "99.0%",
+      "label": "Validation mAP@50",
+      "detail": "RF-DETR Small על גרסת dataset v2"
+    },
+    {
+      "value": "97.7%",
+      "label": "Test mAP@50",
+      "detail": "Precision 100%, Recall 94.9%, F1 97.3%"
+    },
+    {
+      "value": "8.9 ms",
+      "label": "Median Cloud API latency",
+      "detail": "38 בקשות על ה־test הפנימי"
+    }
+  ],
+  "readiness": [
+    {
+      "component": "Data split",
+      "status": "הושלם",
+      "tone": "done",
+      "evidence": "111 train / 38 valid / 38 test לפי sessions; session05 נשמר חיצוני",
+      "limitation": "ללא כיוון פרמטרים על סרטון הבדיקה הסופי."
+    },
+    {
+      "component": "Ground truth",
+      "status": "תיוגים קיימים; נדרשת סקירה שנייה",
+      "tone": "progress",
+      "evidence": "בניסוי המגעים נעשה שימוש בחמישה מגעים ודאיים מתוך קובץ טיוטה של session01",
+      "limitation": "כל 6 הסרטונים עברו תיוג אירועים ראשון (67 פגיעות קיר לפי r3 אחרי סיווג פריים 613 כרצפה); ביקורת שנייה על טיוטות האימון והוולידציה עדיין פתוחה."
+    },
+    {
+      "component": "Detector",
+      "status": "אומן ונבדק",
+      "tone": "done",
+      "evidence": "RF-DETR Small: test mAP@50 97.7%, latency חציונית 8.9 ms",
+      "limitation": "תוצאות תמונות אינן מדד לדיוק אירועים או לכיסוי כדור לאורך סרטון."
+    },
+    {
+      "component": "External video check",
+      "status": "הושלם",
+      "tone": "done",
+      "evidence": "session05: 569/569 frames עובדו, overlay נבדק חזותית ונמצא תקין",
+      "limitation": "48.9% כיסוי כדור אינו Recall; אין תיבות אמת מידה לסרטון זה."
+    },
+    {
+      "component": "MediaPipe Pose",
+      "status": "הושלם",
+      "tone": "done",
+      "evidence": "כיסוי על פריימים עם player: 01 90.18%, 02 88.27%, 06 93.13%, 03 99.25%, 04 97.58%, 05 96.68% (408/422). עם הזנת handedness מתאים (01/02 right; 03/04/05/06 left) הושג 100% דיוק סיווג בזוגות המותאמים ב-01, 02, 03, 04 ו-05 (4/4 זוגות ו-5/5 חבטות מסווגות ב-05).",
+      "limitation": "הפלט הוא 2D; חשיבות הזנת handedness נכונה בהעלאת הסרטון קריטית למניעת היפוך צד."
+    },
+    {
+      "component": "Tracking & events",
+      "status": "הושלמה הרצת Final Test (05) עם NMS נעול (ADR-028)",
+      "tone": "done",
+      "evidence": "Wall Impulse שמר על 100% Precision בכל 6 הסשנים (Train 22/34, Val 15/24, Final Test 4/7; סה\"כ 41/65 TP, 0 FP). ב־session05 זיהוי המגע NMS עלה ל־F1 62.5% (5/9 ב־±3) ו־75.0% (6/9 ב־±5), והזיווג השיג 100% Precision ב־±5 (4/7 TP, 0 FP; וב־±3: 3/7 TP, P 75%).",
+      "limitation": "ב־session05 כל 3 החמצות הקיר (11, 262, 344) ורוב החמצות המגע נובעות מהיעדר זיהוי כדור ב־RF-DETR; המדדים נעולים ללא כוונון על Test."
+    },
+    {
+      "component": "Web App & Coaching",
+      "status": "מומש ומחובר",
+      "tone": "done",
+      "evidence": "אשף Web מלא (FastAPI + SSE), כיול קיר 4 פינות, ניתוח בשני מעברים עם detection cache, וידאו דשבורד מסונכרן (MP4) ותובנות אימון מבוססות ראיות מחוברים לפייפליין הקפוא (קיר 100% P, זיווג 100% P ב-±5, וסיווג 100% ב-05).",
+      "limitation": "תוקף התובנות בממשק מותנה בהזנת handedness נכונה בהעלאה, בהצגת גבולות Estimated Speed ובכיסוי הכדור של RF-DETR."
+    }
+  ],
+  "split": [
+    {
+      "label": "Train · 111 images",
+      "sessions": "01 · 02 · 06",
+      "count": "3",
+      "tone": "train"
+    },
+    {
+      "label": "Validation · 38 images",
+      "sessions": "03",
+      "count": "1",
+      "tone": "validation"
+    },
+    {
+      "label": "Roboflow Test · 38 images",
+      "sessions": "04",
+      "count": "1",
+      "tone": "test"
+    },
+    {
+      "label": "External final test · 569 frames",
+      "sessions": "05",
+      "count": "1",
+      "tone": "test"
+    }
+  ],
+  "stages": [
+    {
+      "id": "01–02",
+      "title": "Charter וחוזה נתונים",
+      "status": "הושלם",
+      "summary": "נוצרו Project Charter, Data Protocol, manifest, split ומפת שמות. ששת הסרטונים הועתקו וה־hashes שלהם זהים למקור.",
+      "evidence": [
+        "Train: session01, session02, session06",
+        "Validation: session03, session04",
+        "Final test נעול: session05"
+      ],
+      "decision": "חוזה הנתונים עבר. אפשר להתחיל annotation ב־train וב־validation בלבד."
+    },
+    {
+      "id": "03",
+      "title": "פרוטוקול Ground Truth",
+      "status": "מוכן לעבודה ידנית",
+      "summary": "הוגדרו schema, certainty, stroke abstain וכללי review. כלי template אינו פותח וידאו וחוסם test ו־excluded כברירת מחדל.",
+      "evidence": [
+        "docs/ANNOTATION_GUIDE.md",
+        "data/annotations/schema_v1.json",
+        "scripts/create_annotation_template.py",
+        "שלוש בדיקות להגנת test, excluded וזהות הווידאו"
+      ],
+      "decision": "האירועים תויגו ידנית ללא תחזיות מודל. session05 נשאר sealed במהלך האימון ונפתח רק לאחר הקפאת ה־baseline לבדיקה חיצונית."
+    },
+    {
+      "id": "04",
+      "title": "בניית dataset ב־Roboflow",
+      "status": "הושלם",
+      "summary": "נוצר פרויקט Object Detection בשם tennis-ai-coach-detector. הסרטונים הועלו לפי session, נדגמו לפריימים, תויגו אוטומטית עם GPT-6.1 Terra ונבדקו ידנית לפני הוספתם ל־dataset.",
+      "evidence": [
+        "מחלקות: player, tennis_ball, tennis_racket",
+        "Train: session01 — 36, session02 — 37, session06 — 38; סה״כ 111 תמונות",
+        "Validation ראשוני: session03 — 38 ו־session04 — 38",
+        "29 תמונות רקע/Null אומתו ידנית ונשמרו כדוגמאות שליליות",
+        "Tags לכל batch תיעדו session ו־split כדי למנוע leakage טמפורלי"
+      ],
+      "decision": "לשמור dataset נקי בחלוקה לפי session שלם ולא לבצע חלוקה אקראית לפי פריימים סמוכים."
+    },
+    {
+      "id": "05",
+      "title": "Versioning ותיקון חלוקת Test",
+      "status": "הושלם",
+      "summary": "גרסה v1 נבנתה עם 111 train ו־76 validation, אך Roboflow דרש לפחות שתי תמונות test לאימון RF-DETR. כל 38 תמונות session04 הועברו בשלמותן ל־test ונוצרה v2.",
+      "evidence": [
+        "v1: tennis-session-split-v1 — 111 train / 76 valid / 0 test",
+        "v2: tennis-session-split-v2 — 111 train / 38 valid / 38 test",
+        "session03 נשאר validation ו־session04 הפך ל־Roboflow internal test",
+        "session05 נשאר מחוץ ל־Roboflow כ־final external test",
+        "Preprocessing בגרסה: Auto-Orient בלבד; augmentation סטטי כבוי"
+      ],
+      "decision": "לשנות את ה־split ברמת session שלם, ליצור v2 חדשה ולא לבצע rebalance אקראי שהיה מערבב פריימים סמוכים בין הקבוצות."
+    },
+    {
+      "id": "06",
+      "title": "אימון RF-DETR Small דרך Roboflow",
+      "status": "הושלם",
+      "summary": "בוצע Custom Training לשלוש מחלקות על v2 עם RF-DETR Small ומשקלי Objects365. המודל נבחר משום שהכדור הוא עצם קטן ומהיר, Roboflow המליצה על הארכיטקטורה ל־dataset, וגרסת Small אפשרה איטרציה מהירה. האימון השתמש ב־Resize ל־512×512 וב־Horizontal Flip בלבד והסתיים לאחר כ־27 epochs באמצעות Early Stopping.",
+      "evidence": [
+        "Model: tennis-ai-coach-detector-2-rfdetr-small-t1",
+        "Baseline: test mAP@50 של 97.7% ו־latency חציונית של 8.9 ms ב־Cloud API",
+        "Training preprocessing: Auto-Orient + Resize Stretch to 512×512",
+        "Online augmentation: Horizontal Flip בהסתברות 50%; ללא Vertical Flip או Rotation",
+        "Defaults: 100 epochs, LR 0.0001, encoder LR 0.00015, patience 15, min improvement 0.0005",
+        "Credit cap: 1; בפועל נוצל credit אחד"
+      ],
+      "decision": "RF-DETR Small נבחר כ־baseline מהיר ומדויק לכדור קטן. בהשוואה עתידית, YOLO ייבחן בניסוי A/B על אותם splits אם יידרשו inference מקומי, export פשוט יותר או שיפור recall לכדור. בנוסף מתוכננת השוואה מול TrackNet בתנאי Motion Blur ובחינת On-Device / TensorRT לפרטיות, עצמאות מענן וביצועים בזמן אמת."
+    },
+    {
+      "id": "07",
+      "title": "הערכת Validation ו־Test פנימי",
+      "status": "הושלם",
+      "summary": "המודל השיג תוצאות גבוהות ב־validation וב־test הפנימי. מחלקת tennis_ball היא הקשה ביותר ונמצאו בה שלושה false negatives ברף confidence של 63%.",
+      "evidence": [
+        "Validation overall: mAP@50 99.0%, Precision 99.0%, Recall 96.7%, F1 97.8%",
+        "Test: mAP@50 97.7%, Precision 100.0%, Recall 94.9%, F1 97.3%",
+        "Validation AP50: player 100%, tennis_ball 97%, tennis_racket 100%",
+        "Test AP50: player 100%, tennis_ball 93%, tennis_racket 100%",
+        "Median Cloud API latency: 8.9 ms על 38 בקשות; optimal confidence בדוח: 63%"
+      ],
+      "decision": "לקבל את המודל כ־baseline, אך לא להסיק הכללה מלאה מהמדדים הגבוהים בגלל dataset קטן וסצנה דומה. נדרשת בדיקה חיצונית על session05."
+    },
+    {
+      "id": "08",
+      "title": "בדיקה חיצונית על session05",
+      "status": "הושלם",
+      "summary": "לאחר הקפאת המודל, session05 עובד ב־Roboflow Batch Processing ברף confidence 0.50. התוצאות הורדו, הומרו ל־overlay וידאו ונבדקו חזותית לכל אורך הסרטון.",
+      "reference_href": "#ball-detection-coverage",
+      "reference_label": "לצפייה בכיסוי זיהוי הכדור לפי סשן לפני שלב 10",
+      "evidence": [
+        "Batch: rfdetr-small-t1-session05-conf50; Job ID: rfdetr-d693ffb26e21",
+        "569 שורות CSV עבור 569 פריימים; זמן עיבוד וייצוא כולל 12:48 דקות",
+        "278 פריימים עם tennis_ball, ‏415 עם tennis_racket, ‏422 עם player ו־120 פריימים ריקים",
+        "Ball frame coverage: 48.9%; confidence חציוני לכדור: 0.857",
+        "Longest no-ball run: 129 frames / 4.3s, בבדיקה חזותית נבע מיציאה מהפריים או חדר ריק",
+        "הווידאו session05_rfdetr_conf50.mp4 כולל 569 פריימים ב־29.998 FPS ונבדק במלואו"
+      ],
+      "decision": "הפלט החזותי נמצא תקין ומוכן להמשך הפייפליין: תחילה MediaPipe Pose ולאחר מכן tracking. ‏48.9% הוא coverage בלבד ולא recall, משום שאין ל־session05 תיבות Ground Truth לזיהוי עצמים."
+    },
+    {
+      "id": "09",
+      "title": "מנח גוף — MediaPipe Pose",
+      "status": "הורץ ב־5 סשנים (88.3%–99.3%) ואומת עם handedness",
+      "summary": "MediaPipe Pose רץ על פריימי הווידאו ומחלץ landmarks של גוף השחקן. מן הנקודות נגזרות זוויות ומדדי מנח גוף; שילובם בניתוח טכניקה או בהחלטת contact ממתין לוולידציית איכות עצמאית. ה־Pose אינו מוחלף על ידי RF-DETR או Kalman.",
+      "evidence": [
+        "קלט: אותם פריימים מקוריים שעליהם רץ ה־detector",
+        "פלט קיים: 33 landmarks, visibility/presence, שישה מדדי 2D, JSONL/CSV ו־overlay",
+        "שמירת provenance: הבחנה בין נקודות שנצפו לבין נקודות בעלות visibility נמוך",
+        "run 20261114T132556Z: Pose ב־405/660; player ב־448; חפיפה 404/448 = 90.18% ברף 0.50",
+        "44 פריימי player ללא Pose, פריים 469 עם Pose ללא player, ו־211 ללא שניהם; 11 רצפי חסר, הארוך 476–489",
+        "80 בדיקות עברו ולינט ממוקד נקי; ראיות והחלטה תחת reports/process/stages/09-mediapipe-pose/"
+      ],
+      "decision": "לשמור את MediaPipe Pose כשלב עצמאי בפייפליין. ה־baseline ממומש, אך אותות הגוף לא ישולבו בזיהוי האירועים לפני בדיקת איכות; ניסוי Kalman בסיסי על מסלול הכדור יכול להתקדם בנפרד."
+    },
+    {
+      "id": "10",
+      "title": "מעקב כדור — Kalman Ball Tracker",
+      "status": "דיוק מיקום נמדד בכל סשני האימון (01, 02, 06); לא הוכח שיפור דיוק על Raw",
+      "summary": "הושלמו מדגמי מרכזי הכדור בכל שלושת סשני האימון: Session01 (71 תיוגים), Session02 (79 תיוגים) ו־Session06 (142 תיוגים). בכל השלושה, Recovery צמצם כשלי חיזוי במקרי אי־שיוך והעלה זמינות, אך הזיהוי הישיר של RF-DETR נשאר המדויק ביותר מיקומית (~5px). ביקורת תיוג שנייה עדיין פתוחה.",
+      "evidence": [
+        "Session01 (71 תיוגים ללא חפיפה): על 9 פריימים נראים במדגם ההמשך — RF-DETR ישיר 5.73px, קלמן 20.85px, קלמן עם Recovery ‏21.04px.",
+        "Session02 (79 תיוגים: 51 נראים, 27 ללא כדור, 1 לא ברור): במדגם האחיד (14 משותפים) — Raw ‏4.72px, קלמן 98.67px, Recovery ‏27.03px; במקרי אי־שיוך (31 משותפים) — Raw ‏5.14px, קלמן 557.86px, Recovery ‏64.55px (זמינות 31/38 ← 37/38).",
+        "Session06 (142 תיוגים: 117 נראים, 21 ללא כדור, 4 לא ברורים): במדגם האחיד המשותף ל־3 השיטות (20 פריימים) — Raw ‏4.84px, קלמן 91.72px, Recovery ‏21.05px; על כל 21 הפריימים הנראים קלמן 93.78px מול Recovery ‏26.47px.",
+        "Session06 מקרי אי־שיוך (86 משותפים): Raw ‏5.54px, קלמן 517.83px, Recovery ‏63.24px; זמינות עלתה מ־86/99 ל־99/99 (ממוצע 56.12px, חציון 7.13px).",
+        "ראיות: stages/10-kalman-baseline/recovery.json, session02_recovery.json, session06_recovery.json."
+      ],
+      "decision": "אין קידום של חלופת מעקב ואין שינוי ברירות מחדל. Recovery נשאר אופציונלי וכבוי כברירת מחדל בכל שלושת סשני האימון; סקירה שנייה של התיוגים פתוחה."
+    },
+    {
+      "id": "11",
+      "title": "מגעי מחבט וקיבוץ טרנזיטיבי",
+      "status": "ניסוי אימון ראשוני; נדרשת סקירת שגיאות",
+      "summary": "שלוש התאמות לחמישה מגעים בכל החלופות. שני אירועים ללא התאמה בזיהוי הישיר, ואחד בכל גרסת קלמן. התאוששות לא שיפרה את תוצאת האירועים לאחר הקיבוץ.",
+      "evidence": [
+        "ספים מוקפאים: 120 פיקסלים, 25 פריימים לקיבוץ ו־4 פריימים לכל שכן",
+        "תיוגי טיוטה של session01 בלבד; טווחי התאמה 1, 3 ו־5",
+        "פירוט מועמדים, קבוצות, התאמות וגיבוב קלטים ב־stages/11-contact-baseline/",
+        "סקירת שגיאות: זיהויים חסרים ליד 401 ו־554; פעולות הכנה ליד 320 ו־472, עם ראיות מקור. אין שינוי תיוגים או מדדים."
+      ],
+      "decision": "אין שינוי ברירות מחדל. סקירת השגיאות תועדה; נדרשת הכרעה בתיוג פעולות הכנה וביקורת שנייה. שינוי כיוון ליד הקיר הוא ניסוי המשך נפרד."
+    },
+    {
+      "id": "12",
+      "title": "ניסוי שינוי כיוון ליד הקיר — Wall Turn Detection",
+      "status": "ניסוי הושלם; הכלל האנכי לא התקבל",
+      "summary": "שש חלופות הוגדרו לפני הרצה: שלושה מקורות מיקום ושתי הגדרות אזור קיר. בטווח ±3 פריימים נמצאו 0/5 פגיעות בזיהוי הישיר ו־1/5 בכל גרסת קלמן. שולי אזור הקיר לא שינו את התוצאות.",
+      "evidence": [
+        "stages/12-wall-turn-baseline/manifest.json",
+        "stages/12-wall-turn-baseline/results.json",
+        "חמש פגיעות במכנה, כולל 415 מחוץ לכיול; session01 בלבד."
+      ],
+      "decision": "אין קידום של הכלל ואין שיוך אירועים. סקירת כיווני תנועה וניסוי נפרד ללא הנחת היפוך אנכי יבוצעו לפני שינוי כללים."
+    },
+    {
+      "id": "13",
+      "title": "סקירת רצפי קיר וניסוי Cosine",
+      "status": "ניסוי הושלם; לא התקבל, תיוג 613 ממתין להכרעה",
+      "summary": "כלל קוסינוס 0.55 נבדק לאחר שחזור מדויק של הניסוי האנכי. בטווח ±3 נמצאה התאמה אחת מתוך חמש בכל שש החלופות, בפריים 613 בלבד. הרחבת ROI הוסיפה אירועים ללא התאמה.",
+      "evidence": [
+        "stages/13-wall-cosine/manifest.json",
+        "stages/13-wall-cosine/results.json",
+        "רצפי מקור סביב כל חמש הפגיעות ב־sequences/; תיוגים ומכנה ללא שינוי."
+      ],
+      "decision": "אין קידום של הכלל ואין שיוך אירועים. קודם הכרעה בתיוג 613 וסקירת כשלים; כל שינוי תיוג יקבל גרסה והערכה נפרדות."
+    },
+    {
+      "id": "14",
+      "title": "הכרעת קיר מול רצפה — Human Adjudication",
+      "status": "613 סווג כרצפה; חמשת המגעים נשמרו",
+      "summary": "לפי הכרעת מיכל לאחר צפייה ברצף, האירוע שיוחס ל־613 הוא רצפה ולא קיר. נשמרה גרסת תיוג r3 ללא דריסת v2, וכל 12 החלופות הוערכו מחדש מאותם חיזויים.",
+      "evidence": [
+        "stages/14-floor-adjudication/adjudication.json",
+        "stages/14-floor-adjudication/results.json",
+        "data/annotations/revisions/session01.annotations.r3.json"
+      ],
+      "decision": "קוסינוס 0/4 בכל החלופות בטווח ±3. שני כללי הקיר אינם מתקבלים; אין זיווג קיר עבור המגע האחרון. ביקורת תיוג מלאה עדיין פתוחה."
+    },
+    {
+      "id": "15",
+      "title": "זיהוי פגיעות בקיר — בלימת כבידה והפרדת רצפה, מחבט והכנה",
+      "status": "22/34 TP ו־0 FP ב־Raw על Train (Precision 100%, Recall 64.7%)",
+      "summary": "נחקרו כל 34 פגיעות הקיר הוודאיות בסשני האימון (01 r3, 02, 06). נמצא שהכדור אינו מתהפך אנכית אלא עובר בלימת כבידה (dvy <= -4.0 px/fr), ונבנו ספים אמפיריים שמפרידים קיר מרצפה (v > 0.85, כולל 613), ממגעי מחבט (האצת מהירות חדה) ומהכנה ליד המצלמה (חציון קוטר > 45px).",
+      "evidence": [
+        "stages/15-wall-impulse/results.json",
+        "artifacts/runs/events/session01/wall-impulse-v1/",
+        "artifacts/runs/events/session02/wall-impulse-v1/",
+        "artifacts/runs/events/session06/wall-impulse-v1/"
+      ],
+      "decision": "RF-DETR (Raw) השיג 100% Precision ‏(0 FP) בכל שלושת סשני האימון (2/4 ב־01, 4/6 ב־02, 16/24 ב־06) ועלה על Kalman החלקה. ממתין לבדיקה חד־פעמית על Validation (03, 04) לפני מימוש שיוך אוטומטי."
+    },
+    {
+      "id": "16",
+      "title": "שיוך אוטומטי (Event Pairing), מהירות משוערת וסיווג חבטה על Train",
+      "status": "14/15 TP ב־±3 ב־Raw על Train (Precision 93.3%, Recall 41.2%)",
+      "summary": "מומשה שכבת src/tennis_ai_coach/analytics/pairing.py הכוללת שיוך מגע לפגיעת קיר בחלון [max(4, floor(0.20*FPS)), floor(1.50*FPS)] עם מגע אחרון פנוי וחסימת קפיצות רצפה ביניהם, אומדן מהירות (<250 קמ״ש ובתוך הקיר), סיווג Forehand/Backhand מנורמל כתפיים וציון איכות היוריסטי. השיוך הורץ בקפוא (pairing-v1) על סשני האימון 01 r3, 02 ו־06.",
+      "evidence": [
+        "stages/16-event-pairing/results.json",
+        "artifacts/runs/analytics/session01/pairing-v1/",
+        "artifacts/runs/analytics/session02/pairing-v1/",
+        "artifacts/runs/analytics/session06/pairing-v1/"
+      ],
+      "decision": "Raw יצר 15 זוגות (2 ב־01, 3 ב־02, 10 ב־06) מול 34 זוגות ודאיים: 14/15 TP ב־±3 (Precision 93.3%; המקרה היחיד מחוץ ל־±3 הוא shot_0009 ב־06 שבו המגע זז ב־8 פריימים בעקבות קיבוץ מוקדם). כל 10 המגעים ו־7 הפגיעות הבלתי־משויכים נשמרו במפורש. ב־9 זוגות מדויקים שגיאת המהירות הייתה 0.00 קמ״ש, וב־session01 סווגו שתי החבטות כ־forehand (0.705, 0.817). מוכן לאימות חד־פעמי על Validation (03, 04)."
+    },
+    {
+      "id": "17",
+      "title": "הרצת Validation חד־פעמית וקפואה על session03 ו־session04",
+      "status": "Wall Precision 100% (15/24); Pairing 8/24 TP, 0 FP ב־±5 ב־Raw",
+      "summary": "הפייפליין הקפוא (Tracking -> Contact -> Wall Impulse -> Pairing, עם --allow-validation וללא שום שינוי פרמטרים) הורץ חד־פעמית על session03 (682 פריימים, 15 זוגות) ו־session04 (510 פריימים, 9 זוגות).",
+      "evidence": [
+        "stages/17-validation/results.json",
+        "artifacts/runs/tracking/session03/kalman-baseline-v1/",
+        "artifacts/runs/tracking/session04/kalman-baseline-v1/",
+        "artifacts/runs/events/session03/wall-impulse-v1/",
+        "artifacts/runs/events/session04/wall-impulse-v1/",
+        "artifacts/runs/analytics/session03/pairing-v1/",
+        "artifacts/runs/analytics/session04/pairing-v1/"
+      ],
+      "decision": "RF-DETR (Raw) מאמת הכללה שמרנית חזקה: 15/24 TP ו־0 FP ב־Wall Impulse ‏(8/15 ב־03, 7/9 ב־04; שני החסרים ב־04 נדחו בגבול הרצפה [126, 166]), 11/24 TP במגע (73.3% Precision), ו־7/24 TP ב־±3 ‏(87.5% Precision) או 8/24 TP ו־0 FP ב־±5 ‏(100% Precision) בזיווג האוטומטי. Kalman ו־Recovery מאבדים התאמות מגע ומפגרים אחרי Raw. session05 (Final Test) נותר נעול."
+    },
+    {
+      "id": "18",
+      "title": "חקירת Recall, חלופת Contact NMS והפעלת Pose + יד חזקה (`handedness`) + `quality_score` בכל 5 הסשנים",
+      "status": "NMS משפר Recall/F1; Pose 88.3%–99.3% וסיווג תלוי handedness אומתו",
+      "summary": "בחקירת ההחמצות ב־03 ו־04 ובאיתור התיקון מהארכיון ההיסטורי, התגלה ש־7/13 מהמגעים החסרים ב־Validation (ו־4 קבוצות ב־06) נבלעו ע״י שרשור טרנזיטיבי של 25 פריימים. מומשה חלופת NMS ב־contact.py, הופק Pose גם לסשנים 02 ו־06, ונוספו pose_quality והזנת handedness תואם (01/02 right; 03/04/06 left) להרצת pairing-nms-v1 על כל 5 הסשנים.",
+      "evidence": [
+        "stages/18-contact-nms-and-pose-handedness/results.json",
+        "artifacts/runs/events/session01/contact-nms-v1/",
+        "artifacts/runs/events/session02/contact-nms-v1/",
+        "artifacts/runs/events/session06/contact-nms-v1/",
+        "artifacts/runs/events/session03/contact-nms-v1/",
+        "artifacts/runs/events/session04/contact-nms-v1/",
+        "artifacts/runs/analytics/session04/pairing-nms-v1/"
+      ],
+      "decision": "NMS שיפר מגעים ב־Train (19->21, F1 61.3%->63.6%) וב־04 (זיווג 5/9 ל־6/9, F1 75.0%), אך חשף מועמדי־ביניים ב־03 ו־06 (+2 FP, ירידת Precision מ־93.3% ל־83.3% ב־Train ומ־87.5% ל־72.7% ב־Validation). הפעלת Pose + handedness מתאים הניבה 100% התאמה ב־01, 02, 03 ו־04 (עבור הסווגים) ו־quality_score מלא לפי 45/35/20 ו־65/35."
+    },
+    {
+      "id": "19",
+      "title": "הרצת Final Test חד־פעמית על session05 (כיול 2.0 מ', תיוג עיוור, NMS נעול, left)",
+      "status": "קיר 100% P; זיווג 100% P ב־±5; סיווג Forehand/Backhand 100% (4/4 זוגות)",
+      "summary": "לאחר כיול קיר ב־session05 (2.0 מ'), תיוג עיוור של 16 אירועים (9 מגעים, 7 פגיעות קיר ודאיות) והזנת handedness='left', הורץ הפייפליין הקפוא מקצה לקצה עם --allow-test ו־NMS נעול ללא כוונון.",
+      "evidence": [
+        "stages/19-final-test/results.json",
+        "artifacts/runs/pose/session05/test-v1/",
+        "artifacts/runs/tracking/session05/kalman-baseline-v1/",
+        "artifacts/runs/events/session05/contact-nms-v1/",
+        "artifacts/runs/events/session05/wall-impulse-v1/",
+        "artifacts/runs/analytics/session05/pairing-nms-v1/"
+      ],
+      "decision": "ב־Final Test: כיסוי Pose על שחקן 96.68% (408/422); מגעי NMS 5/2/4 (F1 62.5%) ב־±3 ו־6/1/3 (F1 75.0%) ב־±5 מול 4/1/5 (57.1%) ב־legacy; קיר Raw 4/0/3 (Precision 100.0%, Recall 57.1%, F1 72.7%, כל 3 החסרים ללא כדור ב־RF-DETR); זיווג 3/1/4 (75% P, 54.5% F1) ב־±3 ו־4/0/3 (100% P, 72.7% F1) ב־±5; ועם handedness='left' כל 4/4 הזוגות (5/5 חבטות מסווגות) סווגו נכונה כ־forehand (100% דיוק סיווג, quality_score 0.726-0.874)."
+    },
+    {
+      "id": "22",
+      "title": "הכנת סבב אימון נוסף מסרטוני YouTube",
+      "status": "האימון הסתיים לאחר 19 אפוקים על 149 תמונות; נבדקו 48 תמונות אימות, 13 תמונות ועובדו אירועים ב־YouTube 04; הושלם ניסוי ביקורת על session05",
+      "summary": "בהשוואת mAP@50 של מודל קודם מול חדש: session03 המקורי, 38 תמונות, 99.6% מול 98.7%; YouTube 03, עשר תמונות, 90.9% מול 98.8%; יחד, 48 תמונות, 96.4% מול 98.4%. אלה נתוני אימות ולא מבחן סופי. תיוגי YouTube נסקרו בעיקר בתמונות מוקטנות.",
+      "evidence": [
+        "data/processed/youtube_round_combined_v1/manifest.json",
+        "data/annotations/youtube_events_v1/",
+        "data/calibration/youtube_video_01.metadata.json",
+        "docs/YOUTUBE_DATA_READINESS_2026-11-27.md"
+      ],
+      "decision": "ב־YouTube 04, על שישה זוגות מתויגים, המודל הקודם והחדש זיהו מגעים 1/6 ו־4/6, ושניהם החמיצו את כל פגיעות הקיר והזוגות. בניסוי ביקורת session05 ב־±5 זוהו 6/9 לעומת 5/9 מגעים ו־4/7 פגיעות וזוגות בשתי הזרועות. במבחן session07 זוהו 7/10 לעומת 6/10 מגעים, 6/8 פגיעות ו־5/8 זוגות בכל זרוע; לכל זרוע שני מגעים עודפים וזוג עודף אחד. שני מגעים לא שויכו לפגיעת קיר מתויגת. המדגמים קטנים והסקירה נעשתה בידי אותה מתייגת; session05 כבר נחשף בעבר ו־session07 הוחרג בעבר מסיבה שאינה מתועדת. לאחר כוונון או בחירה על סמך מבחנים אלה נדרש מבחן חדש. שרת האפליקציה מריץ זמנית את מודל זרוע המקור בלבד מקומית; בוצעה בדיקה טכנית בסרטון סינתטי קצר ונדרשת בדיקה עם סרטון אימון אמיתי."
+    }
+  ],
+  "wall_geometry": {
+    "title": "כיול אזור הקיר: Wall ROI והומוגרפיה דו־ממדית",
+    "summary": "לכל session מוגדר מרובע שמייצג את אזור הקיר השימושי. ארבע הנקודות מאפשרות לסנן אירועים מחוץ לקיר ולהמיר נקודת פגיעה מהתמונה למיקום יחסי ועקבי בתוך אותו ROI.",
+    "image_path": "artifacts/runs/calibration-review/session01_wall_overlay.jpg",
+    "image_alt": "פריים מתוך session01 ועליו פוליגון צהוב שמסמן את אזור הקיר, עם ארבע נקודות TL, TR, BR ו-BL",
+    "caption": "דוגמה מ-session01: ROI של ארבע נקודות על פריים 0, ברזולוציה 1080×1920. הפוליגון מכסה 44.9% מהפריים ועבר בדיקת קמירות וגבולות.",
+    "point_order": [
+      "TL — שמאל עליון",
+      "TR — ימין עליון",
+      "BR — ימין תחתון",
+      "BL — שמאל תחתון"
+    ],
+    "method": [
+      "המשתמש מסמן ארבע נקודות בסדר קבוע: TL, TR, BR, BL.",
+      "cv2.getPerspectiveTransform מחשבת מטריצה H שממפה את המרובע לריבוע מנורמל.",
+      "נקודת הפגיעה נשמרת תחילה כ-image_point, כדי שאפשר יהיה לחשב אותה מחדש אם ה-ROI ישתנה.",
+      "בדיקת contains דוחה נקודת פגיעה שנמצאת מחוץ לפוליגון ומסייעת לחשוף תיוגים שגויים."
+    ],
+    "formula": "\\widetilde{\\mathbf{p}}_{\\mathrm{wall}} \\sim \\mathbf{H}\\,\\widetilde{\\mathbf{p}}_{\\mathrm{image}}, \\qquad x_{\\mathrm{wall}},y_{\\mathrm{wall}} \\in [0,1]",
+    "scope_note": "זהו כיול דו־ממדי של ROI, לא שחזור 3D ולא מדידה במטרים. wall_x ו-wall_y מתארים מיקום יחסי בתוך אזור הקיר של אותו session.",
+    "why": [
+      "לצמצם false positives מחוץ לקיר, למשל על הרצפה או באזור המזגן.",
+      "להציג את פיזור הפגיעות במערכת קואורדינטות פשוטה של 0–1.",
+      "לשמור הפרדה בין נקודת התמונה המקורית לבין תוצאה נגזרת של הכיול."
+    ],
+    "speed": {
+      "title": "מהירות משוערת על בסיס מרחק שהמשתמש מזין",
+      "input_label": "מרחק משוער מהשחקן לקיר",
+      "input_range": "2.0–6.0 מטר",
+      "input_rule": "המרחק מוזן לפני כיול הקיר ונשמר בקובץ הכיול של ה-session. לפני פתיחת כלי התיוג המשתמשת מאשרת את הערך או מתקנת אותו. באפליקציה יוצג שדה מספרי עם min=2, max=6 ו-step=0.1, והערך יישמר גם ב-run manifest יחד עם תוצאות הניתוח.",
+      "formula": "v_{\\mathrm{est}}[\\mathrm{km/h}] = \\frac{d_{\\mathrm{user}}[\\mathrm{m}]}{\\Delta t[\\mathrm{s}]} \\cdot 3.6",
+      "method": "Δt הוא הזמן בין contact לבין wall_impact. ההומוגרפיה אינה משתתפת בחישוב המהירות; היא משמשת רק לתיחום הקיר ולמיקום היחסי של הפגיעה.",
+      "example_summary": "דוגמת רגישות עבור Δt = 0.60 שניות: שינוי המרחק שהוזן משנה את המהירות בקו ישר.",
+      "rows": [
+        {
+          "distance_m": 2.0,
+          "speed_kmh": 12.0
+        },
+        {
+          "distance_m": 4.0,
+          "speed_kmh": 24.0
+        },
+        {
+          "distance_m": 6.0,
+          "speed_kmh": 36.0
+        }
+      ],
+      "limitations": [
+        "המרחק שהוזן הוא קירוב למרחק המעוף ואינו מסלול תלת־ממדי שנמדד מהווידאו.",
+        "טעות בפריים המגע או בפריים הפגיעה משפיעה ישירות על Δt ועל התוצאה.",
+        "המדד יוצג תמיד כ-Estimated Speed ולא כמהירות פיזיקלית מאומתת."
+      ]
+    }
+  },
+  "ball_tracking_methodology": {
+    "title": "מעקב כדור בשיטת Kalman וזיהוי אירועים",
+    "lead": "מעקב כדור, זיהוי מגעי מחבט, זיהוי פגיעות בקיר (כולל הפרדה אמפירית מרצפה, מחבט והכנה) וזיווג אוטומטי מומשו ונבדקו בקפוא על Train (01, 02, 06), Validation (03, 04) ו-Final Test (session05).",
+    "status": "מעקב, מגעים, קיר וזיווג אוטומטי הורצו בקפוא בכל 6 הסשנים כולל Final Test (session05)",
+    "principle": "כל אירוע נשמר יחד עם הראיות שיצרו אותו. זיהוי המגע ופגיעת הקיר מסתמכים אך ורק על תצפיות כדור מאומתות; זיהוי הקיר מפריד בין בלימת כבידה בקיר לבין קפיצות רצפה, זינוק מחבט וכדרורי הכנה.",
+    "event_detection_flow": [
+      {
+        "label": "Tracking",
+        "title": "",
+        "english_title": "Kalman Ball Tracker (4-State) מעקב כדור",
+        "state": "implemented",
+        "status": "מומש ונבדק בניסוי אימון",
+        "body": "מסנן קלמן מחזיק ארבעה משתנים: מיקום הכדור בשני צירי התמונה ומהירותו בכל ציר. הוא חוזה את המיקום הבא ומתקן אותו בעזרת זיהוי מתאים במרחק של עד 180 פיקסלים. כשאין זיהוי, החיזוי נמשך עד 8 פריימים. תחזית כזו מסומנת בנפרד מתצפית ואינה יוצרת מגע מחבט."
+      },
+      {
+        "label": "Contact",
+        "title": "קרבת כדור למחבט וסינון NMS",
+        "english_title": "(Contact NMS · Non-Maximum Suppression)",
+        "state": "implemented",
+        "status": "ננעל כברירת המחדל (ADR-027) ואומת ב-05",
+        "body": "מינימום מקומי של המרחק בין מרכז הכדור למרכז המחבט יוצר מועמד למגע, עד 120 פיקסלים ובביטחון זיהוי של לפחות 0.50, עם תצפית לפני ואחרי עד 4 פריימים באותו מקטע. כדי לא לבחור כמה פריימים סמוכים לאותה חבטה, מופעל NMS (Non-Maximum Suppression · דיכוי לא-מקסימום): ממיינים את המועמדים לפי ציון הקרבה מהגבוה לנמוך, בוחרים את הפסגה החזקה ביותר ומדכאים רק שכנים ישירים בטווח ±25 פריימים ממנה (בניגוד לשיטת legacy ששרשרה מועמדים בזה אחר זה לקבוצות ענק של 86-101 פריימים ובלעה חבטות עוקבות)."
+      },
+      {
+        "label": "Event Pairing",
+        "title": "חלון שיוך בין חבטה לפגיעה בקיר",
+        "english_title": "(Event Pairing)",
+        "state": "implemented",
+        "status": "מומש בקוד (analytics/pairing.py) ואומת ב־Train, Validation ו־Final Test",
+        "body": "כל פגיעת קיר משויכת למגע המחבט הפנוי האחרון שקדם לה בחלון [max(4, floor(0.20*FPS)), floor(1.50*FPS)], תוך דחיית קפיצות רצפה ביניהם ושמירת אירועים לא־משויכים. ב־Raw הושגו Precision של 93.3% ב־Train (14/15), ב־Validation ‏87.5% ב־±3 ו־100% ב־±5 (8/8), וב־Final Test (05) ‏75.0% ב־±3 (3/4) ו־100.0% ב־±5 (4/4)."
+      }
+    ],
+    "cards": [
+      {
+        "tag": "Tracking",
+        "title": "Kalman Ball Tracker — מצב 4 משתנים",
+        "body": "מסנן מהירות קבועה מחזיק את מיקום הכדור ואת מהירותו במישור התמונה. בכל פריים מתבצעת תחזית, ולאחריה תיקון בעזרת זיהוי הכדור הקרוב ביותר לתחזית.",
+        "formulas": [
+          "\\mathbf{s}_t = [x_t, y_t, v_{x,t}, v_{y,t}]^{\\mathsf T}",
+          "\\mathbf{F} = \\begin{bmatrix}1&0&1&0\\\\0&1&0&1\\\\0&0&1&0\\\\0&0&0&1\\end{bmatrix}",
+          "\\mathbf{Q}=10^{-2}\\mathbf{I}, \\qquad \\mathbf{R}=5\\times10^{-1}\\mathbf{I}"
+        ],
+        "bullets": [
+          "שיוך זיהוי כדור למסלול Kalman מוגבל לרדיוס של 180 פיקסלים מן התחזית של עצמו מפריים קודם (שונה מסף 120 הפיקסלים של זיהוי מגע כדור-מחבט באותו פריים).",
+          "כאשר הכדור נעלם, המסנן ממשיך לחזות עד 8 פריימים ומסמן observed=false.",
+          "במימוש הנוכחי אתחול ו־Recovery דורשים confidence של 0.50. Recovery מאושר רק לאחר שני זיהויים חזקים ועקביים בפריימים עוקבים.",
+          "זיהוי מגע מתבצע בנפרד: תחזית בלי תצפית כדור אינה יוצרת מועמד למגע."
+        ],
+        "output": "רשומה לכל פריים עם מיקום גולמי ומסונן, observed, confidence, segment_id ומצב המעקב."
+      },
+      {
+        "tag": "Contact",
+        "title": "מגע מחבט-כדור וסינון NMS (Non-Maximum Suppression)",
+        "body": "לכל פריים מחושב המרחק בין נקודת המסלול לבין המחבט הקרוב. מינימום מקומי מתחת ל-120 פיקסלים יוצר מועמד למגע, וסינון NMS (דיכוי לא-מקסימום) מבטיח שנבחר רק רגע השיא החזק ביותר של כל חבטה מבלי לבלוע חבטות עוקבות בראלי מהיר.",
+        "formulas": [
+          "d(\\mathrm{ball},\\mathrm{racket}) \\le 120\\,\\mathrm{px}",
+          "s_{\\mathrm{contact}} = \\max\\left(0,1-\\frac{d}{120}\\right)",
+          "T_{\\mathrm{cooldown}}=25\\,\\mathrm{frames}"
+        ],
+        "bullets": [
+          "מומש בניסוי: מינימום מקומי עם שתי תצפיות שכנות באותו מקטע, כל אחת עד 4 פריימים מן המועמד.",
+          "מהו NMS (Non-Maximum Suppression): המועמדים ממוינים בסדר יורד לפי contact_score (המרחק הקצר ביותר למחבט); כל פסגה שנבחרת מדכאת אך ורק מועמדים שכנים בטווח |Δf| <= 25 פריימים סביבה, ללא שרשור מדורג הלאה.",
+          "למה NMS במקום legacy (ADR-027): ב-legacy שרשור טרנזיטיבי חיבר חבטות סמוכות לקבוצות של עד 101 פריימים (ובלע 7 מ-13 החמצות ב-Validation); נעילת NMS העלתה F1 במגע ב-Train ל-63.6%, בזיווג 04 ל-75.0%, וב-Final Test (05) ל-62.5% ב-±3 ו-75.0% ב-±5 (legacy נשמר רק לשחזור היסטורי).",
+          "נדרשת תצפית כדור וביטחון זיהוי של לפחות 0.50 לכדור ולמחבט; נשמרים כל המועמדים והאירועים לאחר הסינון (כולל group_start, group_end ו-group_size)."
+        ],
+        "output": "מועמדים ואירועים עם frame_index, distance_px, contact_score, segment_id ופרטי החלון."
+      },
+      {
+        "tag": "Event Pairing",
+        "title": "שיוך חבטה לפגיעה בקיר: מומש ואומת על Train, Validation ו־Final Test",
+        "body": "נבחר המגע הפנוי האחרון בחלון הזמן מול כל פגיעת קיר, כל עוד לא זוהתה קפיצת רצפה ביניהם. ב־Raw הושגו Precision של 93.3% ב־Train (14/15 TP), ב־Validation ‏87.5% ב־±3 ו־100% ב־±5 (8/8), וב־Final Test (session05) ‏75.0% ב־±3 (3/4) ו־100.0% ב־±5 (4/4 TP, 0 FP, F1 72.7%) עם ציון אמינות מלא בכל 6 הסשנים.",
+        "formulas": [
+          "g_{\\min}=\\max\\left(4,\\left\\lfloor 0.20\\,\\mathrm{FPS}\\right\\rfloor\\right)",
+          "g_{\\max}=\\left\\lfloor 1.50\\,\\mathrm{FPS}\\right\\rfloor"
+        ],
+        "bullets": [
+          "השהיה קצרה מ־0.20 שניות נחשבת בלתי סבירה למסלול מן המחבט אל הקיר.",
+          "פגיעה מאוחרת מ־1.50 שניות אינה מחוברת אוטומטית לחבטה, וקפיצת רצפה מתועדת בין האירועים חוסמת זיווג שגוי.",
+          "מגעים ופגיעות ללא שיוך תקין אינם נמחקים אלא מדווחים עם סטטוס מפורש (10 מגעים ו־7 פגיעות נשמרו בנפרד ב־Train)."
+        ],
+        "output": "מומש ב־src/tennis_ai_coach/analytics/pairing.py: זוגות מגע-פגיעה עם פער, מהירות משוערת ואירועים לא-משויכים במפורש."
+      }
+    ]
+  },
+  "metrics_methodology": {
+    "title": "מדדים, סיווג והנחות חישוב",
+    "lead": "הסעיף מגדיר את כללי החישוב והסיווג שיופעלו לאחר חיבור Pose, מסלול הכדור וזיהוי האירועים: מהירות משוערת, סוג חבטה, מדדי מנח גוף וציון אמינות משוקלל.",
+    "status": "מומש ב־analytics/pairing.py ואומת בכל 5 הסשנים (Train + Validation) עם Pose ו־handedness",
+    "scope_note": "כל מדד יוצג עם מגבלותיו. כאשר חסרות ראיות תקינות המערכת תחזיר null, unknown או abstain במקום להשלים ערך משוער ללא בסיס.",
+    "cards": [
+      {
+        "id": "01",
+        "label": "Estimated Speed",
+        "title": "מתודולוגיית חישוב מהירות הכדור",
+        "formulas": [
+          "t_{\\mathrm{flight}} = \\frac{f_{\\mathrm{impact}}-f_{\\mathrm{contact}}}{\\mathrm{FPS}}",
+          "v_{\\mathrm{est}} = \\frac{d_{\\mathrm{wall}}}{t_{\\mathrm{flight}}} \\cdot 3.6"
+        ],
+        "body": "זהו אומדן של מהירות המעוף הממוצעת מן המגע עד הפגיעה בקיר. wall_distance_m הוא המרחק שהמשתמשת הזינה, ולא מרחק שנגזר מההומוגרפיה או מסלול תלת־ממדי.",
+        "bullets": [
+          "החישוב מתבצע רק כאשר impact מאוחר מ־contact, ה־FPS והמרחק חיוביים והפגיעה נמצאת בתוך הקיר המכויל.",
+          "קלט לא תקין או פגיעה מחוץ לקיר מחזירים null; ערכים קיצוניים של 250 קמ״ש ומעלה אינם נכנסים לסיכום.",
+          "בממשק ובדוח המדד נקרא תמיד Estimated Speed."
+        ],
+        "caveat": "אין לפרש את הערך כמהירות יציאה רגעית, מהירות שיא או מדידת Radar Gun מאומתת.",
+        "source": "src/tennis_ai_coach/analytics/pairing.py (estimated_speed_kmh; נמדד ב־pairing-v1)"
+      },
+      {
+        "id": "02",
+        "label": "Stroke Side Heuristic",
+        "title": "סיווג Forehand לעומת Backhand",
+        "formulas": [
+          "\\Delta x = \\frac{x_{\\mathrm{ball}}-x_{\\mathrm{shoulder\\,mid}}}{w_{\\mathrm{shoulders}}}",
+          "|\\Delta x|<0.15 \\Rightarrow \\mathrm{unknown}, \\qquad c_{\\mathrm{side}}=\\min(1,|\\Delta x|)"
+        ],
+        "body": "מיקום הכדור במגע מנורמל ביחס למרכז הכתפיים ולרוחב הכתפיים. עבור שחקן ימני dx חיובי מסווג Forehand ושלילי Backhand; עבור שחקן שמאלי הכיוון מתהפך.",
+        "bullets": [
+          "אם אחת הכתפיים חסרה או רוחב הכתפיים קטן מ־5 פיקסלים, התוצאה היא unknown.",
+          "האזור המרכזי |dx|<0.15 מוגדר במכוון כ־unknown כדי להימנע מהכרעה חלשה.",
+          "הציון הנלווה מודד את המרחק המנורמל מציר הגוף ואינו הסתברות לכיתה."
+        ],
+        "caveat": "זהו כלל היוריסטי רגיש ליד החזקה הנבחרת, לזווית המצלמה ולהסתרות Pose; הזנת handedness נכונה (right ב־01/02, left ב־03/04/06) היא תנאי סף לסיווג תקין.",
+        "source": "src/tennis_ai_coach/analytics/pairing.py (classify_stroke; אומת ב־5 סשנים)"
+      },
+      {
+        "id": "03",
+        "label": "Pose at Contact",
+        "title": "ששת מדדי מנח הגוף",
+        "formulas": [
+          "\\mathrm{visibility}<0.65 \\Rightarrow \\mathrm{metric}=\\mathrm{null}",
+          "\\theta(a,b,c)=\\arccos\\left(\\frac{(a-b)\\cdot(c-b)}{\\lVert a-b\\rVert\\,\\lVert c-b\\rVert}\\right)"
+        ],
+        "body": "בפריים המגע מחושבים שישה מדדי 2D: זווית ברך שמאל וימין, זווית מרפק שמאל וימין, כיוון קו הכתפיים וכיוון קו האגן.",
+        "bullets": [
+          "זוויות הברכיים משתמשות בנקודות Hip–Knee–Ankle; זוויות המרפקים ב־Shoulder–Elbow–Wrist.",
+          "כיוון קו הכתפיים וקו האגן מחושב באמצעות atan2 במישור התמונה.",
+          "נקודה חסרה, לא סופית או בעלת visibility נמוך מ־0.65 גורמת למדד התלוי בה להיות null."
+        ],
+        "caveat": "כיווני הכתפיים והאגן הם אוריינטציות דו־ממדיות בתמונה, לא סיבוב גוף תלת־ממדי. visibility הוא סף הנדסי ולא הסתברות מכוילת.",
+        "source": "src/tennis_ai_coach/pose/geometry.py"
+      },
+      {
+        "id": "04",
+        "label": "Heuristic Quality Score",
+        "title": "ציון אמינות משוקלל",
+        "formulas": [
+          "C_{\\mathrm{with\\,impact}}=0.45s_{\\mathrm{contact}}+0.35s_{\\mathrm{impact}}+0.20s_{\\mathrm{side}}",
+          "C_{\\mathrm{without\\,impact}}=0.65s_{\\mathrm{contact}}+0.35s_{\\mathrm{side}}"
+        ],
+        "body": "הציון מאחד את איכות זיהוי המגע, את איכות זיהוי הפגיעה בקיר כאשר קיימת, ואת חוזק ההכרעה של צד החבטה. התוצאה מעוגלת לשלוש ספרות.",
+        "bullets": [
+          "contact_score נגזר מקרבת הכדור למחבט וממינימום מקומי של המרחק.",
+          "impact_score נגזר מהיפוך המסלול ומאיכות התצפית סביב הפגיעה.",
+          "label_conf מוחזר מ־classify_stroke() ומייצג את חוזק סיווג צד החבטה; pose_quality נשמר בנפרד עם source, coordinate_space ו־min_visibility ואינו רכיב בנוסחה."
+        ],
+        "caveat": "זהו ציון איכות היוריסטי לצורך סינון והצגת abstain, לא הסתברות מכוילת לכך שהאירוע או הסיווג נכונים.",
+        "source": "src/tennis_ai_coach/analytics/pairing.py (heuristic_quality_score + pose_quality; נמדד בכל 5 סשני 01–04, 06)"
+      }
+    ]
+  },
+  "temporal_pipeline": {
+    "title": "הפייפליין המלא: וידאו, עצמים, Pose, מעקב, אירועים ואנליטיקה",
+    "status": "שלבים 1–3 ממומשים; כיסוי Pose על train נמדד, איכות landmarks עדיין בבדיקה",
+    "lead": "ה־detector מחזיר כדור, מחבט ושחקן בכל פריים. MediaPipe Pose מוסיף landmarks ומדדי מנח גוף; Kalman מחבר את זיהויי הכדור למסלול. רק לאחר ששני הזרמים מסונכרנים לפי frame index ו־timestamp ניתן לזהות אירועים, להפיק אנליטיקה ולרנדר פלט חזותי.",
+    "core_claim": "RF-DETR, MediaPipe Pose ו־Kalman ממלאים תפקידים שונים ומשלימים: זיהוי עצמים, גאומטריית גוף ורציפות תנועה. אף אחד מהם אינו מחליף את האחר.",
+    "flow": [
+      {
+        "number": "01",
+        "title": "וידאו מקור",
+        "detail": "OpenCV קורא את קובץ ה־MP4 ושומר frame index, FPS ו־timestamp עקבי לכל העיבודים הבאים."
+      },
+      {
+        "number": "02",
+        "title": "זיהוי עצמים — RF-DETR",
+        "detail": "זיהוי player, tennis_ball ו־tennis_racket בכל פריים, כולל bounding boxes ו־confidence. בשלב הזה אין עדיין מסלול או מנח גוף."
+      },
+      {
+        "number": "03",
+        "title": "מנח גוף — MediaPipe Pose",
+        "detail": "חילוץ landmarks, visibility וזוויות גוף של השחקן לכל פריים. הפלט מסונכרן לפי frame index ומשמש לניתוח טכניקה וכאות משלים ל־contact."
+      },
+      {
+        "number": "04",
+        "title": "מעקב כדור — Kalman",
+        "detail": "מחברים זיהויי כדור בין פריימים ומשווים Raw, Kalman ו־Recovery כאשר הזיהוי נעלם או קופץ: p(t) = (x(t), y(t))."
+      },
+      {
+        "number": "05",
+        "title": "זיהוי אירועים",
+        "detail": "מזהים contact, wall impact ושינוי כיוון מתוך המסלול, קרבה למחבט, Wall ROI ו־Pose. כל אות הוא ראיה חלקית, לא החלטה בפני עצמו."
+      },
+      {
+        "number": "06",
+        "title": "אנליטיקה",
+        "detail": "מזווגים contact עם wall impact, מחשבים Δt, קצב, placement ו־Estimated Speed רק כאשר הראיות עומדות בכללי התקינות."
+      },
+      {
+        "number": "07",
+        "title": "פלט חזותי",
+        "detail": "מרנדרים MP4 מסומן, JSON ודשבורד המציגים זיהויים, Pose, מסלול, אירועים, confidence ו־abstain כאשר אין די ראיות."
+      }
+    ],
+    "formulas": [
+      "t_n=\\frac{n}{\\mathrm{FPS}}",
+      "\\Delta t=\\frac{f_b-f_a}{\\mathrm{FPS}}",
+      "\\mathbf{s}_n=[x_n,y_n,v_{x,n},v_{y,n}]^{\\mathsf T}",
+      "\\mathbf{v}_{\\mathrm{image},n}\\approx\\frac{\\mathbf{p}_n-\\mathbf{p}_{n-1}}{t_n-t_{n-1}}"
+    ],
+    "scope_note": "הזמן נמדד בשניות ולכן הוא פיזיקלי. המיקום עדיין דו־ממדי — בפיקסלים או בקואורדינטות מנורמלות — ואינו שחזור 3D של מסלול הכדור.",
+    "supporting_signals": [
+      "FPS וקצב דגימה",
+      "Wall ROI והומוגרפיה",
+      "מיקום המחבט",
+      "Landmarks, visibility וזוויות מ־MediaPipe Pose",
+      "confidence וגודל התיבה"
+    ],
+    "sub_stages": [
+      {
+        "id": "9.1",
+        "title": "MediaPipe Pose",
+        "body": "חולצו 33 landmarks ושישה מדדי 2D; visibility קטן מ־0.65 מחזיר null. על session01 נמדד כיסוי 90.18% בפריימים עם זיהוי player.",
+        "evidence": "run 20261114T132556Z: 660 פריימים, JSONL/CSV ו־overlay; 404/448 עם player ברף 0.50. נדרשת סקירת איכות landmarks והרחבה ל־session02/06."
+      },
+      {
+        "id": "9.2",
+        "title": "Ball Tracking",
+        "body": "נבנו ונבדקו Raw, קלמן מקורי וקלמן עם Recovery בכל שלושת סשני האימון (01, 02, 06; סה״כ 292 תיוגי מרכז כדור). Recovery צמצם כשלי חיזוי והעלה זמינות, אך RF-DETR הישיר נותר מדויק יותר מיקומית (~5px).",
+        "evidence": "ראיות מפורטות ב־stages/10-kalman-baseline/ (recovery.json, session02_recovery.json, session06_recovery.json); זמינות ודיוק מוצגים בטבלת בדיקות זיהוי הכדור."
+      },
+      {
+        "id": "9.3",
+        "title": "Event Detection",
+        "body": "נבדקו זיהוי מגעי מחבט (Distance + Cooldown) וזיהוי פגיעות קיר (בלימת כבידה Δvy <= -4px/fr עם הפרדה אמפירית מרצפה v > 0.85, מחבט והכנה) על שלושת סשני האימון (01 r3, 02, 06).",
+        "evidence": "contact-baseline-v1 ו־wall-impulse-v1: Precision 100% (22/34 TP, 0 FP) בקיר ב־RF-DETR (Raw); מדווחים Precision, Recall, שגיאת פריים ודחיות רצפה (כולל 613)."
+      },
+      {
+        "id": "9.4",
+        "title": "Ablation & Evaluation",
+        "body": "נשנה רכיב אחד בכל ניסוי כדי להבין מה באמת מוסיף ערך: Kalman, Recovery, Pose, ROI, חלון זמן או threshold.",
+        "evidence": "נציג טבלת ablation, גרפים והשוואת שגיאות לפי סוג האירוע, session ותנאי צילום."
+      }
+    ],
+    "calibration_note": "ערכי הסף — כגון מרחק בפיקסלים, מספר פריימים חסרים, W=4 וחלון pairing — משמשים נקודת פתיחה מבוססת למימוש. לפני קיבועם כברירת מחדל הם ייבדקו על train ויכוונו באמצעות validation בלבד."
+  },
+  "contact_event_review": {
+    "title": "תוצאות ניסוי זיהוי מגעי מחבט וקיבוץ מועמדים",
+    "intro": "בדקנו קרבת כדור למחבט עד 120 פיקסלים וסינון כפילויות בחלון 25 פריימים (Contact NMS: Non-Maximum Suppression שבוחר את פסגת השיא ומדכא שכנים ישירים בטווח ±25 פריימים ללא שרשור), עם תצפיות שכנות ב־±4 פריימים. הריצות בוצעו על שלושת סרטוני האימון (01 r3, 02, 06), שני סשני ה־Validation (03, 04) וסרטון ה־Final Test (session05) בתצורת Contact NMS הנעולה (ADR-027).",
+    "session_runs": {
+      "session01": "artifacts/runs/events/session01/contact-nms-v1",
+      "session02": "artifacts/runs/events/session02/contact-nms-v1",
+      "session06": "artifacts/runs/events/session06/contact-nms-v1",
+      "session03": "artifacts/runs/events/session03/contact-nms-v1",
+      "session04": "artifacts/runs/events/session04/contact-nms-v1",
+      "session05": "artifacts/runs/events/session05/contact-nms-v1"
+    },
+    "wall_session_runs": {
+      "session01": "artifacts/runs/events/session01/wall-impulse-v1",
+      "session02": "artifacts/runs/events/session02/wall-impulse-v1",
+      "session06": "artifacts/runs/events/session06/wall-impulse-v1",
+      "session03": "artifacts/runs/events/session03/wall-impulse-v1",
+      "session04": "artifacts/runs/events/session04/wall-impulse-v1",
+      "session05": "artifacts/runs/events/session05/wall-impulse-v1"
+    },
+    "visual_timeline": {
+      "session_id": "session01",
+      "sessions": [
+        {
+          "session_id": "session01",
+          "split": "train",
+          "state": "available",
+          "label": "session01 · Train"
+        },
+        {
+          "session_id": "session02",
+          "split": "train",
+          "state": "available",
+          "label": "session02 · Train",
+          "fps": 30.004212573009482,
+          "total_frames": 1085,
+          "contact": {
+            "reference_label": "מגע מחבט · תיוג",
+            "prediction_label": "מגע מחבט · Kalman",
+            "reference_frames": [
+              29,
+              195,
+              233,
+              421,
+              780,
+              934,
+              976,
+              1021
+            ],
+            "prediction_frames": [
+              29,
+              157,
+              421,
+              745,
+              781,
+              934,
+              1023
+            ]
+          },
+          "wall": {
+            "reference_label": "פגיעה בקיר · תיוג",
+            "prediction_label": "פגיעת קיר · Wall Impulse (Raw)",
+            "reference_frames": [
+              39,
+              209,
+              799,
+              950,
+              1003,
+              1038
+            ],
+            "prediction_frames": [
+              39,
+              209,
+              799,
+              950
+            ]
+          }
+        },
+        {
+          "session_id": "session03",
+          "split": "validation",
+          "state": "available",
+          "label": "session03 · Validation",
+          "fps": 29.965,
+          "total_frames": 682,
+          "contact": {
+            "reference_label": "מגע מחבט · תיוג",
+            "prediction_label": "מגע מחבט · RF-DETR (Raw)",
+            "reference_frames": [
+              21,
+              57,
+              96,
+              130,
+              159,
+              215,
+              252,
+              286,
+              329,
+              362,
+              403,
+              445,
+              481,
+              518,
+              563
+            ],
+            "prediction_frames": [
+              94,
+              156,
+              242,
+              327,
+              441,
+              481,
+              563
+            ]
+          },
+          "wall": {
+            "reference_label": "פגיעה בקיר · תיוג",
+            "prediction_label": "פגיעת קיר · Wall Impulse (Raw)",
+            "reference_frames": [
+              36,
+              73,
+              107,
+              142,
+              178,
+              227,
+              266,
+              311,
+              346,
+              375,
+              426,
+              458,
+              500,
+              542,
+              577
+            ],
+            "prediction_frames": [
+              72,
+              106,
+              140,
+              177,
+              228,
+              375,
+              458,
+              542
+            ]
+          }
+        },
+        {
+          "session_id": "session04",
+          "split": "validation",
+          "state": "available",
+          "label": "session04 · Validation",
+          "fps": 29.981,
+          "total_frames": 510,
+          "contact": {
+            "reference_label": "מגע מחבט · תיוג",
+            "prediction_label": "מגע מחבט · RF-DETR (Raw)",
+            "reference_frames": [
+              31,
+              62,
+              99,
+              139,
+              179,
+              215,
+              253,
+              403,
+              440
+            ],
+            "prediction_frames": [
+              29,
+              61,
+              97,
+              134,
+              215,
+              372,
+              402,
+              439
+            ]
+          },
+          "wall": {
+            "reference_label": "פגיעה בקיר · תיוג",
+            "prediction_label": "פגיעת קיר · Wall Impulse (Raw)",
+            "reference_frames": [
+              43,
+              76,
+              127,
+              166,
+              192,
+              226,
+              265,
+              420,
+              465
+            ],
+            "prediction_frames": [
+              43,
+              76,
+              192,
+              226,
+              265,
+              420,
+              466
+            ]
+          }
+        },
+        {
+          "session_id": "session05",
+          "split": "test",
+          "state": "available",
+          "label": "session05 · Final Test",
+          "fps": 29.998,
+          "total_frames": 569,
+          "contact": {
+            "reference_label": "מגע מחבט · תיוג",
+            "prediction_label": "מגע מחבט · RF-DETR (Raw, NMS)",
+            "reference_frames": [
+              0,
+              29,
+              75,
+              111,
+              160,
+              203,
+              252,
+              329,
+              361
+            ],
+            "prediction_frames": [
+              30,
+              71,
+              111,
+              160,
+              206,
+              240,
+              328
+            ]
+          },
+          "wall": {
+            "reference_label": "פגיעה בקיר · תיוג",
+            "prediction_label": "פגיעת קיר · Wall Impulse (Raw)",
+            "reference_frames": [
+              11,
+              49,
+              90,
+              133,
+              173,
+              262,
+              344
+            ],
+            "prediction_frames": [
+              48,
+              90,
+              134,
+              173
+            ]
+          }
+        },
+        {
+          "session_id": "session06",
+          "split": "train",
+          "state": "available",
+          "label": "session06 · Train",
+          "fps": 30.00562705847191,
+          "total_frames": 1246,
+          "contact": {
+            "reference_label": "מגע מחבט · תיוג",
+            "prediction_label": "מגע מחבט · Kalman",
+            "reference_frames": [
+              12,
+              46,
+              94,
+              130,
+              180,
+              213,
+              246,
+              281,
+              325,
+              360,
+              401,
+              441,
+              478,
+              515,
+              559,
+              631,
+              664,
+              693,
+              730,
+              755,
+              799,
+              840,
+              872,
+              910
+            ],
+            "prediction_frames": [
+              12,
+              130,
+              204,
+              246,
+              325,
+              367,
+              443,
+              559,
+              839
+            ]
+          },
+          "wall": {
+            "reference_label": "פגיעה בקיר · תיוג",
+            "prediction_label": "פגיעת קיר · Wall Impulse (Raw)",
+            "reference_frames": [
+              27,
+              65,
+              121,
+              144,
+              190,
+              225,
+              261,
+              303,
+              336,
+              379,
+              429,
+              452,
+              499,
+              534,
+              570,
+              642,
+              678,
+              712,
+              738,
+              773,
+              821,
+              852,
+              887,
+              923
+            ],
+            "prediction_frames": [
+              66,
+              144,
+              190,
+              225,
+              261,
+              303,
+              336,
+              379,
+              452,
+              534,
+              570,
+              642,
+              773,
+              852,
+              887,
+              923
+            ]
+          }
+        }
+      ],
+      "fps": 30.0,
+      "total_frames": 660,
+      "tolerance_frames": 3,
+      "contact": {
+        "reference_label": "מגע מחבט · תיוג",
+        "prediction_label": "מגע מחבט · Kalman",
+        "reference_frames": [
+          356,
+          401,
+          509,
+          554,
+          597
+        ],
+        "prediction_frames": [
+          320,
+          356,
+          509,
+          598
+        ]
+      },
+      "wall": {
+        "reference_label": "פגיעה בקיר · תיוג",
+        "prediction_label": "פגיעת קיר · Wall Impulse (Raw)",
+        "reference_frames": [
+          374,
+          415,
+          525,
+          579
+        ],
+        "prediction_frames": [
+          374,
+          525
+        ]
+      }
+    },
+    "rows": [
+      {
+        "method": "זיהוי RF-DETR ישיר",
+        "method_en": "RF-DETR (Raw)",
+        "candidates": 7,
+        "events": 5,
+        "tp": 3,
+        "fp": 2,
+        "fn": 2,
+        "precision": "60%",
+        "recall": "60%"
+      },
+      {
+        "method": "קלמן",
+        "method_en": "Kalman",
+        "candidates": 7,
+        "events": 4,
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "precision": "75%",
+        "recall": "60%"
+      },
+      {
+        "method": "קלמן עם התאוששות",
+        "method_en": "Kalman + Recovery",
+        "candidates": 8,
+        "events": 4,
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "precision": "75%",
+        "recall": "60%"
+      }
+    ],
+    "grouping": "קיבוץ טרנזיטיבי עשוי להימשך יותר מ־25 פריימים: בגרסאות קלמן התחברו המועמדים 472, 493 ו־509 לקבוצה באורך 37 פריימים, ונשמר 509. לכן ההבדל במספר האירועים תלוי גם בקיבוץ. לאחר הצגת הפריימים, מיכל הבהירה: מבין 320, 472, 493 ו־509 רק 509 שייך לזוג חבטה–פגיעה בקיר. מועמד קרבה אינו אישור לחבטה מזווגת; זו אינה קביעה לגבי כל מגע פיזי אפשרי במחבט.",
+    "decision": "מסקנות בדיקת המגעים על Train (01, 02, 06), Validation (03, 04) ו-Final Test (05) בטווח ±3 פריימים:",
+    "decision_bullets": [
+      "Train · Session01 (5 מגעים) ו־Session02 (8 מגעים): ב־01 נמצאו 3/5 (Precision 60% ב־Raw, 75% בקלמן וב־Recovery); ב־02 נמצאו 5/8 (62.5% ב־Raw, 71.4% בקלמן/Recovery). התוצאות ב־NMS זהות ל־legacy.",
+      "Train · Session06 (24 מגעים): ב־legacy נמצאו 11/24 ב־Raw (Precision 91.7%, Recall 45.8%), 7/24 בקלמן ו־9/24 ב־Recovery. מעבר ל־Contact NMS העלה את Raw ל־13/24 (Recall 54.2%, F1 65.0%, Precision 81.2%).",
+      "Validation · Session03 (15 מגעים): Raw השיג 5/15 (Precision 71.4% ב־legacy ו־55.6% ב־NMS), בעוד Kalman נפל ל־2/15 (28.6%) ו־Recovery ל־4/15 (66.7%). עיקר ההחמצות ב־03 נבע מחוסר כדור/מחבט ב־RF-DETR ומקבוצות מועמדים.",
+      "Validation · Session04 (9 מגעים): Raw השיג 6/9 (Precision 75.0%, F1 70.6%) ב־legacy ועלה ל־7/9 (Recall 77.8%, F1 73.7%, Precision 70.0%) ב־Contact NMS, בעוד Kalman השיג 1/9 ו־Recovery ‏5/9.",
+      "Final Test · Session05 (9 מגעים, ללא כוונון): Contact NMS הנעול השיג ב־Raw ‏5/9 TP ב־±3 (Precision 71.4%, Recall 55.6%, F1 62.5%) ו־6/9 TP ב־±5 (Precision 85.7%, Recall 66.7%, F1 75.0%), מול legacy שנותר ב־4/9 TP (F1 57.1%) בשני הטווחים; Kalman ירד ל־4/9 ו־Recovery ל־3/9."
+    ],
+    "limitation": "התוצאות מבוססות על Train (01, 02, 06), Validation (03, 04) ו־Final Test החד־פעמי (session05) ללא כוונון על תוצאות Test.",
+    "error_review": [
+      {
+        "frame": 401,
+        "finding": "אין זיהוי כדור ב־396–401; ב־402 וב־404 יש כדור ללא מחבט. בתמונות נראית הסתרה חלקית ליד הגוף.",
+        "meaning": "חסר זוג כדור–מחבט לפני הקיבוץ; שינוי חלון הקיבוץ לבדו לא יחזיר את המגע.",
+        "image": "stages/11-contact-baseline/error-review-v1/contact-review-401.jpg"
+      },
+      {
+        "frame": 554,
+        "finding": "אין זיהוי כדור ב־549–559; בפריים 554 גם אין מחבט מזוהה.",
+        "meaning": "חסרים קלטים ליצירת מועמד. היעדר זיהוי אינו היעדר כדור; תחזית לבדה אינה מאשרת מגע.",
+        "image": "stages/11-contact-baseline/error-review-v1/contact-review-554.jpg"
+      },
+      {
+        "frame": 320,
+        "finding": "מרחק מרכזים 85.8px ומינימום מקומי; נראית הכנה עם הכדור ליד היד והמחבט.",
+        "meaning": "לפי הבהרת מיכל, אינו חלק מזוג חבטה–קיר. קרבה למחבט לבדה אינה מספיקה לאישור חבטה מזווגת.",
+        "image": "stages/11-contact-baseline/error-review-v1/contact-review-320.jpg"
+      },
+      {
+        "frame": 472,
+        "finding": "מרחק 60.1px; נראית פעולת הכנה. קלמן יוצר מועמד אך מקבץ אותו עם 493 ו־509 ושומר את 509.",
+        "meaning": "לפי הבהרת מיכל, אינו חלק מזוג חבטה–קיר. המועמד נעלם בגלל קיבוץ, ולא בעקבות אימות פגיעה בקיר.",
+        "image": "stages/11-contact-baseline/error-review-v1/contact-review-472.jpg"
+      }
+    ],
+    "error_review_note": "הבהרת השייכות לזיווג התקבלה ממיכל. אין שינוי בתיוגים, בספים או במדדים; ביקורת התיוג המלאה עדיין פתוחה. לחיצה על מספר פריים פותחת ראיות מקור מול תיבות זיהוי."
+  },
+  "wall_event_review": {
+    "intro": "תוצאה היסטורית מול חמשת תיוגי הקיר המקוריים, לפני ההכרעה שהאירוע סביב 613 הוא רצפה. נבדק כלל ההיפוך האנכי: העתק נכנס עד ‎−8px ויוצא לפחות ‎+8px, בחלון של עד 4 פריימים בכל צד ועם תיבת כדור עד 60px. נעשה שימוש בזיהויים בפועל ובאותו מקטע בלבד. הושוו שלושה מקורות מיקום ושתי הגדרות אזור קיר על סרטון האימון session01.",
+    "rows": [
+      {
+        "key": "raw_strict",
+        "method_en": "RF-DETR (Raw)",
+        "region": "אזור קיר מדויק",
+        "candidates": 19,
+        "events": 6,
+        "tp": 0,
+        "fp": 6,
+        "fn": 5,
+        "precision": "0.0%",
+        "recall": "0.0%"
+      },
+      {
+        "key": "raw_padded",
+        "method_en": "RF-DETR (Raw)",
+        "region": "שוליים של 15%",
+        "candidates": 19,
+        "events": 6,
+        "tp": 0,
+        "fp": 6,
+        "fn": 5,
+        "precision": "0.0%",
+        "recall": "0.0%"
+      },
+      {
+        "key": "kalman_strict",
+        "method_en": "Kalman",
+        "region": "אזור קיר מדויק",
+        "candidates": 21,
+        "events": 6,
+        "tp": 1,
+        "fp": 5,
+        "fn": 4,
+        "precision": "16.7%",
+        "recall": "20.0%"
+      },
+      {
+        "key": "kalman_padded",
+        "method_en": "Kalman",
+        "region": "שוליים של 15%",
+        "candidates": 21,
+        "events": 6,
+        "tp": 1,
+        "fp": 5,
+        "fn": 4,
+        "precision": "16.7%",
+        "recall": "20.0%"
+      },
+      {
+        "key": "recovery_strict",
+        "method_en": "Kalman + Recovery",
+        "region": "אזור קיר מדויק",
+        "candidates": 20,
+        "events": 6,
+        "tp": 1,
+        "fp": 5,
+        "fn": 4,
+        "precision": "16.7%",
+        "recall": "20.0%"
+      },
+      {
+        "key": "recovery_padded",
+        "method_en": "Kalman + Recovery",
+        "region": "שוליים של 15%",
+        "candidates": 20,
+        "events": 6,
+        "tp": 1,
+        "fp": 5,
+        "fn": 4,
+        "precision": "16.7%",
+        "recall": "20.0%"
+      }
+    ],
+    "tolerance_note": "הטבלה מציגה התאמה אחד לאחד בטווח ±3 פריימים מול חמש פגיעות מתויגות, כולל 415 שמחוץ לכיול. בטווח ±1 לא נמצאה אף התאמה; בטווח ±5 נמצאה התאמה אחת בכל שש החלופות. בקלמן נבחר 522 מול תיוג 525, ובזיהוי הישיר 521 — הפרש של 4 פריימים.",
+    "decision": "הכלל האנכי אינו מתקבל כגלאי פגיעות בקיר. Recovery ושולי אזור הקיר לא שיפרו את תוצאות האירועים. אין שינוי ספים, ברירות מחדל או תיוגים, ואין עדיין שיוך מגע–קיר.",
+    "limitation": "מיקום בתוך אזור הקיר ושינוי כיוון בתמונה אינם הוכחת פגיעה פיזית. למשל ליד 374 הכדור ממשיך לרדת, וליד 613 נראה היפוך בכיוון ההפוך לכלל. נדרשת סקירת רצפים וכיוון תנועה המתאים למצלמה; קוסינוס ללא הנחת כיוון אנכי הוא ניסוי המשך אפשרי. התיוגים עדיין טיוטה, והניסוי אינו אימות בסרטון חדש.",
+    "followups": [
+      {
+        "id": "wall-cosine-results",
+        "label": "Historical · Cosine Direction Change",
+        "intro": "תוצאה היסטורית מול הטיוטה המקורית; 613 הוסר לאחר מכן מגרסת נתונים r3 לפי הכרעת מיכל. לאחר סקירת פריימי מקור סביב חמש הפגיעות נבדק כלל כיוון ללא הנחת היפוך אנכי: cosine עד 0.55 ואורך כל וקטור לפחות 4px. יתר ההגדרות נשמרו. לפני ההשוואה שוחזרו בדיוק כל רשימות המועמדים והאירועים של שש החלופות האנכיות.",
+        "rows": [
+          {
+            "key": "raw_strict",
+            "method_en": "RF-DETR (Raw)",
+            "region": "אזור קיר מדויק",
+            "candidates": 23,
+            "events": 7,
+            "tp": 1,
+            "fp": 6,
+            "fn": 4,
+            "precision": "14.3%",
+            "recall": "20.0%"
+          },
+          {
+            "key": "raw_padded",
+            "method_en": "RF-DETR (Raw)",
+            "region": "שוליים של 15%",
+            "candidates": 26,
+            "events": 9,
+            "tp": 1,
+            "fp": 8,
+            "fn": 4,
+            "precision": "11.1%",
+            "recall": "20.0%"
+          },
+          {
+            "key": "kalman_strict",
+            "method_en": "Kalman",
+            "region": "אזור קיר מדויק",
+            "candidates": 22,
+            "events": 6,
+            "tp": 1,
+            "fp": 5,
+            "fn": 4,
+            "precision": "16.7%",
+            "recall": "20.0%"
+          },
+          {
+            "key": "kalman_padded",
+            "method_en": "Kalman",
+            "region": "שוליים של 15%",
+            "candidates": 23,
+            "events": 7,
+            "tp": 1,
+            "fp": 6,
+            "fn": 4,
+            "precision": "14.3%",
+            "recall": "20.0%"
+          },
+          {
+            "key": "recovery_strict",
+            "method_en": "Kalman + Recovery",
+            "region": "אזור קיר מדויק",
+            "candidates": 22,
+            "events": 7,
+            "tp": 1,
+            "fp": 6,
+            "fn": 4,
+            "precision": "14.3%",
+            "recall": "20.0%"
+          },
+          {
+            "key": "recovery_padded",
+            "method_en": "Kalman + Recovery",
+            "region": "שוליים של 15%",
+            "candidates": 25,
+            "events": 8,
+            "tp": 1,
+            "fp": 7,
+            "fn": 4,
+            "precision": "12.5%",
+            "recall": "20.0%"
+          }
+        ],
+        "tolerance_note": "בטווח ±3 פריימים נמצאה התאמה אחת מתוך חמש בכל החלופות, בפריים 613 בלבד. גם בטווח ±1 זו ההתאמה היחידה; בטווח ±5 יש התאמה אחת בזיהוי הישיר ושתיים בגרסאות קלמן, עקב הוספת 521 מול תיוג 525. אין שינוי בדיעבד בטווח הראשי.",
+        "decision": "גם כלל הקוסינוס לא מתקבל כגלאי קיר אמין. הרחבת ROI הוסיפה אירועים ללא התאמה; Recovery לא הוסיף התאמות ובאזור המדויק הוסיף אירוע ללא התאמה ביחס לקלמן. אין שינוי ברירות מחדל ואין עדיין שיוך מגע–קיר.",
+        "limitation": "ההתאמה היחידה בטבלה ההיסטורית הייתה ל־613, שסווג לאחר מכן כרצפה. התוצאה העדכנית מול ארבע פגיעות קיר מופיעה בתחילת הכרטיסייה: 0/4 בקוסינוס. ההיסטוריה נשמרת ללא שינוי מספרים.",
+        "review_video": "stages/13-wall-cosine/sequences/session01-590-639-slow.mp4"
+      }
+    ],
+    "current_review": {
+      "id": "wall-adjudicated-results",
+      "label": "תוצאות בדיקת פגיעות הקיר",
+      "reference_count": 4,
+      "intro": "",
+      "rows": [
+        {
+          "key": "vertical_raw_strict",
+          "method_en": "Vertical · RF-DETR (Raw)",
+          "region": "אזור קיר מדויק",
+          "candidates": 19,
+          "events": 6,
+          "tp": 0,
+          "fp": 6,
+          "fn": 4,
+          "precision": "0.0%",
+          "recall": "0.0%"
+        },
+        {
+          "key": "vertical_kalman_strict",
+          "method_en": "Vertical · Kalman",
+          "region": "אזור קיר מדויק",
+          "candidates": 21,
+          "events": 6,
+          "tp": 1,
+          "fp": 5,
+          "fn": 3,
+          "precision": "16.7%",
+          "recall": "25.0%"
+        },
+        {
+          "key": "vertical_recovery_strict",
+          "method_en": "Vertical · Kalman + Recovery",
+          "region": "אזור קיר מדויק",
+          "candidates": 20,
+          "events": 6,
+          "tp": 1,
+          "fp": 5,
+          "fn": 3,
+          "precision": "16.7%",
+          "recall": "25.0%"
+        },
+        {
+          "key": "cosine_raw_strict",
+          "method_en": "Cosine · RF-DETR (Raw)",
+          "region": "אזור קיר מדויק",
+          "candidates": 23,
+          "events": 7,
+          "tp": 0,
+          "fp": 7,
+          "fn": 4,
+          "precision": "0.0%",
+          "recall": "0.0%"
+        },
+        {
+          "key": "cosine_kalman_strict",
+          "method_en": "Cosine · Kalman",
+          "region": "אזור קיר מדויק",
+          "candidates": 22,
+          "events": 6,
+          "tp": 0,
+          "fp": 6,
+          "fn": 4,
+          "precision": "0.0%",
+          "recall": "0.0%"
+        },
+        {
+          "key": "cosine_recovery_strict",
+          "method_en": "Cosine · Kalman + Recovery",
+          "region": "אזור קיר מדויק",
+          "candidates": 22,
+          "events": 7,
+          "tp": 0,
+          "fp": 7,
+          "fn": 4,
+          "precision": "0.0%",
+          "recall": "0.0%"
+        }
+      ],
+      "tolerance_note": "הטבלה מציגה את אזור הקיר המדויק והתאמה בטווח של עד 3 פריימים. ארבע פגיעות הקיר הן 374, 415, 525 ו־579; הפגיעה שמחוץ לכיול נשארת במכנה. רקע צבעוני מדגיש את TP, את FN ואת Recall — הפגיעות שנמצאו, ההחמצות וכיסוי הפגיעות.",
+      "decision": "קוסינוס מזהה 0 מתוך 4 פגיעות קיר בכל החלופות. הכלל האנכי מזהה 0 מתוך 4 בזיהוי הישיר ופגיעה אחת מתוך 4 בגרסאות קלמן. שני הכללים אינם מתקבלים כגלאי קיר אמין.",
+      "limitation": "הסימון הידני עדיין במצב טיוטה ונדרשת ביקורת מלאה. מגע במחבט אינו מבטיח פגיעת קיר; אין לשייך פגיעת רצפה לקיר או לחשב ממנה מהירות לקיר.",
+      "review_video": "stages/13-wall-cosine/sequences/session01-590-639-slow.mp4",
+      "reading_guide": {
+        "purpose": "מה הטבלה בודקת? האם האלגוריתם מוצא את ארבע פגיעות הקיר המתויגות, ולא מתבלבל עם רצפה או תנועה אחרת. כל שורה היא ניסוי אחד: כלל כיוון אחד עם מקור אחד למיקום הכדור.",
+        "rules": [
+          {
+            "term": "Vertical",
+            "meaning": "מחפש תנועה למעלה לפני האירוע ולמטה אחריו."
+          },
+          {
+            "term": "Cosine",
+            "meaning": "בודק את הזווית בין כיוון התנועה לפני האירוע ואחריו, ללא דרישה למעלה או למטה."
+          }
+        ],
+        "sources": "RF-DETR (Raw) הוא זיהוי הכדור הישיר מהמודל. Kalman הוא המיקום לאחר סינון. Kalman + Recovery מוסיף אפשרות לאתחל את המעקב לאחר אובדן השיוך. בכל השורות המוצגות נעשה שימוש באותו אזור קיר מכויל.",
+        "example": "איך קוראים שורה? ב־Vertical עם Kalman נוצרו 21 מועמדים ראשוניים. הקיבוץ צמצם אותם ל־6 אירועים: אירוע אחד התאים לפגיעת קיר, 5 היו ללא התאמה ו־3 מתוך 4 פגיעות הקיר הוחמצו. לכן Precision הוא 1 מתוך 6 (16.7%) ו־Recall הוא 1 מתוך 4 (25%).",
+        "terms": [
+          {
+            "term": "Candidates",
+            "meaning": "פריימים שעברו את כללי הזיהוי הראשוניים; כמה מהם יכולים להשתייך לאותו אירוע."
+          },
+          {
+            "term": "Events",
+            "meaning": "האירועים שנשארו לאחר קיבוץ מועמדים סמוכים בזמן."
+          },
+          {
+            "term": "TP",
+            "meaning": "אירוע שחזה האלגוריתם ותאם פגיעת קיר מתויגת בטווח של עד 3 פריימים."
+          },
+          {
+            "term": "FP",
+            "meaning": "אירוע שחזה האלגוריתם ללא התאמה לפגיעת קיר מתויגת."
+          },
+          {
+            "term": "FN",
+            "meaning": "פגיעת קיר מתויגת שלא נמצא לה אירוע מתאים."
+          },
+          {
+            "term": "Precision",
+            "meaning": "מתוך האירועים שהאלגוריתם הציע, כמה תאמו לתיוג."
+          },
+          {
+            "term": "Recall",
+            "meaning": "מתוך ארבע פגיעות הקיר המתויגות, כמה נמצאו."
+          },
+          {
+            "term": "ROI",
+            "meaning": "אזור הקיר שסומן בכיול; מיקום בתוכו בתמונה אינו מוכיח שהכדור נגע בקיר."
+          }
+        ]
+      },
+      "illustrations": [
+        {
+          "image": "stages/14-floor-adjudication/source-frame-525.jpg",
+          "position": "18%",
+          "title": "פגיעת קיר לפי התיוג · Frame 525",
+          "alt": "פריים מקור 525: הכדור נראה מול החלק העליון של הקיר; האירוע מופיע בתיוג כפגיעת קיר.",
+          "caption": "דוגמה לאירוע שנשאר ברשימת פגיעות הקיר. הטבלה בודקת אם הזיהוי האוטומטי מוצא אירוע מתאים בזמן. פריים יחיד אינו מוכיח לבדו מגע בקיר."
+        },
+        {
+          "image": "stages/14-floor-adjudication/source-frame-613.jpg",
+          "position": "62%",
+          "title": "פגיעת רצפה · סביב Frame 613",
+          "alt": "פריים מקור 613: הכדור סמוך לתחתית הקיר ולרצפה; לאחר צפייה ברצף מיכל סיווגה את האירוע כפגיעת רצפה.",
+          "caption": "לאחר צפייה ברצף, מיכל סיווגה את האירוע כפגיעת רצפה לאחר מגע במחבט. פגיעת רצפה אינה נספרת כפגיעת קיר. אין כאן קביעה חדשה של פריים הפגיעה המדויק ברצפה."
+        }
+      ]
+    },
+    "label": "Historical · Vertical Reversal",
+    "impulse_review": {
+      "title": "זיהוי פגיעות בקיר והפרדה אמפירית מרצפה, מחבט והכנה",
+      "intro": "איך מוצאים פגיעת קיר בווידאו? הכלל פשוט: במעוף חופשי באוויר כוח המשיכה תמיד מושך את הכדור כלפי מטה, כך שרק פגיעה פיזית במשהו יכולה לעצור או להאט לו פתאום את הנפילה. לכן נוסחת פגיעת הקיר היא: תמצא איפה הכדור קיבל מכה שעצרה לו את הנפילה החופשית, בתנאי שהוא קטן ורחוק (ליד הקיר), לא בגובה הרצפה, ולא קיבל זינוק מהירות של מחבט. מתוך 34 הפגיעות הוודאיות ב־Train, 24 הפגיעות ב־Validation (03, 04) ו־7 הפגיעות ב־Final Test (05), כך הפרדנו אמפירית בין 4 המקרים עם 0 התראות שווא בכל הסשנים:",
+      "formula": "\\Delta v_y = v_{y,\\mathrm{out}} - v_{y,\\mathrm{in}} \\le -4.0\\,\\mathrm{px/frame}, \\qquad v_{\\mathrm{wall}} \\in [0, 0.85], \\qquad \\operatorname{median}_{[k-2, k+2]}(\\min(w, h)) \\le 45\\,\\mathrm{px}",
+      "categories": [
+        {
+          "kind": "wall",
+          "badge": "פגיעת קיר · יעד הזיהוי",
+          "title": "פגיעת קיר (Wall Impact)",
+          "signal": "בלימת כבידה (Δvy <= -4.0 px/fr) בחלון ±2 פריימים, לרוב עם האטת מהירות תמונה (32 -> 15 או 40 -> 19 px/fr).",
+          "filter": "מיקום בגובה הקיר (0 <= u <= 1, 0 <= v <= 0.85), חציון צלע קצרה על 5 פריימים 29 עד 40px (עמיד לטשטוש רגעי), וללא האצת מחבט.",
+          "outcome": "זוהו 22/34 ב־Train (דיוק 0 פריימים ב־21/22), 15/24 ב־Validation ו־4/7 ב־Final Test (05) עם 0 FP בשלושתם (סה״כ 41/65 TP, Precision 100%)."
+        },
+        {
+          "kind": "floor",
+          "badge": "רצפה · מסונן ע״י v > 0.85",
+          "title": "פגיעת רצפה (כולל פריים 613)",
+          "signal": "דחף אנכי עצום (Δvy = -33 עד -234 px/fr) כאשר כדור נופל מטה וקופץ בחוזקה מעלה.",
+          "filter": "מרוכזת אמפירית בתפר התחתון של הכיול: v >= 0.88 (פריים 613 ב־01 ב־v=0.98, פריים 1038 ב־02 ב־v=0.88, ו־15 קפיצות ב־06 ב־v=0.91..1.10). סינון v <= 0.85 דוחה 100% מקפיצות הרצפה.",
+          "outcome": "אפס שגיאות רצפה ב־Train, ב־Validation וב־Final Test (05) (במחיר ידוע של דחיית 2 פגיעות נמוכות על תפר הרצפה ב־06: 121, 429, ו־2 נמוכות ב־04: 127, 166)."
+        },
+        {
+          "kind": "racket",
+          "badge": "מחבט · מסונן ע״י זינוק מהירות",
+          "title": "מגע מחבט (Racket Contact)",
+          "signal": "כדור איטי נכנס למחבט ונורה החוצה בעוצמה.",
+          "filter": "הקיר הוא משטח פסיבי, בעוד במחבט מהירות התמונה מזנקת פי 2.78 עד פי 21.3 (s2 = 40.4 עד 74.5 px/fr, למשל 47, 94 ו־180 ב־06 שגלאי המגעים החמיץ). חסימת s2 <= 2.3 * s1 ו־s2 < 40 דוחה אותם אוטומטית.",
+          "outcome": "נדחו כל מגעי המחבט כקיר, גם מבלי להסתמך על שלמות פלט גלאי המגעים."
+        },
+        {
+          "kind": "prep",
+          "badge": "הכנה · מסונן ע״י גודל תיבה",
+          "title": "כדרור והכנה ליד השחקנית",
+          "signal": "זריקות והקפצות יד ליד הגוף לפני חבטות הפתיחה (301..473 ב־01; 726..898 ב־02).",
+          "filter": "הכדור קרוב למצלמה ולכן חציון הקוטר על 5 הפריימים הוא 52 עד 62 פיקסלים, מעל סף הקיר הרחוק (<= 45px).",
+          "outcome": "כל אירועי ההכנה ליד המצלמה סוננו במלואם ללא דחיית מכות הקיר הטשושות (225, 379, 534)."
+        }
+      ],
+      "decision": "סיכום תוצאות גלאי פגיעות הקיר על Train (01, 02, 06), Validation (03, 04) ו-Final Test (05) (טווח ±3 פריימים):",
+      "decision_bullets": [
+        "Train (01 r3, 02, 06 · 34 פגיעות): RF-DETR (Raw) מוביל עם 22/34 TP ו־0 FP (Precision 100%, Recall 64.7%; 2/4 ב־01, 4/6 ב־02, 16/24 ב־06; 21/22 בשגיאת 0 פריימים). Kalman ו־Recovery מצאו 19/34 (55.9% Recall; Recovery צבר 1 FP בפריים 326 ב־06).",
+        "Validation (03, 04 · 24 פגיעות, ללא שינוי פרמטרים): RF-DETR (Raw) שמר על Precision 100% (15/24 TP, 0 FP, Recall 62.5%): 8/15 ב־session03 (כל 7 ההחמצות נבעו מחוסר זיהוי כדור ב־RF-DETR) ו־7/9 ב־session04 (2 ההחמצות 127, 166 נדחו בגבול הרצפה v >= 1.00). Kalman ו־Recovery השיגו 12/24 (50.0% Recall).",
+        "Final Test (session05 · 7 פגיעות, ללא כוונון): RF-DETR (Raw) השיג 4/7 TP ו־0 FP (Precision 100.0%, Recall 57.1%, F1 72.7%; שגיאת 0-1 פריים) מול Kalman (3/0/4, 60.0% F1) ו־Recovery (3/2/4, 50.0% F1); כל 3 ההחמצות ב־05 (11, 262, 344) נבעו מהיעדר זיהוי כדור מוחלט ב־RF-DETR בטווח ±3.",
+        "סה״כ משולב בכל 6 הסשנים (65 פגיעות ודאיות): 41/65 TP עם 0 FP ב־Raw (Precision 100.0%, Recall 63.1%), מאמת הכללה שמרנית מלאה ללא התראות שווא של רצפה או מחבט.",
+        "למה Raw עדיף על Kalman בקיר: החלקת קלמן מקהה את דחף השינוי האנכי ומאחרת ב־1 פריים, ולכן מובילה לירידה עקבית של Recall בכל שלבי האימון, הוולידציה והמבחן הסופי."
+      ],
+      "limitation": "הספים ננעלו ב־Train והוכיחו הכללה ב־Validation (03, 04) וב־Final Test (05) עם Precision 100.0% (0 FP); צוואר הבקבוק הנותר ב־Recall הוא כיסוי הכדור של RF-DETR בפגיעה."
+    }
+  },
+  "annotation_revisions": {
+    "session01": {
+      "path": "data/annotations/revisions/session01.annotations.r3.json",
+      "sha256": "CA40495EC67AE4F81700792D3B1851070717DB9FFE24892698E28A9EC25B9DFC"
+    }
+  },
+  "reference_pairing": {
+    "annotations": "data/annotations/revisions/session01.annotations.r3.json",
+    "annotations_sha256": "CA40495EC67AE4F81700792D3B1851070717DB9FFE24892698E28A9EC25B9DFC",
+    "calibration": "data/calibration/session01.wall.v1.json",
+    "calibration_sha256": "B7F603E2F4B4E3FAA7980136E57714C527C87971D6B7EAA732F952B76C8FF34A",
+    "default_session_id": "session01",
+    "sessions": [
+      {
+        "session_id": "session01",
+        "label": "session01 · Train",
+        "state": "available",
+        "annotations": "data/annotations/revisions/session01.annotations.r3.json",
+        "annotations_sha256": "CA40495EC67AE4F81700792D3B1851070717DB9FFE24892698E28A9EC25B9DFC",
+        "calibration": "data/calibration/session01.wall.v1.json",
+        "calibration_sha256": "B7F603E2F4B4E3FAA7980136E57714C527C87971D6B7EAA732F952B76C8FF34A"
+      },
+      {
+        "session_id": "session02",
+        "label": "session02 · Train",
+        "state": "available",
+        "annotations": "data/annotations/session02.annotations.v2.json",
+        "annotations_sha256": "84269749B8C03AC72BC811F5E94089D00EF5B96E8A4C969EDFEF6A7141AE86FB",
+        "calibration": "data/calibration/session02.wall.v1.json",
+        "calibration_sha256": "C7A19463243B6969755C4AA3DC20F7CBEB344D9E9578A789186BF46127E515E4"
+      },
+      {
+        "session_id": "session03",
+        "label": "session03 · Validation",
+        "state": "available",
+        "annotations": "data/annotations/session03.annotations.v2.json",
+        "annotations_sha256": "A1E1C711CB772A984571FDAAF1882A3EFFBC230ACCB9D3D7E805342F7F62669A",
+        "calibration": "data/calibration/session03.wall.v1.json",
+        "calibration_sha256": "9DFAC3E68D086FD154F90C43BAD1735F48A106807909BBD576D974419843591F"
+      },
+      {
+        "session_id": "session04",
+        "label": "session04 · Validation",
+        "state": "available",
+        "annotations": "data/annotations/session04.annotations.v2.json",
+        "annotations_sha256": "031C8EE79AF8CE15B2EB274700756FB2193408A492618826FE32E43CF5700703",
+        "calibration": "data/calibration/session04.wall.v1.json",
+        "calibration_sha256": "D98C6CE9DF0BF5BD69A56635B2A9EA951599D1887B02D84625F085B97C54C76F"
+      },
+      {
+        "session_id": "session05",
+        "label": "session05 · Final Test",
+        "state": "available",
+        "annotations": "data/annotations/sealed_test/session05.annotations.v2.json",
+        "annotations_sha256": "775580212B4200A5C2B8C7335BAB22BD8F35AD9AAA03065B071EF7BD9FCF0482",
+        "calibration": "data/calibration/sealed_test/session05.wall.v1.json",
+        "calibration_sha256": "41955258829B38894BCC790768C468ED9E9C1FC882769C7E93FEFAB9872ADCAE"
+      },
+      {
+        "session_id": "session06",
+        "label": "session06 · Train",
+        "state": "available",
+        "annotations": "data/annotations/session06.annotations.v2.json",
+        "annotations_sha256": "54EC8FCA0608097B0D7AA49F4FB9033DEEF15486B398C5FB9606B14C4D358712",
+        "calibration": "data/calibration/session06.wall.v1.json",
+        "calibration_sha256": "4C8BDA61DA1221E3A2DD5003886560DABCAD11BB1D1C7CA55C536443289AB253"
+      }
+    ]
+  },
+  "measured_scoreboard": {
+    "kicker": "11 · סיכום ציונים",
+    "title": "תוצאות: כל מה שמדדנו מקצה לקצה",
+    "lead": "ריכוז מלא של ציוני Recall, Precision, F1, כיסוי ודיוק מיקום/סיווג לאורך 6 סשנים: Train (01, 02, 06), Validation (03, 04) ו-Final Test (05).",
+    "cards": [
+      {
+        "id": "contact",
+        "variant": "contact",
+        "kicker": "Contact NMS · ADR-027",
+        "title": "מגעי מחבט בכדור (70 אמת)",
+        "hero_value": "54.3% / 58.6%",
+        "hero_label": "Recall כולל (±3 / ±5 פריימים)",
+        "rows": [
+          {
+            "label": "סיכום 6 סשנים (±3 פריימים)",
+            "value": "Recall 54.3% · Precision 69.1% · F1 60.8% (38/70 TP, 17 FP)"
+          },
+          {
+            "label": "סיכום 6 סשנים (±5 פריימים)",
+            "value": "Recall 58.6% · Precision 74.5% · F1 65.6% (41/70 TP, 14 FP)"
+          },
+          {
+            "label": "Final Test (05) · ±3 פריימים",
+            "value": "Recall 55.6% · Precision 71.4% · F1 62.5% (5/9 TP, 2 FP)"
+          },
+          {
+            "label": "Final Test (05) · ±5 פריימים",
+            "value": "Recall 66.7% · Precision 85.7% · F1 75.0% (6/9 TP, לעומת 57.1% ב־legacy)"
+          }
+        ]
+      },
+      {
+        "id": "wall",
+        "variant": "wall",
+        "kicker": "Wall Impulse · בלימת כבידה",
+        "title": "פגיעות כדור בקיר (65 אמת)",
+        "hero_value": "63.1% · P 100%",
+        "hero_label": "Recall כולל · Precision מושלם (0 FP)",
+        "rows": [
+          {
+            "label": "סיכום 6 סשנים (±3 ו־±5)",
+            "value": "Recall 63.1% · Precision 100.0% · F1 77.4% (41/65 TP, 0 FP)"
+          },
+          {
+            "label": "Train (01, 02, 06)",
+            "value": "Recall 64.7% · Precision 100.0% (22/34 TP, 0 FP)"
+          },
+          {
+            "label": "Validation (03, 04)",
+            "value": "Recall 62.5% · Precision 100.0% (15/24 TP, 0 FP)"
+          },
+          {
+            "label": "Final Test (05)",
+            "value": "Recall 57.1% · Precision 100.0% · F1 72.7% (4/7 TP; 3 החמצות עקב 0 כדור ב־RF-DETR)"
+          }
+        ]
+      },
+      {
+        "id": "pairing",
+        "variant": "pairing",
+        "kicker": "Pairing & Stroke · Pose + Handedness",
+        "title": "זיווג חבטה-קיר וסיווג חבטות",
+        "hero_value": "43.1% · 95.7%",
+        "hero_label": "Recall זיווג (±5) · דיוק סיווג FH/BH",
+        "rows": [
+          {
+            "label": "זיווג כולל 6 סשנים (±3)",
+            "value": "Recall 40.0% · Precision 78.8% · F1 53.1% (26/65 TP, 7 FP)"
+          },
+          {
+            "label": "זיווג כולל 6 סשנים (±5)",
+            "value": "Recall 43.1% · Precision 84.8% · F1 57.1% (28/65 TP, 5 FP)"
+          },
+          {
+            "label": "Final Test (05) · זיווג",
+            "value": "ב־±5: P 100.0%, R 57.1%, F1 72.7% (4/7); ב־±3: P 75.0%, R 42.9%, F1 54.5%"
+          },
+          {
+            "label": "סיווג Forehand/Backhand + אמינות",
+            "value": "95.7% (22/23) בכל 6 הסשנים; 100% ב־01-05 (4/4 ב־05, quality 0.726-0.874)"
+          }
+        ]
+      },
+      {
+        "id": "detector",
+        "variant": "detector",
+        "kicker": "RF-DETR · Tracking · Pose · Calibration",
+        "title": "גלאי, מיקום כדור ו־MediaPipe Pose",
+        "hero_value": "97.7% · 93.9%",
+        "hero_label": "Test mAP@50 (RF-DETR) · כיסוי Pose על שחקן",
+        "rows": [
+          {
+            "label": "RF-DETR Small (Test פנימי, 38 תמ')",
+            "value": "mAP@50 97.7% · Precision 100% · Recall 94.9% · F1 97.3% · 8.9 ms (Val 99.0%)"
+          },
+          {
+            "label": "דיוק מיקום כדור (01/02/06)",
+            "value": "Raw 4.02-6.33 px מול Kalman 20.85-595.43 px (כיסוי Raw בסרטונים: 40.8%-78.0%)"
+          },
+          {
+            "label": "MediaPipe Pose על שחקן (6 סש')",
+            "value": "93.9% כולל (3,458/3,682); Final Test 05: 96.7% (408/422)"
+          },
+          {
+            "label": "כיול קיר ומהירות (05)",
+            "value": "6/6 כיולי Wall ROI עברו בדיקה גאומטרית; שגיאת מהירות ב־05: 0.00-1.20 קמ״ש"
+          }
+        ]
+      }
+    ]
+  },
+  "frame_evidence_gallery": {
+    "title": "גלריית עדויות ברמת הפריים (session05 · Final Test)",
+    "intro": "השוואת ארבעה פריימים ממשיים מתוך סרטון ה־Final Test (עם תיבות RF-DETR הגולמיות) ממחישה איפה המערכת מדייקת ואיפה נכשלת: מגע מדויק (פריים 111), חפיפה מוקדמת שדיכאה שכן ב־NMS (פריים 240), טשטוש והיעלמות כדור מול מראה ברגע המגע (פריים 252), והחמצת פגיעת קיר ללא תצפיות כדור (פריים 262).",
+    "cards": [
+      {
+        "frame": 111,
+        "badge": "TRUE POSITIVE",
+        "badge_tone": "tp",
+        "image": "stages/19-final-test/frames/session05-frame-111.jpg",
+        "alt": "סשן 05 פריים 111: זיהוי ברור של הכדור והמחבט ברגע המגע",
+        "title": "מגע כדור-מחבט מדויק (0 שגיאה)",
+        "description": "RF-DETR זיהה גם את הכדור (0.83) וגם את המחבט (0.95) במרחק 19.7px. מנגנון Contact NMS נעל בדיוק על פריים 111 ותאם לחלוטין לתיוג הידני (סטייה 0)."
+      },
+      {
+        "frame": 240,
+        "badge": "EARLY (FP) · NMS",
+        "badge_tone": "fp",
+        "image": "stages/19-final-test/frames/session05-frame-240.jpg",
+        "alt": "סשן 05 פריים 240: הכדור חולף בקו הראייה של המחבט מול המראה ויוצר זיהוי כפול",
+        "title": "חפיפה מוקדמת (FP) ודיכוי שכן",
+        "description": "בהכנה לחבטה הכדור חצה את קו המחבט (0.85) עם שתי תיבות כדור כפולות (0.56 ו־0.55) במרחק 20.8px. נוצרה פסגת שווא שהפעילה דיכוי NMS סביב המגע הממשי ב־252."
+      },
+      {
+        "frame": 252,
+        "badge": "MISSED (FN) · BLUR",
+        "badge_tone": "fn",
+        "image": "stages/19-final-test/frames/session05-frame-252.jpg",
+        "alt": "סשן 05 פריים 252: הכדור מטושטש על קצה המחבט מול המראה ואינו מזוהה",
+        "title": "החמצת מגע בגלל טשטוש ומראה",
+        "description": "ברגע המגע האמיתי, RF-DETR זיהה את המחבט (0.90) אך הכדור נמרח על רקע המראה ונעלם מהפלט (0 תיבות כדור ב־252), ובצירוף הדיכוי מ־240 המגע פוספס."
+      },
+      {
+        "frame": 262,
+        "badge": "WALL MISS (FN)",
+        "badge_tone": "wall",
+        "image": "stages/19-final-test/frames/session05-frame-262.jpg",
+        "alt": "סשן 05 פריים 262: פגיעת קיר ללא זיהוי כדור ברצף סביב הפגיעה",
+        "title": "החמצת פגיעת קיר ללא כדור",
+        "description": "ליד הקיר הכדור נראה מטושטש בסמוך ליד השחקן; RF-DETR זיהה רק את המחבט (0.92) עם 0 תצפיות כדור ב־±3 פריימים, ולכן Wall Impulse החמיץ את הפגיעה (Precision נשמר 100%)."
+      }
+    ],
+    "table_caption": "אבחון כשלים טמפורליים וניסויי ההמשך המתאימים",
+    "table_rows": [
+      {
+        "case": "טשטוש והיעדרות כדור",
+        "evidence": "session05: מגע 252 ו־361 (0 כדור ב־358-364), קיר 11, 262, 344; session01: 401 ו־554",
+        "next_check": "החמרת תמונות אימון מטושטשות ב־RF-DETR / שינוי מהירות תריס בצילום."
+      },
+      {
+        "case": "חפיפה דו־ממדית ו־NMS",
+        "evidence": "session05: פריים 240 (FP, 20.8px) לפני 252 (FN); פריים 71 (הקדים ב־4 פריימים את 75)",
+        "next_check": "שילוב תנאי מהירות/כיוון היפרדות לפני הצמדת שיא או צמצום דיכוי."
+      },
+      {
+        "case": "הפרדת פגיעת קיר מרצפה",
+        "evidence": "session01: 613 סווג כרצפה (v=0.988); ב־6 הסשנים 41/41 TP בקיר ו־0 FP",
+        "next_check": "לשמר את גבולות Wall Impulse (`dvy <= -4.0`, `v <= 0.85`)."
+      },
+      {
+        "case": "חוסר Pose והזנת צד יד",
+        "evidence": "session05: מגע 206 עבר ל־Abstain (`missing_pose`, 0.320); סשן 03/04/05 תלויי `left`",
+        "next_check": "חיוב בחירת יד דומיננטית בקליטת הסרטון והשארת מנגנון Abstain."
+      }
+    ]
+  }
+}

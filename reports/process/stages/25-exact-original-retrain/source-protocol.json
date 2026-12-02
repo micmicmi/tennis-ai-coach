@@ -1,0 +1,19 @@
+{
+  "starting_weights_sha256": "71f7d65cae32ef0f3175e7dc1134de89607aef9487345a860cf647cfd51351a9",
+  "dataset_manifest_sha256": "cdccc33158918cd911b9c916737606a16b1a8060b1b25b47e7fdf2478b05b719",
+  "category_to_model_slot": {
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "mode": "train",
+  "epochs": 20,
+  "training": {
+    "batch_size": 1,
+    "grad_accum_steps": 4,
+    "lr": 5e-05,
+    "lr_encoder": 5e-06,
+    "seed": 42
+  },
+  "inference_warning": "Outputs use class indices 1,2,3; slot 0 is not a class."
+}

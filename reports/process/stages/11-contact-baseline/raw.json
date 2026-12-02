@@ -1,0 +1,205 @@
+{
+  "settings": {
+    "distance_px": 120.0,
+    "grouping_frames": 25,
+    "neighbor_gap_frames": 4,
+    "minimum_confidence": 0.5
+  },
+  "candidates": [
+    {
+      "frame_index": 320,
+      "distance_px": 85.82666375720052,
+      "segment_id": 0,
+      "contact_score": 0.28477780202332903
+    },
+    {
+      "frame_index": 356,
+      "distance_px": 56.718441994881395,
+      "segment_id": 0,
+      "contact_score": 0.5273463167093217
+    },
+    {
+      "frame_index": 472,
+      "distance_px": 60.06281465398923,
+      "segment_id": 0,
+      "contact_score": 0.4994765445500897
+    },
+    {
+      "frame_index": 509,
+      "distance_px": 39.10753231764867,
+      "segment_id": 0,
+      "contact_score": 0.6741038973529278
+    },
+    {
+      "frame_index": 585,
+      "distance_px": 24.828333583515132,
+      "segment_id": 0,
+      "contact_score": 0.7930972201373739
+    },
+    {
+      "frame_index": 591,
+      "distance_px": 80.48100952895575,
+      "segment_id": 0,
+      "contact_score": 0.32932492059203544
+    },
+    {
+      "frame_index": 598,
+      "distance_px": 11.338424693900981,
+      "segment_id": 0,
+      "contact_score": 0.9055131275508251
+    }
+  ],
+  "events": [
+    {
+      "frame_index": 320,
+      "distance_px": 85.82666375720052,
+      "segment_id": 0,
+      "contact_score": 0.28477780202332903,
+      "group_start": 320,
+      "group_end": 320,
+      "group_size": 1
+    },
+    {
+      "frame_index": 356,
+      "distance_px": 56.718441994881395,
+      "segment_id": 0,
+      "contact_score": 0.5273463167093217,
+      "group_start": 356,
+      "group_end": 356,
+      "group_size": 1
+    },
+    {
+      "frame_index": 472,
+      "distance_px": 60.06281465398923,
+      "segment_id": 0,
+      "contact_score": 0.4994765445500897,
+      "group_start": 472,
+      "group_end": 472,
+      "group_size": 1
+    },
+    {
+      "frame_index": 509,
+      "distance_px": 39.10753231764867,
+      "segment_id": 0,
+      "contact_score": 0.6741038973529278,
+      "group_start": 509,
+      "group_end": 509,
+      "group_size": 1
+    },
+    {
+      "frame_index": 598,
+      "distance_px": 11.338424693900981,
+      "segment_id": 0,
+      "contact_score": 0.9055131275508251,
+      "group_start": 585,
+      "group_end": 598,
+      "group_size": 3
+    }
+  ],
+  "racket_ball_samples": 183,
+  "positions": "observed_only",
+  "evaluation": {
+    "1": {
+      "tolerance_frames": 1,
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "matches": [
+        {
+          "prediction": 356,
+          "reference": 356,
+          "error_frames": 0
+        },
+        {
+          "prediction": 509,
+          "reference": 509,
+          "error_frames": 0
+        },
+        {
+          "prediction": 598,
+          "reference": 597,
+          "error_frames": 1
+        }
+      ],
+      "unmatched_predictions": [
+        320,
+        472
+      ],
+      "unmatched_references": [
+        401,
+        554
+      ]
+    },
+    "3": {
+      "tolerance_frames": 3,
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "matches": [
+        {
+          "prediction": 356,
+          "reference": 356,
+          "error_frames": 0
+        },
+        {
+          "prediction": 509,
+          "reference": 509,
+          "error_frames": 0
+        },
+        {
+          "prediction": 598,
+          "reference": 597,
+          "error_frames": 1
+        }
+      ],
+      "unmatched_predictions": [
+        320,
+        472
+      ],
+      "unmatched_references": [
+        401,
+        554
+      ]
+    },
+    "5": {
+      "tolerance_frames": 5,
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "matches": [
+        {
+          "prediction": 356,
+          "reference": 356,
+          "error_frames": 0
+        },
+        {
+          "prediction": 509,
+          "reference": 509,
+          "error_frames": 0
+        },
+        {
+          "prediction": 598,
+          "reference": 597,
+          "error_frames": 1
+        }
+      ],
+      "unmatched_predictions": [
+        320,
+        472
+      ],
+      "unmatched_references": [
+        401,
+        554
+      ]
+    }
+  }
+}

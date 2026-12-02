@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "video_sha256": "9be37e17ebc0434f91e06705ce8ad9396067b09365f7e5a5c6583095ec3b06ac",
+    "total_strokes": 9,
+    "paired_wall_impacts": 4,
+    "valid_wall_impacts": 4,
+    "forehands": 9,
+    "backhands": 0,
+    "peak_ball_speed_kmh": 31.45,
+    "average_ball_speed_kmh": 29.64,
+    "fps": 29.94983277591973,
+    "wall_distance_m": 3.5,
+    "handedness": "right",
+    "contact_suppression": "nms",
+    "coaching_context": {
+      "total_contacts": 9,
+      "measured_pose_contacts": 9,
+      "abstained_stroke_contacts": 0
+    }
+  },
+  "shots": [
+    {
+      "stroke_id": 1,
+      "contact_frame": 31,
+      "wall_impact_frame": null,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.2336,
+      "stroke_reason": null,
+      "ball_speed_kmh": null,
+      "wall_x": null,
+      "wall_y": null,
+      "pose_metrics": {
+        "left_knee_angle_deg": 158.9273562951112,
+        "right_knee_angle_deg": 156.71803180042724,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 111.45656267166326,
+        "shoulder_line_angle_deg": 20.01470522152536,
+        "hip_line_angle_deg": 6.5333128595378005
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.522,
+      "confidence": 0.522,
+      "wall_impact_status": "not_detected",
+      "technique_flags": [
+        "knee_flexion_detected",
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 2,
+      "contact_frame": 84,
+      "wall_impact_frame": 97,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.491,
+      "stroke_reason": null,
+      "ball_speed_kmh": 29.03,
+      "wall_x": 0.7939,
+      "wall_y": 0.680623,
+      "pose_metrics": {
+        "left_knee_angle_deg": 167.89500565846964,
+        "right_knee_angle_deg": 172.69946364931235,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 113.47281657933057,
+        "shoulder_line_angle_deg": 6.566471351092952,
+        "hip_line_angle_deg": 6.170459689585323
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.513,
+      "confidence": 0.513,
+      "wall_impact_status": "paired",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 3,
+      "contact_frame": 134,
+      "wall_impact_frame": null,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.1977,
+      "stroke_reason": null,
+      "ball_speed_kmh": null,
+      "wall_x": null,
+      "wall_y": null,
+      "pose_metrics": {
+        "left_knee_angle_deg": 179.6603383485125,
+        "right_knee_angle_deg": 172.16588519556748,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 110.02600188127136,
+        "shoulder_line_angle_deg": 14.42659502684369,
+        "hip_line_angle_deg": 6.785768933030511
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.464,
+      "confidence": 0.464,
+      "wall_impact_status": "not_detected",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 4,
+      "contact_frame": 239,
+      "wall_impact_frame": null,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.0606,
+      "stroke_reason": null,
+      "ball_speed_kmh": null,
+      "wall_x": null,
+      "wall_y": null,
+      "pose_metrics": {
+        "left_knee_angle_deg": 178.28124119962837,
+        "right_knee_angle_deg": 170.67067186629333,
+        "left_elbow_angle_deg": 25.84331564025788,
+        "right_elbow_angle_deg": 115.57190128270886,
+        "shoulder_line_angle_deg": 13.225807886069255,
+        "hip_line_angle_deg": 8.234329474945676
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.368,
+      "confidence": 0.368,
+      "wall_impact_status": "not_detected",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 5,
+      "contact_frame": 294,
+      "wall_impact_frame": 306,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.3235,
+      "stroke_reason": null,
+      "ball_speed_kmh": 31.45,
+      "wall_x": 0.833958,
+      "wall_y": 0.742724,
+      "pose_metrics": {
+        "left_knee_angle_deg": 172.89591223690735,
+        "right_knee_angle_deg": 171.98486237686515,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 94.86987154965827,
+        "shoulder_line_angle_deg": 17.357988255607697,
+        "hip_line_angle_deg": 9.67724474456466
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.427,
+      "confidence": 0.427,
+      "wall_impact_status": "paired",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 6,
+      "contact_frame": 397,
+      "wall_impact_frame": 410,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.4207,
+      "stroke_reason": null,
+      "ball_speed_kmh": 29.03,
+      "wall_x": 0.84948,
+      "wall_y": 0.720256,
+      "pose_metrics": {
+        "left_knee_angle_deg": 172.81877851598878,
+        "right_knee_angle_deg": 175.44735170445392,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 117.06504098256445,
+        "shoulder_line_angle_deg": 8.490780689971317,
+        "hip_line_angle_deg": 6.777895801584409
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.461,
+      "confidence": 0.461,
+      "wall_impact_status": "paired",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 7,
+      "contact_frame": 450,
+      "wall_impact_frame": null,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.2336,
+      "stroke_reason": null,
+      "ball_speed_kmh": null,
+      "wall_x": null,
+      "wall_y": null,
+      "pose_metrics": {
+        "left_knee_angle_deg": 179.0579506591557,
+        "right_knee_angle_deg": 177.74677710912243,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 90.23771850969912,
+        "shoulder_line_angle_deg": 15.232021669886803,
+        "hip_line_angle_deg": 7.546765808755829
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.442,
+      "confidence": 0.442,
+      "wall_impact_status": "not_detected",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 8,
+      "contact_frame": 502,
+      "wall_impact_frame": null,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.3211,
+      "stroke_reason": null,
+      "ball_speed_kmh": null,
+      "wall_x": null,
+      "wall_y": null,
+      "pose_metrics": {
+        "left_knee_angle_deg": 177.73847626611166,
+        "right_knee_angle_deg": 176.67473389414025,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 90.42910230525382,
+        "shoulder_line_angle_deg": 13.334993757398891,
+        "hip_line_angle_deg": 9.03905530457311
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.381,
+      "confidence": 0.381,
+      "wall_impact_status": "not_detected",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    },
+    {
+      "stroke_id": 9,
+      "contact_frame": 552,
+      "wall_impact_frame": 565,
+      "stroke_type": "forehand",
+      "stroke_confidence": 1.0,
+      "stroke_offset": 3.4935,
+      "stroke_reason": null,
+      "ball_speed_kmh": 29.03,
+      "wall_x": 0.716259,
+      "wall_y": 0.650354,
+      "pose_metrics": {
+        "left_knee_angle_deg": 177.75688704253153,
+        "right_knee_angle_deg": 173.15142469402028,
+        "left_elbow_angle_deg": null,
+        "right_elbow_angle_deg": 118.3341276003985,
+        "shoulder_line_angle_deg": 11.439448039353739,
+        "hip_line_angle_deg": 6.269698323790725
+      },
+      "pose_quality": {
+        "source": "measured",
+        "coordinate_space": "image_2d",
+        "min_visibility": 0.65
+      },
+      "quality_score": 0.455,
+      "confidence": 0.455,
+      "wall_impact_status": "paired",
+      "technique_flags": [
+        "forehand_classified"
+      ]
+    }
+  ],
+  "debug": {
+    "contact_candidates": 9,
+    "accepted_contact_frames": [
+      31,
+      84,
+      134,
+      239,
+      294,
+      397,
+      450,
+      502,
+      552
+    ],
+    "wall_impact_frames": [
+      97,
+      201,
+      306,
+      410,
+      565
+    ],
+    "floor_rejected_frames": [
+      9,
+      66,
+      116,
+      166,
+      223,
+      271,
+      326,
+      380,
+      429,
+      482,
+      535
+    ],
+    "unpaired_walls": [
+      {
+        "status": "unpaired_wall",
+        "wall_frame": 201,
+        "wall_uv": [
+          0.81076,
+          0.604995
+        ],
+        "inside_wall": true,
+        "wall_score": 0.6233592629432678,
+        "reason": "no_unused_contact_in_window",
+        "blocking_floor_frames": []
+      }
+    ],
+    "floor_blocked_attempts": []
+  }
+}

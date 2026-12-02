@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-15",
+  "reviewer": "Michal",
+  "source": "user_review_of_session01_590_639_slow_clip",
+  "original_event": {
+    "event_id": "wall_impact_0005",
+    "shot_id": "shot_0005",
+    "event_type": "wall_impact",
+    "frame": 613,
+    "timestamp_seconds": 20.433333,
+    "certainty": "certain",
+    "stroke": "not_applicable",
+    "image_point": {
+      "x_normalized": 0.237037,
+      "y_normalized": 0.580556
+    },
+    "notes": ""
+  },
+  "corrected_classification": "floor_impact",
+  "frame_policy": "613_is_previous_wall_label_frame_not_newly_measured_floor_contact_time",
+  "source_user_statement": "בסרטון יש פגיעה במחבט ללא פגיעה באזור הקיר המסומן (פגיעה ברצפה)",
+  "contacts_unchanged": true,
+  "full_second_review_completed": false,
+  "source_annotations_sha256": "661B0BF1D2AAA464C68E2B9220536DAB26CC8AD702B288CB28172536F12AC77C",
+  "revised_annotations_path": "data\\annotations\\revisions\\session01.annotations.r3.json",
+  "revised_annotations_sha256": "CA40495EC67AE4F81700792D3B1851070717DB9FFE24892698E28A9EC25B9DFC",
+  "schema_version": 2,
+  "data_revision": "r3",
+  "reference_frames": [
+    374,
+    415,
+    525,
+    579
+  ],
+  "source_variant_hashes": {
+    "reports\\process\\stages\\12-wall-turn-baseline\\raw_strict.json": "44F7325B507704B537909E29073236FF88BFFB52A054348EFD10ACDEFA88E77A",
+    "reports\\process\\stages\\12-wall-turn-baseline\\raw_padded.json": "8779AC85DF2D60382E442F9014EF0B9B077C0C2C53CF7BE2F6BD8CB226EF0CF9",
+    "reports\\process\\stages\\12-wall-turn-baseline\\kalman_strict.json": "7F48E82E97A143ABD0B56B9F646060E560C94F66AF4A9AEDBE749831DCA5AC35",
+    "reports\\process\\stages\\12-wall-turn-baseline\\kalman_padded.json": "7EBC9B290D75E0B5AED05AB304ED70B344ACA3A9CBA7EB8D514B9B226AC72874",
+    "reports\\process\\stages\\12-wall-turn-baseline\\recovery_strict.json": "3CAEFBA3D6A3B0BC6891F5A6251367C134A54F0858E9D0F7103EFD8552C469C2",
+    "reports\\process\\stages\\12-wall-turn-baseline\\recovery_padded.json": "4904122E86882A97B663B3A9AD143220F150A53321FE0A63556F9F2842A24755",
+    "reports\\process\\stages\\13-wall-cosine\\raw_strict.json": "D27A8E712483C789EF8FA1D54A5291F23B8E2BED0F740332B49722D787436EEC",
+    "reports\\process\\stages\\13-wall-cosine\\raw_padded.json": "1A13E30F2FA01CDDBA76A03CC96D2F9D72535DC98B8F5C7113E7E7CF1552D12F",
+    "reports\\process\\stages\\13-wall-cosine\\kalman_strict.json": "B7BA56E116908A8643D8BA40E5681B609A4088093FC4E27B839F62B6AD547EA8",
+    "reports\\process\\stages\\13-wall-cosine\\kalman_padded.json": "A99AD3806A13CBF46D16DB7E53584973E4CCFF70D252FF82AFE32B89F1E17176",
+    "reports\\process\\stages\\13-wall-cosine\\recovery_strict.json": "252A66454EBBAB1C88473883CF96E7EE6E70220BA5E7864E9A1F223F8C345C90",
+    "reports\\process\\stages\\13-wall-cosine\\recovery_padded.json": "DEB61920C4D7E8898F2912EB5B1BD809845FB73A69A0337E154F15A6ECBB0F31"
+  },
+  "evaluation_policy": "reevaluate_identical_saved_predictions_no_new_inference_no_threshold_change"
+}

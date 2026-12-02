@@ -1,0 +1,15 @@
+{
+  "processed_frames": 660,
+  "pose_detected_frames": 405,
+  "player_detected_frames": 448,
+  "both_detected_frames": 404,
+  "pose_missing_with_player_frames": 44,
+  "pose_without_player_detection_frames": 1,
+  "neither_detected_frames": 211,
+  "pose_frame_coverage": 0.613636,
+  "pose_coverage_when_player_detected": 0.901786,
+  "missing_pose_run_count_when_player_detected": 11,
+  "longest_missing_pose_run": {"start_frame": 476, "end_frame": 489, "frames": 14},
+  "tests_passed_at_implementation_completion": 80,
+  "scope": "cross_model_availability_not_ground_truth_accuracy"
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "sampled_train_position_error_not_generalization",
+  "annotator": "michal",
+  "review_status": "annotated_pending_second_review",
+  "labels_path": "data/annotations/session01.ball_centers.v1.json",
+  "labels_sha256": "E29962D3E9EC42967BC778DE181FA350AB3C5C8C1A38E38FB8EED0F993AB6030",
+  "tracks_sha256": "F5105CA323B46B30DE7325838F3868DEDB67BF68D1CFB8ECCDB7E9B44084AF22",
+  "full_result": "artifacts/runs/tracking/session01/20261114T194135Z/position_evaluation.json",
+  "label_counts": {"visible": 34, "absent": 15, "unlabelable": 1, "pending": 0},
+  "uniform": {
+    "sampled_frames": 23, "visible_frames": 8, "paired_frames": 8,
+    "raw_mean_error_px": 6.332280702065546,
+    "kalman_mean_error_px": 21.399111429252226,
+    "raw_median_error_px": 6.771582727929356,
+    "kalman_median_error_px": 15.327562317618298,
+    "kalman_present_on_absent": 3
+  },
+  "raw_not_associated": {
+    "sampled_frames": 27, "visible_frames": 26, "paired_frames": 22,
+    "paired_raw_mean_error_px": 4.0162320980680875,
+    "paired_kalman_mean_error_px": 595.4337425652607,
+    "kalman_missing_on_visible": 4,
+    "paired_kalman_status": "predicted_only"
+  },
+  "decision": "baseline_not_accepted_for_downstream_use_recovery_deferred"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "split_id": "split_v1_2026-11-10",
+  "unit": "session",
+  "train": ["session01", "session02", "session06"],
+  "validation": ["session03", "session04"],
+  "test": ["session05"],
+  "excluded": ["session07"],
+  "rules": {
+    "frame_level_random_split": false,
+    "augmentation_train_only": true,
+    "threshold_tuning_on_test": false,
+    "hard_frame_mining_on_test": false,
+    "test_run_policy": "once_after_code_model_config_freeze"
+  }
+}
+

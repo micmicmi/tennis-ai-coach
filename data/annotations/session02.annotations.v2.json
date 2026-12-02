@@ -1,0 +1,212 @@
+{
+  "schema_version": 2,
+  "protocol_version": "temporal-events-v2",
+  "session_id": "session02",
+  "video_filename": "session02.mp4",
+  "video_sha256": "10CBAA2F0FAD5CBCA4EB1C141C3A1685CA4DFFC3C44AE73B2D7777ACD755DCB0",
+  "split": "train",
+  "fps": 30.004,
+  "total_frames": 1085,
+  "annotator": "מיכל",
+  "reviewed_by": null,
+  "status": "draft",
+  "created_at": "2026-11-10T16:48:41.533140+00:00",
+  "updated_at": "2026-11-11T18:03:13.9534868+00:00",
+  "notes": "",
+  "events": [
+    {
+      "event_id": "contact_0001",
+      "shot_id": "shot_0001",
+      "event_type": "contact",
+      "frame": 29,
+      "timestamp_seconds": 0.966538,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0001",
+      "shot_id": "shot_0001",
+      "event_type": "wall_impact",
+      "frame": 39,
+      "timestamp_seconds": 1.299827,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.839506,
+        "y_normalized": 0.355556
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0002",
+      "shot_id": "shot_0002",
+      "event_type": "contact",
+      "frame": 195,
+      "timestamp_seconds": 6.499133,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0002",
+      "shot_id": "shot_0002",
+      "event_type": "wall_impact",
+      "frame": 209,
+      "timestamp_seconds": 6.965738,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.792593,
+        "y_normalized": 0.266667
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0003",
+      "shot_id": "shot_0003",
+      "event_type": "contact",
+      "frame": 233,
+      "timestamp_seconds": 7.765631,
+      "certainty": "certain",
+      "stroke": "backhand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0007",
+      "shot_id": "shot_0003",
+      "event_type": "wall_impact",
+      "frame": 255,
+      "timestamp_seconds": 8.498867,
+      "certainty": "not_visible",
+      "stroke": "not_applicable",
+      "image_point": null,
+      "notes": "Wall impact occurs outside the video frame; frame estimated from available temporal evidence."
+    },
+    {
+      "event_id": "contact_0008",
+      "shot_id": "shot_0008",
+      "event_type": "contact",
+      "frame": 421,
+      "timestamp_seconds": 14.031462,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0008",
+      "shot_id": "shot_0008",
+      "event_type": "wall_impact",
+      "frame": 448,
+      "timestamp_seconds": 14.931342,
+      "certainty": "not_visible",
+      "stroke": "not_applicable",
+      "image_point": null,
+      "notes": "Wall impact occurs outside the video frame; frame estimated from available temporal evidence."
+    },
+    {
+      "event_id": "contact_0004",
+      "shot_id": "shot_0004",
+      "event_type": "contact",
+      "frame": 780,
+      "timestamp_seconds": 25.996534,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0003",
+      "shot_id": "shot_0004",
+      "event_type": "wall_impact",
+      "frame": 799,
+      "timestamp_seconds": 26.629783,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.646914,
+        "y_normalized": 0.284722
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0005",
+      "shot_id": "shot_0005",
+      "event_type": "contact",
+      "frame": 934,
+      "timestamp_seconds": 31.129183,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0004",
+      "shot_id": "shot_0005",
+      "event_type": "wall_impact",
+      "frame": 950,
+      "timestamp_seconds": 31.662445,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.760494,
+        "y_normalized": 0.194444
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0006",
+      "shot_id": "shot_0006",
+      "event_type": "contact",
+      "frame": 976,
+      "timestamp_seconds": 32.528996,
+      "certainty": "certain",
+      "stroke": "backhand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0005",
+      "shot_id": "shot_0006",
+      "event_type": "wall_impact",
+      "frame": 1003,
+      "timestamp_seconds": 33.428876,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.681481,
+        "y_normalized": 0.347222
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0007",
+      "shot_id": "shot_0007",
+      "event_type": "contact",
+      "frame": 1021,
+      "timestamp_seconds": 34.028796,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0006",
+      "shot_id": "shot_0007",
+      "event_type": "wall_impact",
+      "frame": 1038,
+      "timestamp_seconds": 34.595387,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.237037,
+        "y_normalized": 0.588889
+      },
+      "notes": ""
+    }
+  ]
+}

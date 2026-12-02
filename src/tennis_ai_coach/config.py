@@ -1,0 +1,75 @@
+# מטרת הקובץ: קריאת הגדרות ריצה ממשתני סביבה ואימות ערכי ברירת המחדל.
+"""Runtime configuration for the local Tennis AI Coach web application."""
+
+from __future__ import annotations
+
+import os
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _default_local_detector_python() -> str:
+    """Use the dedicated local training venv when present, otherwise current Python."""
+    venv_python = _PROJECT_ROOT / ".venv-rfdetr-train" / "Scripts" / "python.exe"
+    if venv_python.is_file():
+        return ".venv-rfdetr-train/Scripts/python.exe"
+    return sys.executable
+
+
+@dataclass(frozen=True)
+class AppSettings:
+    """Environment-backed runtime defaults matching locked research configuration."""
+
+    detector_mode: str = os.getenv("DETECTOR_MODE", "local").lower()
+    roboflow_api_key: str = os.getenv("ROBOFLOW_API_KEY", "")
+    roboflow_api_url: str = os.getenv("ROBOFLOW_API_URL", "https://serverless.roboflow.com")
+    roboflow_model_id: str = os.getenv(
+        "ROBOFLOW_MODEL_ID",
+        "michals-workspace-4yzce/tennis-ai-coach-detector-2-rfdetr-small-t1",
+    )
+    pose_model_path: str = os.getenv("POSE_MODEL_PATH", "models/pose/pose_landmarker_full.task")
+    ball_class: str = os.getenv("BALL_CLASS", "tennis_ball")
+    racket_class: str = os.getenv("RACKET_CLASS", "tennis_racket")
+    player_class: str = os.getenv("PLAYER_CLASS", "player")
+    detector_confidence: float = float(os.getenv("DETECTOR_CONFIDENCE", "0.50"))
+    local_detector_python: str = os.getenv(
+        "LOCAL_DETECTOR_PYTHON", _default_local_detector_python()
+    )
+    local_detector_weights: str = os.getenv(
+        "LOCAL_DETECTOR_WEIGHTS", "models/rfdetr_small_hard_frames_v2/weights.pt"
+    )
+    local_detector_device: str = os.getenv("LOCAL_DETECTOR_DEVICE", "auto")
+    contact_suppression: str = os.getenv("CONTACT_SUPPRESSION", "nms")
+    adaptive_wall_impulse: bool = os.getenv("ADAPTIVE_WALL_IMPULSE", "1").lower() not in (
+        "0",
+        "false",
+        "no",
+    )
+    windowed_wall_crop: bool = os.getenv("WINDOWED_WALL_CROP", "1").lower() not in (
+        "0",
+        "false",
+        "no",
+    )
+    wall_crop_max_coverage: float = float(os.getenv("WALL_CROP_MAX_COVERAGE", "0.42"))
+    wall_crop_confidence: float = float(os.getenv("WALL_CROP_CONFIDENCE", "0.25"))
+    detection_workers: int = max(1, min(8, int(os.getenv("DETECTION_WORKERS", "4"))))
+    dashboard_size: int = max(720, min(1280, int(os.getenv("DASHBOARD_SIZE", "720"))))
+
+    def __post_init__(self) -> None:
+        if self.detector_mode not in ("auto", "local", "cloud"):
+            raise ValueError("DETECTOR_MODE must be 'auto', 'local', or 'cloud'")
+        if not 0.0 <= self.detector_confidence <= 1.0:
+            raise ValueError("DETECTOR_CONFIDENCE must be between 0 and 1")
+        if not 0.0 < self.wall_crop_confidence <= 1.0:
+            raise ValueError("WALL_CROP_CONFIDENCE must be in (0, 1]")
+        if not 0.0 <= self.wall_crop_max_coverage <= 1.0:
+            raise ValueError("WALL_CROP_MAX_COVERAGE must be between 0 and 1")
+        if self.contact_suppression not in ("legacy", "nms"):
+            raise ValueError("CONTACT_SUPPRESSION must be 'legacy' or 'nms'")

@@ -1,0 +1,17 @@
+{
+  "video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "frames": [
+    {
+      "frame_index": 525,
+      "image": "source-frame-525.jpg",
+      "image_sha256": "8F2FF4AA150FA47902E73848EB47C68AA982BECE6C914F8188AD5BC7C39510FF",
+      "processing": "full_source_frame_no_overlay_no_crop"
+    },
+    {
+      "frame_index": 613,
+      "image": "source-frame-613.jpg",
+      "image_sha256": "0DDE0B215E6F97C9C19181323F4E176B93497DD4878719E93F32B4E7261E46CE",
+      "processing": "full_source_frame_no_overlay_no_crop"
+    }
+  ]
+}

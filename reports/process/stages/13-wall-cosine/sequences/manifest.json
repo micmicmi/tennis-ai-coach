@@ -1,0 +1,58 @@
+{
+  "session_id": "session01",
+  "split": "train",
+  "video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "scope": "source_frame_sequence_review_not_new_labels",
+  "rows": [
+    {
+      "reference": 374,
+      "frames": [
+        370,
+        374,
+        378
+      ],
+      "image": "wall-sequence-374.jpg",
+      "image_sha256": "E9D095DD9E76ED90E7B25B479CF75F2587FB4A3A7F8788480C4F5909D70B65A0"
+    },
+    {
+      "reference": 415,
+      "frames": [
+        411,
+        415,
+        419
+      ],
+      "image": "wall-sequence-415.jpg",
+      "image_sha256": "B540CE0121B545FE8C1B41A23B6BA2A868075B6F67D629B110D8C24CBEC96581"
+    },
+    {
+      "reference": 525,
+      "frames": [
+        521,
+        525,
+        529
+      ],
+      "image": "wall-sequence-525.jpg",
+      "image_sha256": "F516329A7DB87CF67233CE02312F175E0F010B3E0EA6C0D4160835E9C7445347"
+    },
+    {
+      "reference": 579,
+      "frames": [
+        575,
+        579,
+        583
+      ],
+      "image": "wall-sequence-579.jpg",
+      "image_sha256": "B8588B5D512B3F8FBAC985E9DE2CCE2DB3EFD8AA9F576E8CC5A440E83EC03E1F"
+    },
+    {
+      "reference": 613,
+      "frames": [
+        609,
+        613,
+        617
+      ],
+      "image": "wall-sequence-613.jpg",
+      "image_sha256": "C04B015E57C59862EB9E804358024999A0BBC676820F90648C7B2CCBB825BF66"
+    }
+  ]
+}

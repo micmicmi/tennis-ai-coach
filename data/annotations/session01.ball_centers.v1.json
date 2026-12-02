@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "session_id": "session01",
+  "split": "train",
+  "video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "tracks_sha256": "F5105CA323B46B30DE7325838F3868DEDB67BF68D1CFB8ECCDB7E9B44084AF22",
+  "tracking_run": "D:\\michal hardisk\\development\\AI Engineering Course\\tennis-ai-coach\\artifacts\\runs\\tracking\\session01\\20261114T194135Z",
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "sampling": "every_30_frames_plus_last_and_all_raw_not_associated",
+  "prediction_blind_display": true,
+  "annotator": "michal",
+  "review_status": "annotated_pending_second_review",
+  "labels": [
+    {
+      "frame_index": 0,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 727.47,
+      "y": 552.53
+    },
+    {
+      "frame_index": 30,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 60,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 411.11,
+      "y": 1086.49
+    },
+    {
+      "frame_index": 90,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 120,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 150,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 180,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 210,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 240,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 270,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 300,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 126.49,
+      "y": 768.0
+    },
+    {
+      "frame_index": 330,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 501.46,
+      "y": 368.19
+    },
+    {
+      "frame_index": 344,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 542.12,
+      "y": 1375.62
+    },
+    {
+      "frame_index": 345,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 544.38,
+      "y": 1276.24
+    },
+    {
+      "frame_index": 346,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 537.6,
+      "y": 1194.92
+    },
+    {
+      "frame_index": 347,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 539.86,
+      "y": 1127.15
+    },
+    {
+      "frame_index": 348,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 537.6,
+      "y": 1054.87
+    },
+    {
+      "frame_index": 360,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 594.07,
+      "y": 526.31
+    },
+    {
+      "frame_index": 390,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 404,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 411,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 463.06,
+      "y": 131.01
+    },
+    {
+      "frame_index": 420,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 450,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 480,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 307.2,
+      "y": 316.24
+    },
+    {
+      "frame_index": 499,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 386.26,
+      "y": 1199.44
+    },
+    {
+      "frame_index": 500,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 384.0,
+      "y": 1127.15
+    },
+    {
+      "frame_index": 501,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 384.0,
+      "y": 1070.68
+    },
+    {
+      "frame_index": 502,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 384.0,
+      "y": 1009.69
+    },
+    {
+      "frame_index": 503,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 384.0,
+      "y": 960.0
+    },
+    {
+      "frame_index": 504,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 384.0,
+      "y": 923.86
+    },
+    {
+      "frame_index": 505,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 384.0,
+      "y": 885.46
+    },
+    {
+      "frame_index": 510,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 429.18,
+      "y": 729.6
+    },
+    {
+      "frame_index": 540,
+      "strata": [
+        "uniform"
+      ],
+      "status": "unlabelable",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 543,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 815.44,
+      "y": 1152.0
+    },
+    {
+      "frame_index": 544,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 819.95,
+      "y": 1070.68
+    },
+    {
+      "frame_index": 545,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 826.73,
+      "y": 996.14
+    },
+    {
+      "frame_index": 546,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 826.73,
+      "y": 932.89
+    },
+    {
+      "frame_index": 547,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 828.99,
+      "y": 871.91
+    },
+    {
+      "frame_index": 570,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 589,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 659.58,
+      "y": 1109.08
+    },
+    {
+      "frame_index": 590,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 646.02,
+      "y": 1048.09
+    },
+    {
+      "frame_index": 591,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 627.95,
+      "y": 996.14
+    },
+    {
+      "frame_index": 592,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 614.4,
+      "y": 944.19
+    },
+    {
+      "frame_index": 593,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 603.11,
+      "y": 903.53
+    },
+    {
+      "frame_index": 594,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 582.78,
+      "y": 860.61
+    },
+    {
+      "frame_index": 595,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 571.48,
+      "y": 824.47
+    },
+    {
+      "frame_index": 596,
+      "strata": [
+        "raw_not_associated"
+      ],
+      "status": "visible",
+      "x": 553.41,
+      "y": 799.62
+    },
+    {
+      "frame_index": 600,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 469.84,
+      "y": 761.22
+    },
+    {
+      "frame_index": 630,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 659,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    }
+  ]
+}

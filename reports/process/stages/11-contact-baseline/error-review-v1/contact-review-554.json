@@ -1,0 +1,13 @@
+{
+  "frames": [
+    552,
+    554,
+    556
+  ],
+  "rows": [
+    "unaltered_source_resized",
+    "detector_overlay"
+  ],
+  "image_sha256": "4A4273F5C85DF07469C3389EFD5277A6F3D2CF4F0C53BA6BAFD0982E0DF6FD0E",
+  "source_crop": "full_frame"
+}

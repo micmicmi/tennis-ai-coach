@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python & local environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-tmp/
+.ruff_cache/
+.venv/
+.venv-*/
+dist/
+build/
+*.egg-info/
+
+# Large or generated project artifacts
+data/raw/**
+!data/raw/README.md
+data/processed/**
+!data/processed/README.md
+data/incoming/**
+data/annotations/youtube_training_v1/**
+outputs/**
+models/**
+!models/README.md
+!models/pose/
+!models/pose/pose_landmarker_full.task
+!models/rfdetr_small_hard_frames_v2/
+!models/rfdetr_small_hard_frames_v2/model_metadata.json
+artifacts/**
+!artifacts/README.md
+reports/process/index.html
+reports/process/archive/
+
+# Local tooling caches & OS files
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+

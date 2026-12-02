@@ -1,0 +1,17 @@
+{
+  "model_name": "rfdetr_small_hard_frames_v2",
+  "architecture": "RFDETRSmall",
+  "num_classes": 3,
+  "classes": [
+    "player",
+    "tennis_ball",
+    "tennis_racket"
+  ],
+  "class_id_offset": 1,
+  "weights_file": "weights.pt",
+  "weights_sha256": "2fed23ddff4db64403989c41e98253287b2bf83b99cef913a6484e3defd39336",
+  "source_checkpoint": "outputs/exact_original_hard_frames_v2_train_20261130/checkpoint_best_total.pth",
+  "starting_weights": "models/roboflow_existing_rfdetr_small/weights.pt",
+  "starting_weights_sha256": "71f7d65cae32ef0f3175e7dc1134de89607aef9487345a860cf647cfd51351a9",
+  "dataset": "data/processed/youtube_hard_frames_combined_v2"
+}

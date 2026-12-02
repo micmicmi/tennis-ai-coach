@@ -1,0 +1,23 @@
+{
+  "scope": "recovery_only_ablation_on_same_train_labels",
+  "review_status": "annotated_pending_second_review",
+  "results_directory": "artifacts/runs/tracking/session01/recovery-v2",
+  "common_frame_results": "artifacts/runs/tracking/session01/recovery-v2/common_frame_comparison.json",
+  "overlay": "artifacts/runs/tracking/session01/recovery-render-v1/raw_vs_kalman.mp4",
+  "settings_held_constant": {
+    "gate_pixels": 180, "process_variance": 0.01,
+    "measurement_variance": 0.5, "max_missing": 8, "minimum_confidence": 0.5
+  },
+  "only_changed_setting": "recovery_enabled",
+  "recovery_rule": "two_consecutive_strong_detections_within_180px_of_each_other",
+  "recovered_frames": [345, 500, 544, 590],
+  "uniform_common_8_frames_mean_error_px": {"baseline": 21.40, "recovery": 25.24},
+  "failure_common_22_frames_mean_error_px": {"baseline": 595.43, "recovery": 47.51},
+  "failure_visible_frames": 26,
+  "failure_available_frames": {"baseline": 22, "recovery": 25},
+  "failure_recovery_all_25_mean_error_px": 42.63,
+  "full_video_observed_frames": {"baseline": 242, "recovery": 263},
+  "full_video_predicted_frames": {"baseline": 82, "recovery": 70},
+  "full_video_available_frames": {"baseline": 324, "recovery": 333},
+  "decision": "retain_optional_disabled_by_default_mixed_results_need_independent_evaluation"
+}

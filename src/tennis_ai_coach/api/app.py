@@ -1,0 +1,579 @@
+# מטרת הקובץ: נתיבי FastAPI לקליטת סשנים, העלאות וידאו, כיול, ניתוח ותוצרים.
+"""FastAPI web application serving the 5-step wizard, `/classic`, process report, and session APIs."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import queue
+import shutil
+import time
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated
+
+import cv2
+from fastapi import FastAPI, File, Header, HTTPException, Query, Request, UploadFile, status
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+
+from tennis_ai_coach.api.schemas import (
+    AnalysisResult,
+    AnalyzeRequest,
+    CalibrationRequest,
+    JobProgress,
+    SessionCreate,
+    SessionResponse,
+    SessionStatus,
+)
+from tennis_ai_coach.api.store import SessionNotFound, SessionStore
+from tennis_ai_coach.api.worker import AnalysisWorker
+from tennis_ai_coach.calibration import WallHomography
+from tennis_ai_coach.config import AppSettings
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+WEB_ROOT = PROJECT_ROOT / "web"
+REPORTS_ROOT = PROJECT_ROOT / "reports" / "process"
+ARTIFACTS_ROOT = PROJECT_ROOT / "artifacts"
+DEMO_ROOT = PROJECT_ROOT / "demo" / "session"
+ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".avi"}
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(500 * 1024 * 1024)))
+MAX_CHUNK_BYTES = 16 * 1024 * 1024
+
+store = SessionStore(os.getenv("SESSION_ROOT") or (PROJECT_ROOT / "outputs" / "sessions"))
+worker = AnalysisWorker(store)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Shut down the analysis worker when the application stops."""
+    yield
+    worker.shutdown()
+
+
+app = FastAPI(
+    title="Tennis AI Coach API",
+    version="0.2.0",
+    description="Upload, calibrate and analyze wall-tennis sessions using the frozen research pipeline.",
+    lifespan=lifespan,
+)
+
+
+@app.exception_handler(SessionNotFound)
+async def session_not_found(_request, _error):
+    """Convert an unknown session into an HTTP 404 response."""
+    return JSONResponse(status_code=404, content={"detail": "Session not found"})
+
+
+@app.get("/health")
+def health():
+    """Report service health, detector readiness, pose model presence, and demo availability."""
+    settings = AppSettings()
+    pose_path = Path(settings.pose_model_path)
+    if not pose_path.is_absolute():
+        pose_path = PROJECT_ROOT / pose_path
+    weights_path = Path(settings.local_detector_weights)
+    if not weights_path.is_absolute():
+        weights_path = PROJECT_ROOT / weights_path
+    return {
+        "status": "ok",
+        "detector_mode": settings.detector_mode,
+        "weights_present": weights_path.is_file(),
+        "pose_model_present": pose_path.is_file(),
+        "demo_available": (DEMO_ROOT / "session.json").is_file(),
+    }
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/app", include_in_schema=False)
+def product_page():
+    """Serve the main wizard interface."""
+    return FileResponse(WEB_ROOT / "app_modern.html")
+
+
+def _classic_file(filename: str, media_type: str | None = None) -> FileResponse:
+    """Serve a legacy classic UI asset if present, otherwise return HTTP 404."""
+    path = WEB_ROOT / "classic" / filename
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Classic interface is archived")
+    return FileResponse(path, media_type=media_type)
+
+
+@app.get("/classic", include_in_schema=False)
+def classic_product_page():
+    """Serve the classic interface if available."""
+    return _classic_file("app.html")
+
+
+@app.get("/design_system.css", include_in_schema=False)
+def shared_design_styles():
+    """Serve the shared design stylesheet."""
+    return FileResponse(WEB_ROOT / "design_system.css", media_type="text/css")
+
+
+@app.get("/app_wizard.css", include_in_schema=False)
+def wizard_styles():
+    """Serve the wizard stylesheet."""
+    return FileResponse(WEB_ROOT / "app_wizard.css", media_type="text/css")
+
+
+@app.get("/app_wizard.js", include_in_schema=False)
+def wizard_script():
+    """Serve the wizard browser script."""
+    return FileResponse(WEB_ROOT / "app_wizard.js", media_type="text/javascript")
+
+
+@app.get("/canvas_player.js", include_in_schema=False)
+def canvas_player_script():
+    """Serve the canvas video player script."""
+    return FileResponse(WEB_ROOT / "canvas_player.js", media_type="text/javascript")
+
+
+@app.get("/coach_insights.js", include_in_schema=False)
+def insights_script():
+    """Serve the coaching insights script."""
+    return FileResponse(WEB_ROOT / "coach_insights.js", media_type="text/javascript")
+
+
+@app.get("/app.css", include_in_schema=False)
+def classic_styles():
+    """Serve the classic interface stylesheet."""
+    return _classic_file("app.css", media_type="text/css")
+
+
+@app.get("/app.js", include_in_schema=False)
+def classic_script():
+    """Serve the classic interface script."""
+    return _classic_file("app.js", media_type="text/javascript")
+
+
+@app.get("/product_refresh.css", include_in_schema=False)
+def classic_refresh_styles():
+    """Serve the classic interface refresh stylesheet."""
+    return _classic_file("product_refresh.css", media_type="text/css")
+
+
+if (WEB_ROOT / "report_assets").is_dir():
+    app.mount("/report_assets", StaticFiles(directory=WEB_ROOT / "report_assets"), name="report-assets")
+if REPORTS_ROOT.is_dir():
+    app.mount("/research", StaticFiles(directory=REPORTS_ROOT, html=True), name="research")
+if ARTIFACTS_ROOT.is_dir():
+    app.mount("/artifacts", StaticFiles(directory=ARTIFACTS_ROOT), name="artifacts")
+
+
+@app.post("/sessions", response_model=SessionResponse, status_code=status.HTTP_201_CREATED)
+def create_session(payload: SessionCreate):
+    """Create a session from the request payload."""
+    return store.create(payload)
+
+
+@app.post("/demo/session", response_model=SessionResponse, status_code=status.HTTP_201_CREATED)
+def create_demo_session():
+    """Clone the bundled pre-analyzed demo session into the active session store."""
+    meta_path = DEMO_ROOT / "session.json"
+    cal_path = DEMO_ROOT / "calibration.json"
+    video_src = DEMO_ROOT / "input" / "video.mp4"
+    result_src = DEMO_ROOT / "output" / "result.json"
+    overlay_src = DEMO_ROOT / "output" / "overlay.json"
+    required = (meta_path, cal_path, video_src, result_src, overlay_src)
+    if not all(path.is_file() for path in required):
+        raise HTTPException(404, "Demo session assets are not available")
+
+    demo_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    created = store.create(
+        SessionCreate(
+            handedness=demo_meta.get("handedness", "right"),
+            wall_distance_m=float(demo_meta.get("wall_distance_m", 3.5)),
+        )
+    )
+    sid = created.session_id
+    paths = store.paths(sid)
+    shutil.copy2(video_src, paths["input"] / "video.mp4")
+    shutil.copy2(cal_path, paths["calibration"])
+    shutil.copy2(result_src, paths["result"])
+    shutil.copy2(overlay_src, paths["overlay"])
+
+    video_size = video_src.stat().st_size
+    progress_payload = dict(demo_meta.get("progress") or {})
+    progress_payload["session_id"] = sid
+    progress = JobProgress.model_validate(progress_payload) if progress_payload else None
+    if progress is not None:
+        store.set_progress(sid, progress)
+
+    return store.update(
+        sid,
+        status=SessionStatus.COMPLETED,
+        video_uploaded=True,
+        upload_complete=True,
+        uploaded_bytes=video_size,
+        upload_total_bytes=video_size,
+        video_size_bytes=video_size,
+        calibration_complete=True,
+        result_url=f"/sessions/{sid}/result",
+        overlay_url=f"/sessions/{sid}/overlay",
+        source_video_url=f"/sessions/{sid}/source-video",
+        video_url=None,
+        analyzed_frames=demo_meta.get("analyzed_frames"),
+        pose_inferences=demo_meta.get("pose_inferences"),
+        pose_stride=demo_meta.get("pose_stride"),
+    )
+
+
+@app.get("/sessions/{session_id}", response_model=SessionResponse)
+def get_session(session_id: str):
+    """Return the session identified by its ID."""
+    return worker.reconcile_session(session_id)
+
+
+@app.post("/sessions/{session_id}/upload", response_model=SessionResponse)
+async def upload_video(session_id: str, video: Annotated[UploadFile, File(...)]):
+    """Receive a video upload for the session."""
+    started = time.perf_counter()
+    paths = store.paths(session_id)
+    extension = Path(video.filename or "").suffix.lower()
+    if extension not in ALLOWED_EXTENSIONS:
+        raise HTTPException(415, "Supported video formats: MP4, MOV, M4V and AVI")
+    if store.video_path(session_id) is not None:
+        raise HTTPException(409, "This session already has a video")
+    target = paths["input"] / f"video{extension}"
+    received = 0
+    try:
+        with target.open("xb") as output:
+            while chunk := await video.read(1024 * 1024):
+                received += len(chunk)
+                if received > MAX_UPLOAD_BYTES:
+                    raise HTTPException(413, "Video exceeds the configured upload limit")
+                output.write(chunk)
+    except Exception:
+        target.unlink(missing_ok=True)
+        raise
+    finally:
+        await video.close()
+    if received == 0:
+        target.unlink(missing_ok=True)
+        raise HTTPException(400, "Uploaded video is empty")
+    session = store.get(session_id)
+    store.update(
+        session_id,
+        video_uploaded=True,
+        upload_complete=True,
+        uploaded_bytes=received,
+        upload_total_bytes=received,
+        video_size_bytes=received,
+        performance_ms={
+            **session.performance_ms,
+            "upload_ms": round((time.perf_counter() - started) * 1000, 1),
+        },
+    )
+    store.mark_upload_complete(session_id, received)
+    return store.mark_ready_if_possible(session_id)
+
+
+@app.put("/sessions/{session_id}/upload-chunk", response_model=SessionResponse)
+async def upload_video_chunk(
+    session_id: str,
+    request: Request,
+    x_upload_offset: Annotated[int, Header(alias="X-Upload-Offset", ge=0)],
+    x_upload_total_size: Annotated[int, Header(alias="X-Upload-Total-Size", gt=0)],
+    x_upload_filename: Annotated[str, Header(alias="X-Upload-Filename")],
+):
+    """Receive a chunk of a session video upload."""
+    paths = store.paths(session_id)
+    extension = Path(x_upload_filename or "").suffix.lower()
+    if extension not in ALLOWED_EXTENSIONS:
+        raise HTTPException(415, "Supported video formats: MP4, MOV, M4V and AVI")
+    if x_upload_total_size > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "Video exceeds the configured upload limit")
+
+    chunk = await request.body()
+    if len(chunk) == 0:
+        raise HTTPException(400, "Uploaded chunk is empty")
+    if len(chunk) > MAX_CHUNK_BYTES:
+        raise HTTPException(413, "Chunk exceeds the configured chunk limit")
+
+    session = store.get(session_id)
+    state = store.get_upload_state(session_id)
+
+    if x_upload_offset == 0:
+        if session.upload_complete or worker.is_active(session_id):
+            raise HTTPException(409, "This session already has a video")
+        for existing in paths["input"].glob("video.*"):
+            existing.unlink(missing_ok=True)
+        target = paths["input"] / f"video{extension}"
+        with target.open("wb") as output:
+            output.write(chunk)
+            output.flush()
+        store.reset_upload_state(session_id, x_upload_total_size)
+    else:
+        snap = state.snapshot()
+        target = store.video_path(session_id)
+        if (
+            target is None
+            or snap.aborted
+            or snap.complete
+            or x_upload_offset != snap.bytes_written
+            or (snap.total_bytes is not None and x_upload_total_size != snap.total_bytes)
+        ):
+            raise HTTPException(409, "Chunk offset or total size does not match active upload")
+        if target.suffix.lower() != extension:
+            raise HTTPException(409, "Chunk filename extension does not match active upload")
+        with target.open("r+b") as output:
+            output.seek(x_upload_offset)
+            output.write(chunk)
+            output.flush()
+
+    new_bytes = x_upload_offset + len(chunk)
+    if new_bytes > x_upload_total_size:
+        raise HTTPException(409, "Uploaded bytes exceed declared total size")
+
+    is_complete = new_bytes == x_upload_total_size
+    store.advance_upload_state(session_id, new_bytes, x_upload_total_size, is_complete)
+    store.update(
+        session_id,
+        video_uploaded=True,
+        upload_complete=is_complete,
+        uploaded_bytes=new_bytes,
+        upload_total_bytes=x_upload_total_size,
+        video_size_bytes=new_bytes if is_complete else session.video_size_bytes,
+    )
+    return store.mark_ready_if_possible(session_id)
+
+
+@app.delete("/sessions/{session_id}/upload", response_model=SessionResponse)
+def delete_upload(session_id: str):
+    """Remove the video upload associated with the session."""
+    store.abort_upload(session_id)
+    if not worker.is_active(session_id):
+        paths = store.paths(session_id)
+        for existing in paths["input"].glob("video.*"):
+            existing.unlink(missing_ok=True)
+        current = store.get(session_id)
+        changes: dict[str, object] = {
+            "video_uploaded": False,
+            "upload_complete": False,
+            "uploaded_bytes": 0,
+            "upload_total_bytes": None,
+            "video_size_bytes": None,
+        }
+        if current.status == SessionStatus.READY:
+            changes["status"] = SessionStatus.CREATED
+        return store.update(session_id, **changes)
+    return store.get(session_id)
+
+
+@app.post("/sessions/{session_id}/calibration", response_model=SessionResponse)
+def save_calibration(session_id: str, payload: CalibrationRequest):
+    """Validate and save wall calibration for the session."""
+    started = time.perf_counter()
+    session = store.get(session_id)
+    video_path = store.video_path(session_id)
+    if video_path is None:
+        raise HTTPException(409, "Upload a video before calibration")
+    capture = cv2.VideoCapture(str(video_path))
+    try:
+        opened = capture.isOpened()
+        width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
+        height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    finally:
+        capture.release()
+    if not opened or width <= 0 or height <= 0:
+        if session.upload_complete:
+            raise HTTPException(
+                422,
+                f"Calibration is {payload.frame_width}x{payload.frame_height}, but the video is {width}x{height}",
+            )
+        width, height = payload.frame_width, payload.frame_height
+    elif (payload.frame_width, payload.frame_height) != (width, height):
+        raise HTTPException(
+            422,
+            f"Calibration is {payload.frame_width}x{payload.frame_height}, but the video is {width}x{height}",
+        )
+    points = [[point.x, point.y] for point in payload.points]
+    wall = WallHomography(points, (width, height))
+    try:
+        wall.validate_for_frame(width, height)
+        quality = WallHomography.assess_points(points, width, height)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+    store.write_calibration(
+        session_id,
+        {
+            "points": points,
+            "frame_width": width,
+            "frame_height": height,
+            "quality": quality,
+        },
+    )
+    session = store.get(session_id)
+    store.update(
+        session_id,
+        calibration_complete=True,
+        performance_ms={
+            **session.performance_ms,
+            "calibration_save_ms": round((time.perf_counter() - started) * 1000, 1),
+        },
+    )
+    return store.mark_ready_if_possible(session_id)
+
+
+@app.get("/sessions/{session_id}/calibration-frame")
+def calibration_frame(session_id: str, seconds: float = Query(default=0, ge=0)):
+    """Return a JPEG frame for browsers that cannot decode the local video directly."""
+    session = store.get(session_id)
+    video_path = store.video_path(session_id)
+    if not session.video_uploaded or video_path is None:
+        raise HTTPException(409, "Upload a video before requesting a frame")
+    capture = cv2.VideoCapture(str(video_path))
+    try:
+        if not capture.isOpened():
+            raise HTTPException(422, "The uploaded video could not be opened")
+        width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
+        height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        fps = float(capture.get(cv2.CAP_PROP_FPS) or 30.0)
+        frames = int(capture.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        duration = frames / fps if frames else 0.0
+        if duration:
+            seconds = min(seconds, max(0.0, duration - 1.0 / fps))
+        capture.set(cv2.CAP_PROP_POS_MSEC, seconds * 1000.0)
+        ok, frame = capture.read()
+        if not ok:
+            raise HTTPException(422, "No frame is available at this time")
+        display_width = min(width, 1280)
+        if width > display_width:
+            frame = cv2.resize(frame, (display_width, round(height * display_width / width)))
+        encoded, data = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        if not encoded:
+            raise HTTPException(500, "Could not encode calibration frame")
+        return Response(
+            content=data.tobytes(),
+            media_type="image/jpeg",
+            headers={
+                "X-Frame-Width": str(width),
+                "X-Frame-Height": str(height),
+                "X-Video-Duration": str(duration),
+                "Cache-Control": "no-store",
+            },
+        )
+    finally:
+        capture.release()
+
+
+@app.post("/sessions/{session_id}/analyze", response_model=JobProgress, status_code=status.HTTP_202_ACCEPTED)
+def start_analysis(session_id: str, payload: AnalyzeRequest):
+    """Start an analysis job and return its progress."""
+    try:
+        return worker.start(session_id, payload)
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from error
+
+
+@app.post("/sessions/{session_id}/cancel", response_model=JobProgress)
+def cancel_analysis(session_id: str):
+    """Request cancellation of the session analysis."""
+    try:
+        return worker.cancel(session_id)
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from error
+
+
+@app.get("/sessions/{session_id}/events")
+async def analysis_events(session_id: str):
+    """Stream analysis progress and events to the client."""
+    worker.reconcile_session(session_id)
+    subscriber = worker.subscribe(session_id)
+
+    async def stream():
+        """Yield events to the client while the subscription is active."""
+        try:
+            current = store.get(session_id).progress
+            if current is not None:
+                yield f"data: {current.model_dump_json()}\n\n"
+                if current.status in {
+                    SessionStatus.COMPLETED,
+                    SessionStatus.FAILED,
+                    SessionStatus.CANCELLED,
+                }:
+                    return
+            while True:
+                try:
+                    update = await asyncio.to_thread(subscriber.get, True, 15)
+                except queue.Empty:
+                    yield ": keep-alive\n\n"
+                    continue
+                yield f"data: {update.model_dump_json()}\n\n"
+                if update.status in {
+                    SessionStatus.COMPLETED,
+                    SessionStatus.FAILED,
+                    SessionStatus.CANCELLED,
+                }:
+                    return
+        finally:
+            worker.unsubscribe(session_id, subscriber)
+
+    return StreamingResponse(
+        stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache"},
+    )
+
+
+@app.get("/sessions/{session_id}/result", response_model=AnalysisResult)
+def analysis_result(session_id: str):
+    """Return the saved analysis result."""
+    session = store.get(session_id)
+    result_path = store.paths(session_id)["result"]
+    if session.result_url is None or not result_path.exists():
+        raise HTTPException(409, "Analysis result is not ready")
+    return json.loads(result_path.read_text(encoding="utf-8"))
+
+
+@app.get("/sessions/{session_id}/overlay")
+def analysis_overlay(session_id: str):
+    """Return the saved visualization overlay data."""
+    session = store.get(session_id)
+    overlay_path = store.paths(session_id)["overlay"]
+    if session.overlay_url is None or not overlay_path.exists():
+        raise HTTPException(409, "Analysis overlay is not ready")
+    return json.loads(overlay_path.read_text(encoding="utf-8"))
+
+
+@app.get("/sessions/{session_id}/source-video")
+def source_video(session_id: str):
+    """Serve the session source video."""
+    session = store.get(session_id)
+    video_path = store.video_path(session_id)
+    if not session.upload_complete or video_path is None or not video_path.exists():
+        raise HTTPException(409, "Source video is not ready")
+    ext = video_path.suffix.lower()
+    media_type = {
+        ".mp4": "video/mp4",
+        ".m4v": "video/mp4",
+        ".mov": "video/quicktime",
+        ".avi": "video/x-msvideo",
+    }.get(ext, "application/octet-stream")
+    return FileResponse(video_path, media_type=media_type)
+
+
+@app.post("/sessions/{session_id}/render", response_model=JobProgress, status_code=status.HTTP_202_ACCEPTED)
+def render_analysis_video(session_id: str):
+    """Start rendering a video from analysis artifacts."""
+    try:
+        return worker.start_render(session_id)
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from error
+
+
+@app.get("/sessions/{session_id}/video")
+def analysis_video(session_id: str, download: bool = False):
+    """Serve the rendered video, optionally as a download."""
+    session = store.get(session_id)
+    video_path = store.paths(session_id)["video"]
+    if session.status != SessionStatus.COMPLETED or not video_path.exists():
+        raise HTTPException(409, "Annotated video is not ready")
+    return FileResponse(
+        video_path,
+        media_type="video/mp4",
+        filename="tennis-analysis.mp4",
+        content_disposition_type="attachment" if download else "inline",
+    )

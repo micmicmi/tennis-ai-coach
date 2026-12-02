@@ -1,0 +1,15 @@
+{
+  "video": "video_02_train_blue.mp4",
+  "split": "train",
+  "dominant_hand": "unknown",
+  "dominant_hand_source": "user_declaration",
+  "player_wall_distance_m": 3.7,
+  "player_wall_distance_source": "user_estimate",
+  "wall_calibration_status": "fixed_wide_region_user_approved_geometry_checked",
+  "wall_calibration_approved_by_user_on": "2026-11-27",
+  "wall_calibration_file": "data/calibration/youtube_video_02.fixed_wide.wall.v1.json",
+  "wall_calibration_frame": 0,
+  "previous_wall_calibration_file": "data/calibration/youtube_video_02.wall.v1.json",
+  "wall_calibration_checked_frames": [0, 330, 360, 390, 420, 450, 480, 510, 540, 570],
+  "wall_calibration_note": "Fixed wide image region visually sampled; pixel coordinates remain constant but camera/crop movement affects which physical wall points they represent."
+}

@@ -1,0 +1,95 @@
+/* Tennis AI Coach — semantic design tokens */
+:root {
+  color-scheme: light dark;
+  --page: #f4f7f8;
+  --surface: #ffffff;
+  --surface-subtle: #eef3f4;
+  --surface-accent: rgba(0, 122, 78, 0.08);
+  --surface-highlight: #e5edef;
+  --surface-card: #f8fbfb;
+  --control: #edf2f3;
+
+  --text: #14201c;
+  --text-secondary: #52645e;
+  --text-muted: #657670;
+
+  --accent: #007a4e;
+  --accent-contrast: #ffffff;
+  --accent-hover: #00613e;
+  --accent-active: #004f33;
+  --accent-link: #0068b5;
+  --accent-glow: rgba(0, 122, 78, 0.18);
+  --accent-optic: #e6b800;
+
+  --border: #b7c6c1;
+  --border-subtle: #d4dfdc;
+  --border-focus: #007a4e;
+  --border-active: rgba(0, 122, 78, 0.55);
+
+  --success: #007a4e;
+  --success-surface: rgba(0, 122, 78, 0.1);
+  --warning: #925b00;
+  --warning-surface: rgba(146, 91, 0, 0.1);
+  --danger: #ba1a3a;
+  --danger-surface: rgba(186, 26, 58, 0.1);
+
+  --media: #05090c;
+  --media-text: #f4f8fb;
+  --shadow: 0 18px 48px rgba(20, 32, 28, 0.12);
+  --shadow-glow: 0 10px 28px rgba(0, 122, 78, 0.14);
+  --court-line: rgba(0, 122, 78, 0.055);
+
+  --header-offset: 124px;
+  --radius-surface: 20px;
+  --radius-nested: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #06090e;
+    --surface: #0c1117;
+    --surface-subtle: #121822;
+    --surface-accent: rgba(0, 240, 152, 0.08);
+    --surface-highlight: #182230;
+    --surface-card: #0e151f;
+    --control: #131a24;
+
+    --text: #f0f6fc;
+    --text-secondary: #a9b7c9;
+    --text-muted: #91a1b5;
+
+    --accent: #00d98b;
+    --accent-contrast: #041a12;
+    --accent-hover: #1affab;
+    --accent-active: #00b875;
+    --accent-link: #60b7ff;
+    --accent-glow: rgba(0, 217, 139, 0.26);
+    --accent-optic: #ffe34d;
+
+    --border: #2b394a;
+    --border-subtle: #1d2835;
+    --border-focus: #00d98b;
+    --border-active: rgba(0, 217, 139, 0.55);
+
+    --success: #00d98b;
+    --success-surface: rgba(0, 217, 139, 0.12);
+    --warning: #ffc061;
+    --warning-surface: rgba(255, 192, 97, 0.12);
+    --danger: #ff6b82;
+    --danger-surface: rgba(255, 107, 130, 0.12);
+
+    --media: #04070a;
+    --media-text: #f0f6fc;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.58);
+    --shadow-glow: 0 10px 30px rgba(0, 217, 139, 0.16);
+    --court-line: rgba(0, 217, 139, 0.04);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: var(--text);
+    --text-muted: var(--text);
+    --border: var(--text);
+  }
+}

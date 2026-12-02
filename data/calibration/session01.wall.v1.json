@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "protocol_version": "wall-four-point-v1",
+  "session_id": "session01",
+  "video_filename": "session01.mp4",
+  "video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "split": "train",
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "calibration_frame": 0,
+  "point_order": [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+  ],
+  "points": [
+    [
+      16.0,
+      322.667
+    ],
+    [
+      1066.667,
+      213.333
+    ],
+    [
+      1069.333,
+      1184.0
+    ],
+    [
+      18.667,
+      1125.333
+    ]
+  ],
+  "calibrator": "מיכל",
+  "created_at": "2026-11-11T11:52:33.493776+00:00",
+  "quality": {
+    "geometry_check": "passed",
+    "coverage_ratio": 0.449295,
+    "shortest_edge_px": 802.67,
+    "diagonal_ratio": 1.021,
+    "warnings": [],
+    "scope": "geometric_sanity_only"
+  },
+  "reference_width_m": null,
+  "reference_height_m": null,
+  "notes": "",
+  "player_wall_distance_m": 2.0,
+  "player_wall_distance_source": "manual_user_input"
+}

@@ -1,0 +1,194 @@
+{
+  "video": "T1U_highres",
+  "ball_observed_frames": 263,
+  "frames": 412,
+  "ball_detections_per_frame": {
+    "2": 101,
+    "1": 151,
+    "0": 149,
+    "3": 8,
+    "4": 3
+  },
+  "variants": {
+    "default": {
+      "full_video_candidates": [],
+      "full_video_rejections": {
+        "no_observed_position": 149,
+        "missing_same_segment_neighbors": 19,
+        "no_vertical_impulse": 186,
+        "non_maximum_suppression": 36,
+        "outside_horizontal_wall_roi": 6,
+        "floor_or_low_seam": 4,
+        "racket_acceleration": 12
+      },
+      "streaming": {
+        "contacts": [
+          5,
+          80,
+          131,
+          176,
+          211,
+          277,
+          320,
+          347
+        ],
+        "walls": [],
+        "pairs": []
+      }
+    },
+    "no_temporal_nms": {
+      "full_video_candidates": [],
+      "full_video_rejections": {
+        "no_observed_position": 149,
+        "missing_same_segment_neighbors": 19,
+        "no_vertical_impulse": 186,
+        "racket_acceleration": 22,
+        "outside_horizontal_wall_roi": 17,
+        "floor_or_low_seam": 19
+      },
+      "streaming": {
+        "contacts": [
+          5,
+          80,
+          131,
+          176,
+          211,
+          277,
+          320,
+          347
+        ],
+        "walls": [],
+        "pairs": []
+      }
+    },
+    "guard_before_nms_experiment": {
+      "full_video_candidates": [],
+      "full_video_rejections": {
+        "no_observed_position": 149,
+        "missing_same_segment_neighbors": 19,
+        "no_vertical_impulse": 186,
+        "racket_acceleration": 22,
+        "outside_horizontal_wall_roi": 17,
+        "floor_or_low_seam": 19
+      },
+      "streaming": {
+        "contacts": [
+          5,
+          80,
+          131,
+          176,
+          211,
+          277,
+          320,
+          347
+        ],
+        "walls": [],
+        "pairs": []
+      }
+    }
+  },
+  "experimental_filters": {
+    "relax_speed_only": {
+      "full_video_candidates": [],
+      "rejections": {
+        "no_observed_position": 149,
+        "missing_same_segment_neighbors": 19,
+        "no_vertical_impulse": 186,
+        "non_maximum_suppression": 36,
+        "outside_horizontal_wall_roi": 11,
+        "floor_or_low_seam": 9,
+        "racket_acceleration": 2
+      },
+      "streaming_walls": [],
+      "streaming_pairs": []
+    },
+    "relax_wall_roi_only": {
+      "full_video_candidates": [
+        3,
+        35,
+        65,
+        161,
+        203,
+        283,
+        310,
+        332,
+        351,
+        400
+      ],
+      "rejections": {
+        "no_observed_position": 149,
+        "missing_same_segment_neighbors": 19,
+        "no_vertical_impulse": 186,
+        "non_maximum_suppression": 36,
+        "racket_acceleration": 12
+      },
+      "streaming_walls": [
+        3,
+        35,
+        65,
+        161,
+        203,
+        283,
+        310,
+        332,
+        351,
+        400
+      ],
+      "streaming_pairs": []
+    },
+    "relax_speed_and_wall_roi": {
+      "full_video_candidates": [
+        3,
+        35,
+        65,
+        80,
+        87,
+        110,
+        131,
+        161,
+        176,
+        203,
+        215,
+        266,
+        277,
+        283,
+        310,
+        320,
+        332,
+        351,
+        357,
+        400
+      ],
+      "rejections": {
+        "no_observed_position": 149,
+        "missing_same_segment_neighbors": 19,
+        "no_vertical_impulse": 186,
+        "non_maximum_suppression": 36,
+        "racket_acceleration": 2
+      },
+      "streaming_walls": [
+        3,
+        35,
+        65,
+        80,
+        87,
+        110,
+        131,
+        161,
+        176,
+        203,
+        215,
+        266,
+        277,
+        283,
+        310,
+        320,
+        332,
+        351,
+        357,
+        400
+      ],
+      "streaming_pairs": []
+    }
+  }
+}

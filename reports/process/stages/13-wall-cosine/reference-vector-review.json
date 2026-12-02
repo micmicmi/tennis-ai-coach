@@ -1,0 +1,65 @@
+{
+  "scope": "raw_reference_frame_diagnostics_not_threshold_search",
+  "cases": [
+    {
+      "frame": 374,
+      "raw_observed": true,
+      "before": 370,
+      "after": 377,
+      "incoming": [
+        22.170013427734375,
+        113.22305297851562
+      ],
+      "outgoing": [
+        -23.07733154296875,
+        54.04412841796875
+      ],
+      "cosine": 0.8270635215787417,
+      "angle_degrees": 34.201738221998674
+    },
+    {
+      "frame": 415,
+      "raw_observed": true,
+      "before": 411,
+      "after": null
+    },
+    {
+      "frame": 525,
+      "raw_observed": true,
+      "before": 521,
+      "after": 529,
+      "incoming": [
+        68.35977172851562,
+        47.83024597167969
+      ],
+      "outgoing": [
+        -0.13299560546875,
+        47.514495849609375
+      ],
+      "cosine": 0.5709929715959167,
+      "angle_degrees": 55.18050225415357
+    },
+    {
+      "frame": 579,
+      "raw_observed": false,
+      "before": null,
+      "after": 583
+    },
+    {
+      "frame": 613,
+      "raw_observed": true,
+      "before": 609,
+      "after": 617,
+      "incoming": [
+        -79.71146392822266,
+        135.40203857421875
+      ],
+      "outgoing": [
+        -127.94441223144531,
+        -50.0465087890625
+      ],
+      "cosine": 0.1585380547101002,
+      "angle_degrees": 80.87795012698105
+    }
+  ]
+}

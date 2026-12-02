@@ -1,0 +1,272 @@
+{
+  "source_sha256": "fce233c83891eeaf65c87019fceb692bf28879e40fab3a03fe081c1b8cfbecb2",
+  "scope": "exploratory; videos and labels seen in development; no independent evaluation",
+  "maximum_distance_px": 80.0,
+  "segments": {
+    "youtube01a": {
+      "baseline": {
+        "contacts": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 4
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5
+        }
+      },
+      "tracknet_fallback": {
+        "contacts": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 5
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5
+        }
+      },
+      "tracknet_gated": {
+        "contacts": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 5
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5
+        }
+      }
+    },
+    "youtube01b": {
+      "baseline": {
+        "contacts": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 6
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        }
+      },
+      "tracknet_fallback": {
+        "contacts": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 6
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        }
+      },
+      "tracknet_gated": {
+        "contacts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        }
+      }
+    },
+    "youtube02": {
+      "baseline": {
+        "contacts": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 8
+        },
+        "pairs": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 8
+        }
+      },
+      "tracknet_fallback": {
+        "contacts": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 8
+        },
+        "pairs": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 8
+        }
+      },
+      "tracknet_gated": {
+        "contacts": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 6
+        },
+        "walls": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 9
+        },
+        "pairs": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9
+        }
+      }
+    },
+    "youtube03": {
+      "baseline": {
+        "contacts": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        }
+      },
+      "tracknet_fallback": {
+        "contacts": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        }
+      },
+      "tracknet_gated": {
+        "contacts": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        }
+      }
+    },
+    "session01": {
+      "baseline": {
+        "contacts": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        },
+        "pairs": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "tracknet_fallback": {
+        "contacts": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        },
+        "pairs": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "tracknet_gated": {
+        "contacts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        }
+      }
+    }
+  }
+}

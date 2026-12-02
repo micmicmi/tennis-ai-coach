@@ -1,0 +1,11 @@
+{
+  "stage_id": "00-archive",
+  "completed_at": "2026-11-10",
+  "archive_path": "../archive/tennis-ai-coach-legacy-2026-11-10",
+  "hashed_files": 14032,
+  "hashed_bytes": 2561875998,
+  "scan_exceptions": 5,
+  "top_level_items_moved": 29,
+  "source_root_reused": true
+}
+

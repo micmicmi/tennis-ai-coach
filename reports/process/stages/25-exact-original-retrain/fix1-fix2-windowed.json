@@ -1,0 +1,691 @@
+{
+  "checkpoint_sha256": "2fed23ddff4db64403989c41e98253287b2bf83b99cef913a6484e3defd39336",
+  "crop_stats": {
+    "youtube_01": {
+      "cropped_frames": 461,
+      "total_frames": 1032,
+      "ratio": 0.4467
+    },
+    "youtube_02": {
+      "cropped_frames": 300,
+      "total_frames": 597,
+      "ratio": 0.5025
+    },
+    "youtube_03": {
+      "cropped_frames": 132,
+      "total_frames": 287,
+      "ratio": 0.4599
+    },
+    "youtube_04": {
+      "cropped_frames": 137,
+      "total_frames": 381,
+      "ratio": 0.3596
+    },
+    "youtube_06": {
+      "cropped_frames": 289,
+      "total_frames": 412,
+      "ratio": 0.7015
+    },
+    "session01": {
+      "cropped_frames": 148,
+      "total_frames": 660,
+      "ratio": 0.2242
+    },
+    "session02": {
+      "cropped_frames": 258,
+      "total_frames": 1085,
+      "ratio": 0.2378
+    },
+    "session03": {
+      "cropped_frames": 275,
+      "total_frames": 682,
+      "ratio": 0.4032
+    }
+  },
+  "groups": {
+    "youtube_01_03": {
+      "prod_baseline": {
+        "contacts": [
+          22,
+          5,
+          4
+        ],
+        "walls": [
+          3,
+          0,
+          24
+        ],
+        "pairs": [
+          2,
+          0,
+          23
+        ],
+        "segments": {
+          "01a": {
+            "walls": [
+              0,
+              0,
+              6
+            ],
+            "pairs": [
+              0,
+              0,
+              5
+            ]
+          },
+          "01b": {
+            "walls": [
+              0,
+              0,
+              6
+            ],
+            "pairs": [
+              0,
+              0,
+              6
+            ]
+          },
+          "02": {
+            "walls": [
+              3,
+              0,
+              8
+            ],
+            "pairs": [
+              2,
+              0,
+              8
+            ]
+          },
+          "03": {
+            "walls": [
+              0,
+              0,
+              4
+            ],
+            "pairs": [
+              0,
+              0,
+              4
+            ]
+          }
+        }
+      },
+      "fix1_only": {
+        "contacts": [
+          22,
+          5,
+          4
+        ],
+        "walls": [
+          11,
+          0,
+          16
+        ],
+        "pairs": [
+          9,
+          1,
+          16
+        ],
+        "segments": {
+          "01a": {
+            "walls": [
+              3,
+              0,
+              3
+            ],
+            "pairs": [
+              3,
+              0,
+              2
+            ]
+          },
+          "01b": {
+            "walls": [
+              2,
+              0,
+              4
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          },
+          "02": {
+            "walls": [
+              3,
+              0,
+              8
+            ],
+            "pairs": [
+              2,
+              0,
+              8
+            ]
+          },
+          "03": {
+            "walls": [
+              3,
+              0,
+              1
+            ],
+            "pairs": [
+              2,
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "fix1+crop_window(0.30)": {
+        "contacts": [
+          22,
+          5,
+          4
+        ],
+        "walls": [
+          13,
+          3,
+          14
+        ],
+        "pairs": [
+          11,
+          2,
+          14
+        ],
+        "segments": {
+          "01a": {
+            "walls": [
+              3,
+              0,
+              3
+            ],
+            "pairs": [
+              3,
+              0,
+              2
+            ]
+          },
+          "01b": {
+            "walls": [
+              2,
+              0,
+              4
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          },
+          "02": {
+            "walls": [
+              5,
+              1,
+              6
+            ],
+            "pairs": [
+              4,
+              1,
+              6
+            ]
+          },
+          "03": {
+            "walls": [
+              3,
+              2,
+              1
+            ],
+            "pairs": [
+              2,
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "fix1+crop_window(0.25)": {
+        "contacts": [
+          22,
+          5,
+          4
+        ],
+        "walls": [
+          14,
+          3,
+          13
+        ],
+        "pairs": [
+          12,
+          2,
+          13
+        ],
+        "segments": {
+          "01a": {
+            "walls": [
+              3,
+              0,
+              3
+            ],
+            "pairs": [
+              3,
+              0,
+              2
+            ]
+          },
+          "01b": {
+            "walls": [
+              2,
+              0,
+              4
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          },
+          "02": {
+            "walls": [
+              6,
+              1,
+              5
+            ],
+            "pairs": [
+              5,
+              1,
+              5
+            ]
+          },
+          "03": {
+            "walls": [
+              3,
+              2,
+              1
+            ],
+            "pairs": [
+              2,
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "youtube_04": {
+      "prod_baseline": {
+        "contacts": [
+          4,
+          1,
+          2
+        ],
+        "walls": [
+          0,
+          0,
+          6
+        ],
+        "pairs": [
+          0,
+          0,
+          6
+        ],
+        "segments": {
+          "04": {
+            "walls": [
+              0,
+              0,
+              6
+            ],
+            "pairs": [
+              0,
+              0,
+              6
+            ]
+          }
+        }
+      },
+      "fix1_only": {
+        "contacts": [
+          4,
+          1,
+          2
+        ],
+        "walls": [
+          0,
+          0,
+          6
+        ],
+        "pairs": [
+          0,
+          0,
+          6
+        ],
+        "segments": {
+          "04": {
+            "walls": [
+              0,
+              0,
+              6
+            ],
+            "pairs": [
+              0,
+              0,
+              6
+            ]
+          }
+        }
+      },
+      "fix1+crop_window(0.30)": {
+        "contacts": [
+          4,
+          1,
+          2
+        ],
+        "walls": [
+          1,
+          0,
+          5
+        ],
+        "pairs": [
+          1,
+          0,
+          5
+        ],
+        "segments": {
+          "04": {
+            "walls": [
+              1,
+              0,
+              5
+            ],
+            "pairs": [
+              1,
+              0,
+              5
+            ]
+          }
+        }
+      },
+      "fix1+crop_window(0.25)": {
+        "contacts": [
+          4,
+          1,
+          2
+        ],
+        "walls": [
+          2,
+          0,
+          4
+        ],
+        "pairs": [
+          2,
+          0,
+          4
+        ],
+        "segments": {
+          "04": {
+            "walls": [
+              2,
+              0,
+              4
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          }
+        }
+      }
+    },
+    "sessions_01_03": {
+      "prod_baseline": {
+        "contacts": [
+          14,
+          9,
+          13
+        ],
+        "walls": [
+          13,
+          0,
+          11
+        ],
+        "pairs": [
+          7,
+          2,
+          16
+        ],
+        "segments": {
+          "session01": {
+            "walls": [
+              2,
+              0,
+              1
+            ],
+            "pairs": [
+              2,
+              0,
+              0
+            ]
+          },
+          "session02": {
+            "walls": [
+              3,
+              0,
+              3
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          },
+          "session03": {
+            "walls": [
+              8,
+              0,
+              7
+            ],
+            "pairs": [
+              3,
+              2,
+              12
+            ]
+          }
+        }
+      },
+      "fix1_only": {
+        "contacts": [
+          14,
+          9,
+          13
+        ],
+        "walls": [
+          13,
+          1,
+          11
+        ],
+        "pairs": [
+          7,
+          2,
+          16
+        ],
+        "segments": {
+          "session01": {
+            "walls": [
+              2,
+              1,
+              1
+            ],
+            "pairs": [
+              2,
+              0,
+              0
+            ]
+          },
+          "session02": {
+            "walls": [
+              3,
+              0,
+              3
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          },
+          "session03": {
+            "walls": [
+              8,
+              0,
+              7
+            ],
+            "pairs": [
+              3,
+              2,
+              12
+            ]
+          }
+        }
+      },
+      "fix1+crop_window(0.30)": {
+        "contacts": [
+          14,
+          9,
+          13
+        ],
+        "walls": [
+          14,
+          2,
+          10
+        ],
+        "pairs": [
+          6,
+          4,
+          17
+        ],
+        "segments": {
+          "session01": {
+            "walls": [
+              2,
+              2,
+              1
+            ],
+            "pairs": [
+              1,
+              1,
+              1
+            ]
+          },
+          "session02": {
+            "walls": [
+              3,
+              0,
+              3
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          },
+          "session03": {
+            "walls": [
+              9,
+              0,
+              6
+            ],
+            "pairs": [
+              3,
+              3,
+              12
+            ]
+          }
+        }
+      },
+      "fix1+crop_window(0.25)": {
+        "contacts": [
+          14,
+          9,
+          13
+        ],
+        "walls": [
+          14,
+          2,
+          10
+        ],
+        "pairs": [
+          6,
+          4,
+          17
+        ],
+        "segments": {
+          "session01": {
+            "walls": [
+              2,
+              2,
+              1
+            ],
+            "pairs": [
+              1,
+              1,
+              1
+            ]
+          },
+          "session02": {
+            "walls": [
+              3,
+              0,
+              3
+            ],
+            "pairs": [
+              2,
+              0,
+              4
+            ]
+          },
+          "session03": {
+            "walls": [
+              9,
+              0,
+              6
+            ],
+            "pairs": [
+              3,
+              3,
+              12
+            ]
+          }
+        }
+      }
+    }
+  },
+  "youtube_06_unlabeled": {
+    "contacts": 8,
+    "walls_fix1": [
+      303
+    ],
+    "walls_fix1_crop25": [
+      153,
+      296,
+      303,
+      334
+    ],
+    "pairs_fix1_crop25": [
+      [
+        131,
+        153
+      ],
+      [
+        277,
+        296
+      ],
+      [
+        320,
+        334
+      ]
+    ]
+  }
+}

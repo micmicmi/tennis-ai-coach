@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tennis-ai-coach"
+version = "0.1.0"
+description = "Evidence-driven tennis video analysis capstone project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+annotation = [
+  "numpy>=1.26",
+  "opencv-python>=4.10",
+]
+pose = [
+  "mediapipe>=1.2,<2",
+  "numpy>=1.26",
+  "opencv-python>=4.10",
+]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.8",
+]
+roboflow = [
+    "roboflow>=1.7.3",
+]
+app = [
+    "av>=14.0",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.12",
+    "uvicorn[standard]>=0.34",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+

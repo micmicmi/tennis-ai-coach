@@ -1,0 +1,258 @@
+{
+  "status": "geometry_validated_not_integrated",
+  "video_sha256": "9be37e17ebc0434f91e06705ce8ad9396067b09365f7e5a5c6583095ec3b06ac",
+  "method": "Original wall-plane inner rectangle, mapped to each requested frame using green affine estimates",
+  "bounds_uv": {
+    "u": [
+      0.12,
+      0.88
+    ],
+    "v": [
+      0.1,
+      0.9
+    ]
+  },
+  "warning": "The region is smaller than original and has a new normalized coordinate system; per-frame registrations, real-world accuracy, temporal behavior and interpolation not independently verified. No automatic pipeline selection is implemented.",
+  "entries": [
+    {
+      "frame": 330,
+      "file": "youtube_video_02.frame_000330.wall.v1.json",
+      "points": [
+        [
+          207.29200744628906,
+          519.6480102539062
+        ],
+        [
+          1011.1380004882812,
+          478.8789978027344
+        ],
+        [
+          1019.3410034179688,
+          951.2440185546875
+        ],
+        [
+          216.45399475097656,
+          953.3709716796875
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.175611,
+        "shortest_edge_px": 433.82,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    },
+    {
+      "frame": 360,
+      "file": "youtube_video_02.frame_000360.wall.v1.json",
+      "points": [
+        [
+          208.70700073242188,
+          524.6320190429688
+        ],
+        [
+          1007.0599975585938,
+          486.2179870605469
+        ],
+        [
+          1013.989013671875,
+          955.3159790039062
+        ],
+        [
+          216.68800354003906,
+          955.3590087890625
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.173175,
+        "shortest_edge_px": 430.8,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    },
+    {
+      "frame": 390,
+      "file": "youtube_video_02.frame_000390.wall.v1.json",
+      "points": [
+        [
+          198.01499938964844,
+          527.35400390625
+        ],
+        [
+          995.5380249023438,
+          489.0469970703125
+        ],
+        [
+          1002.4190063476562,
+          957.655029296875
+        ],
+        [
+          205.9510040283203,
+          957.6309814453125
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.172813,
+        "shortest_edge_px": 430.35,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    },
+    {
+      "frame": 420,
+      "file": "youtube_video_02.frame_000420.wall.v1.json",
+      "points": [
+        [
+          186.8769989013672,
+          532.3300170898438
+        ],
+        [
+          988.697021484375,
+          492.02899169921875
+        ],
+        [
+          996.6649780273438,
+          963.197998046875
+        ],
+        [
+          195.81900024414062,
+          964.9550170898438
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.174719,
+        "shortest_edge_px": 432.72,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    },
+    {
+      "frame": 450,
+      "file": "youtube_video_02.frame_000450.wall.v1.json",
+      "points": [
+        [
+          169.01300048828125,
+          531.5239868164062
+        ],
+        [
+          968.6489868164062,
+          494.2449951171875
+        ],
+        [
+          974.885986328125,
+          964.072021484375
+        ],
+        [
+          176.36199951171875,
+          962.9229736328125
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.173707,
+        "shortest_edge_px": 431.46,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    },
+    {
+      "frame": 480,
+      "file": "youtube_video_02.frame_000480.wall.v1.json",
+      "points": [
+        [
+          155.50900268554688,
+          529.7340087890625
+        ],
+        [
+          956.0460205078125,
+          492.64599609375
+        ],
+        [
+          962.1539916992188,
+          962.9990234375
+        ],
+        [
+          162.74000549316406,
+          961.6160278320312
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.174094,
+        "shortest_edge_px": 431.94,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    },
+    {
+      "frame": 510,
+      "file": "youtube_video_02.frame_000510.wall.v1.json",
+      "points": [
+        [
+          147.06700134277344,
+          524.0330200195312
+        ],
+        [
+          950.3880004882812,
+          489.0639953613281
+        ],
+        [
+          955.197998046875,
+          961.0089721679688
+        ],
+        [
+          153.11199951171875,
+          957.3809814453125
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.175263,
+        "shortest_edge_px": 433.39,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    },
+    {
+      "frame": 540,
+      "file": "youtube_video_02.frame_000540.wall.v1.json",
+      "points": [
+        [
+          134.43299865722656,
+          514.4719848632812
+        ],
+        [
+          938.3619995117188,
+          481.77801513671875
+        ],
+        [
+          941.8259887695312,
+          954.0349731445312
+        ],
+        [
+          139.24400329589844,
+          948.1119995117188
+        ]
+      ],
+      "quality": {
+        "geometry_check": "passed",
+        "coverage_ratio": 0.175486,
+        "shortest_edge_px": 433.67,
+        "diagonal_ratio": 1.0065,
+        "warnings": [],
+        "scope": "geometric_sanity_only"
+      }
+    }
+  ]
+}

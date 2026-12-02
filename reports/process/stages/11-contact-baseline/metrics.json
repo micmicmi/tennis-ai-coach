@@ -1,0 +1,42 @@
+{
+  "reference_contacts": 5,
+  "tolerances_frames": [
+    1,
+    3,
+    5
+  ],
+  "rows": [
+    {
+      "method": "זיהוי RF-DETR ישיר",
+      "candidates": 7,
+      "events": 5,
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "precision": "60%",
+      "recall": "60%"
+    },
+    {
+      "method": "קלמן",
+      "candidates": 7,
+      "events": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 2,
+      "precision": "75%",
+      "recall": "60%"
+    },
+    {
+      "method": "קלמן עם התאוששות",
+      "candidates": 8,
+      "events": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 2,
+      "precision": "75%",
+      "recall": "60%"
+    }
+  ],
+  "threshold_status": "provisional_not_validated",
+  "annotations_status": "draft_pending_second_review"
+}

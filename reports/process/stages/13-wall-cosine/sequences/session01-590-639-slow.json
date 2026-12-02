@@ -1,0 +1,22 @@
+{
+  "session_id": "session01",
+  "split": "train",
+  "source_video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "source_frames_inclusive": [
+    590,
+    639
+  ],
+  "source_fps": 30,
+  "playback_fps": 10,
+  "speed_relative_to_source": 0.3333333333333333,
+  "resized_width": 540,
+  "model_overlays": false,
+  "audio": false,
+  "clip_sha256": "AF2E98CCC74DC8E34BFBAC36A6A938497237AAEE65F36DB0BC1E4E20600789CF",
+  "reference_frame": 613,
+  "reference_time_in_clip_seconds": 2.3,
+  "human_reply": "needs_continuous_sequence_to_decide",
+  "wall_or_floor_decision": "pending",
+  "labels_changed": false,
+  "metrics_changed": false
+}

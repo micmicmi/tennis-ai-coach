@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "stage_id": "09-mediapipe-pose",
+  "recorded_at": "2026-11-14",
+  "status": "implementation_and_train_coverage_complete_landmark_validation_pending",
+  "session_id": "session01",
+  "split": "train",
+  "pose_run_id": "20261114T132556Z",
+  "pose_manifest": "artifacts/runs/pose/session01/20261114T132556Z/run_manifest.json",
+  "pose_metrics": "artifacts/runs/pose/session01/20261114T132556Z/metrics.json",
+  "coverage_result": "artifacts/runs/pose/session01/20261114T132556Z/player_conditioned_coverage.json",
+  "overlay": "artifacts/runs/pose/session01/20261114T132556Z/evidence/pose_overlay.mp4",
+  "detector_job_id": "s01-pose-20261114",
+  "workflow_id": "aAk8KvQPYXQqRo2esQ4I",
+  "detector_results": "artifacts/roboflow/session01_pose_coverage/conf50/export/structured_results/session01.jsonl",
+  "pose_metrics_sha256": "89365C465CCFFA646F13C64321D8C16719392F061877496251DDBB9E95D55127",
+  "detector_results_sha256": "2AD269C43BE0ACB698A7793F343CA2BAC1C981FDA00385600C0943A9BF7B6ADF",
+  "minimum_player_confidence": 0.5,
+  "minimum_visibility": 0.65,
+  "scope": "cross_model_availability_not_ground_truth_accuracy",
+  "session05_used_for_tuning": false
+}

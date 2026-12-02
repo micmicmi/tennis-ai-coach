@@ -1,0 +1,300 @@
+{
+  "frames": [
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 322,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000322.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000322.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 545,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000545.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000545.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 557,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000557.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000557.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 569,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000569.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000569.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 582,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000582.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000582.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 654,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000654.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000654.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 667,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000667.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000667.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 742,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000742.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000742.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 766,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000766.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000766.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 910,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000910.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000910.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 995,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_000995.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_000995.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_01",
+      "frame_index": 1007,
+      "image": "outputs/hard_frame_review_20261129/youtube_01/frame_001007.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_01/frame_001007.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 108,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000108.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000108.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 171,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000171.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000171.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 269,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000269.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000269.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 302,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000302.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000302.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 322,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000322.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000322.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 334,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000334.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000334.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 346,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000346.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000346.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 360,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000360.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000360.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 376,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000376.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000376.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 388,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000388.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000388.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 432,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000432.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000432.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 483,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000483.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000483.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "train",
+      "video": "youtube_02",
+      "frame_index": 507,
+      "image": "outputs/hard_frame_review_20261129/youtube_02/frame_000507.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/train/youtube_02/frame_000507.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 40,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000040.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000040.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 52,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000052.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000052.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 64,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000064.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000064.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 76,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000076.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000076.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 94,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000094.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000094.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 157,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000157.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000157.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 171,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000171.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000171.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 200,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000200.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000200.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 221,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000221.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000221.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 236,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000236.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000236.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 253,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000253.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000253.json",
+      "status": "approved_by_user"
+    },
+    {
+      "split": "validation",
+      "video": "youtube_03",
+      "frame_index": 267,
+      "image": "outputs/hard_frame_review_20261129/youtube_03/frame_000267.png",
+      "annotation": "data/annotations/youtube_hard_frames_v1/drafts/validation/youtube_03/frame_000267.json",
+      "status": "approved_by_user"
+    }
+  ]
+}

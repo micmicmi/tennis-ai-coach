@@ -1,0 +1,4433 @@
+{
+  "session01": {
+    "manifest": {
+      "reference_pairs": [
+        {
+          "shot_id": "shot_0001",
+          "contact_frame": 356,
+          "wall_frame": 374,
+          "estimated_speed_kmh": 12.0,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0002",
+          "contact_frame": 401,
+          "wall_frame": 415,
+          "estimated_speed_kmh": 15.428571428571429,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0003",
+          "contact_frame": 509,
+          "wall_frame": 525,
+          "estimated_speed_kmh": 13.5,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0004",
+          "contact_frame": 554,
+          "wall_frame": 579,
+          "estimated_speed_kmh": 8.64,
+          "stroke": "backhand",
+          "within_window": true
+        }
+      ],
+      "ignored_reference_shots": [
+        {
+          "shot_id": "shot_0005",
+          "number": 5,
+          "stroke": "forehand",
+          "contact_frame": 597,
+          "wall_frame": null,
+          "gap_frames": null,
+          "flight_seconds": null,
+          "estimated_speed_kmh": null,
+          "wall_uv": null,
+          "location_status": "no_wall_event",
+          "within_window": false,
+          "ignore_reason": "no_wall_event"
+        }
+      ]
+    },
+    "results": {
+      "raw": {
+        "paired_count": 2,
+        "unpaired_contacts_count": 3,
+        "unpaired_walls_count": 0,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 356,
+            "wall_frame": 374,
+            "gap_frames": 18,
+            "flight_seconds": 0.6,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.690211,
+              0.327887
+            ],
+            "contact_score": 0.5273463167093217,
+            "wall_score": 0.7640580534934998,
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 3.6714,
+            "stroke_reason": null,
+            "quality_score": 0.705
+          },
+          {
+            "status": "paired",
+            "contact_frame": 509,
+            "wall_frame": 525,
+            "gap_frames": 16,
+            "flight_seconds": 0.5333,
+            "estimated_speed_kmh": 13.5,
+            "inside_wall": true,
+            "wall_uv": [
+              0.797461,
+              0.147659
+            ],
+            "contact_score": 0.6741038973529278,
+            "wall_score": 0.8956136107444763,
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 31.6649,
+            "stroke_reason": null,
+            "quality_score": 0.817
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 320,
+            "contact_score": 0.28477780202332903,
+            "reason": "no_compatible_wall_impact",
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 2.394,
+            "stroke_reason": null,
+            "quality_score": 0.535
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 472,
+            "contact_score": 0.4994765445500897,
+            "reason": "no_compatible_wall_impact",
+            "stroke": "unknown",
+            "stroke_confidence": 0.0,
+            "stroke_offset": null,
+            "stroke_reason": "missing_pose",
+            "quality_score": 0.325
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 598,
+            "contact_score": 0.9055131275508251,
+            "reason": "no_compatible_wall_impact",
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 6.6636,
+            "stroke_reason": null,
+            "quality_score": 0.939
+          }
+        ],
+        "unpaired_walls": [],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          }
+        }
+      },
+      "kalman": {
+        "paired_count": 2,
+        "unpaired_contacts_count": 2,
+        "unpaired_walls_count": 0,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 356,
+            "wall_frame": 374,
+            "gap_frames": 18,
+            "flight_seconds": 0.6,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.691707,
+              0.299291
+            ],
+            "contact_score": 0.5685170296274284,
+            "wall_score": 0.7640580534934998,
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 3.6466,
+            "stroke_reason": null,
+            "quality_score": 0.723
+          },
+          {
+            "status": "paired",
+            "contact_frame": 509,
+            "wall_frame": 525,
+            "gap_frames": 16,
+            "flight_seconds": 0.5333,
+            "estimated_speed_kmh": 13.5,
+            "inside_wall": true,
+            "wall_uv": [
+              0.80778,
+              0.119407
+            ],
+            "contact_score": 0.6843518489819013,
+            "wall_score": 0.8956136107444763,
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 31.598,
+            "stroke_reason": null,
+            "quality_score": 0.821
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 320,
+            "contact_score": 0.23086648411719402,
+            "reason": "no_compatible_wall_impact",
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 2.407,
+            "stroke_reason": null,
+            "quality_score": 0.5
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 598,
+            "contact_score": 0.9046854671185162,
+            "reason": "no_compatible_wall_impact",
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 6.6652,
+            "stroke_reason": null,
+            "quality_score": 0.938
+          }
+        ],
+        "unpaired_walls": [],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          }
+        }
+      },
+      "recovery": {
+        "paired_count": 2,
+        "unpaired_contacts_count": 2,
+        "unpaired_walls_count": 0,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 356,
+            "wall_frame": 374,
+            "gap_frames": 18,
+            "flight_seconds": 0.6,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.691713,
+              0.299288
+            ],
+            "contact_score": 0.42541066049876186,
+            "wall_score": 0.7640580534934998,
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 3.643,
+            "stroke_reason": null,
+            "quality_score": 0.659
+          },
+          {
+            "status": "paired",
+            "contact_frame": 509,
+            "wall_frame": 525,
+            "gap_frames": 16,
+            "flight_seconds": 0.5333,
+            "estimated_speed_kmh": 13.5,
+            "inside_wall": true,
+            "wall_uv": [
+              0.808267,
+              0.118911
+            ],
+            "contact_score": 0.531558569309761,
+            "wall_score": 0.8956136107444763,
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 31.5012,
+            "stroke_reason": null,
+            "quality_score": 0.753
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 320,
+            "contact_score": 0.23086648411719402,
+            "reason": "no_compatible_wall_impact",
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 2.407,
+            "stroke_reason": null,
+            "quality_score": 0.5
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 598,
+            "contact_score": 0.8495007495650739,
+            "reason": "no_compatible_wall_impact",
+            "stroke": "forehand",
+            "stroke_confidence": 1.0,
+            "stroke_offset": 6.7234,
+            "stroke_reason": null,
+            "quality_score": 0.902
+          }
+        ],
+        "unpaired_walls": [],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "reference": {
+                  "contact_frame": 356,
+                  "wall_frame": 374
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.0,
+                "speed_error_kmh": 0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "reference": {
+                  "contact_frame": 509,
+                  "wall_frame": 525
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0003",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5,
+                "speed_error_kmh": 0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 401,
+                "wall_frame": 415
+              },
+              {
+                "contact_frame": 554,
+                "wall_frame": 579
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "session02": {
+    "manifest": {
+      "reference_pairs": [
+        {
+          "shot_id": "shot_0001",
+          "contact_frame": 29,
+          "wall_frame": 39,
+          "estimated_speed_kmh": 21.60288,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0002",
+          "contact_frame": 195,
+          "wall_frame": 209,
+          "estimated_speed_kmh": 15.430628571428572,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0004",
+          "contact_frame": 780,
+          "wall_frame": 799,
+          "estimated_speed_kmh": 11.369936842105265,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0005",
+          "contact_frame": 934,
+          "wall_frame": 950,
+          "estimated_speed_kmh": 13.5018,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0006",
+          "contact_frame": 976,
+          "wall_frame": 1003,
+          "estimated_speed_kmh": 8.001066666666668,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0007",
+          "contact_frame": 1021,
+          "wall_frame": 1038,
+          "estimated_speed_kmh": 12.707576470588236,
+          "stroke": "forehand",
+          "within_window": true
+        }
+      ],
+      "ignored_reference_shots": [
+        {
+          "shot_id": "shot_0003",
+          "number": 3,
+          "stroke": "backhand",
+          "contact_frame": 233,
+          "wall_frame": 255,
+          "gap_frames": 22,
+          "flight_seconds": 0.7332355685908545,
+          "estimated_speed_kmh": null,
+          "wall_uv": null,
+          "location_status": "outside_calibration",
+          "within_window": false,
+          "ignore_reason": "non_certain_event"
+        },
+        {
+          "shot_id": "shot_0008",
+          "number": 4,
+          "stroke": "forehand",
+          "contact_frame": 421,
+          "wall_frame": 448,
+          "gap_frames": 27,
+          "flight_seconds": 0.8998800159978669,
+          "estimated_speed_kmh": null,
+          "wall_uv": null,
+          "location_status": "outside_calibration",
+          "within_window": false,
+          "ignore_reason": "non_certain_event"
+        }
+      ]
+    },
+    "results": {
+      "raw": {
+        "paired_count": 3,
+        "unpaired_contacts_count": 5,
+        "unpaired_walls_count": 1,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 29,
+            "wall_frame": 39,
+            "gap_frames": 10,
+            "flight_seconds": 0.3333,
+            "estimated_speed_kmh": 21.6,
+            "inside_wall": true,
+            "wall_uv": [
+              0.871621,
+              0.396881
+            ],
+            "contact_score": 0.17032051034417184,
+            "wall_score": 0.87716144323349
+          },
+          {
+            "status": "paired",
+            "contact_frame": 781,
+            "wall_frame": 799,
+            "gap_frames": 18,
+            "flight_seconds": 0.5999,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.68862,
+              0.240969
+            ],
+            "contact_score": 0.5268860543636917,
+            "wall_score": 0.7880942821502686
+          },
+          {
+            "status": "paired",
+            "contact_frame": 934,
+            "wall_frame": 950,
+            "gap_frames": 16,
+            "flight_seconds": 0.5333,
+            "estimated_speed_kmh": 13.5,
+            "inside_wall": true,
+            "wall_uv": [
+              0.797096,
+              0.063499
+            ],
+            "contact_score": 0.6531641038057208,
+            "wall_score": 0.885433554649353
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 157,
+            "contact_score": 0.6673705348122161,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 421,
+            "contact_score": 0.45729266634768984,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 745,
+            "contact_score": 0.23837709826683617,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 897,
+            "contact_score": 0.4705709312014603,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 1023,
+            "contact_score": 0.9114154515605446,
+            "reason": "no_compatible_wall_impact"
+          }
+        ],
+        "unpaired_walls": [
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 209,
+            "wall_uv": [
+              0.827308,
+              0.208657
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8578872084617615,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          }
+        ],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 29,
+                  "wall_frame": 39
+                },
+                "reference": {
+                  "contact_frame": 29,
+                  "wall_frame": 39
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 21.6,
+                "reference_speed_kmh": 21.60288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 29,
+                  "wall_frame": 39
+                },
+                "reference": {
+                  "contact_frame": 29,
+                  "wall_frame": 39
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 21.6,
+                "reference_speed_kmh": 21.60288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 29,
+                  "wall_frame": 39
+                },
+                "reference": {
+                  "contact_frame": 29,
+                  "wall_frame": 39
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0001",
+                "predicted_speed_kmh": 21.6,
+                "reference_speed_kmh": 21.60288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          }
+        }
+      },
+      "kalman": {
+        "paired_count": 2,
+        "unpaired_contacts_count": 5,
+        "unpaired_walls_count": 1,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 781,
+            "wall_frame": 799,
+            "gap_frames": 18,
+            "flight_seconds": 0.5999,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.690257,
+              0.212545
+            ],
+            "contact_score": 0.6011754724098937,
+            "wall_score": 0.7880942821502686
+          },
+          {
+            "status": "paired",
+            "contact_frame": 934,
+            "wall_frame": 950,
+            "gap_frames": 16,
+            "flight_seconds": 0.5333,
+            "estimated_speed_kmh": 13.5,
+            "inside_wall": true,
+            "wall_uv": [
+              0.807617,
+              0.035033
+            ],
+            "contact_score": 0.6676593606388846,
+            "wall_score": 0.885433554649353
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 29,
+            "contact_score": 0.13104262950701928,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 157,
+            "contact_score": 0.5412924478966973,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 421,
+            "contact_score": 0.44877945486723225,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 745,
+            "contact_score": 0.1876455979120626,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 1023,
+            "contact_score": 0.9104412189952672,
+            "reason": "no_compatible_wall_impact"
+          }
+        ],
+        "unpaired_walls": [
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 210,
+            "wall_uv": [
+              0.825101,
+              0.190065
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8752548694610596,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          }
+        ],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 29,
+                "wall_frame": 39
+              },
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 29,
+                "wall_frame": 39
+              },
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 29,
+                "wall_frame": 39
+              },
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          }
+        }
+      },
+      "recovery": {
+        "paired_count": 2,
+        "unpaired_contacts_count": 5,
+        "unpaired_walls_count": 1,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 781,
+            "wall_frame": 799,
+            "gap_frames": 18,
+            "flight_seconds": 0.5999,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.690272,
+              0.212532
+            ],
+            "contact_score": 0.45008693044335024,
+            "wall_score": 0.7880942821502686
+          },
+          {
+            "status": "paired",
+            "contact_frame": 934,
+            "wall_frame": 950,
+            "gap_frames": 16,
+            "flight_seconds": 0.5333,
+            "estimated_speed_kmh": 13.5,
+            "inside_wall": true,
+            "wall_uv": [
+              0.808109,
+              0.034546
+            ],
+            "contact_score": 0.5160282199388204,
+            "wall_score": 0.885433554649353
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 29,
+            "contact_score": 0.0845915716500012,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 157,
+            "contact_score": 0.5412924478966973,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 421,
+            "contact_score": 0.2886509018897936,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 745,
+            "contact_score": 0.1876455979120626,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 1023,
+            "contact_score": 0.8396437290291264,
+            "reason": "no_compatible_wall_impact"
+          }
+        ],
+        "unpaired_walls": [
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 210,
+            "wall_uv": [
+              0.825101,
+              0.190065
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8752548694610596,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          }
+        ],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 29,
+                "wall_frame": 39
+              },
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 29,
+                "wall_frame": 39
+              },
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 781,
+                  "wall_frame": 799
+                },
+                "reference": {
+                  "contact_frame": 780,
+                  "wall_frame": 799
+                },
+                "contact_error_frames": 1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.369936842105265,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "reference": {
+                  "contact_frame": 934,
+                  "wall_frame": 950
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0005",
+                "predicted_speed_kmh": 13.5,
+                "reference_speed_kmh": 13.5018,
+                "speed_error_kmh": -0.0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              {
+                "contact_frame": 29,
+                "wall_frame": 39
+              },
+              {
+                "contact_frame": 195,
+                "wall_frame": 209
+              },
+              {
+                "contact_frame": 976,
+                "wall_frame": 1003
+              },
+              {
+                "contact_frame": 1021,
+                "wall_frame": 1038
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "session06": {
+    "manifest": {
+      "reference_pairs": [
+        {
+          "shot_id": "shot_0001",
+          "contact_frame": 12,
+          "wall_frame": 27,
+          "estimated_speed_kmh": 14.40288,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0002",
+          "contact_frame": 46,
+          "wall_frame": 65,
+          "estimated_speed_kmh": 11.370694736842106,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0025",
+          "contact_frame": 94,
+          "wall_frame": 121,
+          "estimated_speed_kmh": 8.0016,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0004",
+          "contact_frame": 130,
+          "wall_frame": 144,
+          "estimated_speed_kmh": 15.431657142857143,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0005",
+          "contact_frame": 180,
+          "wall_frame": 190,
+          "estimated_speed_kmh": 21.604320000000005,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0006",
+          "contact_frame": 213,
+          "wall_frame": 225,
+          "estimated_speed_kmh": 18.0036,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0007",
+          "contact_frame": 246,
+          "wall_frame": 261,
+          "estimated_speed_kmh": 14.40288,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0008",
+          "contact_frame": 281,
+          "wall_frame": 303,
+          "estimated_speed_kmh": 9.820145454545454,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0009",
+          "contact_frame": 325,
+          "wall_frame": 336,
+          "estimated_speed_kmh": 19.640290909090908,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0010",
+          "contact_frame": 360,
+          "wall_frame": 379,
+          "estimated_speed_kmh": 11.370694736842106,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0011",
+          "contact_frame": 401,
+          "wall_frame": 429,
+          "estimated_speed_kmh": 7.715828571428571,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0012",
+          "contact_frame": 441,
+          "wall_frame": 452,
+          "estimated_speed_kmh": 19.640290909090908,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0013",
+          "contact_frame": 478,
+          "wall_frame": 499,
+          "estimated_speed_kmh": 10.287771428571428,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0014",
+          "contact_frame": 515,
+          "wall_frame": 534,
+          "estimated_speed_kmh": 11.370694736842106,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0015",
+          "contact_frame": 559,
+          "wall_frame": 570,
+          "estimated_speed_kmh": 19.640290909090908,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0016",
+          "contact_frame": 631,
+          "wall_frame": 642,
+          "estimated_speed_kmh": 19.640290909090908,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0017",
+          "contact_frame": 664,
+          "wall_frame": 678,
+          "estimated_speed_kmh": 15.431657142857143,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0018",
+          "contact_frame": 693,
+          "wall_frame": 712,
+          "estimated_speed_kmh": 11.370694736842106,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0019",
+          "contact_frame": 730,
+          "wall_frame": 738,
+          "estimated_speed_kmh": 27.005400000000005,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0020",
+          "contact_frame": 755,
+          "wall_frame": 773,
+          "estimated_speed_kmh": 12.002400000000002,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0021",
+          "contact_frame": 799,
+          "wall_frame": 821,
+          "estimated_speed_kmh": 9.820145454545454,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0022",
+          "contact_frame": 840,
+          "wall_frame": 852,
+          "estimated_speed_kmh": 18.0036,
+          "stroke": "forehand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0023",
+          "contact_frame": 872,
+          "wall_frame": 887,
+          "estimated_speed_kmh": 14.40288,
+          "stroke": "backhand",
+          "within_window": true
+        },
+        {
+          "shot_id": "shot_0024",
+          "contact_frame": 910,
+          "wall_frame": 923,
+          "estimated_speed_kmh": 16.61870769230769,
+          "stroke": "forehand",
+          "within_window": true
+        }
+      ],
+      "ignored_reference_shots": []
+    },
+    "results": {
+      "raw": {
+        "paired_count": 10,
+        "unpaired_contacts_count": 2,
+        "unpaired_walls_count": 6,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 130,
+            "wall_frame": 144,
+            "gap_frames": 14,
+            "flight_seconds": 0.4666,
+            "estimated_speed_kmh": 15.43,
+            "inside_wall": true,
+            "wall_uv": [
+              0.64073,
+              0.048989
+            ],
+            "contact_score": 0.8158163657891638,
+            "wall_score": 0.8089743256568909
+          },
+          {
+            "status": "paired",
+            "contact_frame": 246,
+            "wall_frame": 261,
+            "gap_frames": 15,
+            "flight_seconds": 0.4999,
+            "estimated_speed_kmh": 14.4,
+            "inside_wall": true,
+            "wall_uv": [
+              0.725293,
+              0.385258
+            ],
+            "contact_score": 0.796344176502501,
+            "wall_score": 0.8497219681739807
+          },
+          {
+            "status": "paired",
+            "contact_frame": 281,
+            "wall_frame": 303,
+            "gap_frames": 22,
+            "flight_seconds": 0.7332,
+            "estimated_speed_kmh": 9.82,
+            "inside_wall": true,
+            "wall_uv": [
+              0.430701,
+              0.444285
+            ],
+            "contact_score": 0.408010651372097,
+            "wall_score": 0.8106288909912109
+          },
+          {
+            "status": "paired",
+            "contact_frame": 317,
+            "wall_frame": 336,
+            "gap_frames": 19,
+            "flight_seconds": 0.6332,
+            "estimated_speed_kmh": 11.37,
+            "inside_wall": true,
+            "wall_uv": [
+              0.375009,
+              0.209685
+            ],
+            "contact_score": 0.9074849862034395,
+            "wall_score": 0.7858021259307861
+          },
+          {
+            "status": "paired",
+            "contact_frame": 362,
+            "wall_frame": 379,
+            "gap_frames": 17,
+            "flight_seconds": 0.5666,
+            "estimated_speed_kmh": 12.71,
+            "inside_wall": true,
+            "wall_uv": [
+              0.340306,
+              0.344914
+            ],
+            "contact_score": 0.5756950127299678,
+            "wall_score": 0.5120750069618225
+          },
+          {
+            "status": "paired",
+            "contact_frame": 443,
+            "wall_frame": 452,
+            "gap_frames": 9,
+            "flight_seconds": 0.2999,
+            "estimated_speed_kmh": 24.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.552903,
+              0.270566
+            ],
+            "contact_score": 0.697206295016264,
+            "wall_score": 0.8062431216239929
+          },
+          {
+            "status": "paired",
+            "contact_frame": 559,
+            "wall_frame": 570,
+            "gap_frames": 11,
+            "flight_seconds": 0.3666,
+            "estimated_speed_kmh": 19.64,
+            "inside_wall": true,
+            "wall_uv": [
+              0.668924,
+              0.193254
+            ],
+            "contact_score": 0.9074849862034395,
+            "wall_score": 0.7798252701759338
+          },
+          {
+            "status": "paired",
+            "contact_frame": 630,
+            "wall_frame": 642,
+            "gap_frames": 12,
+            "flight_seconds": 0.3999,
+            "estimated_speed_kmh": 18.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.607331,
+              0.209674
+            ],
+            "contact_score": 0.9162510364906593,
+            "wall_score": 0.8635067343711853
+          },
+          {
+            "status": "paired",
+            "contact_frame": 755,
+            "wall_frame": 773,
+            "gap_frames": 18,
+            "flight_seconds": 0.5999,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.596291,
+              0.255654
+            ],
+            "contact_score": 0.18059557536518567,
+            "wall_score": 0.8520758748054504
+          },
+          {
+            "status": "paired",
+            "contact_frame": 839,
+            "wall_frame": 852,
+            "gap_frames": 13,
+            "flight_seconds": 0.4332,
+            "estimated_speed_kmh": 16.62,
+            "inside_wall": true,
+            "wall_uv": [
+              0.579653,
+              0.308985
+            ],
+            "contact_score": 0.615852314279463,
+            "wall_score": 0.8056321740150452
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 12,
+            "contact_score": 0.9399074787422669,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 693,
+            "contact_score": 0.7570436710481125,
+            "reason": "no_compatible_wall_impact"
+          }
+        ],
+        "unpaired_walls": [
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 66,
+            "wall_uv": [
+              0.686136,
+              0.236158
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8456876873970032,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 190,
+            "wall_uv": [
+              0.552318,
+              0.226066
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8092759251594543,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 225,
+            "wall_uv": [
+              0.710454,
+              0.211587
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8526903390884399,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 534,
+            "wall_uv": [
+              0.667535,
+              0.192002
+            ],
+            "inside_wall": true,
+            "wall_score": 0.7159207463264465,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 887,
+            "wall_uv": [
+              0.331994,
+              0.24667
+            ],
+            "inside_wall": true,
+            "wall_score": 0.6282933950424194,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 923,
+            "wall_uv": [
+              0.675798,
+              0.320941
+            ],
+            "inside_wall": true,
+            "wall_score": 0.5502750873565674,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          }
+        ],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 7,
+            "fp": 3,
+            "fn": 17,
+            "precision": 0.7,
+            "recall": 0.2916666666666667,
+            "f1": 0.4117647058823529,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 130,
+                  "wall_frame": 144
+                },
+                "reference": {
+                  "contact_frame": 130,
+                  "wall_frame": 144
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 15.431657142857143,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "reference": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0008",
+                "predicted_speed_kmh": 9.82,
+                "reference_speed_kmh": 9.820145454545454,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 630,
+                  "wall_frame": 642
+                },
+                "reference": {
+                  "contact_frame": 631,
+                  "wall_frame": 642
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0016",
+                "predicted_speed_kmh": 18.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -1.64
+              },
+              {
+                "prediction": {
+                  "contact_frame": 755,
+                  "wall_frame": 773
+                },
+                "reference": {
+                  "contact_frame": 755,
+                  "wall_frame": 773
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0020",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.002400000000002,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 852
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 16.62,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -1.38
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 317,
+                "wall_frame": 336
+              },
+              {
+                "contact_frame": 362,
+                "wall_frame": 379
+              },
+              {
+                "contact_frame": 443,
+                "wall_frame": 452
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 325,
+                "wall_frame": 336
+              },
+              {
+                "contact_frame": 360,
+                "wall_frame": 379
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 441,
+                "wall_frame": 452
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 9,
+            "fp": 1,
+            "fn": 15,
+            "precision": 0.9,
+            "recall": 0.375,
+            "f1": 0.5294117647058824,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 130,
+                  "wall_frame": 144
+                },
+                "reference": {
+                  "contact_frame": 130,
+                  "wall_frame": 144
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 15.431657142857143,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "reference": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0008",
+                "predicted_speed_kmh": 9.82,
+                "reference_speed_kmh": 9.820145454545454,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 362,
+                  "wall_frame": 379
+                },
+                "reference": {
+                  "contact_frame": 360,
+                  "wall_frame": 379
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0010",
+                "predicted_speed_kmh": 12.71,
+                "reference_speed_kmh": 11.370694736842106,
+                "speed_error_kmh": 1.34
+              },
+              {
+                "prediction": {
+                  "contact_frame": 443,
+                  "wall_frame": 452
+                },
+                "reference": {
+                  "contact_frame": 441,
+                  "wall_frame": 452
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0012",
+                "predicted_speed_kmh": 24.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 4.36
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 630,
+                  "wall_frame": 642
+                },
+                "reference": {
+                  "contact_frame": 631,
+                  "wall_frame": 642
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0016",
+                "predicted_speed_kmh": 18.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -1.64
+              },
+              {
+                "prediction": {
+                  "contact_frame": 755,
+                  "wall_frame": 773
+                },
+                "reference": {
+                  "contact_frame": 755,
+                  "wall_frame": 773
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0020",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.002400000000002,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 852
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 16.62,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -1.38
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 317,
+                "wall_frame": 336
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 325,
+                "wall_frame": 336
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 9,
+            "fp": 1,
+            "fn": 15,
+            "precision": 0.9,
+            "recall": 0.375,
+            "f1": 0.5294117647058824,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 130,
+                  "wall_frame": 144
+                },
+                "reference": {
+                  "contact_frame": 130,
+                  "wall_frame": 144
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0004",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 15.431657142857143,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "reference": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0008",
+                "predicted_speed_kmh": 9.82,
+                "reference_speed_kmh": 9.820145454545454,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 362,
+                  "wall_frame": 379
+                },
+                "reference": {
+                  "contact_frame": 360,
+                  "wall_frame": 379
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0010",
+                "predicted_speed_kmh": 12.71,
+                "reference_speed_kmh": 11.370694736842106,
+                "speed_error_kmh": 1.34
+              },
+              {
+                "prediction": {
+                  "contact_frame": 443,
+                  "wall_frame": 452
+                },
+                "reference": {
+                  "contact_frame": 441,
+                  "wall_frame": 452
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0012",
+                "predicted_speed_kmh": 24.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 4.36
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 630,
+                  "wall_frame": 642
+                },
+                "reference": {
+                  "contact_frame": 631,
+                  "wall_frame": 642
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0016",
+                "predicted_speed_kmh": 18.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -1.64
+              },
+              {
+                "prediction": {
+                  "contact_frame": 755,
+                  "wall_frame": 773
+                },
+                "reference": {
+                  "contact_frame": 755,
+                  "wall_frame": 773
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0020",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 12.002400000000002,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 852
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 16.62,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -1.38
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 317,
+                "wall_frame": 336
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 325,
+                "wall_frame": 336
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          }
+        }
+      },
+      "kalman": {
+        "paired_count": 7,
+        "unpaired_contacts_count": 2,
+        "unpaired_walls_count": 7,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 204,
+            "wall_frame": 225,
+            "gap_frames": 21,
+            "flight_seconds": 0.6999,
+            "estimated_speed_kmh": 10.29,
+            "inside_wall": true,
+            "wall_uv": [
+              0.713381,
+              0.18636
+            ],
+            "contact_score": 0.4970425626893539,
+            "wall_score": 0.8526903390884399
+          },
+          {
+            "status": "paired",
+            "contact_frame": 246,
+            "wall_frame": 261,
+            "gap_frames": 15,
+            "flight_seconds": 0.4999,
+            "estimated_speed_kmh": 14.4,
+            "inside_wall": true,
+            "wall_uv": [
+              0.718498,
+              0.360602
+            ],
+            "contact_score": 0.7918755143844134,
+            "wall_score": 0.8497219681739807
+          },
+          {
+            "status": "paired",
+            "contact_frame": 325,
+            "wall_frame": 337,
+            "gap_frames": 12,
+            "flight_seconds": 0.3999,
+            "estimated_speed_kmh": 18.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.382322,
+              0.182497
+            ],
+            "contact_score": 0.7020459111474242,
+            "wall_score": 0.8703770637512207
+          },
+          {
+            "status": "paired",
+            "contact_frame": 367,
+            "wall_frame": 380,
+            "gap_frames": 13,
+            "flight_seconds": 0.4332,
+            "estimated_speed_kmh": 16.62,
+            "inside_wall": true,
+            "wall_uv": [
+              0.3371,
+              0.337829
+            ],
+            "contact_score": 0.3161384247105422,
+            "wall_score": 0.8420855402946472
+          },
+          {
+            "status": "paired",
+            "contact_frame": 443,
+            "wall_frame": 453,
+            "gap_frames": 10,
+            "flight_seconds": 0.3333,
+            "estimated_speed_kmh": 21.6,
+            "inside_wall": true,
+            "wall_uv": [
+              0.526704,
+              0.254358
+            ],
+            "contact_score": 0.69987107314173,
+            "wall_score": 0.8546422123908997
+          },
+          {
+            "status": "paired",
+            "contact_frame": 559,
+            "wall_frame": 570,
+            "gap_frames": 11,
+            "flight_seconds": 0.3666,
+            "estimated_speed_kmh": 19.64,
+            "inside_wall": true,
+            "wall_uv": [
+              0.668703,
+              0.165052
+            ],
+            "contact_score": 0.9175166965933494,
+            "wall_score": 0.7798252701759338
+          },
+          {
+            "status": "paired",
+            "contact_frame": 839,
+            "wall_frame": 853,
+            "gap_frames": 14,
+            "flight_seconds": 0.4666,
+            "estimated_speed_kmh": 15.43,
+            "inside_wall": true,
+            "wall_uv": [
+              0.584881,
+              0.306366
+            ],
+            "contact_score": 0.6146389518763741,
+            "wall_score": 0.8617710471153259
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 12,
+            "contact_score": 0.9434622260714316,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 130,
+            "contact_score": 0.8121553049683546,
+            "reason": "no_compatible_wall_impact"
+          }
+        ],
+        "unpaired_walls": [
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 191,
+            "wall_uv": [
+              0.566455,
+              0.205631
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8604864478111267,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 303,
+            "wall_uv": [
+              0.428534,
+              0.426717
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8106288909912109,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 535,
+            "wall_uv": [
+              0.668857,
+              0.1862
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8304566740989685,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 643,
+            "wall_uv": [
+              0.622566,
+              0.209258
+            ],
+            "inside_wall": true,
+            "wall_score": 0.859663724899292,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 774,
+            "wall_uv": [
+              0.591569,
+              0.262345
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8834372758865356,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 888,
+            "wall_uv": [
+              0.318267,
+              0.258673
+            ],
+            "inside_wall": true,
+            "wall_score": 0.7942253947257996,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 923,
+            "wall_uv": [
+              0.683207,
+              0.314677
+            ],
+            "inside_wall": true,
+            "wall_score": 0.5502750873565674,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          }
+        ],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 4,
+            "fp": 3,
+            "fn": 20,
+            "precision": 0.5714285714285714,
+            "recall": 0.16666666666666666,
+            "f1": 0.25806451612903225,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 325,
+                  "wall_frame": 337
+                },
+                "reference": {
+                  "contact_frame": 325,
+                  "wall_frame": 336
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0009",
+                "predicted_speed_kmh": 18.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -1.64
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 853
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -2.57
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 204,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 367,
+                "wall_frame": 380
+              },
+              {
+                "contact_frame": 443,
+                "wall_frame": 453
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 130,
+                "wall_frame": 144
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 281,
+                "wall_frame": 303
+              },
+              {
+                "contact_frame": 360,
+                "wall_frame": 379
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 441,
+                "wall_frame": 452
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 631,
+                "wall_frame": 642
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 755,
+                "wall_frame": 773
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 5,
+            "fp": 2,
+            "fn": 19,
+            "precision": 0.7142857142857143,
+            "recall": 0.20833333333333334,
+            "f1": 0.3225806451612903,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 325,
+                  "wall_frame": 337
+                },
+                "reference": {
+                  "contact_frame": 325,
+                  "wall_frame": 336
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0009",
+                "predicted_speed_kmh": 18.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -1.64
+              },
+              {
+                "prediction": {
+                  "contact_frame": 443,
+                  "wall_frame": 453
+                },
+                "reference": {
+                  "contact_frame": 441,
+                  "wall_frame": 452
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0012",
+                "predicted_speed_kmh": 21.6,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 1.96
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 853
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -2.57
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 204,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 367,
+                "wall_frame": 380
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 130,
+                "wall_frame": 144
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 281,
+                "wall_frame": 303
+              },
+              {
+                "contact_frame": 360,
+                "wall_frame": 379
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 631,
+                "wall_frame": 642
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 755,
+                "wall_frame": 773
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 5,
+            "fp": 2,
+            "fn": 19,
+            "precision": 0.7142857142857143,
+            "recall": 0.20833333333333334,
+            "f1": 0.3225806451612903,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 325,
+                  "wall_frame": 337
+                },
+                "reference": {
+                  "contact_frame": 325,
+                  "wall_frame": 336
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0009",
+                "predicted_speed_kmh": 18.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -1.64
+              },
+              {
+                "prediction": {
+                  "contact_frame": 443,
+                  "wall_frame": 453
+                },
+                "reference": {
+                  "contact_frame": 441,
+                  "wall_frame": 452
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0012",
+                "predicted_speed_kmh": 21.6,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 1.96
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 853
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -2.57
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 204,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 367,
+                "wall_frame": 380
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 130,
+                "wall_frame": 144
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 281,
+                "wall_frame": 303
+              },
+              {
+                "contact_frame": 360,
+                "wall_frame": 379
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 631,
+                "wall_frame": 642
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 755,
+                "wall_frame": 773
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          }
+        }
+      },
+      "recovery": {
+        "paired_count": 9,
+        "unpaired_contacts_count": 2,
+        "unpaired_walls_count": 6,
+        "floor_blocked_count": 0,
+        "pairs": [
+          {
+            "status": "paired",
+            "contact_frame": 170,
+            "wall_frame": 191,
+            "gap_frames": 21,
+            "flight_seconds": 0.6999,
+            "estimated_speed_kmh": 10.29,
+            "inside_wall": true,
+            "wall_uv": [
+              0.566611,
+              0.206484
+            ],
+            "contact_score": 0.6515956378326404,
+            "wall_score": 0.8604864478111267
+          },
+          {
+            "status": "paired",
+            "contact_frame": 246,
+            "wall_frame": 261,
+            "gap_frames": 15,
+            "flight_seconds": 0.4999,
+            "estimated_speed_kmh": 14.4,
+            "inside_wall": true,
+            "wall_uv": [
+              0.718498,
+              0.360602
+            ],
+            "contact_score": 0.7918755143844134,
+            "wall_score": 0.8497219681739807
+          },
+          {
+            "status": "paired",
+            "contact_frame": 281,
+            "wall_frame": 303,
+            "gap_frames": 22,
+            "flight_seconds": 0.7332,
+            "estimated_speed_kmh": 9.82,
+            "inside_wall": true,
+            "wall_uv": [
+              0.428559,
+              0.427465
+            ],
+            "contact_score": 0.36525970197960633,
+            "wall_score": 0.8106288909912109
+          },
+          {
+            "status": "paired",
+            "contact_frame": 317,
+            "wall_frame": 326,
+            "gap_frames": 9,
+            "flight_seconds": 0.2999,
+            "estimated_speed_kmh": 24.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.211105,
+              0.360361
+            ],
+            "contact_score": 0.9092203839454669,
+            "wall_score": 0.85500568151474
+          },
+          {
+            "status": "paired",
+            "contact_frame": 362,
+            "wall_frame": 380,
+            "gap_frames": 18,
+            "flight_seconds": 0.5999,
+            "estimated_speed_kmh": 12.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.337875,
+              0.339348
+            ],
+            "contact_score": 0.49745752684461464,
+            "wall_score": 0.8420855402946472
+          },
+          {
+            "status": "paired",
+            "contact_frame": 444,
+            "wall_frame": 453,
+            "gap_frames": 9,
+            "flight_seconds": 0.2999,
+            "estimated_speed_kmh": 24.0,
+            "inside_wall": true,
+            "wall_uv": [
+              0.526261,
+              0.25303
+            ],
+            "contact_score": 0.8047117687687223,
+            "wall_score": 0.8546422123908997
+          },
+          {
+            "status": "paired",
+            "contact_frame": 559,
+            "wall_frame": 570,
+            "gap_frames": 11,
+            "flight_seconds": 0.3666,
+            "estimated_speed_kmh": 19.64,
+            "inside_wall": true,
+            "wall_uv": [
+              0.668723,
+              0.165045
+            ],
+            "contact_score": 0.8757308388758951,
+            "wall_score": 0.7798252701759338
+          },
+          {
+            "status": "paired",
+            "contact_frame": 633,
+            "wall_frame": 643,
+            "gap_frames": 10,
+            "flight_seconds": 0.3333,
+            "estimated_speed_kmh": 21.6,
+            "inside_wall": true,
+            "wall_uv": [
+              0.628524,
+              0.193628
+            ],
+            "contact_score": 0.6863272641959003,
+            "wall_score": 0.859663724899292
+          },
+          {
+            "status": "paired",
+            "contact_frame": 839,
+            "wall_frame": 853,
+            "gap_frames": 14,
+            "flight_seconds": 0.4666,
+            "estimated_speed_kmh": 15.43,
+            "inside_wall": true,
+            "wall_uv": [
+              0.585217,
+              0.307834
+            ],
+            "contact_score": 0.6715434710572814,
+            "wall_score": 0.8617710471153259
+          }
+        ],
+        "unpaired_contacts": [
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 12,
+            "contact_score": 0.9434622260714316,
+            "reason": "no_compatible_wall_impact"
+          },
+          {
+            "status": "unpaired_contact",
+            "contact_frame": 130,
+            "contact_score": 0.763837326504861,
+            "reason": "no_compatible_wall_impact"
+          }
+        ],
+        "unpaired_walls": [
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 226,
+            "wall_uv": [
+              0.717677,
+              0.179574
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8875949382781982,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 337,
+            "wall_uv": [
+              0.382368,
+              0.182758
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8703770637512207,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 535,
+            "wall_uv": [
+              0.668836,
+              0.188308
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8304566740989685,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 774,
+            "wall_uv": [
+              0.591408,
+              0.261339
+            ],
+            "inside_wall": true,
+            "wall_score": 0.8834372758865356,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 888,
+            "wall_uv": [
+              0.318267,
+              0.258673
+            ],
+            "inside_wall": true,
+            "wall_score": 0.7942253947257996,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          },
+          {
+            "status": "unpaired_wall",
+            "wall_frame": 923,
+            "wall_uv": [
+              0.683207,
+              0.314677
+            ],
+            "inside_wall": true,
+            "wall_score": 0.5502750873565674,
+            "reason": "no_unused_contact_in_window",
+            "blocking_floor_frames": []
+          }
+        ],
+        "floor_blocked_attempts": [],
+        "evaluation": {
+          "1": {
+            "contact_tolerance_frames": 1,
+            "wall_tolerance_frames": 1,
+            "tp": 4,
+            "fp": 5,
+            "fn": 20,
+            "precision": 0.4444444444444444,
+            "recall": 0.16666666666666666,
+            "f1": 0.24242424242424243,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "reference": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0008",
+                "predicted_speed_kmh": 9.82,
+                "reference_speed_kmh": 9.820145454545454,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 853
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -2.57
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 170,
+                "wall_frame": 191
+              },
+              {
+                "contact_frame": 317,
+                "wall_frame": 326
+              },
+              {
+                "contact_frame": 362,
+                "wall_frame": 380
+              },
+              {
+                "contact_frame": 444,
+                "wall_frame": 453
+              },
+              {
+                "contact_frame": 633,
+                "wall_frame": 643
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 130,
+                "wall_frame": 144
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 325,
+                "wall_frame": 336
+              },
+              {
+                "contact_frame": 360,
+                "wall_frame": 379
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 441,
+                "wall_frame": 452
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 631,
+                "wall_frame": 642
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 755,
+                "wall_frame": 773
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          },
+          "3": {
+            "contact_tolerance_frames": 3,
+            "wall_tolerance_frames": 3,
+            "tp": 7,
+            "fp": 2,
+            "fn": 17,
+            "precision": 0.7777777777777778,
+            "recall": 0.2916666666666667,
+            "f1": 0.42424242424242425,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "reference": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0008",
+                "predicted_speed_kmh": 9.82,
+                "reference_speed_kmh": 9.820145454545454,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 362,
+                  "wall_frame": 380
+                },
+                "reference": {
+                  "contact_frame": 360,
+                  "wall_frame": 379
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0010",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.370694736842106,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 444,
+                  "wall_frame": 453
+                },
+                "reference": {
+                  "contact_frame": 441,
+                  "wall_frame": 452
+                },
+                "contact_error_frames": 3,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0012",
+                "predicted_speed_kmh": 24.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 4.36
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 633,
+                  "wall_frame": 643
+                },
+                "reference": {
+                  "contact_frame": 631,
+                  "wall_frame": 642
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0016",
+                "predicted_speed_kmh": 21.6,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 1.96
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 853
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -2.57
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 170,
+                "wall_frame": 191
+              },
+              {
+                "contact_frame": 317,
+                "wall_frame": 326
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 130,
+                "wall_frame": 144
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 325,
+                "wall_frame": 336
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 755,
+                "wall_frame": 773
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          },
+          "5": {
+            "contact_tolerance_frames": 5,
+            "wall_tolerance_frames": 5,
+            "tp": 7,
+            "fp": 2,
+            "fn": 17,
+            "precision": 0.7777777777777778,
+            "recall": 0.2916666666666667,
+            "f1": 0.42424242424242425,
+            "matches": [
+              {
+                "prediction": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "reference": {
+                  "contact_frame": 246,
+                  "wall_frame": 261
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0007",
+                "predicted_speed_kmh": 14.4,
+                "reference_speed_kmh": 14.40288,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "reference": {
+                  "contact_frame": 281,
+                  "wall_frame": 303
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0008",
+                "predicted_speed_kmh": 9.82,
+                "reference_speed_kmh": 9.820145454545454,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 362,
+                  "wall_frame": 380
+                },
+                "reference": {
+                  "contact_frame": 360,
+                  "wall_frame": 379
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0010",
+                "predicted_speed_kmh": 12.0,
+                "reference_speed_kmh": 11.370694736842106,
+                "speed_error_kmh": 0.63
+              },
+              {
+                "prediction": {
+                  "contact_frame": 444,
+                  "wall_frame": 453
+                },
+                "reference": {
+                  "contact_frame": 441,
+                  "wall_frame": 452
+                },
+                "contact_error_frames": 3,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0012",
+                "predicted_speed_kmh": 24.0,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 4.36
+              },
+              {
+                "prediction": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "reference": {
+                  "contact_frame": 559,
+                  "wall_frame": 570
+                },
+                "contact_error_frames": 0,
+                "wall_error_frames": 0,
+                "shot_id": "shot_0015",
+                "predicted_speed_kmh": 19.64,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": -0.0
+              },
+              {
+                "prediction": {
+                  "contact_frame": 633,
+                  "wall_frame": 643
+                },
+                "reference": {
+                  "contact_frame": 631,
+                  "wall_frame": 642
+                },
+                "contact_error_frames": 2,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0016",
+                "predicted_speed_kmh": 21.6,
+                "reference_speed_kmh": 19.640290909090908,
+                "speed_error_kmh": 1.96
+              },
+              {
+                "prediction": {
+                  "contact_frame": 839,
+                  "wall_frame": 853
+                },
+                "reference": {
+                  "contact_frame": 840,
+                  "wall_frame": 852
+                },
+                "contact_error_frames": -1,
+                "wall_error_frames": 1,
+                "shot_id": "shot_0022",
+                "predicted_speed_kmh": 15.43,
+                "reference_speed_kmh": 18.0036,
+                "speed_error_kmh": -2.57
+              }
+            ],
+            "unmatched_predictions": [
+              {
+                "contact_frame": 170,
+                "wall_frame": 191
+              },
+              {
+                "contact_frame": 317,
+                "wall_frame": 326
+              }
+            ],
+            "unmatched_references": [
+              {
+                "contact_frame": 12,
+                "wall_frame": 27
+              },
+              {
+                "contact_frame": 46,
+                "wall_frame": 65
+              },
+              {
+                "contact_frame": 94,
+                "wall_frame": 121
+              },
+              {
+                "contact_frame": 130,
+                "wall_frame": 144
+              },
+              {
+                "contact_frame": 180,
+                "wall_frame": 190
+              },
+              {
+                "contact_frame": 213,
+                "wall_frame": 225
+              },
+              {
+                "contact_frame": 325,
+                "wall_frame": 336
+              },
+              {
+                "contact_frame": 401,
+                "wall_frame": 429
+              },
+              {
+                "contact_frame": 478,
+                "wall_frame": 499
+              },
+              {
+                "contact_frame": 515,
+                "wall_frame": 534
+              },
+              {
+                "contact_frame": 664,
+                "wall_frame": 678
+              },
+              {
+                "contact_frame": 693,
+                "wall_frame": 712
+              },
+              {
+                "contact_frame": 730,
+                "wall_frame": 738
+              },
+              {
+                "contact_frame": 755,
+                "wall_frame": 773
+              },
+              {
+                "contact_frame": 799,
+                "wall_frame": 821
+              },
+              {
+                "contact_frame": 872,
+                "wall_frame": 887
+              },
+              {
+                "contact_frame": 910,
+                "wall_frame": 923
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

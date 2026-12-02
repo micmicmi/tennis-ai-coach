@@ -1,0 +1,37 @@
+{
+  "manifest": {
+    "model_sha256": "c294220b8966b1af79ee23cb35e2749d527ff5778ff10288bb739865494c3916",
+    "video_id": "T1U_highres",
+    "video_sha256": "5fb7d80f8b6933a27a93891190a75e00783ba4061c25828c36e829cdda37f4b3",
+    "fps": 30.0,
+    "frames": 412,
+    "frame_width": 576,
+    "frame_height": 1024,
+    "confidence": 0.5,
+    "labels": {
+      "1": "player",
+      "2": "tennis_ball",
+      "3": "tennis_racket"
+    },
+    "ignored_slot_zero": 0,
+    "detections_sha256": "c88b48c66f800a75162666bac77895c57b215b8136da9c7c5ef417131909aac6",
+    "inference": "RFDETRSmall.inference(compile=False), CUDA"
+  },
+  "wall_calibration": "approximate first frame, left edge cropped",
+  "ground_truth": "none",
+  "distance_and_hand": "technical placeholders",
+  "result": {
+    "contacts": [
+      5,
+      80,
+      131,
+      176,
+      211,
+      277,
+      320,
+      347
+    ],
+    "walls": [],
+    "pairs": []
+  }
+}

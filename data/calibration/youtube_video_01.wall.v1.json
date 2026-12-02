@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "protocol_version": "wall-four-point-v1",
+  "session_id": "youtube_video_01",
+  "video_filename": "video_01_train_drills.mp4",
+  "video_sha256": "859CDDD89604C26C8134913F4324C13BCBF6B43C7C0AD1D924311767C12797AD",
+  "split": "train",
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "calibration_frame": 0,
+  "point_order": [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+  ],
+  "points": [
+    [
+      10.667,
+      120.0
+    ],
+    [
+      1058.667,
+      109.333
+    ],
+    [
+      1058.667,
+      744.0
+    ],
+    [
+      0.0,
+      730.667
+    ]
+  ],
+  "calibrator": "user",
+  "created_at": "2026-11-26T19:12:55.024270+00:00",
+  "quality": {
+    "geometry_check": "passed",
+    "coverage_ratio": 0.316302,
+    "shortest_edge_px": 610.76,
+    "diagonal_ratio": 1.0064,
+    "warnings": [],
+    "scope": "geometric_sanity_only"
+  },
+  "player_wall_distance_m": 5.5,
+  "player_wall_distance_source": "manual_user_input",
+  "reference_width_m": null,
+  "reference_height_m": null,
+  "notes": ""
+}

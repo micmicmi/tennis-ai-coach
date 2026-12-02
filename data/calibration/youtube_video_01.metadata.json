@@ -1,0 +1,31 @@
+{
+  "video": "video_01_train_drills.mp4",
+  "split": "train",
+  "dominant_hand": "unknown",
+  "dominant_hand_source": "user_declaration",
+  "player_wall_distance_m": 5.5,
+  "player_wall_distance_source": "user_estimate",
+  "wall_calibration_status": "original_first_segment_and_edited_second_segment_saved",
+  "notes": "Original calibration applies to the first segment. Separate second-segment calibration belongs to the edited video. Existing pipeline does not automatically switch at the cut.",
+  "wall_calibration_file": "data/calibration/youtube_video_01.wall.v1.json",
+  "wall_calibration_frame": 0,
+  "edited_video": {
+    "file": "outputs/continuity_review_20261127/video_01_without_frames_543_545.mp4",
+    "sha256": "EFC13152135500BDB49DE8634FC42DE03DBE9A925E761F160DE79F9317C66947",
+    "segments": [
+      {
+        "start_frame": 0,
+        "end_frame": 542,
+        "calibration_file": "data/calibration/youtube_video_01.wall.v1.json",
+        "calibration_video": "original video; coordinates retained for edited first segment"
+      },
+      {
+        "start_frame": 543,
+        "end_frame": 1031,
+        "calibration_file": "data/calibration/youtube_video_01_edited_segment2.wall.v1.json",
+        "calibration_video": "edited video"
+      }
+    ],
+    "note": "Cut between frames 542 and 543. Do not pair events across cut. Frame indices are for the edited video."
+  }
+}

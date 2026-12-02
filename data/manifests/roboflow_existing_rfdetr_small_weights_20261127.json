@@ -1,0 +1,11 @@
+{
+  "source": "User downloaded model weights from Roboflow model page",
+  "model_name": "tennis-ai-coach-detector-2-rfdetr-small-t1",
+  "dataset_version": "tennis-session-split-v2",
+  "local_path": "models/roboflow_existing_rfdetr_small/weights.pt",
+  "size_bytes": 127395111,
+  "sha256": "71f7d65cae32ef0f3175e7dc1134de89607aef9487345a860cf647cfd51351a9",
+  "license_as_displayed": "Apache-2.0",
+  "inspection": "weights-only load; 487 of 487 model tensors match after RFDETRSmall initialization; no optimizer state in file",
+  "technical_smoke_test": "one epoch on GPU, four training and two validation images, no full training or quality claim"
+}

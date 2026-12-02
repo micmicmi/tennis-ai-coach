@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-15",
+  "source": "user_clarification_after_viewing_source_frames",
+  "reviewed_frames": [
+    472,
+    320,
+    493,
+    509
+  ],
+  "belongs_to_contact_wall_pair": [
+    509
+  ],
+  "not_part_of_contact_wall_pair": [
+    472,
+    320,
+    493
+  ],
+  "scope": "pair_membership_not_physical_contact_absence",
+  "labels_changed": false,
+  "metrics_changed": false,
+  "full_second_annotation_review_completed": false
+}

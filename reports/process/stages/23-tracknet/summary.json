@@ -1,0 +1,118 @@
+{
+  "model": "TrackNet V1 public pretrained, no fine tuning",
+  "weights_sha256": "c735bc1a1b13a35f179c6492f778ef4ebb9bffd512a96f4d970b32e076653076",
+  "orientation": "letterbox",
+  "tolerance_px": 30,
+  "impact_points": {
+    "youtube01": {
+      "tracknet": {
+        "visible_samples": 12,
+        "within_30px": 6,
+        "absent_samples": 0,
+        "positions_on_absent": 0
+      },
+      "rfdetr": {
+        "visible_samples": 12,
+        "within_30px": 0,
+        "absent_samples": 0,
+        "positions_on_absent": 0
+      }
+    },
+    "youtube02": {
+      "tracknet": {
+        "visible_samples": 11,
+        "within_30px": 7,
+        "absent_samples": 0,
+        "positions_on_absent": 0
+      },
+      "rfdetr": {
+        "visible_samples": 11,
+        "within_30px": 3,
+        "absent_samples": 0,
+        "positions_on_absent": 0
+      }
+    },
+    "youtube03": {
+      "tracknet": {
+        "visible_samples": 4,
+        "within_30px": 4,
+        "absent_samples": 0,
+        "positions_on_absent": 0
+      },
+      "rfdetr": {
+        "visible_samples": 4,
+        "within_30px": 3,
+        "absent_samples": 0,
+        "positions_on_absent": 0
+      }
+    }
+  },
+  "center_samples": {
+    "session01": {
+      "tracknet": {
+        "visible_samples": 33,
+        "within_30px": 1,
+        "absent_samples": 15,
+        "positions_on_absent": 0
+      },
+      "rfdetr": {
+        "visible_samples": 33,
+        "within_30px": 33,
+        "absent_samples": 15,
+        "positions_on_absent": 1
+      }
+    },
+    "session02": {
+      "tracknet": {
+        "visible_samples": 50,
+        "within_30px": 2,
+        "absent_samples": 27,
+        "positions_on_absent": 0
+      },
+      "rfdetr": {
+        "visible_samples": 50,
+        "within_30px": 50,
+        "absent_samples": 27,
+        "positions_on_absent": 4
+      }
+    },
+    "session06": {
+      "tracknet": {
+        "visible_samples": 117,
+        "within_30px": 1,
+        "absent_samples": 20,
+        "positions_on_absent": 1
+      },
+      "rfdetr": {
+        "visible_samples": 117,
+        "within_30px": 115,
+        "absent_samples": 20,
+        "positions_on_absent": 1
+      }
+    }
+  },
+  "unlabeled_shorts": {
+    "ATrguZby6H4": {
+      "video_sha256": "3df0cda5c701f92e3e35df0c718e405f9851bd9ce608d62e05c03cee4b7f77c8",
+      "frames": 199,
+      "first_two_frames_unavailable": true,
+      "positions_reported": 134,
+      "positions_sha256": "55224360a1ebb7969f3450ef68719ca793541b3200a88494bff73a9fc04da114",
+      "seconds": 22.3
+    },
+    "T1U_highres": {
+      "video_sha256": "5fb7d80f8b6933a27a93891190a75e00783ba4061c25828c36e829cdda37f4b3",
+      "frames": 412,
+      "first_two_frames_unavailable": true,
+      "positions_reported": 310,
+      "positions_sha256": "ee267cd380ca9ca3741bc2bc2fab4089d50b0c8ce7117b5aab72bee5c2dbfdb5",
+      "seconds": 43.69
+    }
+  },
+  "input_sha256": {
+    "impact_points": "b3af58b479e7fb8b5b24e41bb153f1e5be2cde7b8104d9192af160d22632bb52",
+    "center_samples": "10ae48a11d8a723faa5216910ea8b2273f81df1ad5717c0067004e63f4084995",
+    "unlabeled_shorts": "23350ead21ae4da620c7ab3bdb06d0fd837d403c97b2cee5ac21e1827c6c4608"
+  },
+  "limitations": "Impact points are not ball-center ground truth; sessions were used during development; no event recall or precision; pretrained source overlap unknown."
+}

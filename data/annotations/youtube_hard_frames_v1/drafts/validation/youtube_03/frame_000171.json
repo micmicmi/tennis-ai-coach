@@ -1,0 +1,44 @@
+{
+  "status": "approved_by_user",
+  "annotator": "agent",
+  "reviewer": "מיכל",
+  "source_image": "outputs/hard_frame_review_20261129/youtube_03/frame_000171.png",
+  "source_image_sha256": "8af2e2f08afb6ba4696546d0dfd77f0bf31332a4fe6fdf903c758499953fde10",
+  "split": "validation",
+  "video": "youtube_03",
+  "frame_index": 171,
+  "selection_reason": "multiple_balls",
+  "image_width": 720,
+  "image_height": 1280,
+  "coordinate_format": "xyxy_pixels",
+  "boxes": [
+    {
+      "class": "player",
+      "xyxy": [
+        128,
+        495,
+        465,
+        1150
+      ]
+    },
+    {
+      "class": "tennis_racket",
+      "xyxy": [
+        362,
+        695,
+        462,
+        888
+      ]
+    },
+    {
+      "class": "tennis_ball",
+      "xyxy": [
+        564,
+        598,
+        592,
+        624
+      ]
+    }
+  ],
+  "note": "Hard-frame manual draft; label only clear player, racket, and true balls (never shoes/wall marks)."
+}

@@ -1,0 +1,105 @@
+{
+  "status": "frames_prepared_unlabeled",
+  "created_at_utc": "2026-11-27T21:31:27.084066+00:00",
+  "split": "test",
+  "video": "data\\processed\\youtube_wall_20s_\\video_04_test_target.mp4",
+  "video_sha256": "265f24a370817c457ca507767e2481d061040f150652ffbc688aa50f3995c00f",
+  "weights": {
+    "existing": {
+      "path": "models/roboflow_existing_rfdetr_small/weights_zero_based.pt",
+      "sha256": "5a032fae8cf3c4ab49d9a37df41142a314c40e9c2df9e8888f0dd0dac3aa868f"
+    },
+    "candidate": {
+      "path": "outputs/youtube_local_rfdetr_round2/checkpoint_best_total.pth",
+      "sha256": "595f07e5fc15061b34a242e99bd46af150b2d223e445e1647a66f778b206b2e2"
+    }
+  },
+  "sampling": "every 30th decoded frame, starting at 0",
+  "frame_indices": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+  ],
+  "annotation": "blind manual labeling and review before model inference",
+  "metrics": "COCO mAP@50 aggregate and per-class, same evaluation for both checkpoints",
+  "evaluation_purpose": "held-out assessment, no tuning or model selection on test",
+  "event_metrics": "pending independent event labels and appropriate wall calibration",
+  "decoded_frames": 381,
+  "frames": [
+    {
+      "frame_index": 0,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000000.png",
+      "sha256": "09e7741a44d0bf0597f9a698673617d55970455f61dfb7e851d8308d290318f2"
+    },
+    {
+      "frame_index": 30,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000030.png",
+      "sha256": "6668ff4090dd162a8c80c032f8b7740df2ccc1b7f9df0530229b53467749d308"
+    },
+    {
+      "frame_index": 60,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000060.png",
+      "sha256": "d42f1bab80c7d17d080af28bbc8ebae8b941acf540992eb665abf5e074ede373"
+    },
+    {
+      "frame_index": 90,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000090.png",
+      "sha256": "3d4a0ddb7131214abd956b008acb589456eb43dab10322829632271126c680fa"
+    },
+    {
+      "frame_index": 120,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000120.png",
+      "sha256": "3cb8d959e53d3e6c3cb26bb86168a5c40a7a4073e886923b73842d57ae9c7461"
+    },
+    {
+      "frame_index": 150,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000150.png",
+      "sha256": "7235be0ec35563a9d19148231e5430aa271a07f5957e8a9319b8f217bacb6c5c"
+    },
+    {
+      "frame_index": 180,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000180.png",
+      "sha256": "35aa66400fe4838d6964935e801545d69a84a0b96350fb6781511a4de6c64a04"
+    },
+    {
+      "frame_index": 210,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000210.png",
+      "sha256": "50b6d8bf1611c5a861b4f82b883049befe70aeae206fd1b8f45938d77f268b7f"
+    },
+    {
+      "frame_index": 240,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000240.png",
+      "sha256": "8e1248aec0f5d366635d23d51d7c75e2b9d582281cf31a7ce272175cdeeec210"
+    },
+    {
+      "frame_index": 270,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000270.png",
+      "sha256": "6c2f8fb6eb695692e64ea1ab9ac050fcefa2cfe2a327ade76b5679bf91acf4cc"
+    },
+    {
+      "frame_index": 300,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000300.png",
+      "sha256": "8f22789b5de24164c91bb6151be4e5e80e24c707fbd2186533bc00ad9fa75b31"
+    },
+    {
+      "frame_index": 330,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000330.png",
+      "sha256": "dca3e2c59dfdf059f47419bb84211b7590777dde0b878d74001265c6556f8668"
+    },
+    {
+      "frame_index": 360,
+      "path": "data\\processed\\youtube_training_frames_v1\\test\\video_04_test_target\\frame_000360.png",
+      "sha256": "04887e273ec49504e84b417cdb8639ae70d83e0173db01535e559d927556cd62"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+session_id,active_filename,original_relative_path,split,included,sha256,bytes,frames,fps,duration_seconds,resolution,provenance
+session01,session01.mp4,data/raw/session01.mp4,train,true,7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2,58155552,660,30.000,22.000,1080x1920,development_used_historically
+session02,session02.mp4,data/raw/session02.mp4,train,true,10CBAA2F0FAD5CBCA4EB1C141C3A1685CA4DFFC3C44AE73B2D7777ACD755DCB0,78054885,1085,30.004,36.162,1080x1920,development_used_historically
+session03,session03.mp4,data/raw/session03.mp4,validation,true,B2C2F1265689C6B2FC0B47745D0636A7BBAA704768B41A3769FB6E436423AF56,48998134,682,29.965,22.760,1080x1920,exposed_historical_holdout
+session04,session04.mp4,data/raw/session04.mp4,validation,true,8BDC3856188320B4DEC2784715333AD3BA374319F04E46F9041664ACEC12D2D2,36647133,510,29.981,17.011,1080x1920,exposed_historical_holdout
+session05,session05.mp4,data/raw/new/20261105_192233.mp4,test,true,C49778A93B209933E472605C1FD39D623AFB55530794B48A11FCE2F86A3B48B5,40882860,569,29.998,18.968,1080x1920,locked_final_test_for_rebuild
+session06,session06.mp4,data/raw/new/20261105_192258.mp4,train,true,BC6173382BF3A6B3A08BEB47C5AA0575C1E634074FD4DB4893932AAEBD30BAF5,89554363,1246,30.006,41.526,1080x1920,new_training_session
+session07,session07.mp4,data/raw/new/20261105_192357.mp4,excluded,false,FA19FD9F5444B8AC7E40DE5270DC4FABC17CF05373B98D1C082CF90A9379F502,33567684,467,29.966,15.585,1080x1920,excluded_by_project_decision
+

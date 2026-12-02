@@ -1,0 +1,16 @@
+{
+  "stage_id": "10-kalman-baseline",
+  "status": "first_manual_position_evaluation_complete_baseline_not_accepted",
+  "position_evaluation": "position_evaluation.json",
+  "ablation": "ablation.json",
+  "recovery_experiment": "recovery.json",
+  "fresh_sample_evaluation": "fresh_sample.json",
+  "annotation_review_status": "annotated_pending_second_review",
+  "session_id": "session01",
+  "split": "train",
+  "run_id": "20261114T194135Z",
+  "run_directory": "artifacts/runs/tracking/session01/20261114T194135Z",
+  "outputs": ["manifest.json", "metrics.json", "tracks.csv", "raw_vs_kalman.mp4", "analysis.md", "decision.md"],
+  "scope": "availability_not_tracking_accuracy",
+  "recovery": "not_implemented"
+}

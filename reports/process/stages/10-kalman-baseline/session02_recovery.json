@@ -1,0 +1,30 @@
+{
+  "session_id": "session02",
+  "scope": "recovery_only_ablation_on_same_train_labels",
+  "review_status": "annotated_pending_second_review",
+  "results_directory": "artifacts/runs/tracking/session02/recovery-v1",
+  "common_frame_results": "artifacts/runs/tracking/session02/recovery-v1/common_frame_comparison.json",
+  "labels_file": "data/annotations/session02.ball_centers.v1.json",
+  "settings_held_constant": {
+    "gate_pixels": 180.0,
+    "process_variance": 0.01,
+    "measurement_variance": 0.5,
+    "max_missing": 8,
+    "minimum_confidence": 0.5
+  },
+  "only_changed_setting": "recovery_enabled",
+  "recovery_rule": "two_consecutive_strong_detections_within_180px_of_each_other",
+  "recovered_frames": [20, 58, 228, 235, 413, 771, 836, 925, 969, 1015],
+  "uniform_visible_frames": 15,
+  "uniform_available_frames": {"baseline": 14, "recovery": 15},
+  "uniform_common_14_frames_mean_error_px": {"raw": 4.72, "baseline": 98.67, "recovery": 27.03},
+  "uniform_recovery_all_15_mean_error_px": 25.91,
+  "failure_visible_frames": 38,
+  "failure_available_frames": {"baseline": 31, "recovery": 37},
+  "failure_common_31_frames_mean_error_px": {"raw": 5.14, "baseline": 557.86, "recovery": 64.55},
+  "failure_recovery_all_37_mean_error_px": 55.14,
+  "full_video_observed_frames": {"baseline": 404, "recovery": 435},
+  "full_video_predicted_frames": {"baseline": 95, "recovery": 78},
+  "full_video_available_frames": {"baseline": 499, "recovery": 513},
+  "decision": "retain_optional_disabled_by_default_raw_remains_more_accurate"
+}

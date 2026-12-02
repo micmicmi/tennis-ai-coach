@@ -1,0 +1,1737 @@
+{
+  "status": "review_candidates_not_ground_truth",
+  "model": {
+    "original": {
+      "path": "models\\roboflow_existing_rfdetr_small\\weights_zero_based.pt",
+      "sha256": "5a032fae8cf3c4ab49d9a37df41142a314c40e9c2df9e8888f0dd0dac3aa868f"
+    },
+    "youtube_trained": {
+      "path": "outputs\\youtube_local_rfdetr_round2\\checkpoint_best_total.pth",
+      "sha256": "595f07e5fc15061b34a242e99bd46af150b2d223e445e1647a66f778b206b2e2"
+    }
+  },
+  "confidence": 0.5,
+  "split_policy": {
+    "01": "training source; edited clip",
+    "02": "training source",
+    "03": "validation source; keep out of training"
+  },
+  "videos": {
+    "01": {
+      "video": {
+        "path": "outputs\\continuity_review_20261127\\video_01_without_frames_543_545.mp4",
+        "sha256": "efc13152135500bdb49de8634fc42de03dbe9a925e761f160de79f9317c66947"
+      },
+      "fps": 59.94005994005994,
+      "total_frames": 1032,
+      "detection_sha256": {
+        "original": "e98256bfcea47fddc5815c251ed2f2ee1a4b1006a28c18198e48f52ae0e40fe8",
+        "previous_youtube": "aaeff1571b01bdfdb1677799df9986d57cec77c86e2a656f1c4d2b1923b6167b"
+      },
+      "selection_counts": {
+        "multiple_balls": 4,
+        "persistent_location": 4,
+        "shoe_area": 4
+      },
+      "candidates": [
+        {
+          "frame": 322,
+          "reason": "multiple_balls",
+          "selection_score": 5.931367874145508,
+          "time_seconds": 5.372,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000322.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000322_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9313678741455078,
+              "x": 491.25732421875,
+              "y": 1447.3798217773438,
+              "width": 138.423828125,
+              "height": 115.7276611328125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9185320734977722,
+              "x": 211.52037048339844,
+              "y": 1408.4732055664062,
+              "width": 141.60604858398438,
+              "height": 87.8958740234375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8018488883972168,
+              "x": 831.5628356933594,
+              "y": 485.88958740234375,
+              "width": 19.19915771484375,
+              "height": 19.13671875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5285047888755798,
+              "x": 777.9501037597656,
+              "y": 813.5531005859375,
+              "width": 15.08868408203125,
+              "height": 12.360107421875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5052396655082703,
+              "x": 527.7419586181641,
+              "y": 851.5478210449219,
+              "width": 57.834320068359375,
+              "height": 106.61199951171875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8017152547836304,
+              "x": 831.7839965820312,
+              "y": 484.3987579345703,
+              "width": 21.58349609375,
+              "height": 21.195831298828125
+            }
+          ],
+          "source_frame_before_edit": 322
+        },
+        {
+          "frame": 545,
+          "reason": "persistent_location",
+          "selection_score": 62,
+          "time_seconds": 9.092,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000545.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000545_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9290080070495605,
+              "x": 679.0636596679688,
+              "y": 1526.8483276367188,
+              "width": 187.9605712890625,
+              "height": 132.0350341796875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9226586818695068,
+              "x": 230.4657745361328,
+              "y": 1012.4533081054688,
+              "width": 40.71441650390625,
+              "height": 39.6104736328125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9170688986778259,
+              "x": 451.5015869140625,
+              "y": 1390.1100463867188,
+              "width": 107.95294189453125,
+              "height": 102.7540283203125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5059241056442261,
+              "x": 986.1117553710938,
+              "y": 397.4341735839844,
+              "width": 12.4041748046875,
+              "height": 12.55487060546875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9096337556838989,
+              "x": 230.34549713134766,
+              "y": 1012.080810546875,
+              "width": 43.09596252441406,
+              "height": 44.301513671875
+            }
+          ],
+          "source_frame_before_edit": 548
+        },
+        {
+          "frame": 557,
+          "reason": "persistent_location",
+          "selection_score": 62,
+          "time_seconds": 9.293,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000557.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000557_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9357874393463135,
+              "x": 667.1984252929688,
+              "y": 1480.04736328125,
+              "width": 158.4617919921875,
+              "height": 169.833740234375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9089551568031311,
+              "x": 451.82110595703125,
+              "y": 1390.1568603515625,
+              "width": 106.37396240234375,
+              "height": 98.99462890625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7932459115982056,
+              "x": 205.16358947753906,
+              "y": 1102.8116455078125,
+              "width": 37.347900390625,
+              "height": 26.743408203125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5188086628913879,
+              "x": 986.0066223144531,
+              "y": 397.03387451171875,
+              "width": 12.77532958984375,
+              "height": 12.88421630859375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7747689485549927,
+              "x": 203.82688903808594,
+              "y": 1101.175537109375,
+              "width": 39.242828369140625,
+              "height": 29.54638671875
+            }
+          ],
+          "source_frame_before_edit": 560
+        },
+        {
+          "frame": 569,
+          "reason": "persistent_location",
+          "selection_score": 62,
+          "time_seconds": 9.493,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000569.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000569_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9314306378364563,
+              "x": 622.1134338378906,
+              "y": 1457.446044921875,
+              "width": 111.73626708984375,
+              "height": 194.7998046875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8979876041412354,
+              "x": 451.5722961425781,
+              "y": 1395.9547729492188,
+              "width": 107.0205078125,
+              "height": 88.3082275390625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5268129110336304,
+              "x": 986.111572265625,
+              "y": 397.04913330078125,
+              "width": 12.479736328125,
+              "height": 12.8812255859375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [],
+          "source_frame_before_edit": 572
+        },
+        {
+          "frame": 582,
+          "reason": "persistent_location",
+          "selection_score": 62,
+          "time_seconds": 9.71,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000582.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000582_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9189021587371826,
+              "x": 439.09324645996094,
+              "y": 1511.7081909179688,
+              "width": 165.60525512695312,
+              "height": 94.2906494140625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6852333545684814,
+              "x": 452.5231170654297,
+              "y": 1387.6885986328125,
+              "width": 109.37734985351562,
+              "height": 78.347900390625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5069796442985535,
+              "x": 986.3553466796875,
+              "y": 397.08172607421875,
+              "width": 12.4029541015625,
+              "height": 12.97406005859375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [],
+          "source_frame_before_edit": 585
+        },
+        {
+          "frame": 654,
+          "reason": "multiple_balls",
+          "selection_score": 4.935497999191284,
+          "time_seconds": 10.911,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000654.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000654_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9354979991912842,
+              "x": 975.2498779296875,
+              "y": 1396.8449096679688,
+              "width": 154.3828125,
+              "height": 141.1705322265625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9129417538642883,
+              "x": 697.0436401367188,
+              "y": 1343.3663330078125,
+              "width": 147.578125,
+              "height": 90.790771484375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9020388126373291,
+              "x": 369.2995300292969,
+              "y": 729.2604370117188,
+              "width": 27.7955322265625,
+              "height": 26.473876953125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5320769548416138,
+              "x": 986.2487487792969,
+              "y": 396.8610382080078,
+              "width": 12.01507568359375,
+              "height": 12.420379638671875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8748065829277039,
+              "x": 369.0650177001953,
+              "y": 728.4371948242188,
+              "width": 30.552642822265625,
+              "height": 29.9488525390625
+            }
+          ],
+          "source_frame_before_edit": 657
+        },
+        {
+          "frame": 667,
+          "reason": "multiple_balls",
+          "selection_score": 5.9258164167404175,
+          "time_seconds": 11.128,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000667.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000667_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9258164167404175,
+              "x": 995.93359375,
+              "y": 1428.1768798828125,
+              "width": 168.1328125,
+              "height": 90.306640625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9010860323905945,
+              "x": 770.1473693847656,
+              "y": 1339.8572998046875,
+              "width": 149.01348876953125,
+              "height": 91.50146484375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7521158456802368,
+              "x": 340.6170654296875,
+              "y": 593.0719299316406,
+              "width": 18.7615966796875,
+              "height": 16.38653564453125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5582685470581055,
+              "x": 986.432861328125,
+              "y": 396.97723388671875,
+              "width": 12.1099853515625,
+              "height": 12.95953369140625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5015634298324585,
+              "x": 1072.810791015625,
+              "y": 463.3142547607422,
+              "width": 14.369873046875,
+              "height": 57.384735107421875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8196455836296082,
+              "x": 340.41529846191406,
+              "y": 591.4160766601562,
+              "width": 19.339263916015625,
+              "height": 17.68310546875
+            }
+          ],
+          "source_frame_before_edit": 670
+        },
+        {
+          "frame": 742,
+          "reason": "shoe_area",
+          "selection_score": 0.9466444849967957,
+          "time_seconds": 12.379,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000742.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000742_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9466444849967957,
+              "x": 832.2000732421875,
+              "y": 1385.7738647460938,
+              "width": 152.852783203125,
+              "height": 140.3314208984375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8989927172660828,
+              "x": 374.7189636230469,
+              "y": 806.9700622558594,
+              "width": 29.1800537109375,
+              "height": 26.76605224609375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.883030354976654,
+              "x": 638.4871520996094,
+              "y": 1330.890869140625,
+              "width": 130.75640869140625,
+              "height": 86.883544921875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.891189694404602,
+              "x": 375.2611846923828,
+              "y": 806.7073669433594,
+              "width": 33.683319091796875,
+              "height": 31.00909423828125
+            }
+          ],
+          "source_frame_before_edit": 745
+        },
+        {
+          "frame": 766,
+          "reason": "multiple_balls",
+          "selection_score": 4.934332072734833,
+          "time_seconds": 12.779,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000766.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000766_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9343320727348328,
+              "x": 853.0440368652344,
+              "y": 1417.4971313476562,
+              "width": 164.80731201171875,
+              "height": 100.4158935546875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8180866241455078,
+              "x": 338.7847137451172,
+              "y": 617.1932678222656,
+              "width": 19.068572998046875,
+              "height": 20.06707763671875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.573185384273529,
+              "x": 783.541015625,
+              "y": 1337.6185302734375,
+              "width": 115.2574462890625,
+              "height": 60.962890625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5336717367172241,
+              "x": 986.8517761230469,
+              "y": 397.2164764404297,
+              "width": 11.21441650390625,
+              "height": 11.886627197265625
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7919177412986755,
+              "x": 339.1664581298828,
+              "y": 616.0175476074219,
+              "width": 21.606597900390625,
+              "height": 24.02813720703125
+            }
+          ],
+          "source_frame_before_edit": 769
+        },
+        {
+          "frame": 910,
+          "reason": "shoe_area",
+          "selection_score": 0.9501514434814453,
+          "time_seconds": 15.182,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000910.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000910_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9501514434814453,
+              "x": 760.6174011230469,
+              "y": 1429.7353515625,
+              "width": 143.95916748046875,
+              "height": 149.326171875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9023197889328003,
+              "x": 247.38086700439453,
+              "y": 827.3779602050781,
+              "width": 33.28172302246094,
+              "height": 30.52606201171875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8784717321395874,
+              "x": 567.4441680908203,
+              "y": 1376.936767578125,
+              "width": 143.44955444335938,
+              "height": 79.580078125
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9155681133270264,
+              "x": 247.87529754638672,
+              "y": 827.0158386230469,
+              "width": 37.34376525878906,
+              "height": 35.78314208984375
+            }
+          ],
+          "source_frame_before_edit": 913
+        },
+        {
+          "frame": 995,
+          "reason": "shoe_area",
+          "selection_score": 0.9476525187492371,
+          "time_seconds": 16.6,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000995.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_000995_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9476525187492371,
+              "x": 684.5457458496094,
+              "y": 1433.7530517578125,
+              "width": 157.85760498046875,
+              "height": 152.11328125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9006205797195435,
+              "x": 526.7726593017578,
+              "y": 1360.5310668945312,
+              "width": 141.31356811523438,
+              "height": 86.5267333984375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.895264208316803,
+              "x": 177.18475341796875,
+              "y": 924.9437866210938,
+              "width": 34.57757568359375,
+              "height": 36.7166748046875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8667938113212585,
+              "x": 177.78221130371094,
+              "y": 924.8863220214844,
+              "width": 39.14892578125,
+              "height": 38.47381591796875
+            }
+          ],
+          "source_frame_before_edit": 998
+        },
+        {
+          "frame": 1007,
+          "reason": "shoe_area",
+          "selection_score": 0.9537220001220703,
+          "time_seconds": 16.8,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_001007.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_01\\frame_001007_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9537220001220703,
+              "x": 686.4143676757812,
+              "y": 1426.3084106445312,
+              "width": 155.0655517578125,
+              "height": 150.3370361328125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9075911045074463,
+              "x": 526.7337493896484,
+              "y": 1361.3262329101562,
+              "width": 138.68692016601562,
+              "height": 91.6951904296875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.814940333366394,
+              "x": 236.05982208251953,
+              "y": 545.3515625,
+              "width": 23.129196166992188,
+              "height": 21.5316162109375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8031880259513855,
+              "x": 236.33042907714844,
+              "y": 544.1196899414062,
+              "width": 24.567413330078125,
+              "height": 23.9058837890625
+            }
+          ],
+          "source_frame_before_edit": 1010
+        }
+      ]
+    },
+    "02": {
+      "video": {
+        "path": "data\\processed\\youtube_wall_20s_\\video_02_train_blue.mp4",
+        "sha256": "9be37e17ebc0434f91e06705ce8ad9396067b09365f7e5a5c6583095ec3b06ac"
+      },
+      "fps": 29.94983277591973,
+      "total_frames": 597,
+      "detection_sha256": {
+        "original": "53e56b8fa01d67c272dad04eac497c940dea02b07095bcd773fc5bf8c160812d",
+        "previous_youtube": "940521017a199b652f86f8384d10ec65406390cd705cb1f92013de0c1a23e8e7"
+      },
+      "selection_counts": {
+        "multiple_balls": 4,
+        "shoe_area": 4,
+        "persistent_location": 4,
+        "no_ball": 1
+      },
+      "candidates": [
+        {
+          "frame": 108,
+          "reason": "multiple_balls",
+          "selection_score": 4.77305668592453,
+          "time_seconds": 3.606,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000108.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000108_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.77305668592453,
+              "x": 857.5363159179688,
+              "y": 857.7864990234375,
+              "width": 19.0167236328125,
+              "height": 21.853759765625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6651120781898499,
+              "x": 409.3706970214844,
+              "y": 1545.13427734375,
+              "width": 144.8135986328125,
+              "height": 77.566650390625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5876742601394653,
+              "x": 193.6458969116211,
+              "y": 1474.69140625,
+              "width": 88.62242126464844,
+              "height": 61.71337890625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5671605467796326,
+              "x": 926.303955078125,
+              "y": 723.06689453125,
+              "width": 32.4605712890625,
+              "height": 32.29541015625
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6120344400405884,
+              "x": 857.9595031738281,
+              "y": 854.4986877441406,
+              "width": 23.53448486328125,
+              "height": 27.53045654296875
+            }
+          ]
+        },
+        {
+          "frame": 171,
+          "reason": "shoe_area",
+          "selection_score": 0.869998037815094,
+          "time_seconds": 5.71,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000171.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000171_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.869998037815094,
+              "x": 386.6940155029297,
+              "y": 1569.4357299804688,
+              "width": 151.75888061523438,
+              "height": 83.7537841796875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8494856357574463,
+              "x": 179.99847793579102,
+              "y": 1463.2991333007812,
+              "width": 124.37471771240234,
+              "height": 91.6998291015625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8222799897193909,
+              "x": 842.9931640625,
+              "y": 1011.4900817871094,
+              "width": 21.8658447265625,
+              "height": 20.47784423828125
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8020404577255249,
+              "x": 843.3729248046875,
+              "y": 1009.8114318847656,
+              "width": 22.045166015625,
+              "height": 22.60845947265625
+            }
+          ]
+        },
+        {
+          "frame": 269,
+          "reason": "shoe_area",
+          "selection_score": 0.8599205017089844,
+          "time_seconds": 8.982,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000269.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000269_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8599205017089844,
+              "x": 429.20074462890625,
+              "y": 1566.138916015625,
+              "width": 146.0242919921875,
+              "height": 88.047607421875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8214113712310791,
+              "x": 150.98835372924805,
+              "y": 1504.2843017578125,
+              "width": 135.8248062133789,
+              "height": 83.8037109375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7918951511383057,
+              "x": 757.6634521484375,
+              "y": 1025.7655334472656,
+              "width": 17.7852783203125,
+              "height": 24.06170654296875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5337725877761841,
+              "x": 758.2843933105469,
+              "y": 1022.9315185546875,
+              "width": 22.29925537109375,
+              "height": 28.230224609375
+            }
+          ]
+        },
+        {
+          "frame": 302,
+          "reason": "persistent_location",
+          "selection_score": 93,
+          "time_seconds": 10.084,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000302.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000302_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7804120182991028,
+              "x": 861.046630859375,
+              "y": 798.0160827636719,
+              "width": 18.4073486328125,
+              "height": 16.74359130859375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5206394791603088,
+              "x": 31.426737785339355,
+              "y": 676.1270141601562,
+              "width": 14.604936599731445,
+              "height": 19.1903076171875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5873965620994568,
+              "x": 861.5406799316406,
+              "y": 795.4789428710938,
+              "width": 22.71710205078125,
+              "height": 20.8372802734375
+            }
+          ]
+        },
+        {
+          "frame": 322,
+          "reason": "shoe_area",
+          "selection_score": 0.8614080548286438,
+          "time_seconds": 10.751,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000322.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000322_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8614080548286438,
+              "x": 460.9098358154297,
+              "y": 1566.0796508789062,
+              "width": 140.80349731445312,
+              "height": 87.5001220703125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8317997455596924,
+              "x": 830.1678161621094,
+              "y": 1001.5378112792969,
+              "width": 18.80609130859375,
+              "height": 21.99969482421875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8153378367424011,
+              "x": 189.6465301513672,
+              "y": 1482.655517578125,
+              "width": 123.6884765625,
+              "height": 73.1611328125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6157392859458923,
+              "x": 40.45334243774414,
+              "y": 680.8912353515625,
+              "width": 15.298828125,
+              "height": 18.017333984375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6858006119728088,
+              "x": 830.86328125,
+              "y": 999.7604370117188,
+              "width": 22.758056640625,
+              "height": 25.49853515625
+            }
+          ]
+        },
+        {
+          "frame": 334,
+          "reason": "persistent_location",
+          "selection_score": 93,
+          "time_seconds": 11.152,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000334.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000334_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8437145352363586,
+              "x": 783.7813720703125,
+              "y": 977.3895263671875,
+              "width": 23.25048828125,
+              "height": 29.1373291015625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6720663905143738,
+              "x": 42.99835968017578,
+              "y": 684.7979125976562,
+              "width": 15.97601318359375,
+              "height": 18.3033447265625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5628731846809387,
+              "x": 264.9091491699219,
+              "y": 1531.4393310546875,
+              "width": 143.650390625,
+              "height": 72.033447265625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5414431095123291,
+              "x": 178.4165382385254,
+              "y": 1416.4148559570312,
+              "width": 116.3349838256836,
+              "height": 61.6202392578125
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6545937657356262,
+              "x": 784.314208984375,
+              "y": 974.709228515625,
+              "width": 27.8970947265625,
+              "height": 33.81982421875
+            }
+          ]
+        },
+        {
+          "frame": 346,
+          "reason": "persistent_location",
+          "selection_score": 93,
+          "time_seconds": 11.553,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000346.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000346_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.89457768201828,
+              "x": 716.1063537597656,
+              "y": 1076.7962036132812,
+              "width": 29.13433837890625,
+              "height": 34.6854248046875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5802318453788757,
+              "x": 44.64670944213867,
+              "y": 687.2207336425781,
+              "width": 15.325958251953125,
+              "height": 19.47039794921875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7958945035934448,
+              "x": 716.8551025390625,
+              "y": 1075.8283081054688,
+              "width": 32.831787109375,
+              "height": 39.9190673828125
+            }
+          ]
+        },
+        {
+          "frame": 360,
+          "reason": "persistent_location",
+          "selection_score": 93,
+          "time_seconds": 12.02,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000360.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000360_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5859310030937195,
+              "x": 881.1713256835938,
+              "y": 779.4196166992188,
+              "width": 15.46435546875,
+              "height": 15.9051513671875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5534037351608276,
+              "x": 41.17014503479004,
+              "y": 690.1942443847656,
+              "width": 14.11014175415039,
+              "height": 18.07489013671875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6620015501976013,
+              "x": 880.7776794433594,
+              "y": 776.6824645996094,
+              "width": 13.77728271484375,
+              "height": 17.00115966796875
+            }
+          ]
+        },
+        {
+          "frame": 376,
+          "reason": "multiple_balls",
+          "selection_score": 4.837808012962341,
+          "time_seconds": 12.554,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000376.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000376_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8378080129623413,
+              "x": 851.5769348144531,
+              "y": 997.6654663085938,
+              "width": 19.22357177734375,
+              "height": 27.5340576171875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6828992962837219,
+              "x": 410.8771667480469,
+              "y": 1529.1875610351562,
+              "width": 138.97052001953125,
+              "height": 76.2467041015625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6008366346359253,
+              "x": 206.7748565673828,
+              "y": 1480.6402587890625,
+              "width": 123.17404174804688,
+              "height": 60.371826171875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5039337277412415,
+              "x": 34.1580810546875,
+              "y": 689.6989135742188,
+              "width": 15.935195922851562,
+              "height": 20.9962158203125
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7213314771652222,
+              "x": 851.9868469238281,
+              "y": 994.9137268066406,
+              "width": 23.36651611328125,
+              "height": 30.05218505859375
+            }
+          ]
+        },
+        {
+          "frame": 388,
+          "reason": "multiple_balls",
+          "selection_score": 4.882991552352905,
+          "time_seconds": 12.955,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000388.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000388_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8829915523529053,
+              "x": 820.6898498535156,
+              "y": 992.5562744140625,
+              "width": 27.10906982421875,
+              "height": 29.1666259765625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6390023827552795,
+              "x": 30.58267879486084,
+              "y": 694.9566040039062,
+              "width": 15.530611038208008,
+              "height": 17.2344970703125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.620357871055603,
+              "x": 108.34199714660645,
+              "y": 1452.0245361328125,
+              "width": 94.84975814819336,
+              "height": 101.046630859375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5668371915817261,
+              "x": 379.0402069091797,
+              "y": 1556.0338134765625,
+              "width": 145.74069213867188,
+              "height": 73.250244140625
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6907973885536194,
+              "x": 821.4421691894531,
+              "y": 990.4905090332031,
+              "width": 32.06170654296875,
+              "height": 34.32354736328125
+            }
+          ]
+        },
+        {
+          "frame": 432,
+          "reason": "shoe_area",
+          "selection_score": 0.8813227415084839,
+          "time_seconds": 14.424,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000432.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000432_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8813227415084839,
+              "x": 526.7964019775391,
+              "y": 1558.9619140625,
+              "width": 133.21383666992188,
+              "height": 90.083251953125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8466939926147461,
+              "x": 190.04681396484375,
+              "y": 1516.550537109375,
+              "width": 130.41061401367188,
+              "height": 66.838134765625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8261697292327881,
+              "x": 905.99560546875,
+              "y": 1100.1785278320312,
+              "width": 21.72265625,
+              "height": 24.8890380859375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5407516956329346,
+              "x": 905.6443481445312,
+              "y": 1098.1600341796875,
+              "width": 25.736572265625,
+              "height": 31.193115234375
+            }
+          ]
+        },
+        {
+          "frame": 483,
+          "reason": "multiple_balls",
+          "selection_score": 4.851032018661499,
+          "time_seconds": 16.127,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000483.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000483_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.851032018661499,
+              "x": 869.8739929199219,
+              "y": 1162.5775146484375,
+              "width": 20.14654541015625,
+              "height": 25.432861328125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5543081760406494,
+              "x": 436.85247802734375,
+              "y": 1555.5512084960938,
+              "width": 145.55865478515625,
+              "height": 72.8948974609375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5288455486297607,
+              "x": 227.40338897705078,
+              "y": 1479.6046752929688,
+              "width": 117.22709655761719,
+              "height": 88.8719482421875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5167096257209778,
+              "x": 938.360107421875,
+              "y": 721.6960144042969,
+              "width": 28.104736328125,
+              "height": 34.73516845703125
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5535805821418762,
+              "x": 869.7742614746094,
+              "y": 1160.4973754882812,
+              "width": 24.35821533203125,
+              "height": 30.3721923828125
+            }
+          ]
+        },
+        {
+          "frame": 507,
+          "reason": "no_ball",
+          "selection_score": 1,
+          "time_seconds": 16.928,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000507.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_02\\frame_000507_review.jpg",
+          "original_model_ball_predictions": [],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5003983974456787,
+              "x": 874.9217529296875,
+              "y": 776.7424011230469,
+              "width": 18.32958984375,
+              "height": 15.49176025390625
+            }
+          ]
+        }
+      ]
+    },
+    "03": {
+      "video": {
+        "path": "data\\processed\\youtube_wall_20s_\\video_03_validation_indoor.mp4",
+        "sha256": "4c364946682f58a5682964fa0df4023f49aae26faebc20162d2a1cdc27a29d6e"
+      },
+      "fps": 30.0,
+      "total_frames": 287,
+      "detection_sha256": {
+        "original": "1c540f3db6cc85d3d23cfb19bb9bb26b53d7fb6fd6d59d8fd04c94bc32b6cb6e",
+        "previous_youtube": "95255a32d3bf75cd51ab309a56bd9799e4a4c78b75ee8aa8e2eeef2411b40300"
+      },
+      "selection_counts": {
+        "persistent_location": 4,
+        "multiple_balls": 4,
+        "shoe_area": 4
+      },
+      "candidates": [
+        {
+          "frame": 40,
+          "reason": "persistent_location",
+          "selection_score": 118,
+          "time_seconds": 1.333,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000040.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000040_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5373484492301941,
+              "x": 92.63418579101562,
+              "y": 603.7894592285156,
+              "width": 10.077316284179688,
+              "height": 11.57440185546875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": []
+        },
+        {
+          "frame": 52,
+          "reason": "persistent_location",
+          "selection_score": 118,
+          "time_seconds": 1.733,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000052.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000052_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6667225360870361,
+              "x": 92.39422607421875,
+              "y": 603.2122497558594,
+              "width": 9.8944091796875,
+              "height": 11.55035400390625
+            }
+          ],
+          "previous_youtube_model_ball_predictions": []
+        },
+        {
+          "frame": 64,
+          "reason": "persistent_location",
+          "selection_score": 118,
+          "time_seconds": 2.133,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000064.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000064_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8956736326217651,
+              "x": 416.3918762207031,
+              "y": 659.1377258300781,
+              "width": 23.12139892578125,
+              "height": 21.97125244140625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5893255472183228,
+              "x": 92.55857467651367,
+              "y": 603.3257141113281,
+              "width": 9.537025451660156,
+              "height": 11.35931396484375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7954134941101074,
+              "x": 416.54327392578125,
+              "y": 658.4559631347656,
+              "width": 25.2364501953125,
+              "height": 25.36529541015625
+            }
+          ]
+        },
+        {
+          "frame": 76,
+          "reason": "persistent_location",
+          "selection_score": 118,
+          "time_seconds": 2.533,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000076.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000076_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5873945951461792,
+              "x": 92.43330764770508,
+              "y": 602.8585815429688,
+              "width": 10.058097839355469,
+              "height": 11.51123046875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": []
+        },
+        {
+          "frame": 94,
+          "reason": "multiple_balls",
+          "selection_score": 4.767107248306274,
+          "time_seconds": 3.133,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000094.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000094_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7671072483062744,
+              "x": 445.74610900878906,
+              "y": 400.6470947265625,
+              "width": 11.700958251953125,
+              "height": 11.3336181640625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.604020357131958,
+              "x": 92.46869277954102,
+              "y": 602.7479248046875,
+              "width": 9.953788757324219,
+              "height": 10.983642578125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5289211273193359,
+              "x": 400.28729248046875,
+              "y": 998.0243835449219,
+              "width": 85.0238037109375,
+              "height": 45.24261474609375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5107212066650391,
+              "x": 349.8209991455078,
+              "y": 954.6206665039062,
+              "width": 57.455841064453125,
+              "height": 37.6400146484375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7384548187255859,
+              "x": 446.35313415527344,
+              "y": 398.82118225097656,
+              "width": 12.283660888671875,
+              "height": 12.455963134765625
+            }
+          ]
+        },
+        {
+          "frame": 157,
+          "reason": "shoe_area",
+          "selection_score": 0.8496620655059814,
+          "time_seconds": 5.233,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000157.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000157_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.856258749961853,
+              "x": 484.9969024658203,
+              "y": 672.896484375,
+              "width": 15.709014892578125,
+              "height": 15.19482421875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8496620655059814,
+              "x": 289.7758483886719,
+              "y": 1109.1008911132812,
+              "width": 114.35235595703125,
+              "height": 74.9517822265625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7886049151420593,
+              "x": 50.14011460542679,
+              "y": 1066.53125,
+              "width": 99.5376113653183,
+              "height": 48.8037109375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5653411746025085,
+              "x": 92.72761917114258,
+              "y": 602.5169067382812,
+              "width": 10.475166320800781,
+              "height": 12.2132568359375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8219248652458191,
+              "x": 485.4122009277344,
+              "y": 672.1166076660156,
+              "width": 17.95867919921875,
+              "height": 18.56732177734375
+            }
+          ]
+        },
+        {
+          "frame": 171,
+          "reason": "multiple_balls",
+          "selection_score": 4.927272915840149,
+          "time_seconds": 5.7,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000171.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000171_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9272729158401489,
+              "x": 577.4734191894531,
+              "y": 609.3768310546875,
+              "width": 25.39508056640625,
+              "height": 26.9991455078125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6521402597427368,
+              "x": 92.65005874633789,
+              "y": 603.7523803710938,
+              "width": 9.873939514160156,
+              "height": 11.077880859375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.618821918964386,
+              "x": 294.50171661376953,
+              "y": 1111.9244384765625,
+              "width": 112.22306823730469,
+              "height": 70.606201171875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.544306218624115,
+              "x": 169.80276489257812,
+              "y": 1048.9591674804688,
+              "width": 83.41140747070312,
+              "height": 48.4674072265625
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8821922540664673,
+              "x": 577.345703125,
+              "y": 608.7857055664062,
+              "width": 26.866943359375,
+              "height": 30.0537109375
+            }
+          ]
+        },
+        {
+          "frame": 200,
+          "reason": "shoe_area",
+          "selection_score": 0.7709305882453918,
+          "time_seconds": 6.667,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000200.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000200_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8575592637062073,
+              "x": 421.3870544433594,
+              "y": 614.4963989257812,
+              "width": 11.49700927734375,
+              "height": 15.1844482421875
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7709305882453918,
+              "x": 120.98385238647461,
+              "y": 1086.5043334960938,
+              "width": 97.3147964477539,
+              "height": 51.9525146484375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7433099150657654,
+              "x": 282.3178405761719,
+              "y": 1098.707275390625,
+              "width": 109.19122314453125,
+              "height": 66.1923828125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6049104928970337,
+              "x": 92.5237808227539,
+              "y": 603.1409606933594,
+              "width": 9.688217163085938,
+              "height": 10.59661865234375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5445703268051147,
+              "x": 631.5655212402344,
+              "y": 601.7031860351562,
+              "width": 9.96136474609375,
+              "height": 11.3470458984375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7918699979782104,
+              "x": 421.3500061035156,
+              "y": 613.5448303222656,
+              "width": 14.23681640625,
+              "height": 17.94439697265625
+            }
+          ]
+        },
+        {
+          "frame": 221,
+          "reason": "multiple_balls",
+          "selection_score": 5.903174996376038,
+          "time_seconds": 7.367,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000221.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000221_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9031749963760376,
+              "x": 496.06756591796875,
+              "y": 672.5973510742188,
+              "width": 23.2730712890625,
+              "height": 22.0572509765625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6576365232467651,
+              "x": 196.0148696899414,
+              "y": 1104.7783813476562,
+              "width": 114.25386047363281,
+              "height": 63.1312255859375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.606856107711792,
+              "x": 183.47897338867188,
+              "y": 1022.3240356445312,
+              "width": 82.55255126953125,
+              "height": 43.4376220703125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5950686931610107,
+              "x": 92.46908950805664,
+              "y": 603.3745727539062,
+              "width": 9.993827819824219,
+              "height": 11.3206787109375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5029140114784241,
+              "x": 631.6125793457031,
+              "y": 602.232421875,
+              "width": 9.71246337890625,
+              "height": 11.716552734375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8921398520469666,
+              "x": 496.3215789794922,
+              "y": 672.1053161621094,
+              "width": 24.962554931640625,
+              "height": 26.31622314453125
+            }
+          ]
+        },
+        {
+          "frame": 236,
+          "reason": "multiple_balls",
+          "selection_score": 3.6626591086387634,
+          "time_seconds": 7.867,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000236.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000236_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6626591086387634,
+              "x": 388.17486572265625,
+              "y": 418.8507537841797,
+              "width": 9.099609375,
+              "height": 9.690704345703125
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5796624422073364,
+              "x": 92.55336380004883,
+              "y": 603.2555541992188,
+              "width": 10.088401794433594,
+              "height": 10.78369140625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5025643110275269,
+              "x": 631.4986877441406,
+              "y": 601.9277038574219,
+              "width": 9.87298583984375,
+              "height": 11.79840087890625
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5906525254249573,
+              "x": 388.33953857421875,
+              "y": 418.112060546875,
+              "width": 9.973876953125,
+              "height": 10.95733642578125
+            }
+          ]
+        },
+        {
+          "frame": 253,
+          "reason": "shoe_area",
+          "selection_score": 0.7459224462509155,
+          "time_seconds": 8.433,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000253.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000253_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8591165542602539,
+              "x": 359.53436279296875,
+              "y": 591.2933044433594,
+              "width": 12.45343017578125,
+              "height": 16.30572509765625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7459224462509155,
+              "x": 146.22729873657227,
+              "y": 1094.587890625,
+              "width": 109.83245086669922,
+              "height": 72.672119140625
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.6014562845230103,
+              "x": 80.5202465057373,
+              "y": 1080.4988403320312,
+              "width": 69.73038101196289,
+              "height": 51.6800537109375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.5142360329627991,
+              "x": 631.6130065917969,
+              "y": 602.0919494628906,
+              "width": 9.66522216796875,
+              "height": 11.72503662109375
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8593044281005859,
+              "x": 359.5821075439453,
+              "y": 590.7576904296875,
+              "width": 13.350067138671875,
+              "height": 17.80224609375
+            }
+          ]
+        },
+        {
+          "frame": 267,
+          "reason": "shoe_area",
+          "selection_score": 0.7419043183326721,
+          "time_seconds": 8.9,
+          "clean_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000267.png",
+          "review_image": "outputs\\hard_frame_review_20261129\\youtube_03\\frame_000267_review.jpg",
+          "original_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.9064165949821472,
+              "x": 307.6944274902344,
+              "y": 601.1414489746094,
+              "width": 21.401611328125,
+              "height": 23.88519287109375
+            },
+            {
+              "class": "tennis_ball",
+              "confidence": 0.7419043183326721,
+              "x": 114.64853858947754,
+              "y": 1106.0279541015625,
+              "width": 115.38731002807617,
+              "height": 71.455810546875
+            }
+          ],
+          "previous_youtube_model_ball_predictions": [
+            {
+              "class": "tennis_ball",
+              "confidence": 0.8049641847610474,
+              "x": 307.5455017089844,
+              "y": 599.6885375976562,
+              "width": 23.3704833984375,
+              "height": 25.6402587890625
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

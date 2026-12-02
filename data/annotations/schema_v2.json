@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tennis-ai-coach.local/schemas/annotation-v2.json",
+  "title": "Tennis AI Coach temporal event annotations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "session_id",
+    "video_filename",
+    "video_sha256",
+    "split",
+    "fps",
+    "total_frames",
+    "annotator",
+    "status",
+    "created_at",
+    "updated_at",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "protocol_version": {"const": "temporal-events-v2"},
+    "session_id": {"type": "string", "pattern": "^session\\d{2}$"},
+    "video_filename": {"type": "string", "pattern": "^session\\d{2}\\.mp4$"},
+    "video_sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"},
+    "split": {"enum": ["train", "validation", "test"]},
+    "fps": {"type": "number", "exclusiveMinimum": 0},
+    "total_frames": {"type": "integer", "minimum": 1},
+    "annotator": {"type": "string", "minLength": 1},
+    "reviewed_by": {"type": ["string", "null"]},
+    "status": {"enum": ["draft", "reviewed", "adjudicated", "sealed"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "notes": {"type": "string"},
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "shot_id",
+          "event_type",
+          "frame",
+          "timestamp_seconds",
+          "certainty",
+          "stroke",
+          "image_point",
+          "notes"
+        ],
+        "properties": {
+          "event_id": {"type": "string", "pattern": "^(contact|wall_impact)_\\d{4}$"},
+          "shot_id": {"type": "string", "pattern": "^shot_\\d{4}$"},
+          "event_type": {"enum": ["contact", "wall_impact"]},
+          "frame": {"type": "integer", "minimum": 0},
+          "timestamp_seconds": {"type": "number", "minimum": 0},
+          "certainty": {"enum": ["certain", "uncertain", "not_visible"]},
+          "stroke": {"enum": ["forehand", "backhand", "abstain", "not_applicable"]},
+          "image_point": {
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x_normalized", "y_normalized"],
+                "properties": {
+                  "x_normalized": {"type": "number", "minimum": 0, "maximum": 1},
+                  "y_normalized": {"type": "number", "minimum": 0, "maximum": 1}
+                }
+              }
+            ]
+          },
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

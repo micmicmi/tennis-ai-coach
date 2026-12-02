@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "session_id": "session01",
+  "split": "train",
+  "video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "tracks_sha256": "F5105CA323B46B30DE7325838F3868DEDB67BF68D1CFB8ECCDB7E9B44084AF22",
+  "tracking_run": "D:\\michal hardisk\\development\\AI Engineering Course\\tennis-ai-coach\\artifacts\\runs\\tracking\\session01\\20261114T194135Z",
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "sampling": "every_30_frames_offset_15_excluding_prior_annotations",
+  "prediction_blind_display": true,
+  "annotator": "michal",
+  "review_status": "annotated_pending_second_review",
+  "labels": [
+    {
+      "frame_index": 15,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 1068.42,
+      "y": 560.19
+    },
+    {
+      "frame_index": 45,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 1005.18,
+      "y": 1075.2
+    },
+    {
+      "frame_index": 75,
+      "strata": [
+        "uniform"
+      ],
+      "status": "unlabelable",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 105,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 135,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 165,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 195,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 225,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 255,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 285,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 315,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 379.48,
+      "y": 621.18
+    },
+    {
+      "frame_index": 375,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 691.2,
+      "y": 560.19
+    },
+    {
+      "frame_index": 405,
+      "strata": [
+        "uniform"
+      ],
+      "status": "unlabelable",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 435,
+      "strata": [
+        "uniform"
+      ],
+      "status": "unlabelable",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 465,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 133.27,
+      "y": 743.15
+    },
+    {
+      "frame_index": 495,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 372.71,
+      "y": 1170.07
+    },
+    {
+      "frame_index": 525,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 819.95,
+      "y": 372.71
+    },
+    {
+      "frame_index": 555,
+      "strata": [
+        "uniform"
+      ],
+      "status": "unlabelable",
+      "x": null,
+      "y": null
+    },
+    {
+      "frame_index": 585,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 688.94,
+      "y": 1052.61
+    },
+    {
+      "frame_index": 615,
+      "strata": [
+        "uniform"
+      ],
+      "status": "visible",
+      "x": 194.26,
+      "y": 1086.49
+    },
+    {
+      "frame_index": 645,
+      "strata": [
+        "uniform"
+      ],
+      "status": "absent",
+      "x": null,
+      "y": null
+    }
+  ],
+  "prior_labels_sha256": "E29962D3E9EC42967BC778DE181FA350AB3C5C8C1A38E38FB8EED0F993AB6030",
+  "prior_labels_path": "D:\\michal hardisk\\development\\AI Engineering Course\\tennis-ai-coach\\data\\annotations\\session01.ball_centers.v1.json",
+  "scope": "new_annotations_same_training_video_not_independent_session_validation",
+  "frozen_comparison": {
+    "baseline": {
+      "minimum_confidence": 0.5,
+      "gate_pixels": 180.0,
+      "max_missing": 8,
+      "process_variance": 0.01,
+      "measurement_variance": 0.5,
+      "recovery_enabled": false
+    },
+    "recovery": {
+      "minimum_confidence": 0.5,
+      "gate_pixels": 180.0,
+      "max_missing": 8,
+      "process_variance": 0.01,
+      "measurement_variance": 0.5,
+      "recovery_enabled": true
+    }
+  }
+}

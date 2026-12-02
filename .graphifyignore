@@ -1,0 +1,22 @@
+# Binary source media and generated presentation artifacts are represented
+# through their manifests and metadata, not parsed as graph source documents.
+data/raw/
+artifacts/
+models/
+data/processed/
+
+# Generated reports and print exports
+reports/process/index.html
+reports/process/*.pdf
+docs/*.html
+docs/*.pdf
+web/
+
+# Local caches and generated Graphify output
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+graphify-out/
+
+# Operating-system metadata
+desktop.ini

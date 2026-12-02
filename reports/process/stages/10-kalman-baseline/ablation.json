@@ -1,0 +1,40 @@
+{
+  "scope": "train_exploration_no_automatic_promotion",
+  "labels_sha256": "E29962D3E9EC42967BC778DE181FA350AB3C5C8C1A38E38FB8EED0F993AB6030",
+  "review_status": "annotated_pending_second_review",
+  "one_factor_results": "artifacts/runs/tracking/session01/ablation-v1/results.json",
+  "followup_results": "artifacts/runs/tracking/session01/ablation-followup-v1/results.json",
+  "one_factor_design": {
+    "gate_pixels": [180, 360, 720],
+    "process_variance": [0.01, 1, 100],
+    "max_missing": [8, 0, 2],
+    "method": "baseline_plus_six_single_factor_variants_not_cartesian_grid"
+  },
+  "followup_settings": {
+    "minimum_confidence": 0.5,
+    "gate_pixels": 360,
+    "process_variance": 100,
+    "measurement_variance": 0.5,
+    "max_missing": 0
+  },
+  "uniform": {
+    "visible_frames": 8,
+    "baseline_available": 8,
+    "followup_available": 8,
+    "raw_mean_error_px_rounded": 6.33,
+    "baseline_mean_error_px_rounded": 21.40,
+    "followup_mean_error_px_rounded": 6.34,
+    "baseline_present_on_absent": 3,
+    "followup_present_on_absent": 0
+  },
+  "raw_not_associated": {
+    "visible_frames": 26,
+    "baseline_available": 22,
+    "followup_available": 26,
+    "baseline_mean_error_px_rounded": 595.43,
+    "followup_mean_error_px_rounded": 4.51,
+    "raw_mean_error_px_all_26_rounded": 4.50,
+    "followup_present_on_absent": 1
+  },
+  "decision": "retain_as_candidate_only_no_proven_advantage_over_raw_no_recovery"
+}

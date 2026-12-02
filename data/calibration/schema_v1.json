@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tennis-ai-coach.local/schemas/wall-calibration-v1.json",
+  "title": "Tennis AI Coach wall calibration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "session_id",
+    "video_filename",
+    "video_sha256",
+    "split",
+    "frame_width",
+    "frame_height",
+    "calibration_frame",
+    "point_order",
+    "points",
+    "calibrator",
+    "created_at",
+    "quality"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "protocol_version": {"const": "wall-four-point-v1"},
+    "session_id": {"type": "string", "pattern": "^session\\d{2}$"},
+    "video_filename": {"type": "string", "pattern": "^session\\d{2}\\.mp4$"},
+    "video_sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"},
+    "split": {"enum": ["train", "validation", "test"]},
+    "frame_width": {"type": "integer", "minimum": 1},
+    "frame_height": {"type": "integer", "minimum": 1},
+    "calibration_frame": {"type": "integer", "minimum": 0},
+    "point_order": {"const": ["top_left", "top_right", "bottom_right", "bottom_left"]},
+    "points": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [{"type": "number"}, {"type": "number"}]
+      }
+    },
+    "calibrator": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "quality": {"type": "object"},
+    "player_wall_distance_m": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 6.0,
+      "description": "Manual player-to-wall distance entered for this session; not derived from homography."
+    },
+    "player_wall_distance_source": {"const": "manual_user_input"},
+    "reference_width_m": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "reference_height_m": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "notes": {"type": "string"}
+  }
+}

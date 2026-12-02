@@ -1,0 +1,188 @@
+{
+  "source_sha256": "7634ea30a1483f370068a8242aab8033435ceba13a1720889d32773ddca155a3",
+  "scope": "exploratory, previously observed data, research-only point adapter",
+  "warning": "Proxy boxes and confidence are not TrackNet predictions; size-based rejection is bypassed.",
+  "proxy_side_px": 8.0,
+  "segments": {
+    "youtube01a": {
+      "tracknet_only": {
+        "contacts": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 5
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5
+        }
+      },
+      "tracknet_then_rf": {
+        "contacts": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 5
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5
+        }
+      }
+    },
+    "youtube01b": {
+      "tracknet_only": {
+        "contacts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "walls": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 5
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        }
+      },
+      "tracknet_then_rf": {
+        "contacts": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 6
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 6
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 6
+        }
+      }
+    },
+    "youtube02": {
+      "tracknet_only": {
+        "contacts": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 7
+        },
+        "walls": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 8
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10
+        }
+      },
+      "tracknet_then_rf": {
+        "contacts": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 2
+        },
+        "walls": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 7
+        },
+        "pairs": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 8
+        }
+      }
+    },
+    "youtube03": {
+      "tracknet_only": {
+        "contacts": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        }
+      },
+      "tracknet_then_rf": {
+        "contacts": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        }
+      }
+    },
+    "session01": {
+      "tracknet_only": {
+        "contacts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4
+        },
+        "walls": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3
+        },
+        "pairs": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        }
+      },
+      "tracknet_then_rf": {
+        "contacts": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 1
+        },
+        "walls": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1
+        },
+        "pairs": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  }
+}

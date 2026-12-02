@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Tennis AI Coach - האימון שלי</title>
+  <link rel="stylesheet" href="/design_system.css">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261128">
+  <script src="/coach_insights.js" defer></script>
+  <script src="/canvas_player.js?v=20261120" defer></script>
+  <script src="/app_wizard.js?v=20261128-wall-message" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#step-title">דילוג לשלב הנוכחי</a>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="Tennis AI Coach — מסך האימון">
+      <span class="brand-tc-icon" aria-hidden="true">TC</span>
+      <strong>Tennis AI Coach<small>מערכת אימון וניתוח וידאו מול קיר</small></strong>
+    </a>
+    <nav aria-label="ניווט">
+      <a id="research-nav-link" class="text-button" href="/research/index_new.html" target="_blank" rel="noopener">דוח המחקר ↗</a>
+      <button id="lang-toggle" class="text-button" type="button" aria-label="Switch language to English">EN</button>
+      <button id="help-button" class="text-button" type="button">עזרה</button>
+    </nav>
+  </header>
+  <main id="workspace" class="app-workspace">
+    <section class="app-hero-header" aria-label="כותרת המערכת">
+      <p class="hero-kicker" style="color: var(--accent);">האימון שלך, מזווית חדשה</p>
+      <h1 class="app-hero-title">מעלים סרטון. לומדים מכל חבטה.</h1>
+      <p class="app-hero-lead">צלמו אימון מול קיר, סמנו את אזור המשחק וקבלו ניתוח של החבטות שזוהו בסרטון.</p>
+    </section>
+    <nav class="step-navigation" aria-label="שלבי האימון">
+      <ol class="stepper">
+        <li><button data-step="1" aria-current="step"><span>1</span>אימון וסרטון</button></li>
+        <li><button data-step="2" disabled><span>2</span>כיול הקיר</button></li>
+        <li><button data-step="3" disabled><span>3</span>ניתוח</button></li>
+        <li><button data-step="4" disabled><span>4</span>תוצאות</button></li>
+      </ol>
+      <p id="compact-step">שלב 1 מתוך 4 — אימון וסרטון</p>
+    </nav>
+    <div class="workspace-card">
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow" id="step-caption">הגדרת פרטי אימון והעלאת סרטון</p>
+          <h2 id="step-title" tabindex="-1">אימון וסרטון</h2>
+        </div>
+      </div>
+      <div class="stage-content">
+        <section id="setup-panel" class="stage" aria-labelledby="step-title">
+          <form id="session-form" class="setup-form setup-form-inline" aria-label="פרטי האימון">
+            <div class="setup-form-intro"><span class="section-number">02</span>
+              <div>
+                <h3>פרטי האימון</h3>
+                <p>כדי להתאים את הניתוח לסרטון שלך</p>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="handedness">יד חובטת דומיננטית</label>
+              <select id="handedness">
+                <option value="right">יד ימין (Right-handed)</option>
+                <option value="left">יד שמאל (Left-handed)</option>
+              </select>
+              <small class="field-help">בחירת היד מסווגת חבטות Forehand / Backhand.</small>
+            </div>
+            <div class="form-field">
+              <label for="wall-distance">מרחק משוער מהקיר (במטרים)</label>
+              <input id="wall-distance" type="number" min="2.0" max="6.0" step="0.1" value="3.0" inputmode="decimal"
+                required aria-describedby="distance-help">
+              <small id="distance-help" class="field-help">המרחק משמש לאומדן מהירות הכדור; התוצאה תלויה בדיוק
+                ההערכה.</small>
+            </div>
+            <button type="submit" hidden tabindex="-1">המשך</button>
+          </form>
+          <div id="upload-dropzone" class="upload-box">
+            <span class="upload-step-label">01 / מתחילים בסרטון</span>
+            <div class="upload-icon-circle" aria-hidden="true">
+              <span class="upload-arrow-glyph">↑</span>
+            </div>
+            <h3>סרטון האימון שלך</h3>
+            <p class="upload-sub">גררי לכאן סרטון או בחרי קובץ מהמכשיר</p>
+            <div class="upload-format-chips">
+              <span class="chip">MP4 / MOV / M4V / AVI</span>
+              <span class="chip">מומלץ 15–25 שניות</span>
+              <span class="chip">עד 500MB</span>
+            </div>
+            <label class="file-label upload-action-btn">
+              <span class="action-btn-icon" aria-hidden="true">📁</span>
+              <span>בחירת סרטון מהמכשיר</span>
+              <input id="video-file" type="file" accept="video/mp4,video/quicktime,.m4v,.avi"
+                aria-describedby="file-details">
+            </label>
+            <p id="file-details">טרם נבחר סרטון</p>
+          </div>
+          <aside class="filming-tip" aria-label="טיפ לצילום">
+            <span class="tip-mark" aria-hidden="true">✦</span>
+            <div><strong>טיפ לפני שמתחילים</strong>
+              <p>מקמי את המצלמה כך שהשחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
+                מהאירועים עלולים לא להתגלות.</p>
+            </div>
+          </aside>
+          <div class="setup-footer-row">
+            <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת
+              האפליקציה.</p>
+            <button id="load-demo-btn" class="secondary demo-launch-btn" type="button">צפייה בסשן לדוגמה (Demo)</button>
+          </div>
+        </section>
+        <section id="calibration-panel" class="stage calibration-layout" hidden aria-labelledby="step-title">
+          <div class="calibration-viewport" id="calibration-viewport">
+            <div class="calibration-stage" id="calibration-stage">
+              <video id="source-video" muted playsinline hidden></video>
+              <img id="source-frame" alt="פריים לכיול הקיר" hidden>
+              <canvas id="calibration-canvas" aria-label="סימון ארבע פינות הקיר באמצעות העכבר או מגע"
+                aria-describedby="calibration-instructions"></canvas>
+            </div>
+            <p id="preview-placeholder">מכין פריים לכיול…</p>
+          </div>
+          <div class="calibration-tools">
+            <p class="calibration-instructions" id="calibration-instructions">סמנו 4 פינות של אזור הקיר: שמאל־עליון,
+              ימין־עליון, ימין־תחתון, שמאל־תחתון.</p>
+            <label class="frame-picker">בחירת פריים <output id="frame-time">0:00</output>
+              <input id="calibration-time" type="range" min="0" max="0" step="0.04" value="0" disabled>
+            </label>
+            <div class="point-actions">
+              <strong id="point-count">0 מתוך 4 נקודות</strong>
+              <button id="reset-points" class="secondary" type="button">איפוס</button>
+            </div>
+            <p id="calibration-quality" class="quality" role="status">בחרו ארבע פינות של אזור הקיר.</p>
+            <p id="calibration-status" class="muted" role="status">הכיול יישמר לאחר סיום העלאת הקובץ.</p>
+          </div>
+        </section>
+        <section id="analysis-panel" class="stage analysis-stage" hidden aria-labelledby="step-title">
+          <div class="tennis-loader" aria-hidden="true">
+            <svg viewBox="0 0 320 180" fill="none" focusable="false">
+              <defs>
+                <clipPath id="loader-string-bed">
+                  <ellipse cx="90" cy="65" rx="25" ry="34" />
+                </clipPath>
+              </defs>
+              <ellipse class="tennis-loader-ground" cx="158" cy="158" rx="99" ry="7" />
+              <path class="tennis-loader-arc" d="M141 48 Q218 5 286 30" />
+              <g class="tennis-racket">
+                <path class="tennis-racket-throat" d="M74 97 87 125 105 98 M87 125 85 145" />
+                <ellipse class="tennis-racket-face" cx="90" cy="65" rx="29" ry="38" />
+                <g class="tennis-racket-strings" clip-path="url(#loader-string-bed)">
+                  <path
+                    d="M66 30V102 M74 30V102 M82 30V102 M90 30V102 M98 30V102 M106 30V102 M114 30V102 M60 38H120 M60 47H120 M60 56H120 M60 65H120 M60 74H120 M60 83H120 M60 92H120" />
+                </g>
+                <path class="tennis-racket-rim" d="M73 40Q81 29 91 29" />
+                <path class="tennis-racket-grip" d="m87 128-3 23" />
+                <path class="tennis-racket-wrap" d="m82 132 9 3 m-10 4 9 3 m-10 4 9 3" />
+                <path class="tennis-racket-cap" d="m79 154 10 1" />
+              </g>
+              <g class="tennis-impact">
+                <path d="m135 46 4-9 m7 18 9-5 m-10 25 10 4" />
+              </g>
+              <g class="tennis-ball-flight">
+                <g class="tennis-ball-spin">
+                  <circle class="tennis-ball-cover" r="12" />
+                  <path class="tennis-ball-seam" d="M-7-10C2-5 2 5-7 10 M7-10C-2-5-2 5 7 10" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h2 id="analysis-message">הכול מוכן לניתוח</h2>
+          <p id="analysis-details" class="muted">הסרטון ינותח ברקע. התוצאות יופיעו בסיום זיהוי האירועים.</p>
+          <div id="progress-wrap" hidden>
+            <div class="progress-meta"><span id="progress-stage">ממתין</span><strong id="progress-value">0%</strong>
+            </div>
+            <progress id="progress" max="100" value="0" aria-label="התקדמות הניתוח">0%</progress>
+            <p id="live-shot-status" class="live-shot-status muted" role="status" aria-live="polite" hidden></p>
+          </div>
+          <p id="bg-upload-status" class="live-status" hidden></p>
+        </section>
+        <section id="result-panel" class="stage results-layout" hidden aria-labelledby="step-title">
+          <div class="result-media">
+            <div id="result-video-home" class="result-video-home">
+              <div id="live-player-stage" class="live-player-stage" hidden>
+                <div class="live-video-viewport">
+                  <video id="result-video" controls controlslist="nofullscreen" playsinline preload="metadata"
+                    hidden></video>
+                  <canvas id="result-overlay-canvas" aria-hidden="true"></canvas>
+                </div>
+                <canvas id="result-dashboard-canvas" aria-label="דשבורד ניתוח מסונכרן"></canvas>
+              </div>
+              <p id="video-placeholder" role="status">הסרטון המסומן עדיין בהכנה</p>
+            </div>
+          </div>
+          <div class="result-sidebar">
+            <section id="coach-insights" class="coach-insights" aria-labelledby="coach-title">
+              <div class="coach-heading">
+                <h2 id="coach-title">דגשים מהאימון</h2>
+              </div>
+              <p id="result-limitations" role="status" hidden></p>
+              <div id="coach-copy"></div>
+              <p id="coach-feedback" class="visually-hidden" role="status" aria-live="polite"></p>
+            </section>
+            <div class="video-actions">
+              <a id="download-video" class="download-video" href="#" hidden><span
+                  class="download-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M3 13.25h10"/></svg></span><span class="download-label">הורדת הסרטון</span></a>
+              <div id="download-progress-track" class="download-progress-track" hidden aria-hidden="true">
+                <div id="download-progress-fill" class="download-progress-fill"></div>
+              </div>
+              <span id="result-state" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="action-bar">
+        <p id="workflow-status" role="status" aria-live="polite"></p>
+        <div class="navigation-actions">
+          <button id="wizard-back" class="secondary" type="button" hidden>חזרה</button>
+          <button id="wizard-next" class="primary" type="button">העלאה וסימון הקיר</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <dialog id="wide-player" aria-labelledby="wide-player-title">
+    <div class="wide-player-heading">
+      <h2 id="wide-player-title">סרטון האימון המסומן</h2><button id="close-wide-player" type="button">✕</button>
+    </div>
+    <div id="wide-video-host"></div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">עזרה בשלב הנוכחי</h2>
+    <p id="help-copy"></p><a class="research-link" href="/research/index_new.html" target="_blank" rel="noopener">איך
+      המערכת עובדת — דוח המחקר ↗</a>
+    <form method="dialog"><button class="primary">חזרה לאימון</button></form>
+  </dialog>
+  <dialog id="calibration-dialog" aria-labelledby="expanded-title">
+    <div class="expanded-heading">
+      <h2 id="expanded-title">כיול מוגדל</h2><span id="expanded-point-count">0 מתוך 4 נקודות</span>
+    </div>
+    <div id="expanded-host"></div>
+    <form method="dialog"><button class="primary">חזרה לכיול</button></form>
+  </dialog>
+</body>
+
+</html>

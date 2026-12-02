@@ -1,0 +1,28 @@
+{
+  "note": "Unlabelled clip, approximate first-frame calibration; event counts are not validated accuracy.",
+  "video_sha256": "3df0cda5c701f92e3e35df0c718e405f9851bd9ce608d62e05c03cee4b7f77c8",
+  "models": {
+    "original_exact": {
+      "model_sha256": "71f7d65cae32ef0f3175e7dc1134de89607aef9487345a860cf647cfd51351a9",
+      "detections_sha256": "1b4d547478e1fea03bcc3319c8a23d3083c48c0c46c5ce6fc528ddc704197861",
+      "contacts": [
+        3,
+        60,
+        92,
+        129,
+        177
+      ],
+      "wall_impacts": [
+        194
+      ],
+      "pairs": [
+        {
+          "contact_frame": 177,
+          "wall_frame": 194,
+          "contact_seconds": 5.9,
+          "wall_seconds": 6.467
+        }
+      ]
+    }
+  }
+}

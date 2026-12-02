@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "session_id": "session01",
+  "split": "train",
+  "scope": "input_error_diagnosis_not_new_accuracy_evaluation",
+  "source_hashes": {
+    "artifacts/runs/tracking/session01/20261114T194135Z/manifest.json": "1E66AA952FBD55EFFEA17AB4AB09FAE43479A6F60A4D8E2DAB6DA6807611AC8F",
+    "artifacts/runs/events/session01/contact-baseline-v1/manifest.json": "C0BBCB83232CF6EABE3CBD7343A6CE5139964962A09230638C2FAA47B8445A6B",
+    "artifacts/runs/events/session01/contact-baseline-v1/results.json": "9D357CF3DF2A10A7AC2B842759404B936B82B46648E6BF4A712207AEF511D730",
+    "artifacts/runs/events/session01/contact-baseline-v1/raw.json": "34C0D42AE1BEAB002A31B5F1172BD2054929BCB76432C27870EA55D01C24A9CE",
+    "artifacts/runs/events/session01/contact-baseline-v1/kalman.json": "B39CE5FC27A2CF52FDA177D9CC72907D3BB18F905E55505A95C259C2866FB57F",
+    "artifacts/runs/events/session01/contact-baseline-v1/recovery.json": "64C7FE89543D13991D2FB8D030131DE392C41BF4CC35A2134EC17AE76CB3B552"
+  },
+  "video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "detections_sha256": "2AD269C43BE0ACB698A7793F343CA2BAC1C981FDA00385600C0943A9BF7B6ADF",
+  "annotations_sha256": "661B0BF1D2AAA464C68E2B9220536DAB26CC8AD702B288CB28172536F12AC77C",
+  "contact_settings": {
+    "distance_px": 120.0,
+    "grouping_frames": 25,
+    "neighbor_gap_frames": 4,
+    "minimum_confidence": 0.5
+  },
+  "labels_review_status": "draft",
+  "case_frames": [
+    320,
+    401,
+    472,
+    554
+  ],
+  "window_radius_frames": 5
+}

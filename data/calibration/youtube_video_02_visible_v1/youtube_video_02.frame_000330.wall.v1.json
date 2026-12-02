@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "protocol_version": "wall-four-point-v1",
+  "session_id": "youtube_video_02",
+  "video_filename": "video_02_train_blue.mp4",
+  "video_sha256": "9BE37E17EBC0434F91E06705CE8AD9396067B09365F7E5A5C6583095EC3B06AC",
+  "split": "train",
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "calibration_frame": 330,
+  "point_order": [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+  ],
+  "points": [
+    [
+      207.29200744628906,
+      519.6480102539062
+    ],
+    [
+      1011.1380004882812,
+      478.8789978027344
+    ],
+    [
+      1019.3410034179688,
+      951.2440185546875
+    ],
+    [
+      216.45399475097656,
+      953.3709716796875
+    ]
+  ],
+  "calibrator": "automated_from_user_selected_green_proposal",
+  "created_at": "2026-11-26T19:24:41.250472+00:00",
+  "quality": {
+    "geometry_check": "passed",
+    "coverage_ratio": 0.175611,
+    "shortest_edge_px": 433.82,
+    "diagonal_ratio": 1.0065,
+    "warnings": [],
+    "scope": "geometric_sanity_only"
+  },
+  "player_wall_distance_m": 3.7,
+  "player_wall_distance_source": "manual_user_input",
+  "reference_width_m": null,
+  "reference_height_m": null,
+  "notes": "Candidate: common interior of original calibrated plane, transformed with SIFT/RANSAC; geometry validated, physical accuracy and temporal behavior not independently verified.",
+  "parent_calibration": "data\\calibration\\youtube_video_02.wall.v1.json",
+  "selection_provenance": "data\\calibration\\youtube_video_02.green_frame_calibrations.v1.json",
+  "original_wall_coordinate_bounds": {
+    "u": [
+      0.12,
+      0.88
+    ],
+    "v": [
+      0.1,
+      0.9
+    ]
+  },
+  "frame_specific_only": true
+}

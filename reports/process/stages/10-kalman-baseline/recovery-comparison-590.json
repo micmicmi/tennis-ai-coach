@@ -1,0 +1,31 @@
+{
+  "session_id": "session01",
+  "frame_index": 590,
+  "video_sha256": "7CCD168E240EC1F267F1D69E96E2E2AB4145CA7C430ABF476E3E6E7FB7EFB0D2",
+  "crop_xyxy": [
+    350,
+    750,
+    1000,
+    1590
+  ],
+  "left_panel": "recovery",
+  "right_panel": "baseline",
+  "track_positions": {
+    "baseline": {
+      "x": 682.3500701101887,
+      "y": 1466.7023474355483,
+      "status": "predicted"
+    },
+    "recovery": {
+      "x": 645.2099609375,
+      "y": 1051.8453369140625,
+      "status": "recovered"
+    }
+  },
+  "source_tracks": {
+    "baseline": "86C081D4778B689B0C02A12D18A406AF260E1E767FFA16DE5F8B3F83A6E19053",
+    "recovery": "BCA13B8FE37AD736FFB77974D7E00ACB0D33FABF0BB376905F6A2C6E2213EC23"
+  },
+  "image_sha256": "5217FD50CF4E62D7FC70144D5696DCBC03F854053C6EF7F3942CF57FAF4C3AF7",
+  "interpretation": "same_frame_same_crop_model_outputs_not_manual_ground_truth"
+}

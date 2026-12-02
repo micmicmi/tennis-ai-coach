@@ -1,0 +1,1725 @@
+{
+  "session01": {
+    "reference_frames": [
+      374,
+      415,
+      525,
+      579
+    ],
+    "ignored_non_certain": [],
+    "results": {
+      "raw": {
+        "candidates": 2,
+        "event_frames": [
+          374,
+          525
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 391,
+          "missing_same_segment_neighbors": 17,
+          "no_vertical_impulse": 201,
+          "non_maximum_suppression": 35,
+          "racket_acceleration": 2,
+          "floor_or_low_seam": 2,
+          "large_near_camera_ball": 10
+        },
+        "floor_rejection_frames": [
+          65,
+          613
+        ]
+      },
+      "kalman": {
+        "candidates": 2,
+        "event_frames": [
+          374,
+          525
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 418,
+          "missing_same_segment_neighbors": 22,
+          "no_vertical_impulse": 169,
+          "non_maximum_suppression": 38,
+          "floor_or_low_seam": 4,
+          "large_near_camera_ball": 7
+        },
+        "floor_rejection_frames": [
+          52,
+          66,
+          541,
+          613
+        ]
+      },
+      "recovery": {
+        "candidates": 2,
+        "event_frames": [
+          374,
+          525
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 374,
+                "reference": 374,
+                "error_frames": 0
+              },
+              {
+                "prediction": 525,
+                "reference": 525,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              415,
+              579
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 397,
+          "missing_same_segment_neighbors": 24,
+          "no_vertical_impulse": 188,
+          "non_maximum_suppression": 38,
+          "floor_or_low_seam": 4,
+          "large_near_camera_ball": 7
+        },
+        "floor_rejection_frames": [
+          52,
+          66,
+          541,
+          613
+        ]
+      }
+    }
+  },
+  "session02": {
+    "reference_frames": [
+      39,
+      209,
+      799,
+      950,
+      1003,
+      1038
+    ],
+    "ignored_non_certain": [
+      255,
+      448
+    ],
+    "results": {
+      "raw": {
+        "candidates": 4,
+        "event_frames": [
+          39,
+          209,
+          799,
+          950
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "matches": [
+              {
+                "prediction": 39,
+                "reference": 39,
+                "error_frames": 0
+              },
+              {
+                "prediction": 209,
+                "reference": 209,
+                "error_frames": 0
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              1003,
+              1038
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "matches": [
+              {
+                "prediction": 39,
+                "reference": 39,
+                "error_frames": 0
+              },
+              {
+                "prediction": 209,
+                "reference": 209,
+                "error_frames": 0
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              1003,
+              1038
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "matches": [
+              {
+                "prediction": 39,
+                "reference": 39,
+                "error_frames": 0
+              },
+              {
+                "prediction": 209,
+                "reference": 209,
+                "error_frames": 0
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              1003,
+              1038
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 638,
+          "missing_same_segment_neighbors": 24,
+          "no_vertical_impulse": 338,
+          "non_maximum_suppression": 58,
+          "large_near_camera_ball": 19,
+          "racket_acceleration": 2,
+          "floor_or_low_seam": 2
+        },
+        "floor_rejection_frames": [
+          490,
+          1038
+        ]
+      },
+      "kalman": {
+        "candidates": 3,
+        "event_frames": [
+          210,
+          799,
+          950
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 210,
+                "reference": 209,
+                "error_frames": 1
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              39,
+              1003,
+              1038
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 210,
+                "reference": 209,
+                "error_frames": 1
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              39,
+              1003,
+              1038
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 210,
+                "reference": 209,
+                "error_frames": 1
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              39,
+              1003,
+              1038
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 681,
+          "missing_same_segment_neighbors": 37,
+          "no_vertical_impulse": 289,
+          "non_maximum_suppression": 55,
+          "large_near_camera_ball": 16,
+          "floor_or_low_seam": 4
+        },
+        "floor_rejection_frames": [
+          477,
+          491,
+          966,
+          1038
+        ]
+      },
+      "recovery": {
+        "candidates": 3,
+        "event_frames": [
+          210,
+          799,
+          950
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 210,
+                "reference": 209,
+                "error_frames": 1
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              39,
+              1003,
+              1038
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 210,
+                "reference": 209,
+                "error_frames": 1
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              39,
+              1003,
+              1038
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "matches": [
+              {
+                "prediction": 210,
+                "reference": 209,
+                "error_frames": 1
+              },
+              {
+                "prediction": 799,
+                "reference": 799,
+                "error_frames": 0
+              },
+              {
+                "prediction": 950,
+                "reference": 950,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              39,
+              1003,
+              1038
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 650,
+          "missing_same_segment_neighbors": 41,
+          "no_vertical_impulse": 316,
+          "non_maximum_suppression": 55,
+          "large_near_camera_ball": 16,
+          "floor_or_low_seam": 4
+        },
+        "floor_rejection_frames": [
+          477,
+          491,
+          966,
+          1038
+        ]
+      }
+    }
+  },
+  "session06": {
+    "reference_frames": [
+      27,
+      65,
+      121,
+      144,
+      190,
+      225,
+      261,
+      303,
+      336,
+      379,
+      429,
+      452,
+      499,
+      534,
+      570,
+      642,
+      678,
+      712,
+      738,
+      773,
+      821,
+      852,
+      887,
+      923
+    ],
+    "ignored_non_certain": [],
+    "results": {
+      "raw": {
+        "candidates": 16,
+        "event_frames": [
+          66,
+          144,
+          190,
+          225,
+          261,
+          303,
+          336,
+          379,
+          452,
+          534,
+          570,
+          642,
+          773,
+          852,
+          887,
+          923
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 16,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "matches": [
+              {
+                "prediction": 66,
+                "reference": 65,
+                "error_frames": 1
+              },
+              {
+                "prediction": 144,
+                "reference": 144,
+                "error_frames": 0
+              },
+              {
+                "prediction": 190,
+                "reference": 190,
+                "error_frames": 0
+              },
+              {
+                "prediction": 225,
+                "reference": 225,
+                "error_frames": 0
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 336,
+                "reference": 336,
+                "error_frames": 0
+              },
+              {
+                "prediction": 379,
+                "reference": 379,
+                "error_frames": 0
+              },
+              {
+                "prediction": 452,
+                "reference": 452,
+                "error_frames": 0
+              },
+              {
+                "prediction": 534,
+                "reference": 534,
+                "error_frames": 0
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 642,
+                "reference": 642,
+                "error_frames": 0
+              },
+              {
+                "prediction": 773,
+                "reference": 773,
+                "error_frames": 0
+              },
+              {
+                "prediction": 852,
+                "reference": 852,
+                "error_frames": 0
+              },
+              {
+                "prediction": 887,
+                "reference": 887,
+                "error_frames": 0
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              27,
+              121,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 16,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "matches": [
+              {
+                "prediction": 66,
+                "reference": 65,
+                "error_frames": 1
+              },
+              {
+                "prediction": 144,
+                "reference": 144,
+                "error_frames": 0
+              },
+              {
+                "prediction": 190,
+                "reference": 190,
+                "error_frames": 0
+              },
+              {
+                "prediction": 225,
+                "reference": 225,
+                "error_frames": 0
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 336,
+                "reference": 336,
+                "error_frames": 0
+              },
+              {
+                "prediction": 379,
+                "reference": 379,
+                "error_frames": 0
+              },
+              {
+                "prediction": 452,
+                "reference": 452,
+                "error_frames": 0
+              },
+              {
+                "prediction": 534,
+                "reference": 534,
+                "error_frames": 0
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 642,
+                "reference": 642,
+                "error_frames": 0
+              },
+              {
+                "prediction": 773,
+                "reference": 773,
+                "error_frames": 0
+              },
+              {
+                "prediction": 852,
+                "reference": 852,
+                "error_frames": 0
+              },
+              {
+                "prediction": 887,
+                "reference": 887,
+                "error_frames": 0
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              27,
+              121,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 16,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "matches": [
+              {
+                "prediction": 66,
+                "reference": 65,
+                "error_frames": 1
+              },
+              {
+                "prediction": 144,
+                "reference": 144,
+                "error_frames": 0
+              },
+              {
+                "prediction": 190,
+                "reference": 190,
+                "error_frames": 0
+              },
+              {
+                "prediction": 225,
+                "reference": 225,
+                "error_frames": 0
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 336,
+                "reference": 336,
+                "error_frames": 0
+              },
+              {
+                "prediction": 379,
+                "reference": 379,
+                "error_frames": 0
+              },
+              {
+                "prediction": 452,
+                "reference": 452,
+                "error_frames": 0
+              },
+              {
+                "prediction": 534,
+                "reference": 534,
+                "error_frames": 0
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 642,
+                "reference": 642,
+                "error_frames": 0
+              },
+              {
+                "prediction": 773,
+                "reference": 773,
+                "error_frames": 0
+              },
+              {
+                "prediction": 852,
+                "reference": 852,
+                "error_frames": 0
+              },
+              {
+                "prediction": 887,
+                "reference": 887,
+                "error_frames": 0
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              27,
+              121,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 578,
+          "missing_same_segment_neighbors": 35,
+          "no_vertical_impulse": 517,
+          "non_maximum_suppression": 70,
+          "large_near_camera_ball": 13,
+          "floor_or_low_seam": 2,
+          "racket_acceleration": 15
+        },
+        "floor_rejection_frames": [
+          37,
+          429
+        ]
+      },
+      "kalman": {
+        "candidates": 14,
+        "event_frames": [
+          191,
+          225,
+          261,
+          303,
+          337,
+          380,
+          453,
+          535,
+          570,
+          643,
+          774,
+          853,
+          888,
+          923
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 14,
+            "fp": 0,
+            "fn": 10,
+            "precision": 1.0,
+            "recall": 0.5833333333333334,
+            "f1": 0.7368421052631579,
+            "matches": [
+              {
+                "prediction": 191,
+                "reference": 190,
+                "error_frames": 1
+              },
+              {
+                "prediction": 225,
+                "reference": 225,
+                "error_frames": 0
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 337,
+                "reference": 336,
+                "error_frames": 1
+              },
+              {
+                "prediction": 380,
+                "reference": 379,
+                "error_frames": 1
+              },
+              {
+                "prediction": 453,
+                "reference": 452,
+                "error_frames": 1
+              },
+              {
+                "prediction": 535,
+                "reference": 534,
+                "error_frames": 1
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 643,
+                "reference": 642,
+                "error_frames": 1
+              },
+              {
+                "prediction": 774,
+                "reference": 773,
+                "error_frames": 1
+              },
+              {
+                "prediction": 853,
+                "reference": 852,
+                "error_frames": 1
+              },
+              {
+                "prediction": 888,
+                "reference": 887,
+                "error_frames": 1
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              27,
+              65,
+              121,
+              144,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 14,
+            "fp": 0,
+            "fn": 10,
+            "precision": 1.0,
+            "recall": 0.5833333333333334,
+            "f1": 0.7368421052631579,
+            "matches": [
+              {
+                "prediction": 191,
+                "reference": 190,
+                "error_frames": 1
+              },
+              {
+                "prediction": 225,
+                "reference": 225,
+                "error_frames": 0
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 337,
+                "reference": 336,
+                "error_frames": 1
+              },
+              {
+                "prediction": 380,
+                "reference": 379,
+                "error_frames": 1
+              },
+              {
+                "prediction": 453,
+                "reference": 452,
+                "error_frames": 1
+              },
+              {
+                "prediction": 535,
+                "reference": 534,
+                "error_frames": 1
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 643,
+                "reference": 642,
+                "error_frames": 1
+              },
+              {
+                "prediction": 774,
+                "reference": 773,
+                "error_frames": 1
+              },
+              {
+                "prediction": 853,
+                "reference": 852,
+                "error_frames": 1
+              },
+              {
+                "prediction": 888,
+                "reference": 887,
+                "error_frames": 1
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              27,
+              65,
+              121,
+              144,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 14,
+            "fp": 0,
+            "fn": 10,
+            "precision": 1.0,
+            "recall": 0.5833333333333334,
+            "f1": 0.7368421052631579,
+            "matches": [
+              {
+                "prediction": 191,
+                "reference": 190,
+                "error_frames": 1
+              },
+              {
+                "prediction": 225,
+                "reference": 225,
+                "error_frames": 0
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 337,
+                "reference": 336,
+                "error_frames": 1
+              },
+              {
+                "prediction": 380,
+                "reference": 379,
+                "error_frames": 1
+              },
+              {
+                "prediction": 453,
+                "reference": 452,
+                "error_frames": 1
+              },
+              {
+                "prediction": 535,
+                "reference": 534,
+                "error_frames": 1
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 643,
+                "reference": 642,
+                "error_frames": 1
+              },
+              {
+                "prediction": 774,
+                "reference": 773,
+                "error_frames": 1
+              },
+              {
+                "prediction": 853,
+                "reference": 852,
+                "error_frames": 1
+              },
+              {
+                "prediction": 888,
+                "reference": 887,
+                "error_frames": 1
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [],
+            "unmatched_references": [
+              27,
+              65,
+              121,
+              144,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 680,
+          "missing_same_segment_neighbors": 56,
+          "no_vertical_impulse": 423,
+          "large_near_camera_ball": 9,
+          "non_maximum_suppression": 48,
+          "floor_or_low_seam": 7,
+          "racket_acceleration": 9
+        },
+        "floor_rejection_frames": [
+          38,
+          79,
+          164,
+          273,
+          312,
+          430,
+          830
+        ]
+      },
+      "recovery": {
+        "candidates": 15,
+        "event_frames": [
+          191,
+          226,
+          261,
+          303,
+          326,
+          337,
+          380,
+          453,
+          535,
+          570,
+          643,
+          774,
+          853,
+          888,
+          923
+        ],
+        "evaluation": {
+          "1": {
+            "tolerance_frames": 1,
+            "tp": 14,
+            "fp": 1,
+            "fn": 10,
+            "precision": 0.9333333333333333,
+            "recall": 0.5833333333333334,
+            "f1": 0.717948717948718,
+            "matches": [
+              {
+                "prediction": 191,
+                "reference": 190,
+                "error_frames": 1
+              },
+              {
+                "prediction": 226,
+                "reference": 225,
+                "error_frames": 1
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 337,
+                "reference": 336,
+                "error_frames": 1
+              },
+              {
+                "prediction": 380,
+                "reference": 379,
+                "error_frames": 1
+              },
+              {
+                "prediction": 453,
+                "reference": 452,
+                "error_frames": 1
+              },
+              {
+                "prediction": 535,
+                "reference": 534,
+                "error_frames": 1
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 643,
+                "reference": 642,
+                "error_frames": 1
+              },
+              {
+                "prediction": 774,
+                "reference": 773,
+                "error_frames": 1
+              },
+              {
+                "prediction": 853,
+                "reference": 852,
+                "error_frames": 1
+              },
+              {
+                "prediction": 888,
+                "reference": 887,
+                "error_frames": 1
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [
+              326
+            ],
+            "unmatched_references": [
+              27,
+              65,
+              121,
+              144,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          },
+          "3": {
+            "tolerance_frames": 3,
+            "tp": 14,
+            "fp": 1,
+            "fn": 10,
+            "precision": 0.9333333333333333,
+            "recall": 0.5833333333333334,
+            "f1": 0.717948717948718,
+            "matches": [
+              {
+                "prediction": 191,
+                "reference": 190,
+                "error_frames": 1
+              },
+              {
+                "prediction": 226,
+                "reference": 225,
+                "error_frames": 1
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 337,
+                "reference": 336,
+                "error_frames": 1
+              },
+              {
+                "prediction": 380,
+                "reference": 379,
+                "error_frames": 1
+              },
+              {
+                "prediction": 453,
+                "reference": 452,
+                "error_frames": 1
+              },
+              {
+                "prediction": 535,
+                "reference": 534,
+                "error_frames": 1
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 643,
+                "reference": 642,
+                "error_frames": 1
+              },
+              {
+                "prediction": 774,
+                "reference": 773,
+                "error_frames": 1
+              },
+              {
+                "prediction": 853,
+                "reference": 852,
+                "error_frames": 1
+              },
+              {
+                "prediction": 888,
+                "reference": 887,
+                "error_frames": 1
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [
+              326
+            ],
+            "unmatched_references": [
+              27,
+              65,
+              121,
+              144,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          },
+          "5": {
+            "tolerance_frames": 5,
+            "tp": 14,
+            "fp": 1,
+            "fn": 10,
+            "precision": 0.9333333333333333,
+            "recall": 0.5833333333333334,
+            "f1": 0.717948717948718,
+            "matches": [
+              {
+                "prediction": 191,
+                "reference": 190,
+                "error_frames": 1
+              },
+              {
+                "prediction": 226,
+                "reference": 225,
+                "error_frames": 1
+              },
+              {
+                "prediction": 261,
+                "reference": 261,
+                "error_frames": 0
+              },
+              {
+                "prediction": 303,
+                "reference": 303,
+                "error_frames": 0
+              },
+              {
+                "prediction": 337,
+                "reference": 336,
+                "error_frames": 1
+              },
+              {
+                "prediction": 380,
+                "reference": 379,
+                "error_frames": 1
+              },
+              {
+                "prediction": 453,
+                "reference": 452,
+                "error_frames": 1
+              },
+              {
+                "prediction": 535,
+                "reference": 534,
+                "error_frames": 1
+              },
+              {
+                "prediction": 570,
+                "reference": 570,
+                "error_frames": 0
+              },
+              {
+                "prediction": 643,
+                "reference": 642,
+                "error_frames": 1
+              },
+              {
+                "prediction": 774,
+                "reference": 773,
+                "error_frames": 1
+              },
+              {
+                "prediction": 853,
+                "reference": 852,
+                "error_frames": 1
+              },
+              {
+                "prediction": 888,
+                "reference": 887,
+                "error_frames": 1
+              },
+              {
+                "prediction": 923,
+                "reference": 923,
+                "error_frames": 0
+              }
+            ],
+            "unmatched_predictions": [
+              326
+            ],
+            "unmatched_references": [
+              27,
+              65,
+              121,
+              144,
+              429,
+              499,
+              678,
+              712,
+              738,
+              821
+            ]
+          }
+        },
+        "rejections": {
+          "no_observed_position": 598,
+          "missing_same_segment_neighbors": 66,
+          "no_vertical_impulse": 486,
+          "large_near_camera_ball": 10,
+          "non_maximum_suppression": 55,
+          "floor_or_low_seam": 7,
+          "racket_acceleration": 9
+        },
+        "floor_rejection_frames": [
+          38,
+          79,
+          164,
+          273,
+          312,
+          430,
+          830
+        ]
+      }
+    }
+  }
+}

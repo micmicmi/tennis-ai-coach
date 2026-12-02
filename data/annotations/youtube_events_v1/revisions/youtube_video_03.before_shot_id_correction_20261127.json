@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "protocol_version": "temporal-events-v2",
+  "session_id": "youtube_video_03",
+  "video_filename": "video_03_validation_indoor.mp4",
+  "video_sha256": "4C364946682F58A5682964FA0DF4023F49AAE26FAEBC20162D2A1CDC27A29D6E",
+  "split": "validation",
+  "fps": 30.0,
+  "total_frames": 287,
+  "annotator": "user",
+  "reviewed_by": "user",
+  "status": "reviewed",
+  "created_at": "2026-11-27T14:57:29.572699+00:00",
+  "updated_at": "2026-11-27T15:43:56.222609+00:00",
+  "notes": "First labeling pass completed by user; second review pending. Shot 0005 has no observable wall impact because the recording ends before impact. Second pass completed by the original annotator; not an independent review.",
+  "events": [
+    {
+      "event_id": "contact_0001",
+      "shot_id": "shot_0001",
+      "event_type": "contact",
+      "frame": 71,
+      "timestamp_seconds": 2.366667,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0001",
+      "shot_id": "shot_0001",
+      "event_type": "wall_impact",
+      "frame": 84,
+      "timestamp_seconds": 2.8,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.602469,
+        "y_normalized": 0.306944
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0002",
+      "shot_id": "shot_0002",
+      "event_type": "contact",
+      "frame": 120,
+      "timestamp_seconds": 4.0,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0002",
+      "shot_id": "shot_0002",
+      "event_type": "wall_impact",
+      "frame": 135,
+      "timestamp_seconds": 4.5,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.558025,
+        "y_normalized": 0.329167
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0003",
+      "shot_id": "shot_0003",
+      "event_type": "contact",
+      "frame": 174,
+      "timestamp_seconds": 5.8,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0003",
+      "shot_id": "shot_0003",
+      "event_type": "wall_impact",
+      "frame": 187,
+      "timestamp_seconds": 6.233333,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.555556,
+        "y_normalized": 0.348611
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0006",
+      "shot_id": "shot_0006",
+      "event_type": "contact",
+      "frame": 223,
+      "timestamp_seconds": 7.433333,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": ""
+    },
+    {
+      "event_id": "wall_impact_0004",
+      "shot_id": "shot_0004",
+      "event_type": "wall_impact",
+      "frame": 237,
+      "timestamp_seconds": 7.9,
+      "certainty": "certain",
+      "stroke": "not_applicable",
+      "image_point": {
+        "x_normalized": 0.533333,
+        "y_normalized": 0.327778
+      },
+      "notes": ""
+    },
+    {
+      "event_id": "contact_0005",
+      "shot_id": "shot_0005",
+      "event_type": "contact",
+      "frame": 274,
+      "timestamp_seconds": 9.133333,
+      "certainty": "certain",
+      "stroke": "forehand",
+      "image_point": null,
+      "notes": "User confirmed: video ends before the ball reaches the wall; the corresponding wall impact is outside the available footage."
+    }
+  ]
+}

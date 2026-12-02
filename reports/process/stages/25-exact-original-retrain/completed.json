@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "checkpoint_sha256": "c294220b8966b1af79ee23cb35e2749d527ff5778ff10288bb739865494c3916",
+  "checkpoint_file": "checkpoint_best_total.pth",
+  "source_sha256": "71f7d65cae32ef0f3175e7dc1134de89607aef9487345a860cf647cfd51351a9",
+  "completed_epochs": 13,
+  "stop_reason": "early stopping after 5 records without improvement",
+  "model_slots": {
+    "1": "player",
+    "2": "tennis_ball",
+    "3": "tennis_racket"
+  }
+}

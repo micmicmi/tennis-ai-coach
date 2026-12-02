@@ -1,0 +1,3857 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-30T15:17:57.761033+00:00",
+  "tracker_configs": {
+    "kalman": {
+      "minimum_confidence": 0.5,
+      "gate_pixels": 180.0,
+      "max_missing": 8,
+      "process_variance": 0.01,
+      "measurement_variance": 0.5,
+      "recovery_enabled": false
+    },
+    "recovery": {
+      "minimum_confidence": 0.5,
+      "gate_pixels": 180.0,
+      "max_missing": 8,
+      "process_variance": 0.01,
+      "measurement_variance": 0.5,
+      "recovery_enabled": true
+    }
+  },
+  "event_configs": {
+    "contact": {
+      "distance_px": 120.0,
+      "grouping_frames": 25,
+      "neighbor_gap_frames": 4,
+      "minimum_confidence": 0.5,
+      "suppression": "nms"
+    },
+    "wall": {
+      "window_frames": 2,
+      "box_window_frames": 2,
+      "nms_window_frames": 5,
+      "minimum_confidence": 0.5,
+      "min_vertical_impulse_px": -4.0,
+      "max_median_min_side_px": 45.0,
+      "max_outgoing_speed_ratio": 2.3,
+      "max_outgoing_speed_px": 40.0,
+      "min_u": 0.0,
+      "max_u": 1.0,
+      "min_v": 0.0,
+      "max_v": 0.85,
+      "onset_snap_min_impulse_ratio": 0.6
+    },
+    "pairing": {
+      "min_flight_seconds": 0.2,
+      "max_flight_seconds": 1.5,
+      "min_gap_frames": 4,
+      "max_speed_kmh": 250.0,
+      "shoulder_min_visibility": 0.65,
+      "min_shoulder_width_px": 5.0,
+      "stroke_margin_ratio": 0.15
+    }
+  },
+  "youtube04": {
+    "model": "youtube_round2_candidate",
+    "model_sha256": "595f07e5fc15061b34a242e99bd46af150b2d223e445e1647a66f778b206b2e2",
+    "detections_sha256": "7a35deef026d74c723164f86346154dd7931934ed6c3c6dd482271796b4ae27a",
+    "video_sha256": "265f24a370817c457ca507767e2481d061040f150652ffbc688aa50f3995c00f",
+    "ground_truth_counts": {
+      "contacts": 6,
+      "walls": 6,
+      "pairs": 6
+    },
+    "methods": {
+      "raw": {
+        "frames": 381,
+        "observed_frames": 278,
+        "predicted_frames": 0,
+        "recovered_frames": 0,
+        "available_frames": 278,
+        "segments": 0,
+        "predicted_contacts": [
+          82,
+          128,
+          185,
+          281,
+          376
+        ],
+        "predicted_walls": [],
+        "predicted_pairs": [],
+        "wall_rejection_reasons": {},
+        "metrics": {
+          "3": {
+            "contacts": {
+              "tolerance_frames": 3,
+              "tp": 4,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.8,
+              "recall": 0.6666666666666666,
+              "f1": 0.7272727272727273,
+              "matches": [
+                {
+                  "prediction": 82,
+                  "reference": 82,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 128,
+                  "reference": 128,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 185,
+                  "reference": 185,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 281,
+                  "reference": 281,
+                  "error_frames": 0
+                }
+              ],
+              "unmatched_predictions": [
+                376
+              ],
+              "unmatched_references": [
+                236,
+                328
+              ]
+            },
+            "walls": {
+              "tolerance_frames": 3,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                94,
+                148,
+                200,
+                249,
+                292,
+                342
+              ]
+            },
+            "pairs": {
+              "contact_tolerance_frames": 3,
+              "wall_tolerance_frames": 3,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                {
+                  "contact_frame": 82,
+                  "wall_frame": 94
+                },
+                {
+                  "contact_frame": 128,
+                  "wall_frame": 148
+                },
+                {
+                  "contact_frame": 185,
+                  "wall_frame": 200
+                },
+                {
+                  "contact_frame": 236,
+                  "wall_frame": 249
+                },
+                {
+                  "contact_frame": 281,
+                  "wall_frame": 292
+                },
+                {
+                  "contact_frame": 328,
+                  "wall_frame": 342
+                }
+              ]
+            }
+          },
+          "5": {
+            "contacts": {
+              "tolerance_frames": 5,
+              "tp": 4,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.8,
+              "recall": 0.6666666666666666,
+              "f1": 0.7272727272727273,
+              "matches": [
+                {
+                  "prediction": 82,
+                  "reference": 82,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 128,
+                  "reference": 128,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 185,
+                  "reference": 185,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 281,
+                  "reference": 281,
+                  "error_frames": 0
+                }
+              ],
+              "unmatched_predictions": [
+                376
+              ],
+              "unmatched_references": [
+                236,
+                328
+              ]
+            },
+            "walls": {
+              "tolerance_frames": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                94,
+                148,
+                200,
+                249,
+                292,
+                342
+              ]
+            },
+            "pairs": {
+              "contact_tolerance_frames": 5,
+              "wall_tolerance_frames": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                {
+                  "contact_frame": 82,
+                  "wall_frame": 94
+                },
+                {
+                  "contact_frame": 128,
+                  "wall_frame": 148
+                },
+                {
+                  "contact_frame": 185,
+                  "wall_frame": 200
+                },
+                {
+                  "contact_frame": 236,
+                  "wall_frame": 249
+                },
+                {
+                  "contact_frame": 281,
+                  "wall_frame": 292
+                },
+                {
+                  "contact_frame": 328,
+                  "wall_frame": 342
+                }
+              ]
+            }
+          }
+        }
+      },
+      "kalman": {
+        "frames": 381,
+        "observed_frames": 268,
+        "predicted_frames": 55,
+        "recovered_frames": 0,
+        "available_frames": 323,
+        "segments": 6,
+        "predicted_contacts": [
+          82,
+          128,
+          185,
+          281
+        ],
+        "predicted_walls": [],
+        "predicted_pairs": [],
+        "wall_rejection_reasons": {},
+        "metrics": {
+          "3": {
+            "contacts": {
+              "tolerance_frames": 3,
+              "tp": 4,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "matches": [
+                {
+                  "prediction": 82,
+                  "reference": 82,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 128,
+                  "reference": 128,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 185,
+                  "reference": 185,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 281,
+                  "reference": 281,
+                  "error_frames": 0
+                }
+              ],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                236,
+                328
+              ]
+            },
+            "walls": {
+              "tolerance_frames": 3,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                94,
+                148,
+                200,
+                249,
+                292,
+                342
+              ]
+            },
+            "pairs": {
+              "contact_tolerance_frames": 3,
+              "wall_tolerance_frames": 3,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                {
+                  "contact_frame": 82,
+                  "wall_frame": 94
+                },
+                {
+                  "contact_frame": 128,
+                  "wall_frame": 148
+                },
+                {
+                  "contact_frame": 185,
+                  "wall_frame": 200
+                },
+                {
+                  "contact_frame": 236,
+                  "wall_frame": 249
+                },
+                {
+                  "contact_frame": 281,
+                  "wall_frame": 292
+                },
+                {
+                  "contact_frame": 328,
+                  "wall_frame": 342
+                }
+              ]
+            }
+          },
+          "5": {
+            "contacts": {
+              "tolerance_frames": 5,
+              "tp": 4,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "matches": [
+                {
+                  "prediction": 82,
+                  "reference": 82,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 128,
+                  "reference": 128,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 185,
+                  "reference": 185,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 281,
+                  "reference": 281,
+                  "error_frames": 0
+                }
+              ],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                236,
+                328
+              ]
+            },
+            "walls": {
+              "tolerance_frames": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                94,
+                148,
+                200,
+                249,
+                292,
+                342
+              ]
+            },
+            "pairs": {
+              "contact_tolerance_frames": 5,
+              "wall_tolerance_frames": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                {
+                  "contact_frame": 82,
+                  "wall_frame": 94
+                },
+                {
+                  "contact_frame": 128,
+                  "wall_frame": 148
+                },
+                {
+                  "contact_frame": 185,
+                  "wall_frame": 200
+                },
+                {
+                  "contact_frame": 236,
+                  "wall_frame": 249
+                },
+                {
+                  "contact_frame": 281,
+                  "wall_frame": 292
+                },
+                {
+                  "contact_frame": 328,
+                  "wall_frame": 342
+                }
+              ]
+            }
+          }
+        }
+      },
+      "recovery": {
+        "frames": 381,
+        "observed_frames": 270,
+        "predicted_frames": 59,
+        "recovered_frames": 4,
+        "available_frames": 329,
+        "segments": 10,
+        "predicted_contacts": [
+          82,
+          128,
+          185,
+          281
+        ],
+        "predicted_walls": [],
+        "predicted_pairs": [],
+        "wall_rejection_reasons": {},
+        "metrics": {
+          "3": {
+            "contacts": {
+              "tolerance_frames": 3,
+              "tp": 4,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "matches": [
+                {
+                  "prediction": 82,
+                  "reference": 82,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 128,
+                  "reference": 128,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 185,
+                  "reference": 185,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 281,
+                  "reference": 281,
+                  "error_frames": 0
+                }
+              ],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                236,
+                328
+              ]
+            },
+            "walls": {
+              "tolerance_frames": 3,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                94,
+                148,
+                200,
+                249,
+                292,
+                342
+              ]
+            },
+            "pairs": {
+              "contact_tolerance_frames": 3,
+              "wall_tolerance_frames": 3,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                {
+                  "contact_frame": 82,
+                  "wall_frame": 94
+                },
+                {
+                  "contact_frame": 128,
+                  "wall_frame": 148
+                },
+                {
+                  "contact_frame": 185,
+                  "wall_frame": 200
+                },
+                {
+                  "contact_frame": 236,
+                  "wall_frame": 249
+                },
+                {
+                  "contact_frame": 281,
+                  "wall_frame": 292
+                },
+                {
+                  "contact_frame": 328,
+                  "wall_frame": 342
+                }
+              ]
+            }
+          },
+          "5": {
+            "contacts": {
+              "tolerance_frames": 5,
+              "tp": 4,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "matches": [
+                {
+                  "prediction": 82,
+                  "reference": 82,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 128,
+                  "reference": 128,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 185,
+                  "reference": 185,
+                  "error_frames": 0
+                },
+                {
+                  "prediction": 281,
+                  "reference": 281,
+                  "error_frames": 0
+                }
+              ],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                236,
+                328
+              ]
+            },
+            "walls": {
+              "tolerance_frames": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                94,
+                148,
+                200,
+                249,
+                292,
+                342
+              ]
+            },
+            "pairs": {
+              "contact_tolerance_frames": 5,
+              "wall_tolerance_frames": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matches": [],
+              "unmatched_predictions": [],
+              "unmatched_references": [
+                {
+                  "contact_frame": 82,
+                  "wall_frame": 94
+                },
+                {
+                  "contact_frame": 128,
+                  "wall_frame": 148
+                },
+                {
+                  "contact_frame": 185,
+                  "wall_frame": 200
+                },
+                {
+                  "contact_frame": 236,
+                  "wall_frame": 249
+                },
+                {
+                  "contact_frame": 281,
+                  "wall_frame": 292
+                },
+                {
+                  "contact_frame": 328,
+                  "wall_frame": 342
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "youtube01_03": {
+    "model": "youtube_round2_candidate",
+    "model_sha256": "595f07e5fc15061b34a242e99bd46af150b2d223e445e1647a66f778b206b2e2",
+    "segments": {
+      "01a": {
+        "raw": {
+          "frames": 543,
+          "observed_frames": 483,
+          "predicted_frames": 0,
+          "recovered_frames": 0,
+          "available_frames": 483,
+          "segments": 0,
+          "predicted_contacts": [
+            6,
+            192,
+            284,
+            370,
+            418,
+            508
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 6,
+                    "reference": 6,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 192,
+                    "reference": 192,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 284,
+                    "reference": 284,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 370,
+                    "reference": 370,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  418,
+                  508
+                ],
+                "unmatched_references": [
+                  99
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  31,
+                  122,
+                  216,
+                  307,
+                  393,
+                  485
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 6,
+                    "wall_frame": 31
+                  },
+                  {
+                    "contact_frame": 99,
+                    "wall_frame": 122
+                  },
+                  {
+                    "contact_frame": 192,
+                    "wall_frame": 216
+                  },
+                  {
+                    "contact_frame": 284,
+                    "wall_frame": 307
+                  },
+                  {
+                    "contact_frame": 370,
+                    "wall_frame": 393
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 6,
+                    "reference": 6,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 192,
+                    "reference": 192,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 284,
+                    "reference": 284,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 370,
+                    "reference": 370,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  418,
+                  508
+                ],
+                "unmatched_references": [
+                  99
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  31,
+                  122,
+                  216,
+                  307,
+                  393,
+                  485
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 6,
+                    "wall_frame": 31
+                  },
+                  {
+                    "contact_frame": 99,
+                    "wall_frame": 122
+                  },
+                  {
+                    "contact_frame": 192,
+                    "wall_frame": 216
+                  },
+                  {
+                    "contact_frame": 284,
+                    "wall_frame": 307
+                  },
+                  {
+                    "contact_frame": 370,
+                    "wall_frame": 393
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "kalman": {
+          "frames": 543,
+          "observed_frames": 483,
+          "predicted_frames": 46,
+          "recovered_frames": 0,
+          "available_frames": 529,
+          "segments": 3,
+          "predicted_contacts": [
+            6,
+            192,
+            284,
+            370,
+            418,
+            508
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 6,
+                    "reference": 6,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 192,
+                    "reference": 192,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 284,
+                    "reference": 284,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 370,
+                    "reference": 370,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  418,
+                  508
+                ],
+                "unmatched_references": [
+                  99
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  31,
+                  122,
+                  216,
+                  307,
+                  393,
+                  485
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 6,
+                    "wall_frame": 31
+                  },
+                  {
+                    "contact_frame": 99,
+                    "wall_frame": 122
+                  },
+                  {
+                    "contact_frame": 192,
+                    "wall_frame": 216
+                  },
+                  {
+                    "contact_frame": 284,
+                    "wall_frame": 307
+                  },
+                  {
+                    "contact_frame": 370,
+                    "wall_frame": 393
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 6,
+                    "reference": 6,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 192,
+                    "reference": 192,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 284,
+                    "reference": 284,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 370,
+                    "reference": 370,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  418,
+                  508
+                ],
+                "unmatched_references": [
+                  99
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  31,
+                  122,
+                  216,
+                  307,
+                  393,
+                  485
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 6,
+                    "wall_frame": 31
+                  },
+                  {
+                    "contact_frame": 99,
+                    "wall_frame": 122
+                  },
+                  {
+                    "contact_frame": 192,
+                    "wall_frame": 216
+                  },
+                  {
+                    "contact_frame": 284,
+                    "wall_frame": 307
+                  },
+                  {
+                    "contact_frame": 370,
+                    "wall_frame": 393
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "recovery": {
+          "frames": 543,
+          "observed_frames": 483,
+          "predicted_frames": 46,
+          "recovered_frames": 0,
+          "available_frames": 529,
+          "segments": 3,
+          "predicted_contacts": [
+            6,
+            192,
+            284,
+            370,
+            418,
+            508
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 6,
+                    "reference": 6,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 192,
+                    "reference": 192,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 284,
+                    "reference": 284,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 370,
+                    "reference": 370,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  418,
+                  508
+                ],
+                "unmatched_references": [
+                  99
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  31,
+                  122,
+                  216,
+                  307,
+                  393,
+                  485
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 6,
+                    "wall_frame": 31
+                  },
+                  {
+                    "contact_frame": 99,
+                    "wall_frame": 122
+                  },
+                  {
+                    "contact_frame": 192,
+                    "wall_frame": 216
+                  },
+                  {
+                    "contact_frame": 284,
+                    "wall_frame": 307
+                  },
+                  {
+                    "contact_frame": 370,
+                    "wall_frame": 393
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 6,
+                    "reference": 6,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 192,
+                    "reference": 192,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 284,
+                    "reference": 284,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 370,
+                    "reference": 370,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  418,
+                  508
+                ],
+                "unmatched_references": [
+                  99
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  31,
+                  122,
+                  216,
+                  307,
+                  393,
+                  485
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 6,
+                    "wall_frame": 31
+                  },
+                  {
+                    "contact_frame": 99,
+                    "wall_frame": 122
+                  },
+                  {
+                    "contact_frame": 192,
+                    "wall_frame": 216
+                  },
+                  {
+                    "contact_frame": 284,
+                    "wall_frame": 307
+                  },
+                  {
+                    "contact_frame": 370,
+                    "wall_frame": 393
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "ground_truth_counts": {
+          "contacts": 5,
+          "walls": 6,
+          "pairs": 5
+        }
+      },
+      "01b": {
+        "raw": {
+          "frames": 489,
+          "observed_frames": 382,
+          "predicted_frames": 0,
+          "recovered_frames": 0,
+          "available_frames": 382,
+          "segments": 0,
+          "predicted_contacts": [
+            16,
+            105,
+            195,
+            246,
+            285,
+            364,
+            419,
+            452
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 6,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571,
+                "matches": [
+                  {
+                    "prediction": 16,
+                    "reference": 15,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 105,
+                    "reference": 106,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 195,
+                    "reference": 196,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 285,
+                    "reference": 282,
+                    "error_frames": 3
+                  },
+                  {
+                    "prediction": 364,
+                    "reference": 365,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 452,
+                    "reference": 452,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  246,
+                  419
+                ],
+                "unmatched_references": []
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  29,
+                  129,
+                  220,
+                  305,
+                  389,
+                  474
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 15,
+                    "wall_frame": 29
+                  },
+                  {
+                    "contact_frame": 106,
+                    "wall_frame": 129
+                  },
+                  {
+                    "contact_frame": 196,
+                    "wall_frame": 220
+                  },
+                  {
+                    "contact_frame": 282,
+                    "wall_frame": 305
+                  },
+                  {
+                    "contact_frame": 365,
+                    "wall_frame": 389
+                  },
+                  {
+                    "contact_frame": 452,
+                    "wall_frame": 474
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 6,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571,
+                "matches": [
+                  {
+                    "prediction": 16,
+                    "reference": 15,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 105,
+                    "reference": 106,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 195,
+                    "reference": 196,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 285,
+                    "reference": 282,
+                    "error_frames": 3
+                  },
+                  {
+                    "prediction": 364,
+                    "reference": 365,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 452,
+                    "reference": 452,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  246,
+                  419
+                ],
+                "unmatched_references": []
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  29,
+                  129,
+                  220,
+                  305,
+                  389,
+                  474
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 15,
+                    "wall_frame": 29
+                  },
+                  {
+                    "contact_frame": 106,
+                    "wall_frame": 129
+                  },
+                  {
+                    "contact_frame": 196,
+                    "wall_frame": 220
+                  },
+                  {
+                    "contact_frame": 282,
+                    "wall_frame": 305
+                  },
+                  {
+                    "contact_frame": 365,
+                    "wall_frame": 389
+                  },
+                  {
+                    "contact_frame": 452,
+                    "wall_frame": 474
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "kalman": {
+          "frames": 489,
+          "observed_frames": 375,
+          "predicted_frames": 71,
+          "recovered_frames": 0,
+          "available_frames": 446,
+          "segments": 4,
+          "predicted_contacts": [
+            14,
+            105,
+            195,
+            246,
+            364,
+            419,
+            452
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 5,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307693,
+                "matches": [
+                  {
+                    "prediction": 14,
+                    "reference": 15,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 105,
+                    "reference": 106,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 195,
+                    "reference": 196,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 364,
+                    "reference": 365,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 452,
+                    "reference": 452,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  246,
+                  419
+                ],
+                "unmatched_references": [
+                  282
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  29,
+                  129,
+                  220,
+                  305,
+                  389,
+                  474
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 15,
+                    "wall_frame": 29
+                  },
+                  {
+                    "contact_frame": 106,
+                    "wall_frame": 129
+                  },
+                  {
+                    "contact_frame": 196,
+                    "wall_frame": 220
+                  },
+                  {
+                    "contact_frame": 282,
+                    "wall_frame": 305
+                  },
+                  {
+                    "contact_frame": 365,
+                    "wall_frame": 389
+                  },
+                  {
+                    "contact_frame": 452,
+                    "wall_frame": 474
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 5,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307693,
+                "matches": [
+                  {
+                    "prediction": 14,
+                    "reference": 15,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 105,
+                    "reference": 106,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 195,
+                    "reference": 196,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 364,
+                    "reference": 365,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 452,
+                    "reference": 452,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  246,
+                  419
+                ],
+                "unmatched_references": [
+                  282
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  29,
+                  129,
+                  220,
+                  305,
+                  389,
+                  474
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 15,
+                    "wall_frame": 29
+                  },
+                  {
+                    "contact_frame": 106,
+                    "wall_frame": 129
+                  },
+                  {
+                    "contact_frame": 196,
+                    "wall_frame": 220
+                  },
+                  {
+                    "contact_frame": 282,
+                    "wall_frame": 305
+                  },
+                  {
+                    "contact_frame": 365,
+                    "wall_frame": 389
+                  },
+                  {
+                    "contact_frame": 452,
+                    "wall_frame": 474
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "recovery": {
+          "frames": 489,
+          "observed_frames": 381,
+          "predicted_frames": 66,
+          "recovered_frames": 1,
+          "available_frames": 447,
+          "segments": 4,
+          "predicted_contacts": [
+            14,
+            105,
+            195,
+            246,
+            364,
+            419,
+            452
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 5,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307693,
+                "matches": [
+                  {
+                    "prediction": 14,
+                    "reference": 15,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 105,
+                    "reference": 106,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 195,
+                    "reference": 196,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 364,
+                    "reference": 365,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 452,
+                    "reference": 452,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  246,
+                  419
+                ],
+                "unmatched_references": [
+                  282
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  29,
+                  129,
+                  220,
+                  305,
+                  389,
+                  474
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 15,
+                    "wall_frame": 29
+                  },
+                  {
+                    "contact_frame": 106,
+                    "wall_frame": 129
+                  },
+                  {
+                    "contact_frame": 196,
+                    "wall_frame": 220
+                  },
+                  {
+                    "contact_frame": 282,
+                    "wall_frame": 305
+                  },
+                  {
+                    "contact_frame": 365,
+                    "wall_frame": 389
+                  },
+                  {
+                    "contact_frame": 452,
+                    "wall_frame": 474
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 5,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307693,
+                "matches": [
+                  {
+                    "prediction": 14,
+                    "reference": 15,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 105,
+                    "reference": 106,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 195,
+                    "reference": 196,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 364,
+                    "reference": 365,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 452,
+                    "reference": 452,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  246,
+                  419
+                ],
+                "unmatched_references": [
+                  282
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  29,
+                  129,
+                  220,
+                  305,
+                  389,
+                  474
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 6,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 15,
+                    "wall_frame": 29
+                  },
+                  {
+                    "contact_frame": 106,
+                    "wall_frame": 129
+                  },
+                  {
+                    "contact_frame": 196,
+                    "wall_frame": 220
+                  },
+                  {
+                    "contact_frame": 282,
+                    "wall_frame": 305
+                  },
+                  {
+                    "contact_frame": 365,
+                    "wall_frame": 389
+                  },
+                  {
+                    "contact_frame": 452,
+                    "wall_frame": 474
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "ground_truth_counts": {
+          "contacts": 6,
+          "walls": 6,
+          "pairs": 6
+        }
+      },
+      "02": {
+        "raw": {
+          "frames": 597,
+          "observed_frames": 456,
+          "predicted_frames": 0,
+          "recovered_frames": 0,
+          "available_frames": 456,
+          "segments": 0,
+          "predicted_contacts": [
+            31,
+            84,
+            134,
+            397,
+            450,
+            502,
+            552
+          ],
+          "predicted_walls": [
+            201,
+            308,
+            565
+          ],
+          "predicted_pairs": [
+            [
+              552,
+              565
+            ]
+          ],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 7,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.7,
+                "f1": 0.8235294117647058,
+                "matches": [
+                  {
+                    "prediction": 31,
+                    "reference": 32,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 134,
+                    "reference": 135,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 397,
+                    "reference": 397,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 450,
+                    "reference": 449,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 502,
+                    "reference": 501,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 552,
+                    "reference": 552,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  189,
+                  294,
+                  346
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 3,
+                "fp": 0,
+                "fn": 8,
+                "precision": 1.0,
+                "recall": 0.2727272727272727,
+                "f1": 0.42857142857142855,
+                "matches": [
+                  {
+                    "prediction": 201,
+                    "reference": 201,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 308,
+                    "reference": 308,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 565,
+                    "reference": 566,
+                    "error_frames": -1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  44,
+                  98,
+                  149,
+                  254,
+                  358,
+                  409,
+                  467,
+                  517
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 1,
+                "fp": 0,
+                "fn": 9,
+                "precision": 1.0,
+                "recall": 0.1,
+                "f1": 0.18181818181818182,
+                "matches": [
+                  {
+                    "prediction": {
+                      "contact_frame": 552,
+                      "wall_frame": 565
+                    },
+                    "reference": {
+                      "contact_frame": 552,
+                      "wall_frame": 566
+                    },
+                    "contact_error_frames": 0,
+                    "wall_error_frames": -1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 32,
+                    "wall_frame": 44
+                  },
+                  {
+                    "contact_frame": 84,
+                    "wall_frame": 98
+                  },
+                  {
+                    "contact_frame": 135,
+                    "wall_frame": 149
+                  },
+                  {
+                    "contact_frame": 189,
+                    "wall_frame": 201
+                  },
+                  {
+                    "contact_frame": 294,
+                    "wall_frame": 308
+                  },
+                  {
+                    "contact_frame": 346,
+                    "wall_frame": 358
+                  },
+                  {
+                    "contact_frame": 397,
+                    "wall_frame": 409
+                  },
+                  {
+                    "contact_frame": 449,
+                    "wall_frame": 467
+                  },
+                  {
+                    "contact_frame": 501,
+                    "wall_frame": 517
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 7,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.7,
+                "f1": 0.8235294117647058,
+                "matches": [
+                  {
+                    "prediction": 31,
+                    "reference": 32,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 134,
+                    "reference": 135,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 397,
+                    "reference": 397,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 450,
+                    "reference": 449,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 502,
+                    "reference": 501,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 552,
+                    "reference": 552,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  189,
+                  294,
+                  346
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 3,
+                "fp": 0,
+                "fn": 8,
+                "precision": 1.0,
+                "recall": 0.2727272727272727,
+                "f1": 0.42857142857142855,
+                "matches": [
+                  {
+                    "prediction": 201,
+                    "reference": 201,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 308,
+                    "reference": 308,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 565,
+                    "reference": 566,
+                    "error_frames": -1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  44,
+                  98,
+                  149,
+                  254,
+                  358,
+                  409,
+                  467,
+                  517
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 1,
+                "fp": 0,
+                "fn": 9,
+                "precision": 1.0,
+                "recall": 0.1,
+                "f1": 0.18181818181818182,
+                "matches": [
+                  {
+                    "prediction": {
+                      "contact_frame": 552,
+                      "wall_frame": 565
+                    },
+                    "reference": {
+                      "contact_frame": 552,
+                      "wall_frame": 566
+                    },
+                    "contact_error_frames": 0,
+                    "wall_error_frames": -1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 32,
+                    "wall_frame": 44
+                  },
+                  {
+                    "contact_frame": 84,
+                    "wall_frame": 98
+                  },
+                  {
+                    "contact_frame": 135,
+                    "wall_frame": 149
+                  },
+                  {
+                    "contact_frame": 189,
+                    "wall_frame": 201
+                  },
+                  {
+                    "contact_frame": 294,
+                    "wall_frame": 308
+                  },
+                  {
+                    "contact_frame": 346,
+                    "wall_frame": 358
+                  },
+                  {
+                    "contact_frame": 397,
+                    "wall_frame": 409
+                  },
+                  {
+                    "contact_frame": 449,
+                    "wall_frame": 467
+                  },
+                  {
+                    "contact_frame": 501,
+                    "wall_frame": 517
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "kalman": {
+          "frames": 597,
+          "observed_frames": 454,
+          "predicted_frames": 88,
+          "recovered_frames": 0,
+          "available_frames": 542,
+          "segments": 9,
+          "predicted_contacts": [
+            31,
+            84,
+            134,
+            294,
+            450,
+            502
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 6,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "matches": [
+                  {
+                    "prediction": 31,
+                    "reference": 32,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 134,
+                    "reference": 135,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 294,
+                    "reference": 294,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 450,
+                    "reference": 449,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 502,
+                    "reference": 501,
+                    "error_frames": 1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  189,
+                  346,
+                  397,
+                  552
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 11,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  44,
+                  98,
+                  149,
+                  201,
+                  254,
+                  308,
+                  358,
+                  409,
+                  467,
+                  517,
+                  566
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 10,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 32,
+                    "wall_frame": 44
+                  },
+                  {
+                    "contact_frame": 84,
+                    "wall_frame": 98
+                  },
+                  {
+                    "contact_frame": 135,
+                    "wall_frame": 149
+                  },
+                  {
+                    "contact_frame": 189,
+                    "wall_frame": 201
+                  },
+                  {
+                    "contact_frame": 294,
+                    "wall_frame": 308
+                  },
+                  {
+                    "contact_frame": 346,
+                    "wall_frame": 358
+                  },
+                  {
+                    "contact_frame": 397,
+                    "wall_frame": 409
+                  },
+                  {
+                    "contact_frame": 449,
+                    "wall_frame": 467
+                  },
+                  {
+                    "contact_frame": 501,
+                    "wall_frame": 517
+                  },
+                  {
+                    "contact_frame": 552,
+                    "wall_frame": 566
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 6,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "matches": [
+                  {
+                    "prediction": 31,
+                    "reference": 32,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 134,
+                    "reference": 135,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 294,
+                    "reference": 294,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 450,
+                    "reference": 449,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 502,
+                    "reference": 501,
+                    "error_frames": 1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  189,
+                  346,
+                  397,
+                  552
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 11,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  44,
+                  98,
+                  149,
+                  201,
+                  254,
+                  308,
+                  358,
+                  409,
+                  467,
+                  517,
+                  566
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 10,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 32,
+                    "wall_frame": 44
+                  },
+                  {
+                    "contact_frame": 84,
+                    "wall_frame": 98
+                  },
+                  {
+                    "contact_frame": 135,
+                    "wall_frame": 149
+                  },
+                  {
+                    "contact_frame": 189,
+                    "wall_frame": 201
+                  },
+                  {
+                    "contact_frame": 294,
+                    "wall_frame": 308
+                  },
+                  {
+                    "contact_frame": 346,
+                    "wall_frame": 358
+                  },
+                  {
+                    "contact_frame": 397,
+                    "wall_frame": 409
+                  },
+                  {
+                    "contact_frame": 449,
+                    "wall_frame": 467
+                  },
+                  {
+                    "contact_frame": 501,
+                    "wall_frame": 517
+                  },
+                  {
+                    "contact_frame": 552,
+                    "wall_frame": 566
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "recovery": {
+          "frames": 597,
+          "observed_frames": 454,
+          "predicted_frames": 88,
+          "recovered_frames": 0,
+          "available_frames": 542,
+          "segments": 9,
+          "predicted_contacts": [
+            31,
+            84,
+            134,
+            294,
+            450,
+            502
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 6,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "matches": [
+                  {
+                    "prediction": 31,
+                    "reference": 32,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 134,
+                    "reference": 135,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 294,
+                    "reference": 294,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 450,
+                    "reference": 449,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 502,
+                    "reference": 501,
+                    "error_frames": 1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  189,
+                  346,
+                  397,
+                  552
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 11,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  44,
+                  98,
+                  149,
+                  201,
+                  254,
+                  308,
+                  358,
+                  409,
+                  467,
+                  517,
+                  566
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 10,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 32,
+                    "wall_frame": 44
+                  },
+                  {
+                    "contact_frame": 84,
+                    "wall_frame": 98
+                  },
+                  {
+                    "contact_frame": 135,
+                    "wall_frame": 149
+                  },
+                  {
+                    "contact_frame": 189,
+                    "wall_frame": 201
+                  },
+                  {
+                    "contact_frame": 294,
+                    "wall_frame": 308
+                  },
+                  {
+                    "contact_frame": 346,
+                    "wall_frame": 358
+                  },
+                  {
+                    "contact_frame": 397,
+                    "wall_frame": 409
+                  },
+                  {
+                    "contact_frame": 449,
+                    "wall_frame": 467
+                  },
+                  {
+                    "contact_frame": 501,
+                    "wall_frame": 517
+                  },
+                  {
+                    "contact_frame": 552,
+                    "wall_frame": 566
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 6,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "matches": [
+                  {
+                    "prediction": 31,
+                    "reference": 32,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 134,
+                    "reference": 135,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 294,
+                    "reference": 294,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 450,
+                    "reference": 449,
+                    "error_frames": 1
+                  },
+                  {
+                    "prediction": 502,
+                    "reference": 501,
+                    "error_frames": 1
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  189,
+                  346,
+                  397,
+                  552
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 11,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  44,
+                  98,
+                  149,
+                  201,
+                  254,
+                  308,
+                  358,
+                  409,
+                  467,
+                  517,
+                  566
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 10,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 32,
+                    "wall_frame": 44
+                  },
+                  {
+                    "contact_frame": 84,
+                    "wall_frame": 98
+                  },
+                  {
+                    "contact_frame": 135,
+                    "wall_frame": 149
+                  },
+                  {
+                    "contact_frame": 189,
+                    "wall_frame": 201
+                  },
+                  {
+                    "contact_frame": 294,
+                    "wall_frame": 308
+                  },
+                  {
+                    "contact_frame": 346,
+                    "wall_frame": 358
+                  },
+                  {
+                    "contact_frame": 397,
+                    "wall_frame": 409
+                  },
+                  {
+                    "contact_frame": 449,
+                    "wall_frame": 467
+                  },
+                  {
+                    "contact_frame": 501,
+                    "wall_frame": 517
+                  },
+                  {
+                    "contact_frame": 552,
+                    "wall_frame": 566
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "ground_truth_counts": {
+          "contacts": 10,
+          "walls": 11,
+          "pairs": 10
+        }
+      },
+      "03": {
+        "raw": {
+          "frames": 287,
+          "observed_frames": 200,
+          "predicted_frames": 0,
+          "recovered_frames": 0,
+          "available_frames": 200,
+          "segments": 0,
+          "predicted_contacts": [
+            10,
+            70,
+            102,
+            173,
+            223,
+            273
+          ],
+          "predicted_walls": [
+            84
+          ],
+          "predicted_pairs": [
+            [
+              70,
+              84
+            ]
+          ],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 70,
+                    "reference": 71,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 173,
+                    "reference": 174,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 223,
+                    "reference": 223,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 273,
+                    "reference": 274,
+                    "error_frames": -1
+                  }
+                ],
+                "unmatched_predictions": [
+                  10,
+                  102
+                ],
+                "unmatched_references": [
+                  120
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4,
+                "matches": [
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  135,
+                  187,
+                  237
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4,
+                "matches": [
+                  {
+                    "prediction": {
+                      "contact_frame": 70,
+                      "wall_frame": 84
+                    },
+                    "reference": {
+                      "contact_frame": 71,
+                      "wall_frame": 84
+                    },
+                    "contact_error_frames": -1,
+                    "wall_error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 120,
+                    "wall_frame": 135
+                  },
+                  {
+                    "contact_frame": 174,
+                    "wall_frame": 187
+                  },
+                  {
+                    "contact_frame": 223,
+                    "wall_frame": 237
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 4,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727273,
+                "matches": [
+                  {
+                    "prediction": 70,
+                    "reference": 71,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 173,
+                    "reference": 174,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 223,
+                    "reference": 223,
+                    "error_frames": 0
+                  },
+                  {
+                    "prediction": 273,
+                    "reference": 274,
+                    "error_frames": -1
+                  }
+                ],
+                "unmatched_predictions": [
+                  10,
+                  102
+                ],
+                "unmatched_references": [
+                  120
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4,
+                "matches": [
+                  {
+                    "prediction": 84,
+                    "reference": 84,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  135,
+                  187,
+                  237
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4,
+                "matches": [
+                  {
+                    "prediction": {
+                      "contact_frame": 70,
+                      "wall_frame": 84
+                    },
+                    "reference": {
+                      "contact_frame": 71,
+                      "wall_frame": 84
+                    },
+                    "contact_error_frames": -1,
+                    "wall_error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 120,
+                    "wall_frame": 135
+                  },
+                  {
+                    "contact_frame": 174,
+                    "wall_frame": 187
+                  },
+                  {
+                    "contact_frame": 223,
+                    "wall_frame": 237
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "kalman": {
+          "frames": 287,
+          "observed_frames": 192,
+          "predicted_frames": 55,
+          "recovered_frames": 0,
+          "available_frames": 247,
+          "segments": 5,
+          "predicted_contacts": [
+            102,
+            173,
+            223,
+            251
+          ],
+          "predicted_walls": [
+            120
+          ],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 2,
+                "fp": 2,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.4,
+                "f1": 0.4444444444444444,
+                "matches": [
+                  {
+                    "prediction": 173,
+                    "reference": 174,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 223,
+                    "reference": 223,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  102,
+                  251
+                ],
+                "unmatched_references": [
+                  71,
+                  120,
+                  274
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 1,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [
+                  120
+                ],
+                "unmatched_references": [
+                  84,
+                  135,
+                  187,
+                  237
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 71,
+                    "wall_frame": 84
+                  },
+                  {
+                    "contact_frame": 120,
+                    "wall_frame": 135
+                  },
+                  {
+                    "contact_frame": 174,
+                    "wall_frame": 187
+                  },
+                  {
+                    "contact_frame": 223,
+                    "wall_frame": 237
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 2,
+                "fp": 2,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.4,
+                "f1": 0.4444444444444444,
+                "matches": [
+                  {
+                    "prediction": 173,
+                    "reference": 174,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 223,
+                    "reference": 223,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  102,
+                  251
+                ],
+                "unmatched_references": [
+                  71,
+                  120,
+                  274
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 1,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [
+                  120
+                ],
+                "unmatched_references": [
+                  84,
+                  135,
+                  187,
+                  237
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 71,
+                    "wall_frame": 84
+                  },
+                  {
+                    "contact_frame": 120,
+                    "wall_frame": 135
+                  },
+                  {
+                    "contact_frame": 174,
+                    "wall_frame": 187
+                  },
+                  {
+                    "contact_frame": 223,
+                    "wall_frame": 237
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "recovery": {
+          "frames": 287,
+          "observed_frames": 197,
+          "predicted_frames": 51,
+          "recovered_frames": 1,
+          "available_frames": 248,
+          "segments": 5,
+          "predicted_contacts": [
+            102,
+            173,
+            223,
+            251
+          ],
+          "predicted_walls": [
+            120
+          ],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {},
+          "metrics": {
+            "3": {
+              "contacts": {
+                "tolerance_frames": 3,
+                "tp": 2,
+                "fp": 2,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.4,
+                "f1": 0.4444444444444444,
+                "matches": [
+                  {
+                    "prediction": 173,
+                    "reference": 174,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 223,
+                    "reference": 223,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  102,
+                  251
+                ],
+                "unmatched_references": [
+                  71,
+                  120,
+                  274
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 3,
+                "tp": 0,
+                "fp": 1,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [
+                  120
+                ],
+                "unmatched_references": [
+                  84,
+                  135,
+                  187,
+                  237
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 3,
+                "wall_tolerance_frames": 3,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 71,
+                    "wall_frame": 84
+                  },
+                  {
+                    "contact_frame": 120,
+                    "wall_frame": 135
+                  },
+                  {
+                    "contact_frame": 174,
+                    "wall_frame": 187
+                  },
+                  {
+                    "contact_frame": 223,
+                    "wall_frame": 237
+                  }
+                ]
+              }
+            },
+            "5": {
+              "contacts": {
+                "tolerance_frames": 5,
+                "tp": 2,
+                "fp": 2,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.4,
+                "f1": 0.4444444444444444,
+                "matches": [
+                  {
+                    "prediction": 173,
+                    "reference": 174,
+                    "error_frames": -1
+                  },
+                  {
+                    "prediction": 223,
+                    "reference": 223,
+                    "error_frames": 0
+                  }
+                ],
+                "unmatched_predictions": [
+                  102,
+                  251
+                ],
+                "unmatched_references": [
+                  71,
+                  120,
+                  274
+                ]
+              },
+              "walls": {
+                "tolerance_frames": 5,
+                "tp": 0,
+                "fp": 1,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [
+                  120
+                ],
+                "unmatched_references": [
+                  84,
+                  135,
+                  187,
+                  237
+                ]
+              },
+              "pairs": {
+                "contact_tolerance_frames": 5,
+                "wall_tolerance_frames": 5,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "matches": [],
+                "unmatched_predictions": [],
+                "unmatched_references": [
+                  {
+                    "contact_frame": 71,
+                    "wall_frame": 84
+                  },
+                  {
+                    "contact_frame": 120,
+                    "wall_frame": 135
+                  },
+                  {
+                    "contact_frame": 174,
+                    "wall_frame": 187
+                  },
+                  {
+                    "contact_frame": 223,
+                    "wall_frame": 237
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "ground_truth_counts": {
+          "contacts": 5,
+          "walls": 4,
+          "pairs": 4
+        }
+      }
+    },
+    "aggregate": {
+      "raw": {
+        "frames": 1916,
+        "observed_frames": 1521,
+        "predicted_frames": 0,
+        "recovered_frames": 0,
+        "available_frames": 1521,
+        "availability_ratio": 0.7938,
+        "metrics": {
+          "3": {
+            "contacts": {
+              "tp": 21,
+              "fp": 6,
+              "fn": 5,
+              "precision": 0.7778,
+              "recall": 0.8077,
+              "f1": 0.7925
+            },
+            "walls": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 23,
+              "precision": 1.0,
+              "recall": 0.1481,
+              "f1": 0.2581
+            },
+            "pairs": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 23,
+              "precision": 1.0,
+              "recall": 0.08,
+              "f1": 0.1481
+            }
+          },
+          "5": {
+            "contacts": {
+              "tp": 21,
+              "fp": 6,
+              "fn": 5,
+              "precision": 0.7778,
+              "recall": 0.8077,
+              "f1": 0.7925
+            },
+            "walls": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 23,
+              "precision": 1.0,
+              "recall": 0.1481,
+              "f1": 0.2581
+            },
+            "pairs": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 23,
+              "precision": 1.0,
+              "recall": 0.08,
+              "f1": 0.1481
+            }
+          }
+        }
+      },
+      "kalman": {
+        "frames": 1916,
+        "observed_frames": 1504,
+        "predicted_frames": 260,
+        "recovered_frames": 0,
+        "available_frames": 1764,
+        "availability_ratio": 0.9207,
+        "metrics": {
+          "3": {
+            "contacts": {
+              "tp": 17,
+              "fp": 6,
+              "fn": 9,
+              "precision": 0.7391,
+              "recall": 0.6538,
+              "f1": 0.6939
+            },
+            "walls": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 27,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "pairs": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 25,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "5": {
+            "contacts": {
+              "tp": 17,
+              "fp": 6,
+              "fn": 9,
+              "precision": 0.7391,
+              "recall": 0.6538,
+              "f1": 0.6939
+            },
+            "walls": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 27,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "pairs": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 25,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        }
+      },
+      "recovery": {
+        "frames": 1916,
+        "observed_frames": 1515,
+        "predicted_frames": 251,
+        "recovered_frames": 2,
+        "available_frames": 1766,
+        "availability_ratio": 0.9217,
+        "metrics": {
+          "3": {
+            "contacts": {
+              "tp": 17,
+              "fp": 6,
+              "fn": 9,
+              "precision": 0.7391,
+              "recall": 0.6538,
+              "f1": 0.6939
+            },
+            "walls": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 27,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "pairs": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 25,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "5": {
+            "contacts": {
+              "tp": 17,
+              "fp": 6,
+              "fn": 9,
+              "precision": 0.7391,
+              "recall": 0.6538,
+              "f1": 0.6939
+            },
+            "walls": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 27,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "pairs": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 25,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "unlabeled_new_shorts": {
+    "youtube05": {
+      "video_id": "ATrguZby6H4",
+      "model": "exact_original_retrain",
+      "model_sha256": "c294220b8966b1af79ee23cb35e2749d527ff5778ff10288bb739865494c3916",
+      "detections_sha256": "03c74e96024f2450751b2f5db4c2a7e2e3eaa9f60235034714907c905f49161a",
+      "calibration_note": "approximate first-frame calibration; no ground-truth events",
+      "methods": {
+        "raw": {
+          "frames": 199,
+          "observed_frames": 155,
+          "predicted_frames": 0,
+          "recovered_frames": 0,
+          "available_frames": 155,
+          "segments": 0,
+          "predicted_contacts": [
+            3,
+            81,
+            128,
+            177
+          ],
+          "predicted_walls": [
+            22,
+            194
+          ],
+          "predicted_pairs": [
+            [
+              177,
+              194
+            ]
+          ],
+          "wall_rejection_reasons": {}
+        },
+        "kalman": {
+          "frames": 199,
+          "observed_frames": 142,
+          "predicted_frames": 51,
+          "recovered_frames": 0,
+          "available_frames": 193,
+          "segments": 5,
+          "predicted_contacts": [
+            3,
+            81
+          ],
+          "predicted_walls": [
+            22,
+            60,
+            146
+          ],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {}
+        },
+        "recovery": {
+          "frames": 199,
+          "observed_frames": 153,
+          "predicted_frames": 42,
+          "recovered_frames": 2,
+          "available_frames": 195,
+          "segments": 5,
+          "predicted_contacts": [
+            3,
+            81,
+            177
+          ],
+          "predicted_walls": [
+            22,
+            60,
+            146
+          ],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {}
+        }
+      }
+    },
+    "youtube06": {
+      "video_id": "T1U_highres",
+      "model": "exact_original_retrain",
+      "model_sha256": "c294220b8966b1af79ee23cb35e2749d527ff5778ff10288bb739865494c3916",
+      "detections_sha256": "c88b48c66f800a75162666bac77895c57b215b8136da9c7c5ef417131909aac6",
+      "calibration_note": "approximate first-frame calibration; no ground-truth events",
+      "methods": {
+        "raw": {
+          "frames": 412,
+          "observed_frames": 263,
+          "predicted_frames": 0,
+          "recovered_frames": 0,
+          "available_frames": 263,
+          "segments": 0,
+          "predicted_contacts": [
+            5,
+            80,
+            131,
+            176,
+            211,
+            277,
+            320,
+            347
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {}
+        },
+        "kalman": {
+          "frames": 412,
+          "observed_frames": 232,
+          "predicted_frames": 90,
+          "recovered_frames": 0,
+          "available_frames": 322,
+          "segments": 11,
+          "predicted_contacts": [
+            80,
+            157,
+            200,
+            360
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {}
+        },
+        "recovery": {
+          "frames": 412,
+          "observed_frames": 257,
+          "predicted_frames": 68,
+          "recovered_frames": 3,
+          "available_frames": 325,
+          "segments": 11,
+          "predicted_contacts": [
+            80,
+            157,
+            200,
+            257,
+            360
+          ],
+          "predicted_walls": [],
+          "predicted_pairs": [],
+          "wall_rejection_reasons": {}
+        }
+      }
+    }
+  }
+}

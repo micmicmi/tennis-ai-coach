@@ -1,0 +1,30 @@
+{
+  "points": [
+    [
+      18.078602620087338,
+      401.0698689956332
+    ],
+    [
+      1070.3056768558952,
+      371.72489082969435
+    ],
+    [
+      1061.9213973799126,
+      962.8165938864629
+    ],
+    [
+      9.694323144104803,
+      950.240174672489
+    ]
+  ],
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "quality": {
+    "geometry_check": "passed",
+    "coverage_ratio": 0.289273,
+    "shortest_edge_px": 549.23,
+    "diagonal_ratio": 1.0192,
+    "warnings": [],
+    "scope": "geometric_sanity_only"
+  }
+}

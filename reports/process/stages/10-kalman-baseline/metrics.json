@@ -1,0 +1,9 @@
+{
+  "processed_frames": 660,
+  "raw_frames": 269,
+  "observed_frames": 242,
+  "predicted_frames": 82,
+  "track_available_frames": 324,
+  "segments": 12,
+  "scope": "availability_not_tracking_accuracy"
+}
