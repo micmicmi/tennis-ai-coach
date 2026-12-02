@@ -1,8 +1,13 @@
-# תמונת מצב — מעודכן ל־01.12.2026
+# תמונת מצב — מעודכן ל־02.12.2026
 
 סרטוני המקור בתיקיית `data/incoming` מוספרו YouTube 01–12, כולל שתי גרסאות לסרטון 06. [מיפוי שמות ומזהי מקור](YOUTUBE_VIDEO_INDEX.md).
 
 ## השלבים הבאים שסוכמו
+
+0. **פריסה מקוונת (GitHub + Hugging Face Spaces), סשן דמו ודוח מחקר עצמאי — הושלם (`02.12.2026`):**
+   - **אריזת קוד נקייה ל־GitHub (`micmicmi/tennis-ai-coach`):** באמצעות [`scripts/prepare_release_repo.py`](../scripts/prepare_release_repo.py) יוצא מאגר עצמאי ונקי (`515` קבצים, ~`47.06 MB`) ללא סרטוני גלם כבדים וללא קובצי `.env`.
+   - **פריסה חיה ב־Hugging Face Spaces (`mickeyjul07/tennis-ai-coach`):** נפרס על `Gradio SDK + ZeroGPU (zero-a10g)` דרך [`hf_space/app.py`](../hf_space/app.py), עם חיבור מלא של נתב ה־FastAPI, תמיכה ב־`HEAD` ב־`/` וב־`/app`, התקן גלאי אוטומטי (`LOCAL_DETECTOR_DEVICE=auto`, `DETECTOR_MODE=local`), נתיב `GET /health` והורדה על פי דרישה של משקלי `v2` (`127.5 MB`, `DETECTOR_WEIGHTS_URL`) ב־`_ensure_local_weights`.
+   - **סשן דמו מוכן מראש ודוח עצמאי:** [`demo/session/`](../demo/session/) (`597` פריימים, `9` חבטות, `4` פגיעות קיר מזווגות, שיא `31.45 km/h`) משוכפל מיידית דרך `POST /demo/session` וכפתור **`צפה בדוגמה מוכנה`** באשף (`#load-demo-btn`), לצד קישור ישיר לדוח המחקר (`#research-nav-link`). נכסי המדיה של הדוח הועתקו לתוך [`reports/process/assets/media/`](../reports/process/assets/media/) והדוח העברי, התרגום האנגלי ([`index_new_en.js`](../reports/process/index_new_en.js)) ו־`TENNIS_AI_COACH_PROCESS_REPORT.pdf` סונכרנו מחדש. [דוח הפריסה המקוונת](ONLINE_DEPLOYMENT_2026-12-02.md).
 
 1. **סקירה ותיוג של הדוגמאות הקשות — הושלם (`37/37` מאושרים על ידי מיכל):** כל 37 הפריימים תויגו ואושרו (`12/12` ב־`YouTube 01` ו־`13/13` ב־`02` ל־`train`, `12/12` ב־`03` ל־`validation` בלבד), ללא סימון נעליים או סימוני קיר ככדור, ונשמרו ב־`data/annotations/youtube_hard_frames_v1/` ([annotation_progress.json](../data/annotations/youtube_hard_frames_v1/annotation_progress.json)).
 2. **בניית מערך גרסתי — הושלם (`youtube_hard_frames_combined_v2`):** נבנה באמצעות [`scripts/build_hard_frames_dataset_v2.py`](../scripts/build_hard_frames_dataset_v2.py) משילוב המערך הקיים (`149` אימון, `48` אימות) עם 37 הפריימים המאושרים: `train` ‏`174` תמונות (`371` תיבות), `valid` ‏`60` תמונות (`159` תיבות), עם גיבובי SHA256 ב־[youtube_hard_frames_combined_v2_manifest.json](../data/manifests/youtube_hard_frames_combined_v2_manifest.json). `YouTube 03` נשאר באימות בלבד, ו־[`youtube_07.mp4`](../data/incoming/youtube_additional/youtube_07.mp4) (`-0DjP200EAw`, SHA256 `8b6ada85...`) נשמר מחוץ לאימון ולבחירת מודל כמבחן עצמאי.
@@ -19,6 +24,8 @@
 6. **חזון המשך (לאחר ייצוב הגלאי):** הכיוון המרכזי להמשך הפיתוח הוא **האצת קצה (`Edge ML` — `ONNX Runtime / TensorRT`)** לעיבוד מהיר וחי על חומרת הקצה בזמן האימון, ולצדו היתוך אודיו (`Audio Peaks`) + `TrackNet` ומאמן טניס חכם מבוסס רצפים.
 
 ## מצב האפליקציה והבדיקה האחרונה
+
+- **סנכרון הדוחות, התרגום האנגלי והפריסה החיה (02.12.2026):** האפליקציה חיה ב־`https://mickeyjul07-tennis-ai-coach.hf.space/` (ודוח המחקר ב־`/research/index_new.html`) ונבדקה ב־HTTP חי (`GET /health` ← `200`, `POST /demo/session` ← `201`, `/result`, `/overlay`, `/source-video`, מדיה `200`, `weights.pt` ← `HEAD 200`). דוח התהליך ([`index_new.html`](../reports/process/index_new.html)), קובץ התרגום האנגלי ([`index_new_en.js`](../reports/process/index_new_en.js)) ו־[`TENNIS_AI_COACH_PROCESS_REPORT.pdf`](../TENNIS_AI_COACH_PROCESS_REPORT.pdf) עודכנו במלואם עם שלב 27 (פריסה מקוונת ודמו), תיקון נתוני אימון `v2` (`174/60`, `17/20` אפוקים, `98.07% mAP@50`) ומסמכי הארכיטקטורה והמצב. [דוח הפריסה](ONLINE_DEPLOYMENT_2026-12-02.md).
 
 - **הטמעה באפליקציה ומדידת הפייפליין המלא (01.12.2026):** האפליקציה המקומית מריצה כברירת מחדל את משקל `v2` (`models/rfdetr_small_hard_frames_v2/weights.pt`, `2fed23dd...`) עם תיקון #1 ותיקון #2 המותנה (`coverage < 0.42`). כל בדיקות היחידה, ה־API והאינטגרציה עוברות, ודוח התהליך עודכן עם לוח תוצאות מלא לכל שכבות הפייפליין וכרטיסיות מעודכנות בפרק 09. [דוח התיקון והמבחן](WALL_PAIRING_FIX1_FIX2_2026-12-01.md) · [נתוני הפייפליין המלא](../reports/process/stages/25-exact-original-retrain/full-pipeline-all-gt.json).
 

@@ -1,5 +1,19 @@
 # Decision Log
 
+## ADR-034 — אריזה עצמאית ל־GitHub, פריסת Hugging Face Spaces (`Gradio + ZeroGPU`) וסשן דמו מוכן
+
+**תאריך:** 2026-12-02 · **סטטוס:** נפרס ואומת אונליין. כדי לאפשר הרצה והדגמה פומבית של האפליקציה ושל דוח המחקר מבלי לחזור לגלאי הענן הישן של Roboflow ומבלי להעלות ~1 GB סרטוני אימון או סודות ל־GitHub:
+1. **הרצת גלאי `v2` ניידת (`DETECTOR_MODE=local`, `LOCAL_DETECTOR_DEVICE=auto`, הורדת משקלים על פי דרישה):** ב־`config.py`, `scripts/local_detector_worker.py` וב־`src/tennis_ai_coach/api/worker.py` (`_ensure_local_weights`, `_create_detector`) הוספו זיהוי אוטומטי של `cuda`/`cpu`, חזרה ל־`sys.executable` בהיעדר `.venv-rfdetr-train`, והורדת `models/rfdetr_small_hard_frames_v2/weights.pt` (`127.5 MB`, SHA256 `2fed23dd...`) דרך `DETECTOR_WEIGHTS_URL` / `HF_WEIGHTS_REPO_ID` אם המשקל חסר או מצביע על מצביע LFS.
+2. **עטיפת Hugging Face Space (`Gradio SDK + ZeroGPU Free`):** מאחר שאפשרויות `Docker` ו־`CPU Basic` הופיעו כ־`Paid`, נבנתה עטיפה ב־`hf_space/app.py` המחליפה את נתיב `/` בשרת Gradio בנתב `FastAPI` של האפליקציה (`GRADIO_SSR_MODE=false` ותמיכה ב־`HEAD` ב־`/` וב־`/app`).
+3. **סשן דמו מובנה ודוח עצמאי:** נוספה ספריית `demo/session/` (`597` פריימים, `9` חבטות, `4` פגיעות קיר מזווגות) המשוכפלת דרך `POST /demo/session` וכפתור **`צפה בדוגמה מוכנה`** באשף (`web/app_wizard.js`); נכסי המדיה של הדוח הועתקו אל `reports/process/assets/media/` וקוד הייצור יוצא ל־GitHub (`micmicmi/tennis-ai-coach`) דרך `scripts/prepare_release_repo.py`. ראיות: [`docs/ONLINE_DEPLOYMENT_2026-12-02.md`](ONLINE_DEPLOYMENT_2026-12-02.md).
+
+## ADR-033 — אימון `v2` (`37` פריימים קשים), נרמול `Wall Impulse` (`Fix #1`) וחיתוך `Wall-Crop` מותנה (`Fix #2`)
+
+**תאריך:** 2026-12-01 · **סטטוס:** הוטמע באפליקציה ונמדד על כל `11` סרטוני ה־GT (`7,516` פריימים). לאחר בידוד שורש הכשל בזיווג YouTube (אלגוריתם הזיווג השיג `31/31` על זמני אמת, בעוד פגיעות הקיר נבלעו עקב כיווץ `512×512` ל־`~4×6px`, מסיחי רקע וסף `-4.0` קשיח לחדר קטן):
+1. **אימון מקומי `v2` (`models/rfdetr_small_hard_frames_v2/weights.pt`, SHA256 `2fed23dd...`):** תיוג ואישור `37/37` פריימים קשים (`youtube_hard_frames_combined_v2`: `174` אימון / `60` אימות; עצירה מוקדמת באפוק `17/20`, שיא EMA `mAP@50:95 = 0.7729`, `mAP@50 = 98.07%`), שהעלים `0 FP` בסימון הקיר ב־`YouTube 03`.
+2. **תיקון #1 (`src/tennis_ai_coach/events/wall_impact.py`) ותיקון #2 (`streaming.py`, `pipeline.py`):** נרמול ספי הדחף וגודל הכדור ל־`FPS=30` וגובה `1920px` עם גיבוי דחף `2D` (`|Δv| >= 5.0`), לצד סריקת `Wall-Crop` בחלון שאחרי מגע רק כאשר שטח הקיר המכויל קטן מ־`42%` (`coverage_ratio < 0.42`).
+3. **תוצאת הפייפליין המלא (`11` סרטוני GT, `±5`):** זיווג חבטה–קיר עלה מ־`46.5%` ל־`60.6% F1` (`47/102`, `P 88.7%`, פי `7.5` ב־YouTube), קיר ל־`71.8% F1` (`0 FP` ב־`s05`, `s07`, `YT04`), מגעים ל־`72.5% F1`, וסיווג `98.5%` (`100%` ב־Holdout). ראיות: [`docs/WALL_PAIRING_FIX1_FIX2_2026-12-01.md`](WALL_PAIRING_FIX1_FIX2_2026-12-01.md) ו־[`docs/HARD_FRAMES_V2_RETRAIN_2026-11-30.md`](HARD_FRAMES_V2_RETRAIN_2026-11-30.md).
+
 ## ADR-032 — הכנת סבב אימון נוסף מסרטוני YouTube
 
 **תאריך:** 2026-11-26 · **סטטוס:** תיוג מאושר, לפני אימון. סרטוני YouTube נבחרו להוספת סביבות שונות לנתונים המקוריים המוגבלים; שיפור אינו מובטח. ארבעה מקטעים חולקו לפי סרטון לאימון, אימות ומבחן חדש. המשתמשת אישרה את כל 48 התיוגים ובחרה בתיקון לפריים 390 בסרטון 02; המקור נשמר. המשתמשת אישרה שיש הרשאות שימוש בסרטונים. נשמרו כיולים ומרחקים משוערים לסרטונים 01–03; היד הדומיננטית אינה ידועה. נדרשים בדיקת התאמת כיול למקטעים, dataset ואימון. המבחן שמור לאחר הקפאה ו־`session05` אינו בסיס לכוונון. ראיות: `data/annotations/youtube_training_v1/`, `data/calibration/` ו־[התוכנית](superpowers/plans/2026-11-26-four-video-training-plan.md).

@@ -5229,7 +5229,7 @@
           <a href="/" data-app-launch target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             מעבר לאפליקציה</a>
           <a href="#results" class="btn btn-secondary">תוצאות ומדדים</a>
-          <a href="#youtube-training" class="btn btn-secondary">העדכון האחרון · 01.12.2026</a>
+          <a href="#youtube-training" class="btn btn-secondary">העדכון האחרון · 02.12.2026</a>
         </div>
       </div>
 
@@ -5442,9 +5442,8 @@
             <tr data-cat="bottleneck">
               <td><strong>גלאי עצמים (RF-DETR Small)</strong></td>
               <td><span class="badge badge-err">צוואר בקבוק</span></td>
-              <td><span class="mono">97.7% mAP@50</span> על 38 תמונות Test פנימי, השהיה חציונית <span class="mono">8.9
-                  ms</span>.</td>
-              <td>דיוק גבוה בתמונות לא מספיק בווידאו; הכדור (<span class="mono">93%</span>) נעלם בטשטוש תנועה.</td>
+              <td><span class="mono">97.7% mAP@50</span> (מקורי) + אימון <code dir="ltr">v2</code> (<span class="mono">37</span> פריימים קשים, <span class="mono">98.07% mAP@50</span>) וחיתוך <code dir="ltr">Wall-Crop</code> (<span class="mono">&lt;42%</span>).</td>
+              <td>דיוק גבוה בתמונות עודנו מוגבל בווידאו רחוק ומהיר (<span class="mono">58.1%</span> Recall בקיר); טשטוש תנועה.</td>
             </tr>
             <tr data-cat="bottleneck">
               <td><strong>בדיקת וידאו חיצונית (05)</strong></td>
@@ -5461,16 +5460,15 @@
             </tr>
             <tr data-cat="ready">
               <td><strong>אירועים וזיווג (NMS + Wall)</strong></td>
-              <td><span class="badge badge-ok">אומת ב-Final Test</span></td>
-              <td>קיר <span class="mono">P 100%</span> (<span class="mono">41/65, 0 FP</span>); NMS F1 <span
-                  class="mono">62.5-75.0%</span> ב-05; זיווג <span class="mono">P 100%</span> ב-±5.</td>
-              <td>ההחמצות מגיעות מחוסר כדור בגלאי; הספים נעולים על Raw.</td>
+              <td><span class="badge badge-ok">אומת ושודרג</span></td>
+              <td>בסיס: <span class="mono">41/65, 0 FP</span> בקיר ו־<span class="mono">P 100%</span> בזיווג <span class="mono">05</span>; לאחר תיקון <span class="mono">1+2</span> על <span class="mono">11</span> סרטוני GT: קיר <span class="mono">F1 71.8%</span>, זיווג <span class="mono">F1 60.6%</span> (פי <span class="mono">7.5</span> ב־YouTube).</td>
+              <td>ההחמצות הנותרות (<span class="mono">41.9%</span> בקיר) מגיעות מהיעלמות הכדור בגלאי, ולא מכלל הזיווג.</td>
             </tr>
             <tr data-cat="conditional">
               <td><strong>אפליקציית Web (FastAPI + SSE)</strong></td>
-              <td><span class="badge badge-warn">חיה · תלוית קלט</span></td>
-              <td>אשף 4 שלבים, העלאה מדורגת ב־4 MiB, סריקה במעבר אחד, מטמון וייצוא MP4 מסונכרן.</td>
-              <td>אמינות התובנות תלויה בבחירת יד נכונה, במרחק שהוזן ובכיסוי הכדור.</td>
+              <td><span class="badge badge-warn">חיה ברשת · תלוית קלט</span></td>
+              <td>אשף 4 שלבים, העלאה מדורגת ב־4 MiB, סריקה במעבר אחד, גלאי <code dir="ltr">v2</code> (<code dir="ltr">local/auto</code> + הורדת משקלים בענן), סשן דמו מוכן (<span class="mono">597</span> פ׳, <span class="mono">9</span> חבטות) ופריסה חיה ב־Hugging Face Spaces.</td>
+              <td>אמינות התובנות תלויה בבחירת יד נכונה, במרחק שהוזן ובכיסוי הכדור; ריצה בענן על CPU איטית מ־GPU מקומי.</td>
             </tr>
           </tbody>
         </table>
@@ -5613,7 +5611,7 @@
         <div class="pipe-step">
           <div class="pipe-num">02</div>
           <h5>זיהוי עצמים</h5>
-          <p>RF-DETR Small מקומי בתהליך נפרד</p>
+          <p>RF-DETR Small (v2) + Wall-Crop מותנה</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">03</div>
@@ -5628,7 +5626,7 @@
         <div class="pipe-step">
           <div class="pipe-num">05</div>
           <h5>זיהוי אירועים</h5>
-          <p>Contact NMS + Wall Impulse (Raw)</p>
+          <p>Contact NMS + Wall Impulse מנורמל (2D)</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">06</div>
@@ -5874,6 +5872,9 @@
             <span><span class="f-accent">v_wall</span> ∈ [0, 0.85]</span>
             <span><span class="f-accent">median</span><sub>[k−2, k+2]</sub>(min(w, h)) ≤ 45 px</span>
           </div>
+          <p style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-subtle); border-inline-start:3px solid var(--sky-blue); padding:0.5rem 0.75rem; border-radius:6px; margin:0 0 0.9rem;">
+            <strong>עדכון ייצור (<span class="mono">01.12.2026</span> · Fix #1):</strong> במנוע האפליקציה הנוכחי ספי הדחף מנורמלים אוטומטית ל־<code>FPS</code> (בסיס <span class="mono">30</span>) ולגובה הפריים (<span class="mono">1920px</span>), בתוספת גיבוי דחף דו־ממדי (<span class="mono">|Δv| ≥ 5.0</span>) להפרדה במצלמות רחוקות ב־YouTube (<a href="#youtube-training">ראו פרק 09</a>).
+          </p>
 
           <div class="concept-rows">
             <!-- Row 1: Vertical Braking -->
@@ -8409,7 +8410,7 @@
         <div>
           <span class="section-step-num">07 · החלטות ויומן מחקר</span>
           <h2>שלוש החלטות ששינו את המערכת, ויומן הניסויים</h2>
-          <p>המסקנות ההנדסיות שנשארו איתנו, ותמצית 22 שלבי המחקר מחולקים ל־6 פרקים.</p>
+          <p>המסקנות ההנדסיות שנשארו איתנו, ותמצית 27 שלבי המחקר והפריסה מחולקים ל־8 מקבצים.</p>
         </div>
       </div>
 
@@ -8554,8 +8555,35 @@
             <div class="acc-meta-grid">
               <div class="acc-pill-box"><strong>ההישג:</strong> זינוק בזיהוי הכדור ב־<code>YouTube 04</code> (<span
                   class="mono">31.9%</span> ← <span class="mono">82.9% AP@50</span>).</div>
-              <div class="acc-pill-box"><strong>הגבול:</strong> בבדיקת אירועי <code>YouTube 04</code> שניהם החמיצו את כל
-                פגיעות הקיר; נדרש מבחן נוסף לפני החלטת שילוב.</div>
+              <div class="acc-pill-box"><strong>הגבול בשלב 22:</strong> הוחמצו פגיעות הקיר (0/6); הצעד הבא תועד והושלם בשלבים 23-26.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 23-26</span><span class="acc-title">אבחון מסיחים, אימון v2 (37 פריימים קשים) ותיקוני קיר 1+2</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>אבחון מדורג בודד את צוואר הבקבוק (הזיווג עצמו 31/31 תקין;TrackNet/YOLO נפסלו כחלופה ישירה) ומיפה מסיחי נעליים וסימוני קיר. אושרו <span class="mono">37</span> פריימים קשים למערך <code>v2</code> (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות, <span class="mono">17/20</span> אפוקים, <span class="mono">98.07% mAP@50</span>), והוטמעו נרמול FPS/רזולוציה + גיבוי 2D (תיקון #1) ו־<code>Wall-Crop</code> מותנה בקירות רחוקים (<code>coverage &lt; 0.42</code>, תיקון #2).</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההישג (11 סרטוני GT):</strong> זיווג עלה מ־<span class="mono">46.5%</span> ל־<span class="mono">60.6% F1</span> (פי <span class="mono">7.5</span> ב־YouTube), עם <span class="mono">0 FP</span> בקיר ב־Holdout.</div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> <span class="mono">58.1% Recall</span> בקיר במגרשים רחבים נותר צוואר הבקבוק הפעיל (פרק 10).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלב 27</span><span class="acc-title">מאגר GitHub עצמאי, פריסת Hugging Face Spaces וסשן דמו מוכן</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>המערכת נארזה מחדש ללא סרטוני גלם כבדים וסודות לתוך מאגר GitHub עצמאי (<code>micmicmi/tennis-ai-coach</code>) ונפרסה אונליין ב־Hugging Face Spaces (<code>mickeyjul07/tennis-ai-coach</code>, Gradio SDK + ZeroGPU). נוספו התאמת גלאי <code>local/auto</code>, הורדת משקל <code>v2</code> על פי דרישה (<code>DETECTOR_WEIGHTS_URL</code>), סשן דמו מנותח מראש (<code>POST /demo/session</code>: <span class="mono">597</span> פ׳, <span class="mono">9</span> חבטות, <span class="mono">4</span> זוגות), ונכסי מדיה עצמאיים בדוח המחקר.</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההישג:</strong> אפליקציה ודוח מחקר חיים ברשת בלחיצת כפתור, עם דוגמה מוכנה לצפייה מיידית.</div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> עיבוד וידאו חדש על CPU בענן איטי מעיבוד GPU מקומי, ונדרשת הורדת משקל <span class="mono">127.5 MB</span> בהרצה ראשונה.</div>
             </div>
           </div>
         </div>
@@ -8578,11 +8606,12 @@
           <div class="takeaway-item">
             <div class="takeaway-num">01</div>
             <div>
-              <h4>אפליקציית אימון עובדת מקצה לקצה</h4>
+              <h4>אפליקציית אימון עובדת מקצה לקצה ונגישה ברשת</h4>
               <p>המנוע מחובר לשרת FastAPI עם הזרמת SSE ואשף 4 שלבים: העלאה מדורגת ב־4 MiB chunks
-                (<code>ProgressiveVideoReader</code>), כיול קיר ב־4 פינות, וניתוח במעבר אחד. נגן
-                <code>&lt;canvas&gt;</code> מסונכרן מאפשר צפייה בתוצאות לפני השלמת הכנת MP4, כאשר סרטון המקור נתמך
-                בדפדפן.
+                (<code>ProgressiveVideoReader</code>), כיול קיר ב־4 פינות, ניתוח במעבר אחד וסשן דמו מוכן מראש
+                (<code>POST /demo/session</code>). המערכת פועלת גם מקומית וגם בפריסה ציבורית ב־<strong>Hugging Face Spaces</strong>
+                (<a href="https://mickeyjul07-tennis-ai-coach.hf.space/" target="_blank" rel="noopener noreferrer">לאפליקציה החיה ↗</a>),
+                ונגן <code>&lt;canvas&gt;</code> מסונכרן מציג תוצאות לפני סיום הכנת MP4.
               </p>
             </div>
             <span class="badge badge-ok">569/569 פריימים</span>
@@ -8641,8 +8670,7 @@
                 m</span>) חלקי זמן הטיסה. זו לא מדידת עומק ולא מהירות רגעית.</li>
             <li><strong>מנח הגוף הוא 2D בלבד:</strong> שש זוויות המפרקים ב-MediaPipe Pose טרם תוקפו ביומכנית ומשמשות רק
               כעזר לסיווג ולציון אמינות.</li>
-            <li><strong>תנאי מעבדה מבוקרים:</strong> המחקר נבחן על 6 סרטוני פנים בעיבוד Batch לאחר העלאה, ולא בסטרימינג
-              חי במגרש פתוח.</li>
+            <li><strong>תנאי בדיקה והרצה:</strong> הבסיס ההיסטורי נבחן על 6 סרטוני פנים (4,752 פריימים) ובפרק 09 הורחב ל־11 סרטוני GT (7,516 פריימים, כולל YouTube) ולפריסה חיה ברשת עם דמו מוכן; סטרימינג חי במצלמת שטח עדיין מתוכנן (פרק 10).</li>
           </ul>
         </aside>
       </div>
@@ -8780,7 +8808,7 @@
               F1</strong> (<span class="mono">11</span> סרטוני GT, <span class="mono">7,516</span> פריימים) והזניקו את
             YouTube פי <strong class="mono">7.5</strong>, עם <strong class="mono">0</strong> רגרסיה בחדר הבית.</p>
         </div>
-        <span class="badge badge-ok">שלבים 22–26 · הוטמע באפליקציה · 01.12.2026</span>
+        <span class="badge badge-ok">שלבים 22–27 · הוטמע באפליקציה וב־HF Spaces · 02.12.2026</span>
       </div>
 
       <!-- 1. ABOVE THE FOLD: 4 Core Post-Change KPI Cards -->
@@ -9060,8 +9088,7 @@
       <!-- Concise Domain Split & App Status Paragraph (replaces extra accordion) -->
       <p style="font-size:0.84rem; color:var(--text-secondary); margin:0 0 1rem; line-height:1.6;">
         <strong>פיצול לפי סביבה:</strong> במגרשי YouTube (<span class="mono">01–04</span>) זיווג חבטה–קיר זינק מ־<span class="mono">2/31</span> ל־<strong class="mono">15/31</strong> (<span class="mono">63.8% F1</span>, <span class="mono">P 93.8%</span>), ובחדר המקורי (<span class="mono">7</span> סשנים) עלה מ־<span class="mono">57.4%</span> ל־<strong class="mono">59.3% F1</strong> עם <span class="mono">0</span> חיתוכי קיר.
-        <strong>סטטוס אפליקציה:</strong> המערכת החדשה פעילה בשרת המקומי (<code>rfdetr_small_hard_frames_v2</code> +
-        <code>analyze_video</code>).
+        <strong>סטטוס אפליקציה ופריסה (02.12.2026):</strong> המערכת המשודרגת (<code>rfdetr_small_hard_frames_v2</code> + תיקון #1 + <code>Wall-Crop</code>) פעילה הן בשרת המקומי (CUDA/CPU) והן באפליקציה המקוונת ב־<a href="https://mickeyjul07-tennis-ai-coach.hf.space/" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a> (<a href="https://github.com/micmicmi/tennis-ai-coach" target="_blank" rel="noopener noreferrer">מאגר GitHub ↗</a>), כולל סשן דמו מובנה (<span class="mono">597</span> פריימים, <span class="mono">9</span> חבטות, <span class="mono">4</span> זוגות) והורדת משקל <span class="mono">v2</span> על פי דרישה.
       </p>
 
       <!-- <figure class="research-figure availability-figure" id="new-pipeline-availability-chart"
@@ -9392,14 +9419,7 @@
               </div>
 
               <p style="font-size:0.8rem; color:var(--text-secondary); margin:0 0 0.55rem; line-height:1.55;">
-                <strong>אימון <code>v2</code> ויציבות בחדר הבית:</strong> אושררו <span class="mono">37</span> פריימים
-                קשים
-                נגד מסיחים (<span class="mono">149</span> תמונות אימון, <span class="mono">48</span> אימות, <span
-                  class="mono">13</span> אפוקים) והושגו <strong class="mono">99.12% mAP@50</strong> באימות. בחדר המקורי
-                נשמרו תוצאות ה־Holdout ללא רגרסיה (<code>s05</code>: <span class="mono">4/0/3</span>, <code>s07</code>:
-                <span class="mono">6/0/2</span>), וב־<code>YouTube 04</code> זיהוי הכדור עלה ל־<strong
-                  class="mono">82.9%
-                  AP@50</strong>.
+                <strong>אימון <code>v2</code> ויציבות בחדר הבית:</strong> בהמשך לאימון הביניים המדויק (<span class="mono">149</span> תמ׳ אימון, <span class="mono">48</span> אימות, <span class="mono">13</span> אפוקים, <span class="mono">99.12% mAP@50</span>), אושררו <span class="mono">37</span> פריימים קשים נגד מסיחים למערך <code>v2</code> (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות, עצירה מוקדמת באפוק <span class="mono">17/20</span>, שיא EMA <span class="mono">mAP@50:95 = 0.7729</span> ו־<strong class="mono">98.07% mAP@50</strong>, משקל <code>2fed23dd</code>). בחדר המקורי נשמרו תוצאות ה־Holdout ללא רגרסיה (<code>s05</code>: <span class="mono">4/0/3</span>, <code>s07</code>: <span class="mono">6/0/2</span>), וב־<code>YouTube 04</code> זיהוי הכדור עלה ל־<strong class="mono">82.9% AP@50</strong>.
               </p>
 
               <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">
@@ -9464,11 +9484,7 @@
         <summary>מתודולוגיה, דוגמאות תיוג ונספח ראיות מלא (15 דוחות וקובצי נתונים)</summary>
         <div style="padding-top: 0.65rem;">
           <p style="font-size:0.81rem; color:var(--text-secondary); margin:0 0 0.85rem; line-height:1.55;">
-            <strong>פרוטוקול המערך (149 אימון / 48 אימות):</strong> אוחדו <span class="mono">111</span> תמונות מהחדר
-            המקורי עם <span class="mono">38</span> מ־<code>YouTube 01–02</code> (אימות: <span class="mono">38</span>
-            מ־<code>s03</code> + <span class="mono">10</span> מ־<code>YT03</code>). סרטוני המבחן (<code>s04</code>,
-            <code>s05</code>, <code>s07</code>, <code>YT04</code>) הוחרגו במלואם למניעת דליפה, והאימון רץ מקומית על
-            <code>GTX 1660 SUPER</code> (<span class="mono">487</span> טנזורים, <span class="mono">13</span> אפוקים).
+            <strong>פרוטוקול המערך (סבב 1: <span class="mono">149/48</span> ← <span class="mono">v2</span>: <span class="mono">174/60</span>):</strong> תחילה אוחדו <span class="mono">111</span> תמונות מהחדר המקורי עם <span class="mono">38</span> מ־<code>YouTube 01–02</code> (אימות: <span class="mono">38</span> מ־<code>s03</code> + <span class="mono">10</span> מ־<code>YT03</code>; <span class="mono">13</span> אפוקים). בהמשך הורחב המערך ל־<code>v2</code> עם <span class="mono">37</span> פריימים קשים (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות, <span class="mono">17/20</span> אפוקים). סרטוני המבחן (<code>s04</code>, <code>s05</code>, <code>s07</code>, <code>YT04</code>, ו־<code>YT07</code> השמור) הוחרגו במלואם למניעת דליפה, והאימון רץ מקומית על <code>GTX 1660 SUPER</code> (<span class="mono">487</span> טנזורים).
           </p>
 
           <div class="table-wrap" id="youtube-file-index" style="margin-bottom: 0.85rem;">
@@ -9510,7 +9526,7 @@
                 <li><a href="../../docs/YOUTUBE04_EVENT_COMPARISON_2026-11-28.md">השוואת אירועים ב־YouTube 04 ↗</a></li>
                 <li><a href="../../docs/EXACT_ORIGINAL_RETRAIN_2026-11-29.md">אימון חוזר על החדר המקורי ↗</a></li>
                 <li><a href="../../docs/SESSION05_YOUTUBE_ABLATION_2026-11-28.md">ביקורת Session 05 ↗</a></li>
-                <li><a href="../../docs/SESSION07_HOLDOUT_COMPARISON_2026-11-28.md">השוואת Holdout -Session 07 ↗</a>
+                <li><a href="../../docs/SESSION07_HOLDOUT_COMPARISON_2026-11-28.md">השוואת Holdout - session07 ↗</a>
                 </li>
                 <li><a href="../../docs/HARD_FRAMES_V2_RETRAIN_2026-11-30.md">אימון v2 על 37 פריימים קשים ↗</a></li>
               </ul>
@@ -9527,9 +9543,10 @@
               </ul>
             </div>
             <div class="ch09-doc-group">
-              <h5>התיקון והפייפליין המלא</h5>
+              <h5>התיקון, הפייפליין והפריסה</h5>
               <ul>
                 <li><a href="../../docs/WALL_PAIRING_FIX1_FIX2_2026-12-01.md">דוח תיקון 1+2 והמבחן המלא ↗</a></li>
+                <li><a href="../../docs/ONLINE_DEPLOYMENT_2026-12-02.md">פריסת Hugging Face, דמו ו־GitHub ↗</a></li>
                 <li><a href="../../docs/YOUTUBE_DATA_READINESS_2026-11-27.md">מוכנות נתוני YouTube ↗</a></li>
                 <li><a href="../../docs/YOUTUBE_TRAINING_PREPARATION.md">הנחיות תיוג והכנה ↗</a></li>
                 <li><a href="stages/25-exact-original-retrain/full-pipeline-all-gt.json">תוצאות 11 סרטוני GT ↗</a></li>
@@ -9542,11 +9559,11 @@
       </details>
 
       <div class="finding-box" id="youtube-training-stage" style="margin-top: 1.25rem; margin-bottom: 0;">
-        <h2>החלטת שילוב ותובנה הנדסית (הוטמע באפליקציה)</h2>
+        <h2>החלטת שילוב, פריסה מקוונת ותובנה הנדסית (הוטמע באפליקציה)</h2>
         <p>
           משקלי <code>v2</code> (<span class="mono">37</span> פריימים קשים) + <strong>תיקון #1</strong> (נרמול גלאי הדחף
           + <span class="mono">2D</span>) + <strong>תיקון #2</strong> (<code>Wall-Crop</code> בקירות רחוקים) פעילים
-          באפליקציה המקומית.
+          כעת הן בשרת המקומי והן באפליקציה הציבורית ב־<strong>Hugging Face Spaces</strong> (כולל סשן דמו מובנה, הורדת משקלים על פי דרישה ומאגר GitHub עצמאי).
           <strong>השיעור המרכזי:</strong> פירוק לשלבים הוכיח שאלגוריתם הזיווג כבר עבד ב־<span class="mono">100%</span>,
           והכשל נבע מכדור של <span class="mono">4×6px</span> ומסף של חדר אחר -<em>מודל טוב רואה פיקסלים; מערכת הנדסית
             טובה מבינה את המגרש.</em>
@@ -9560,7 +9577,7 @@
         <div>
           <span class="section-step-num">10 ·המשך עבודה</span>
           <h2>הפער שנשאר, המשך העבודה והחזון למימוש</h2>
-          <p>אחרי שהזיווג ב־YouTube קפץ פי 7.5 והמערכת יציבה באפליקציה, שלושת צעדי ההמשך נגזרים ישירות ממה שעדיין מגביל
+          <p>אחרי שהזיווג ב־YouTube קפץ פי 7.5 והמערכת נפרסה אונליין ב־Hugging Face Spaces (עם סשן דמו מוכן), שלושת צעדי ההמשך נגזרים ישירות ממה שעדיין מגביל
             אותנו כיום - תקרת הכדור הקטן בקיר (<span class="mono">58.1% Recall</span>) ועיבוד בזמן אמת.</p>
         </div>
       </div>
@@ -10138,6 +10155,15 @@
           <p><strong>ההטמעה והתוצאה ב־11 סרטוני GT (<span class="mono">7,516</span> פ׳):</strong> שילוב משקל <code>v2</code> + תיקון #1 + <code>Wall-Crop</code> מותנה (<span class="mono">coverage &lt; 42%</span> בחלון שאחרי מגע) העלה את ה־<code>F1</code> בזיווג הכולל מ־<span class="mono">46.5%</span> ל־<strong class="mono">60.6%</strong> (<span class="mono">47/102</span> זוגות, <strong class="mono">P 88.7%</strong>), הקפיץ את YouTube מ־<span class="mono">2/31</span> ל־<strong class="mono">15/31 (P 93.8%)</strong>, ושמר על <strong class="mono">0 FP</strong> בקיר בכל שלושת המבחנים השמורים (<code>s05</code>, <code>s07</code>, <code>YT04</code>) ועל <strong class="mono">98.5%</strong> דיוק בסיווג חבטה.</p>
         `
       },
+      'ONLINE_DEPLOYMENT_2026-12-02.md': {
+        badge: 'פריסה מקוונת ודמו · 02.12.2026',
+        title: 'מאגר GitHub עצמאי, פריסת Hugging Face Spaces וסשן דמו מוכן מראש',
+        path: 'docs/ONLINE_DEPLOYMENT_2026-12-02.md',
+        html: `
+          <p><strong>פריסה וארכיטקטורה בענן:</strong> האפליקציה נארזה במאגר GitHub נקי (<code>micmicmi/tennis-ai-coach</code>, <span class="mono">515</span> קבצים, ~<span class="mono">47 MB</span> ללא וידאו כבד וסודות) ונפרסה אונליין ב־<strong>Hugging Face Spaces</strong> (<code>mickeyjul07/tennis-ai-coach</code>, Gradio SDK + ZeroGPU) עם הגלאי המקומי המשודרג <code>v2</code> (<span class="mono">DETECTOR_MODE=local</span>, התקן <code>auto</code> והורדת משקלים על פי דרישה של <span class="mono">127.5 MB</span>).</p>
+          <p><strong>סשן דמו מובנה ואימות חי:</strong> נקודת הקצה <code>POST /demo/session</code> משכפלת סשן מאומת מראש (<span class="mono">597</span> פריימים, <span class="mono">9</span> חבטות, <span class="mono">4</span> פגיעות קיר מזווגות, שיא מהירות <span class="mono">31.45 km/h</span>) בלחיצה באשף. נתיבי <code>/health</code>, <code>/demo/session</code> ודוח המחקר העצמאי אומתו ב־<span class="mono">HTTP 200/201/206</span> בסביבה החיה.</p>
+        `
+      },
       'HARD_FRAME_DIAGNOSIS_2026-11-30.md': {
         badge: 'אבחון מסיחים ו־NMS · 30.11.2026',
         title: 'אבחון זיהויי שווא, בדיקת NMS ו־37 פריימים קשים (אושרו ואומנו ב־v2)',
@@ -10176,7 +10202,7 @@
           <p>ב־<span class="mono">27</span> פריימי פגיעה מתויגים בסרטוני YouTube, נקודת TrackNet נמצאה עד <span class="mono">30px</span> מנקודת הפגיעה ב־<strong class="mono">17</strong> מקרים, לעומת <strong class="mono">6</strong> למועמד החזק של RF-DETR. נקודת הפגיעה אינה מרכז כדור מדויק והמדגם אינו מבחן בלתי תלוי.</p>
           <p>ב־<span class="mono">200</span> פריימים עם מרכז כדור מתויג מהסשנים המקוריים התקבלו <span class="mono">4/200</span> ו־<span class="mono">198/200</span> בהתאמה. המדגם מושפע מבחירת מקרים וממתין לסקירה שנייה.</p>
           <p>שני סרטונים חדשים עובדו ללא תיוג אמת; מספר הפריימים עם פלט אינו מדד דיוק. זמני הפענוח וההסקה היו <span class="mono">22.3</span> ו־<span class="mono">43.7</span> שניות, ללא טעינת מודל או Pose.</p>
-          <p><strong>סטטוס:</strong> כיוון לניסוי כגלאי משלים; לא אומן מחדש, לא חובר לאפליקציה ולא נמדדו באמצעותו פגיעות קיר מאומתות.</p>
+          <p><strong>סטטוס:</strong> כיוון לניסוי כגלאי משלים; לא אומן TrackNet מחדש, לא חובר לאפליקציה ולא נמדדו באמצעותו פגיעות קיר מאומתות.</p>
         `
       },
       'SESSION07_HOLDOUT_COMPARISON_2026-11-28.md': {
