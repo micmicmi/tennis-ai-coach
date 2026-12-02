@@ -45,6 +45,13 @@
 * **שלבים 20–21 (`ADR-029`–`ADR-031`):** בניית אפליקציית ה־Web המלאה, הוספת הזרמת SSE וסריקה מדורגת במעבר אחד, קידום הדוח המאוחד [reports/process/index_new.html](reports/process/index_new.html) וסנכרון ה־PDF.
 * **שלב 22 — בעבודה:** אימון מקומי, בדיקת אירועי YouTube 04 וניסוי הביקורת על session05 הושלמו. האפליקציה הוגדרה להשתמש במשקלי Roboflow המקוריים המותאמים; נדרש מבחן חדש לאחר כוונון או בחירת מודל לפי תוצאות המבחנים.
 
+## גרסה חיה ברשת (Hugging Face Spaces + GitHub)
+
+* **אפליקציית ה־Web החיה:** https://mickeyjul07-tennis-ai-coach.hf.space/ (כולל כפתור **צפייה בסשן לדוגמה (Demo)** וניתוח סרטונים עם משקלי `v2`)
+* **דוח המחקר וההנדסה ברשת:** https://mickeyjul07-tennis-ai-coach.hf.space/research/index_new.html
+* **עמוד ה־Space ב־Hugging Face:** https://huggingface.co/spaces/mickeyjul07/tennis-ai-coach
+* **מאגר GitHub:** https://github.com/micmicmi/tennis-ai-coach
+
 ## התחלה מהירה (הרצה מקומית)
 
 הרצת אפליקציית ה־Web המקומית (מאזינה ב־`http://127.0.0.1:8010`):

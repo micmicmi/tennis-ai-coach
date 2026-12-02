@@ -247,7 +247,7 @@ class AnalysisWorker:
 
     def _ensure_local_weights(self, weights_path: Path) -> None:
         """Download weights.pt on demand when configured via DETECTOR_WEIGHTS_URL or HF_WEIGHTS_REPO_ID."""
-        if weights_path.is_file():
+        if weights_path.is_file() and weights_path.stat().st_size > 1_000_000:
             return
         url = os.getenv("DETECTOR_WEIGHTS_URL", "").strip()
         if not url:
