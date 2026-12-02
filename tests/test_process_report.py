@@ -406,14 +406,17 @@ class ProcessReportTests(unittest.TestCase):
             "physics",
             "results",
             "diagnostics",
-            "journey",
             "executive",
+            "youtube-training",
+            "product-ux",
             "roadmap",
+            "journey",
         ]
         positions = [modern.index(f'id="{cid}"') for cid in chapter_ids]
         self.assertEqual(positions, sorted(positions))
         for cid in chapter_ids:
             self.assertIn(f'href="#{cid}"', modern)
+        self.assertIn('id="journey-log-details"', modern)
 
         lab_start = modern.index('id="lab-impulse"')
         lab_end = modern.index("</section>", lab_start)

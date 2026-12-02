@@ -2885,13 +2885,13 @@ body {
 
 .app-header {
   flex: none;
-  min-height: 64px;
-  width: min(1192px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 8px 20px;
-  border: 1px solid var(--border-subtle);
-  border-top: none;
-  border-radius: 0 0 18px 18px;
+  min-height: 60px;
+  width: 100%;
+  margin: 0;
+  padding: 8px max(24px, calc((100vw - 1200px) / 2));
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
 }
 
 #workspace.app-workspace {
@@ -3322,24 +3322,32 @@ body {
 }
 
 .app-header {
-  border-color: var(--border-subtle);
-  background: color-mix(in srgb, var(--surface) 88%, transparent)
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #007a4e;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 122, 78, 0.16);
 }
 
 .brand,
-.brand strong,
+.brand strong {
+  color: #ffffff;
+}
+
 label {
   color: var(--text)
 }
 
 .brand>span {
-  color: var(--accent);
-  background: var(--surface-accent);
-  border-color: var(--border-active);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
   box-shadow: none
 }
 
-.brand small,
+.brand small {
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .eyebrow,
 .point-actions strong,
 .frame-picker output,
@@ -3349,15 +3357,29 @@ label {
 }
 
 .app-header nav a {
-  color: var(--accent-link);
-  background: transparent;
-  border-color: var(--border)
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.55);
+  padding: 6px 14px;
 }
 
 .app-header nav a:hover {
-  background: var(--surface-highlight);
-  border-color: var(--accent-link);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  color: #ffffff;
   box-shadow: none
+}
+
+.app-header .text-button {
+  color: #ffffff;
+  background: transparent;
+  border-color: transparent;
+}
+
+.app-header .text-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .primary {
@@ -3732,7 +3754,9 @@ dialog {
   html,
   body {
     height: auto;
-    min-height: 100%
+    min-height: 100%;
+    max-width: 100%;
+    overflow-x: clip
   }
 
   body {
@@ -3744,35 +3768,95 @@ dialog {
 
   .app-header {
     min-height: 56px;
-    width: calc(100% - 20px);
-    padding: 8px 14px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 0 0 18px 18px;
+    border: none;
     position: sticky;
     top: 0;
     z-index: 20
   }
 
   .brand {
-    min-height: 44px
+    min-height: 40px
+  }
+
+  .brand strong {
+    font-size: 15px
   }
 
   .brand small {
-    font-size: 11px
+    display: none
+  }
+
+  .brand>span,
+  .brand-tc-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 13px;
+    border-color: rgba(255, 255, 255, 0.75);
+  }
+
+  .app-header nav {
+    gap: 10px
+  }
+
+  .app-header nav a {
+    border: none;
+    background: transparent;
+    padding: 6px 4px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 13px;
+  }
+
+  .app-header nav a:hover {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  #help-button {
+    display: none
   }
 
   .app-header nav button {
-    min-height: 44px;
-    font-size: 14px
+    min-height: 40px;
+    padding: 6px;
+    font-size: 13px
   }
 
-  #workspace {
-    display: block;
+  #workspace,
+  #workspace.app-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     min-height: calc(100dvh - 56px);
     height: auto;
-    padding: 10px
+    padding: 12px 12px 24px
+  }
+
+  .app-hero-header {
+    margin: 4px auto 2px;
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .app-hero-title {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .app-hero-lead {
+    font-size: 13.5px;
+    line-height: 1.5;
   }
 
   .step-navigation {
-    margin-block-end: 8px
+    display: none;
+    margin-block-end: 0
   }
 
   .stepper {
@@ -3780,16 +3864,36 @@ dialog {
   }
 
   #compact-step {
-    display: block;
+    display: none;
     min-height: 28px;
     font-size: 14px
   }
 
-  .workspace-card {
-    display: grid;
-    min-height: calc(100dvh - 102px);
+  .workspace-card,
+  #workspace.app-workspace .workspace-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
     height: auto;
+    border-radius: 16px;
     overflow: visible
+  }
+
+  .filming-tip,
+  .app-hero-header,
+  .upload-box,
+  .setup-form-inline {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .upload-action-btn,
+  .file-label {
+    width: 100%;
+    max-width: 320px;
   }
 
   .stage-content,
@@ -3799,12 +3903,13 @@ dialog {
     overflow: visible
   }
 
-  .stage-content {
-    padding: 0 14px 12px
+  .stage-content,
+  #workspace.app-workspace .stage-content {
+    padding: 12px 14px 16px
   }
 
   .workspace-heading {
-    padding: 14px
+    padding: 14px 16px 10px
   }
 
   .eyebrow {
@@ -3863,17 +3968,30 @@ dialog {
   #result-panel.results-layout {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(220px, 52dvh) auto;
-    gap: 12px
+    grid-template-rows: auto auto;
+    gap: 14px
   }
 
-  .result-media {
-    min-height: 220px
+  .result-media,
+  #result-panel .result-media {
+    min-height: 0;
+    width: 100%;
+  }
+
+  .result-video-home {
+    width: 100%;
+  }
+
+  .live-player-stage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 
   .coach-insights {
     max-height: none;
-    padding: 14px
+    padding: 14px 16px;
+    border-radius: 14px;
   }
 
   .coach-heading h2 {
@@ -3884,8 +4002,13 @@ dialog {
     font-size: 12px
   }
 
+  .coach-tips {
+    gap: 10px;
+  }
+
   .coach-tips li {
-    font-size: 15px
+    font-size: 14px;
+    line-height: 1.55;
   }
 
   .coach-note {
@@ -3895,7 +4018,7 @@ dialog {
   #result-panel .download-video,
   .play-result {
     min-height: 44px;
-    font-size: 13px
+    font-size: 14px
   }
 }
 

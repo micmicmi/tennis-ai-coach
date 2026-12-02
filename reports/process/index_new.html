@@ -289,9 +289,9 @@
     .subnav-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.3rem 0.65rem;
-      font-size: 0.76rem;
+      gap: 0.3rem;
+      padding: 0.28rem 0.5rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--text-muted);
       border-radius: var(--radius-sm);
@@ -5157,6 +5157,98 @@
         order: 3;
       }
     }
+
+    /* ===== CHAPTER 10: MULTI-ENVIRONMENT GALLERY ===== */
+    #product-ux .ux-env-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    #product-ux .ux-env-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    #product-ux .ux-env-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    #product-ux .ux-env-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #0b1117;
+      border: 0;
+      padding: 0;
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #product-ux .ux-env-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #product-ux .ux-env-body {
+      padding: 0.85rem 0.95rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    #product-ux .ux-env-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    #product-ux .ux-env-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    #product-ux .ux-env-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    #product-ux .ux-env-stats {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--court-emerald-dark);
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 1024px) {
+      #product-ux .ux-env-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      #product-ux .ux-env-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -5201,10 +5293,11 @@
       <a href="#physics" class="subnav-link"><span class="subnav-idx">04</span> אירועים ופיזיקה</a>
       <a href="#results" class="subnav-link"><span class="subnav-idx">05</span> תוצאות</a>
       <a href="#diagnostics" class="subnav-link"><span class="subnav-idx">06</span> אבחון כשלים</a>
-      <a href="#journey" class="subnav-link"><span class="subnav-idx">07</span> החלטות ויומן</a>
-      <a href="#executive" class="subnav-link"><span class="subnav-idx">08</span> תקציר ממצאים</a>
-      <a href="#youtube-training" class="subnav-link"><span class="subnav-idx">09</span>סבב נוסף</a>
+      <a href="#executive" class="subnav-link"><span class="subnav-idx">07</span> תקציר ממצאים</a>
+      <a href="#youtube-training" class="subnav-link"><span class="subnav-idx">08</span> סבב נוסף</a>
+      <a href="#product-ux" class="subnav-link"><span class="subnav-idx">09</span> זיהוי בסביבות</a>
       <a href="#roadmap" class="subnav-link"><span class="subnav-idx">10</span> המשך עבודה</a>
+      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 27 שלבים</a>
     </div>
   </nav>
 
@@ -5316,7 +5409,8 @@
           <h3>שאלת המחקר המרכזית</h3>
           <p>
             האם מצלמת סמארטפון אחת יכולה להפיק מדדי אימון אמינים על קיר טניס — <strong>ספירת חבטות</strong>,
-            <strong>סיווג (כף יד / גב יד)</strong>, <strong>מיקום פגיעה בקיר</strong> ו<strong>מהירות מעוף ממוצעת</strong>
+            <strong>סיווג (כף יד / גב יד)</strong>, <strong>מיקום פגיעה בקיר</strong> ו<strong>מהירות מעוף
+              ממוצעת</strong>
             — בלי להסתיר את מגבלות הדיוק?
           </p>
         </div>
@@ -5341,9 +5435,11 @@
             <div style="display:flex; align-items:center; gap:0.5rem; margin:0.45rem 0;">
               <span
                 style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--court-emerald); flex-shrink:0;"></span>
-              <strong style="color:var(--court-emerald); font-size:0.9rem;">נמדד ישירות · נתוני גלם וחיזויי גלאים</strong>
+              <strong style="color:var(--court-emerald); font-size:0.9rem;">נמדד ישירות · נתוני גלם וחיזויי
+                גלאים</strong>
             </div>
-            <ul style="font-size:0.81rem; color:var(--text-secondary); line-height:1.55; margin:0 0 0.65rem 0; padding-inline-start:1.15rem;">
+            <ul
+              style="font-size:0.81rem; color:var(--text-secondary); line-height:1.55; margin:0 0 0.65rem 0; padding-inline-start:1.15rem;">
               <li>פריימים, FPS וחותמות זמן ישירות מהווידאו</li>
               <li>תיבות זיהוי (שחקן, כדור, מחבט), 33 נקודות שלד ופריימי מגע/קיר</li>
             </ul>
@@ -5362,7 +5458,8 @@
                 style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--sky-blue); flex-shrink:0;"></span>
               <strong style="color:var(--sky-blue); font-size:0.9rem;">מוערך בקירוב · חישוב פיזיקלי</strong>
             </div>
-            <ul style="font-size:0.81rem; color:var(--text-secondary); line-height:1.55; margin:0 0 0.65rem 0; padding-inline-start:1.15rem;">
+            <ul
+              style="font-size:0.81rem; color:var(--text-secondary); line-height:1.55; margin:0 0 0.65rem 0; padding-inline-start:1.15rem;">
               <li>זמן מעוף בין מגע לפגיעה ומהירות ממוצעת (מרחק ÷ זמן)</li>
               <li>אומדן מסלול, כבידה ווקטורי תנועה — לא מהירות רגעית</li>
             </ul>
@@ -5381,7 +5478,8 @@
                 style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--amber-warn); flex-shrink:0;"></span>
               <strong style="color:var(--amber-warn); font-size:0.9rem;">מוסק · היוריסטיקה וספים אלגוריתמיים</strong>
             </div>
-            <ul style="font-size:0.81rem; color:var(--text-secondary); line-height:1.55; margin:0 0 0.65rem 0; padding-inline-start:1.15rem;">
+            <ul
+              style="font-size:0.81rem; color:var(--text-secondary); line-height:1.55; margin:0 0 0.65rem 0; padding-inline-start:1.15rem;">
               <li>סיווג כף יד / גב יד וזוויות כתפיים ואגן</li>
               <li>דגלי טכניקה והמלצות האימון הסופיות</li>
             </ul>
@@ -5441,8 +5539,11 @@
             <tr data-cat="bottleneck">
               <td><strong>גלאי עצמים (RF-DETR Small)</strong></td>
               <td><span class="badge badge-err">צוואר בקבוק</span></td>
-              <td><span class="mono">97.7% mAP@50</span> (מקורי) + אימון <code dir="ltr">v2</code> (<span class="mono">37</span> פריימים קשים, <span class="mono">98.07% mAP@50</span>) וחיתוך <code dir="ltr">Wall-Crop</code> (<span class="mono">&lt;42%</span>).</td>
-              <td>דיוק גבוה בתמונות עודנו מוגבל בווידאו רחוק ומהיר (<span class="mono">58.1%</span> Recall בקיר); טשטוש תנועה.</td>
+              <td><span class="mono">97.7% mAP@50</span> (מקורי) + אימון <code dir="ltr">v2</code> (<span
+                  class="mono">37</span> פריימים קשים, <span class="mono">98.07% mAP@50</span>) וחיתוך <code
+                  dir="ltr">Wall-Crop</code> (<span class="mono">&lt;42%</span>).</td>
+              <td>דיוק גבוה בתמונות עודנו מוגבל בווידאו רחוק ומהיר (<span class="mono">58.1%</span> Recall בקיר); טשטוש
+                תנועה.</td>
             </tr>
             <tr data-cat="bottleneck">
               <td><strong>בדיקת וידאו חיצונית (05)</strong></td>
@@ -5460,14 +5561,21 @@
             <tr data-cat="ready">
               <td><strong>אירועים וזיווג (NMS + Wall)</strong></td>
               <td><span class="badge badge-ok">אומת ושודרג</span></td>
-              <td>בסיס: <span class="mono">41/65, 0 FP</span> בקיר ו־<span class="mono">P 100%</span> בזיווג <span class="mono">05</span>; לאחר תיקון <span class="mono">1+2</span> על <span class="mono">11</span> סרטוני GT: קיר <span class="mono">F1 71.8%</span>, זיווג <span class="mono">F1 60.6%</span> (פי <span class="mono">7.5</span> ב־YouTube).</td>
-              <td>ההחמצות הנותרות (<span class="mono">41.9%</span> בקיר) מגיעות מהיעלמות הכדור בגלאי, ולא מכלל הזיווג.</td>
+              <td>בסיס: <span class="mono">41/65, 0 FP</span> בקיר ו־<span class="mono">P 100%</span> בזיווג <span
+                  class="mono">05</span>; לאחר תיקון <span class="mono">1+2</span> על <span class="mono">11</span>
+                סרטוני GT: קיר <span class="mono">F1 71.8%</span>, זיווג <span class="mono">F1 60.6%</span> (פי <span
+                  class="mono">7.5</span> ב־YouTube).</td>
+              <td>ההחמצות הנותרות (<span class="mono">41.9%</span> בקיר) מגיעות מהיעלמות הכדור בגלאי, ולא מכלל הזיווג.
+              </td>
             </tr>
             <tr data-cat="conditional">
               <td><strong>אפליקציית Web (FastAPI + SSE)</strong></td>
               <td><span class="badge badge-warn">חיה ברשת · תלוית קלט</span></td>
-              <td>אשף 4 שלבים, העלאה מדורגת ב־4 MiB, סריקה במעבר אחד, גלאי <code dir="ltr">v2</code> (<code dir="ltr">local/auto</code> + הורדת משקלים בענן), סשן דמו מוכן (<span class="mono">597</span> פ׳, <span class="mono">9</span> חבטות) ופריסה חיה ב־Hugging Face Spaces.</td>
-              <td>אמינות התובנות תלויה בבחירת יד נכונה, במרחק שהוזן ובכיסוי הכדור; ריצה בענן על CPU איטית מ־GPU מקומי.</td>
+              <td>אשף 4 שלבים, העלאה מדורגת ב־4 MiB, סריקה במעבר אחד, גלאי <code dir="ltr">v2</code> (<code
+                  dir="ltr">local/auto</code> + הורדת משקלים בענן), סשן דמו מוכן (<span class="mono">597</span> פ׳,
+                <span class="mono">9</span> חבטות) ופריסה חיה ב־Hugging Face Spaces.</td>
+              <td>אמינות התובנות תלויה בבחירת יד נכונה, במרחק שהוזן ובכיסוי הכדור; ריצה בענן על CPU איטית מ־GPU מקומי.
+              </td>
             </tr>
           </tbody>
         </table>
@@ -5678,12 +5786,11 @@
 
             <div class="card-grid-2" style="align-items:stretch; margin-top:0.75rem;">
               <div class="evidence-card-compact">
-                <div class="img-wrap" style="height:300px;"
-                  data-lightbox="assets/media/session01_wall_overlay.jpg"
+                <div class="img-wrap" style="height:300px;" data-lightbox="assets/media/session01_wall_overlay.jpg"
                   data-title="כיול קיר"
                   data-caption="כיול 4 פינות הקיר (Wall ROI) בסשן 01 -מיפוי הומוגרפי לקואורדינטות (u, v)">
-                  <img src="assets/media/session01_wall_overlay.jpg"
-                    alt="כיול 4 נקודות ROI על גבי קיר האימון האמיתי" loading="lazy" />
+                  <img src="assets/media/session01_wall_overlay.jpg" alt="כיול 4 נקודות ROI על גבי קיר האימון האמיתי"
+                    loading="lazy" />
                   <span class="zoom-hint-badge">לחיצה להגדלה ⤢</span>
                 </div>
                 <div class="meta-wrap">
@@ -5871,8 +5978,12 @@
             <span><span class="f-accent">v_wall</span> ∈ [0, 0.85]</span>
             <span><span class="f-accent">median</span><sub>[k−2, k+2]</sub>(min(w, h)) ≤ 45 px</span>
           </div>
-          <p style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-subtle); border-inline-start:3px solid var(--sky-blue); padding:0.5rem 0.75rem; border-radius:6px; margin:0 0 0.9rem;">
-            <strong>עדכון ייצור (<span class="mono">01.12.2026</span> · Fix #1):</strong> במנוע האפליקציה הנוכחי ספי הדחף מנורמלים אוטומטית ל־<code>FPS</code> (בסיס <span class="mono">30</span>) ולגובה הפריים (<span class="mono">1920px</span>), בתוספת גיבוי דחף דו־ממדי (<span class="mono">|Δv| ≥ 3.5</span>) להפרדה במצלמות רחוקות ב־YouTube (<a href="#youtube-training">ראו פרק 09</a>).
+          <p
+            style="font-size:0.8rem; color:var(--text-secondary); background:var(--bg-subtle); border-inline-start:3px solid var(--sky-blue); padding:0.5rem 0.75rem; border-radius:6px; margin:0 0 0.9rem;">
+            <strong>עדכון ייצור (<span class="mono">01.12.2026</span> · Fix #1):</strong> במנוע האפליקציה הנוכחי ספי
+            הדחף מנורמלים אוטומטית ל־<code>FPS</code> (בסיס <span class="mono">30</span>) ולגובה הפריים (<span
+              class="mono">1920px</span>), בתוספת גיבוי דחף דו־ממדי (<span class="mono">|Δv| ≥ 3.5</span>) להפרדה
+            במצלמות רחוקות ב־YouTube (<a href="#youtube-training">ראו פרק 08</a>).
           </p>
 
           <div class="concept-rows">
@@ -6687,8 +6798,8 @@
             <div class="frame-img-wrap" style="border-radius:var(--radius-md); max-height:205px;"
               data-lightbox="assets/media/pose_frame0.png"
               data-caption="שלד 33 נקודות מ-MediaPipe Pose (בווידאו המוצר) -סשן 01">
-              <img src="assets/media/pose_frame0.png"
-                alt="שלד MediaPipe Pose בסשן 01" loading="lazy" style="object-fit: contain;" />
+              <img src="assets/media/pose_frame0.png" alt="שלד MediaPipe Pose בסשן 01" loading="lazy"
+                style="object-fit: contain;" />
               <span class="frame-tag tag-tp">MediaPipe Pose 2D · לחצו להגדלה</span>
             </div>
           </div>
@@ -8398,203 +8509,16 @@
       </div>
       <div class="insight-box" style="margin-top: 1rem;">
         <strong>מהאבחון לניסוי ההמשך:</strong> כדי לפתור את צוואר הבקבוק של היעלמות הכדור בטשטוש ובסביבה חדשה, יצאנו
-        לסבב אימון מקומי נוסף על סרטוני קיר מ־YouTube ← <a href="#youtube-training"><strong>לפרק 09: סבב אימון
+        לסבב אימון מקומי נוסף על סרטוני קיר מ־YouTube ← <a href="#youtube-training"><strong>לפרק 08: סבב אימון
             נוסף</strong></a>.
       </div>
     </section>
 
-    <!-- 07. KEY INSIGHTS & 22-STAGE JOURNEY -->
-    <section class="section-card" id="journey">
-      <div class="section-header">
-        <div>
-          <span class="section-step-num">07 · החלטות ויומן מחקר</span>
-          <h2>שלוש החלטות ששינו את המערכת, ויומן הניסויים</h2>
-          <p>המסקנות ההנדסיות שנשארו איתנו, ותמצית 27 שלבי המחקר והפריסה מחולקים ל־8 מקבצים.</p>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-bottom: 1.4rem;">
-        <div class="sub-card">
-          <span class="badge badge-info" style="margin-bottom:0.45rem;">החלטה 1 · ארכיטקטורה</span>
-          <h4 style="font-size:0.96rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">תצפיות Raw
-            עדיפות על החלקה</h4>
-          <p style="font-size:0.84rem; color:var(--text-secondary);">Kalman שיפר את שיעור הפריימים עם מיקום (<span
-              class="mono">48.9%</span> ←
-            <span class="mono">59.2%</span> ב-05), אבל ריכך את רגע הפגיעה והוריד את ה-Recall בקיר מ-63.1% ל-55.9%.
-            באירועים חדים, החלקה פוגעת
-            בדיוק.
-          </p>
-        </div>
-        <div class="sub-card">
-          <span class="badge badge-ok" style="margin-bottom:0.45rem;">החלטה 2 · מתודולוגיה</span>
-          <h4 style="font-size:0.96rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">ביקורת
-            אנושית מנעה טעויות מערכתיות</h4>
-          <p style="font-size:0.84rem; color:var(--text-secondary);">כשעצרנו לבדוק את פריים 613 והגדרנו אותו כרצפה (גרסת
-            <code>r3</code>), נולדה נוסחת בלימת הכבידה שהביאה ל-0 FP. בלי בידוד הסשנים ותיוג האמת העצמאי (לפני הרצת
-            המודל) היינו משלים את
-            עצמנו.
-          </p>
-        </div>
-        <div class="sub-card">
-          <span class="badge badge-warn" style="margin-bottom:0.45rem;">החלטה 3 · מוצר ו-UX</span>
-          <h4 style="font-size:0.96rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">הקשר השחקן
-            קובע אם הנתון נכון</h4>
-          <p style="font-size:0.84rem; color:var(--text-secondary);">בלי בחירת יד דומיננטית (<code>handedness</code>),
-            סיווג ה-2D פשוט מתהפך. לכן בחירת היד היא שדה חובה בהעלאה, ובחוסר Pose המערכת מדווחת <code>unknown</code>
-            במקום להמציא.</p>
-        </div>
-      </div>
-
-      <div class="accordion" id="journeyAccordion">
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלבים 01-05</span><span class="acc-title">נעילת חוזה הנתונים,
-                תיוג ידני בלתי-תלוי והפרדת סשנים</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>הגדרנו חוזה נתונים קשיח (MP4, 30/60 FPS, אימות Hash ל-6/6 סרטונים). תייגנו ידנית בלי לראות את פלט המודל
-              (<bdi dir="ltr">Blind Labeling</bdi>) 70 מגעים, 67 אירועי קיר (מהם 65 ודאיים להערכה)
-              ו-6 כיולי ROI, ובנינו דאטהסט של 187 תמונות ל-3 מחלקות
-              (<code>player, tennis_ball, tennis_racket</code>).</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>ההחלטה:</strong> גרסה v2 (<span class="mono">111/38/38</span>) שהעבירה
-                את 04 למבחן פנימי נקי ונעלה את 05 בחוץ.</div>
-              <div class="acc-pill-box"><strong>הגבול:</strong> 187 תמונות שצולמו בסצנת פנים אחידה יחסית.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלבים 06-08</span><span class="acc-title">אימון RF-DETR Small
-                והפער בין תמונות לווידאו</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>אימון של 27 אפוקים (512×512, Early Stopping=15) הגיע ל-<span class="mono">97.7% mAP@50</span> והשהיה
-              חציונית של <span class="mono">8.9 ms</span>. בהרצה מלאה על 569 פריימים ב-05 (12:48 דקות) כיסוי הכדור עמד
-              על <span class="mono">48.9%</span> בביטחון חציוני של <span class="mono">0.857</span>.</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>התגלית:</strong> <code>player</code> ו-<code>racket</code> ב-100%, בזמן
-                ש-<code>tennis_ball</code> יורד ל-93% בטשטוש תנועה.</div>
-              <div class="acc-pill-box"><strong>הגבול:</strong> כיסוי פלט בווידאו אינו Recall כי אין תיבות GT לכל פריים.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלבים 09-10</span><span class="acc-title">MediaPipe Pose
-                ומבחן המיקום של Kalman</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>MediaPipe Pose הגיע לכיסוי של <span class="mono">88.3%-99.3%</span> על שחקן, עם מדיניות <code>null</code>
-              מתחת ל-0.65. במעקב כדור (Kalman 4-מצבים + Recovery, Gate 180px, Coasting 8fr), מדידה ידנית של 292 פריימים
-              הראתה ש-Raw מדויק בהרבה.</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>ההחלטה:</strong> אירועים רצים על Raw בלבד; Recovery נשאר ניסויי וכבוי.
-              </div>
-              <div class="acc-pill-box"><strong>הגבול:</strong> הפלט הוא 2D וזוויות המפרקים עדיין מחכות לתיקוף ביומכני.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלבים 11-18</span><span class="acc-title">הכרעת פריים 613,
-                נוסחת Wall Impulse ומעבר ל-Contact NMS</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>כללי היפוך אנכי וקוסינוס 0.55 נכשלו (0/4 ב-01). אחרי שזיהינו ידנית שפריים 613 הוא רצפה (<code>r3</code>),
-              ניסחנו את <strong>Wall Impulse</strong> (0 FP ב-Train וב-Val). בשלב 18 גילינו ששרשור טרנזיטיבי בלע 7 מ-13
-              החמצות מגע, ועברנו ל-<strong>Contact NMS</strong> שמדכא רק שכנים ישירים ב-±25.</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>ההחלטה:</strong> פריים 613 = רצפה + נעילת <code>contact-nms-v1</code>
-                וזיווג בחלון 0.20-1.50s.</div>
-              <div class="acc-pill-box"><strong>התוצאה:</strong> 100% P בקיר ב-Train וב-Val, ו-100% P בזיווג Val ב-±5
-                (8/8).</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלבים 19-20</span><span class="acc-title"><bdi
-                  dir="ltr">Blind Final Test</bdi>
-                (Session 05) וחיבור אפליקציית ה-Web</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>פתחנו את <code>session05</code> פעם אחת עם <code>--allow-test</code> בלי לשנות אף פרמטר: קיר 4/7 (P
-              100%), מגעים 6/9 ב-±5 (F1 75.0%), זיווג 4/4 ב-±5 (P 100%), סיווג 100% (5/5) ושגיאת מהירות של 0.00-1.20
-              קמ״ש. אחר כך חיברנו הכול ל-FastAPI + SSE, אשף 4 שלבים, העלאה מדורגת ווידאו מסונכרן.</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>ההישג:</strong> אימות מלא מקצה לקצה ומוצר Web עובד בלייב.</div>
-              <div class="acc-pill-box"><strong>הגבול:</strong> עיבוד Batch לאחר העלאה וכיסוי הכדור בטשטוש תנועה.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלבים 21-22</span><span class="acc-title">סריקה במעבר אחד
-                (SSE) וסבב אימון YouTube מקומי</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>בשלב 21 אוחדה הסריקה למעבר יחיד (<code>StreamingSessionAnalyzer</code>) עם העלאה מדורגת
-              ב־<code>4MB chunks</code> והזרמת חבטות ב־SSE. בשלב 22 אומן מקומית גלאי <code>RF-DETR Small</code> חדש (19
-              אפוקים) על מערך משולב של <span class="mono">149</span> תמונות אימון ו־<span class="mono">48</span> אימות
-              עם סרטוני YouTube.</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>ההישג:</strong> זינוק בזיהוי הכדור ב־<code>YouTube 04</code> (<span
-                  class="mono">31.9%</span> ← <span class="mono">82.9% AP@50</span>).</div>
-              <div class="acc-pill-box"><strong>הגבול בשלב 22:</strong> הוחמצו פגיעות הקיר (0/6); הצעד הבא תועד והושלם בשלבים 23-26.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלבים 23-26</span><span class="acc-title">אבחון מסיחים, אימון v2 (37 פריימים קשים) ותיקוני קיר 1+2</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>אבחון מדורג בודד את צוואר הבקבוק (הזיווג עצמו 31/31 תקין;TrackNet/YOLO נפסלו כחלופה ישירה) ומיפה מסיחי נעליים וסימוני קיר. אושרו <span class="mono">37</span> פריימים קשים למערך <code>v2</code> (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות, <span class="mono">17/20</span> אפוקים, <span class="mono">98.07% mAP@50</span>), והוטמעו נרמול FPS/רזולוציה + גיבוי 2D (תיקון #1) ו־<code>Wall-Crop</code> מותנה בקירות רחוקים (<code>coverage &lt; 0.42</code>, תיקון #2).</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>ההישג (11 סרטוני GT):</strong> זיווג עלה מ־<span class="mono">46.5%</span> ל־<span class="mono">60.6% F1</span> (פי <span class="mono">7.5</span> ב־YouTube), עם <span class="mono">0 FP</span> בקיר ב־Holdout.</div>
-              <div class="acc-pill-box"><strong>הגבול:</strong> <span class="mono">58.1% Recall</span> בקיר במגרשים רחבים נותר צוואר הבקבוק הפעיל (פרק 10).</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span class="acc-left"><span class="acc-stage">שלב 27</span><span class="acc-title">מאגר GitHub עצמאי, פריסת Hugging Face Spaces וסשן דמו מוכן</span></span>
-            <span class="acc-chevron">▾</span>
-          </button>
-          <div class="acc-content">
-            <p>המערכת נארזה מחדש ללא סרטוני גלם כבדים וסודות לתוך מאגר GitHub עצמאי (<code>micmicmi/tennis-ai-coach</code>) ונפרסה אונליין ב־Hugging Face Spaces (<code>mickeyjul07/tennis-ai-coach</code>, Gradio SDK + ZeroGPU). נוספו התאמת גלאי <code>local/auto</code>, הורדת משקל <code>v2</code> על פי דרישה (<code>DETECTOR_WEIGHTS_URL</code>), סשן דמו מנותח מראש (<code>POST /demo/session</code>: <span class="mono">597</span> פ׳, <span class="mono">9</span> חבטות, <span class="mono">4</span> זוגות), ונכסי מדיה עצמאיים בדוח המחקר.</p>
-            <div class="acc-meta-grid">
-              <div class="acc-pill-box"><strong>ההישג:</strong> אפליקציה ודוח מחקר חיים ברשת בלחיצת כפתור, עם דוגמה מוכנה לצפייה מיידית.</div>
-              <div class="acc-pill-box"><strong>הגבול:</strong> עיבוד וידאו חדש על CPU בענן איטי מעיבוד GPU מקומי, ונדרשת הורדת משקל <span class="mono">127.5 MB</span> בהרצה ראשונה.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- 08. EXECUTIVE SUMMARY & CONCLUSIONS -->
+    <!-- 07. EXECUTIVE SUMMARY & CONCLUSIONS -->
     <section class="section-card" id="executive">
       <div class="section-header">
         <div>
-          <span class="section-step-num">08 · תקציר ממצאים</span>
+          <span class="section-step-num">07 · תקציר ממצאים</span>
           <h2>מה הוכח בשטח, ואיפה המספרים נעצרים</h2>
           <p>חמש מסקנות מעשיות מהניסויים, ולצידן ארבע מגבלות שצריך להכיר לפני שמקבלים החלטות מוצר.</p>
         </div>
@@ -8608,8 +8532,10 @@
               <h4>אפליקציית אימון עובדת מקצה לקצה ונגישה ברשת</h4>
               <p>המנוע מחובר לשרת FastAPI עם הזרמת SSE ואשף 4 שלבים: העלאה מדורגת ב־4 MiB chunks
                 (<code>ProgressiveVideoReader</code>), כיול קיר ב־4 פינות, ניתוח במעבר אחד וסשן דמו מוכן מראש
-                (<code>POST /demo/session</code>). המערכת פועלת גם מקומית וגם בפריסה ציבורית ב־<strong>Hugging Face Spaces</strong>
-                (<a href="https://mickeyjul07-tennis-ai-coach.hf.space/" target="_blank" rel="noopener noreferrer">לאפליקציה החיה ↗</a>),
+                (<code>POST /demo/session</code>). המערכת פועלת גם מקומית וגם בפריסה ציבורית ב־<strong>Hugging Face
+                  Spaces</strong>
+                (<a href="https://mickeyjul07-tennis-ai-coach.hf.space/" target="_blank"
+                  rel="noopener noreferrer">לאפליקציה החיה ↗</a>),
                 ונגן <code>&lt;canvas&gt;</code> מסונכרן מציג תוצאות לפני סיום הכנת MP4.
               </p>
             </div>
@@ -8633,7 +8559,7 @@
             <div>
               <h4>החמצות קורות בקלט, לא באלגוריתם</h4>
               <p>כל שלוש פגיעות הקיר שפוספסו ב-<code>session05</code> (פריימים 11, 262 ו-344) קרו בגלל 0 זיהויי כדור
-                ב-RF-DETR. משחק בספים לא יתקן את זה; הפתרון הוא הרחבת הדאטהסט לסביבות חדשות ופריימים מטושטשים (פרק 09).
+                ב-RF-DETR. משחק בספים לא יתקן את זה; הפתרון הוא הרחבת הדאטהסט לסביבות חדשות ופריימים מטושטשים (פרק 08).
               </p>
             </div>
             <span class="badge badge-err">כיסוי 40.8%-78.0%</span>
@@ -8669,9 +8595,43 @@
                 m</span>) חלקי זמן הטיסה. זו לא מדידת עומק ולא מהירות רגעית.</li>
             <li><strong>מנח הגוף הוא 2D בלבד:</strong> שש זוויות המפרקים ב-MediaPipe Pose טרם תוקפו ביומכנית ומשמשות רק
               כעזר לסיווג ולציון אמינות.</li>
-            <li><strong>תנאי בדיקה והרצה:</strong> הבסיס ההיסטורי נבחן על 6 סרטוני פנים (4,752 פריימים) ובפרק 09 הורחב ל־11 סרטוני GT (7,516 פריימים, כולל YouTube) ולפריסה חיה ברשת עם דמו מוכן; סטרימינג חי במצלמת שטח עדיין מתוכנן (פרק 10).</li>
+            <li><strong>תנאי בדיקה והרצה:</strong> הבסיס ההיסטורי נבחן על 6 סרטוני פנים (4,752 פריימים) ובפרק 08 הורחב
+              ל־11 סרטוני GT (7,516 פריימים, כולל YouTube) ולפריסה חיה ברשת עם דמו מוכן; סטרימינג חי במצלמת שטח עדיין
+              מתוכנן (פרק 10).</li>
           </ul>
         </aside>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1.15rem; margin-bottom: 0.25rem;">
+        <div class="sub-card">
+          <span class="badge badge-info" style="margin-bottom:0.45rem;">החלטה 1 · ארכיטקטורה</span>
+          <h4 style="font-size:0.96rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">תצפיות Raw
+            עדיפות על החלקה</h4>
+          <p style="font-size:0.84rem; color:var(--text-secondary);">Kalman שיפר את שיעור הפריימים עם מיקום (<span
+              class="mono">48.9%</span> ←
+            <span class="mono">59.2%</span> ב-05), אבל ריכך את רגע הפגיעה והוריד את ה-Recall בקיר מ-63.1% ל-55.9%.
+            באירועים חדים, החלקה פוגעת
+            בדיוק.
+          </p>
+        </div>
+        <div class="sub-card">
+          <span class="badge badge-ok" style="margin-bottom:0.45rem;">החלטה 2 · מתודולוגיה</span>
+          <h4 style="font-size:0.96rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">ביקורת
+            אנושית מנעה טעויות מערכתיות</h4>
+          <p style="font-size:0.84rem; color:var(--text-secondary);">כשעצרנו לבדוק את פריים 613 והגדרנו אותו כרצפה (גרסת
+            <code>r3</code>), נולדה נוסחת בלימת הכבידה שהביאה ל-0 FP. בלי בידוד הסשנים ותיוג האמת העצמאי (לפני הרצת
+            המודל) היינו משלים את
+            עצמנו.
+          </p>
+        </div>
+        <div class="sub-card">
+          <span class="badge badge-warn" style="margin-bottom:0.45rem;">החלטה 3 · מוצר ו-UX</span>
+          <h4 style="font-size:0.96rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">הקשר השחקן
+            קובע אם הנתון נכון</h4>
+          <p style="font-size:0.84rem; color:var(--text-secondary);">בלי בחירת יד דומיננטית (<code>handedness</code>),
+            סיווג ה-2D פשוט מתהפך. לכן בחירת היד היא שדה חובה בהעלאה, ובחוסר Pose המערכת מדווחת <code>unknown</code>
+            במקום להמציא.</p>
+        </div>
       </div>
 
       <details class="accordion" id="error-propagation-accordion" style="margin-top:0.85rem;">
@@ -8794,11 +8754,11 @@
       </details>
     </section>
 
-    <!-- 09. DOMAIN GENERALIZATION, EMPIRICAL BENCHMARKS & BALL DIAGNOSTICS -->
+    <!-- 08. DOMAIN GENERALIZATION, EMPIRICAL BENCHMARKS & BALL DIAGNOSTICS -->
     <section class="section-card" id="youtube-training">
       <div class="section-header">
         <div>
-          <span class="section-step-num">09 · סבב אימון נוסף</span>
+          <span class="section-step-num">08 · סבב אימון נוסף</span>
           <h2>הרחבת הדאטה ואימון לסביבות חדשות</h2>
           <p><strong>השורה התחתונה:</strong> במגרשי YouTube רחבים זיווג חבטה–קיר צנח ל־<span class="mono">6.5%</span>
             בגלל כדור קטן (<span class="mono">4×6px</span>), מסיחים וסף מהירות מחמיר -בעוד אלגוריתם הזיווג עצמו פעל
@@ -8811,7 +8771,7 @@
       </div>
 
       <!-- 1. ABOVE THE FOLD: 4 Core Post-Change KPI Cards -->
-      <dl class="study-facts" style="margin-bottom: 1.5rem;" aria-label="מדדי הליבה של פרק 09 לאחר השינוי">
+      <dl class="study-facts" style="margin-bottom: 1.5rem;" aria-label="מדדי הליבה של פרק 08 לאחר השינוי">
         <div class="fact-item">
           <dt>
             <span>זיהוי כדור · YouTube 04</span>
@@ -9086,8 +9046,17 @@
 
       <!-- Concise Domain Split & App Status Paragraph (replaces extra accordion) -->
       <p style="font-size:0.84rem; color:var(--text-secondary); margin:0 0 1rem; line-height:1.6;">
-        <strong>פיצול לפי סביבה:</strong> במגרשי YouTube (<span class="mono">01–04</span>) זיווג חבטה–קיר זינק מ־<span class="mono">2/31</span> ל־<strong class="mono">15/31</strong> (<span class="mono">63.8% F1</span>, <span class="mono">P 93.8%</span>), ובחדר המקורי (<span class="mono">7</span> סשנים) עלה מ־<span class="mono">57.4%</span> ל־<strong class="mono">59.3% F1</strong> עם <span class="mono">0</span> חיתוכי קיר.
-        <strong>סטטוס אפליקציה ופריסה (02.12.2026):</strong> המערכת המשודרגת (<code>rfdetr_small_hard_frames_v2</code> + תיקון #1 + <code>Wall-Crop</code>) פעילה הן בשרת המקומי (CUDA/CPU) והן באפליקציה המקוונת ב־<a href="https://mickeyjul07-tennis-ai-coach.hf.space/" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a> (<a href="https://github.com/micmicmi/tennis-ai-coach" target="_blank" rel="noopener noreferrer">מאגר GitHub ↗</a>), כולל סשן דמו מובנה (<span class="mono">597</span> פריימים, <span class="mono">9</span> חבטות, <span class="mono">4</span> זוגות) והורדת משקל <span class="mono">v2</span> על פי דרישה.
+        <strong>פיצול לפי סביבה:</strong> במגרשי YouTube (<span class="mono">01–04</span>) זיווג חבטה–קיר זינק מ־<span
+          class="mono">2/31</span> ל־<strong class="mono">15/31</strong> (<span class="mono">63.8% F1</span>, <span
+          class="mono">P 93.8%</span>), ובחדר המקורי (<span class="mono">7</span> סשנים) עלה מ־<span
+          class="mono">57.4%</span> ל־<strong class="mono">59.3% F1</strong> עם <span class="mono">0</span> חיתוכי קיר.
+        <strong>סטטוס אפליקציה ופריסה (02.12.2026):</strong> המערכת המשודרגת (<code>rfdetr_small_hard_frames_v2</code> +
+        תיקון #1 + <code>Wall-Crop</code>) פעילה הן בשרת המקומי (CUDA/CPU) והן באפליקציה המקוונת ב־<a
+          href="https://mickeyjul07-tennis-ai-coach.hf.space/" target="_blank" rel="noopener noreferrer">Hugging Face
+          Spaces ↗</a> (<a href="https://github.com/micmicmi/tennis-ai-coach" target="_blank"
+          rel="noopener noreferrer">מאגר GitHub ↗</a>), כולל סשן דמו מובנה (<span class="mono">597</span> פריימים, <span
+          class="mono">9</span> חבטות, <span class="mono">4</span> זוגות) והורדת משקל <span class="mono">v2</span> על פי
+        דרישה.
       </p>
 
       <!-- <figure class="research-figure availability-figure" id="new-pipeline-availability-chart"
@@ -9148,7 +9117,8 @@
             <h3 class="research-figure-title">איך גלאי הכדור התבלבל: ראיות מתוך הפריימים</h3>
             <p class="research-figure-sub">
               במגרשים הרחבים הכדור מצטמצם ל־<span class="mono">4×6 px</span>, והגלאי נתן ביטחון גבוה (<span
-                class="mono">0.65–0.94</span>) למסיחי רקע דמויי כדור. מכיוון שצינור המעקב בוחר את הזיהוי בעל הביטחון הגבוה ביותר
+                class="mono">0.65–0.94</span>) למסיחי רקע דמויי כדור. מכיוון שצינור המעקב בוחר את הזיהוי בעל הביטחון
+              הגבוה ביותר
               בפריים, המסיח דחק החוצה את הכדור האמיתי וייצר אירועי שווא.
             </p>
           </div>
@@ -9173,7 +9143,8 @@
               1. נעליים וסוליות בהירות (<span class="mono">0.65–0.94</span>)
             </strong>
             <p style="font-size:0.79rem; color:var(--text-secondary); line-height:1.55; margin:0;">
-              בכל ששת הפריימים (כולל לצד זיהויי אמת בפריימים <span class="mono">6</span> ו־<span class="mono">31</span>),
+              בכל ששת הפריימים (כולל לצד זיהויי אמת בפריימים <span class="mono">6</span> ו־<span
+                class="mono">31</span>),
               הגלאי סימן את נעלי השחקן ככדור בביטחון גבוה (<span class="mono">0.91–0.94</span>).
             </p>
           </div>
@@ -9182,7 +9153,8 @@
               2. פרק יד וסרט זיעה (<span class="mono">0.91–0.93</span>)
             </strong>
             <p style="font-size:0.79rem; color:var(--text-secondary); line-height:1.55; margin:0;">
-              בפריימים <span class="mono">814</span> ו־<span class="mono">897</span> (<code>FALSE contact</code>), היד והרצועה
+              בפריימים <span class="mono">814</span> ו־<span class="mono">897</span> (<code>FALSE contact</code>), היד
+              והרצועה
               הלבנה בסמוך למחבט זוהו ככדור בביטחון <span class="mono">0.91–0.93</span> ויצרו מגע מדומה.
             </p>
           </div>
@@ -9192,7 +9164,8 @@
             </strong>
             <p style="font-size:0.79rem; color:var(--text-secondary); line-height:1.55; margin:0;">
               בפריים <span class="mono">835</span> צווארון החולצה (<span class="mono">0.74</span>) ובפריים <span
-                class="mono">932</span> כתם על הקיר (<span class="mono">0.79</span>) זוהו ככדור ויצרו <code>FALSE wall</code>.
+                class="mono">932</span> כתם על הקיר (<span class="mono">0.79</span>) זוהו ככדור ויצרו
+              <code>FALSE wall</code>.
             </p>
           </div>
           <div class="sub-card" style="padding:0.75rem 0.9rem;">
@@ -9200,7 +9173,8 @@
               4. היקף התופעה והפיכתה לדאטה (<span class="mono">191/412</span> ← <span class="mono">37</span>)
             </strong>
             <p style="font-size:0.79rem; color:var(--text-secondary); line-height:1.55; margin:0;">
-              ב־<span class="mono">191/412</span> פריימים הופיעו מסיחים וב־<span class="mono">92</span> מהם המסיח ניצח את הכדור.
+              ב־<span class="mono">191/412</span> פריימים הופיעו מסיחים וב־<span class="mono">92</span> מהם המסיח ניצח
+              את הכדור.
               <span class="mono">37</span> פריימים קשים הוזנו כדוגמאות תיקון לאימון <code>v2</code>.
             </p>
           </div>
@@ -9222,8 +9196,9 @@
             <!-- TAB 1: Root-Cause Funnel & 3 Suspects -->
             <div class="tab-panel active" id="current-ball-status">
               <p style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 0.75rem;">
-                למה רק <span class="mono">2</span> מתוך <span class="mono">25</span> זוגות נסגרו בהצלחה? הרצנו שלוש בדיקות בידוד: אלגוריתם הזיווג עצמו תקין ב־<span
-                  class="mono">100%</span>, והבעיה היא בשלב הקודם — ב־<span class="mono">22/25</span> מקרים לא הגיעה אליו פגיעת קיר מזוהה:
+                למה רק <span class="mono">2</span> מתוך <span class="mono">25</span> זוגות נסגרו בהצלחה? הרצנו שלוש
+                בדיקות בידוד: אלגוריתם הזיווג עצמו תקין ב־<span class="mono">100%</span>, והבעיה היא בשלב הקודם —
+                ב־<span class="mono">22/25</span> מקרים לא הגיעה אליו פגיעת קיר מזוהה:
               </p>
 
               <div class="ch09-funnel"
@@ -9236,7 +9211,8 @@
                   <div class="ch09-funnel-val">31</div>
                 </div>
                 <div class="ch09-funnel-row">
-                  <div class="ch09-funnel-label">זיווגים נכונים עם זמני אמת<small>כשהתזמון מדויק, האלגוריתם מצליח ב־100%</small></div>
+                  <div class="ch09-funnel-label">זיווגים נכונים עם זמני אמת<small>כשהתזמון מדויק, האלגוריתם מצליח
+                      ב־100%</small></div>
                   <div class="ch09-funnel-track">
                     <div class="ch09-funnel-fill" style="width:100%; background:#10b981;"></div>
                   </div>
@@ -9264,7 +9240,8 @@
                     <h5>1. אלגוריתם הזיווג</h5>
                     <span class="badge badge-ok">נמצא תקין</span>
                   </div>
-                  <p>כשקיבל זמני אמת נקיים, שייך נכון את כל <span class="mono">31/31</span> הזוגות. הוא לא מקור הכשל.</p>
+                  <p>כשקיבל זמני אמת נקיים, שייך נכון את כל <span class="mono">31/31</span> הזוגות. הוא לא מקור הכשל.
+                  </p>
                   <div class="ch09-ev">31/31 = 100% Recall</div>
                 </div>
                 <div class="ch09-suspect">
@@ -9272,7 +9249,8 @@
                     <h5>2. החלפת גלאי הכדור</h5>
                     <span class="badge badge-neutral">נכשל כחלופה</span>
                   </div>
-                  <p>בדקנו מודלים חלופיים: <code>TrackNet</code> קרס בחדר (<span class="mono">2.0%</span>) ו־<code>YOLO11n</code> זיהה רק
+                  <p>בדקנו מודלים חלופיים: <code>TrackNet</code> קרס בחדר (<span class="mono">2.0%</span>)
+                    ו־<code>YOLO11n</code> זיהה רק
                     <span class="mono">1/27</span> פגיעות קיר.
                   </p>
                   <div class="ch09-ev">TrackNet 2.0% · YOLO 1/27 קיר</div>
@@ -9282,56 +9260,73 @@
                     <h5>3. זיהוי הכדור וסף הפגיעה</h5>
                     <span class="badge badge-err">מקור הכשל</span>
                   </div>
-                  <p>הכדור זעיר (<span class="mono">4×6px</span>) ונבלע ב־<span class="mono">191/412</span> מסיחי רקע, וסף <span
-                      class="mono">-4.0 px/fr</span> מסנן פגיעות אמת ב־<span class="mono">-2.65…-3.14</span>.</p>
+                  <p>הכדור זעיר (<span class="mono">4×6px</span>) ונבלע ב־<span class="mono">191/412</span> מסיחי רקע,
+                    וסף <span class="mono">-4.0 px/fr</span> מסנן פגיעות אמת ב־<span class="mono">-2.65…-3.14</span>.
+                  </p>
                   <div class="ch09-ev">19/33 בלי כדור · 12/33 נפסלו בסף</div>
                 </div>
               </div>
 
               <!-- Clean White Root-Cause Cards (matching Ch04 style) -->
               <div class="card-grid-2" style="margin-top:0; margin-bottom:0.75rem; gap:0.85rem;">
-                <div class="sub-card-white" style="padding:0.95rem 1.05rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+                <div class="sub-card-white"
+                  style="padding:0.95rem 1.05rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
                   <div>
-                    <h4 style="margin:0 0 0.35rem; font-size:0.92rem; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:0.45rem;">
+                    <h4
+                      style="margin:0 0 0.35rem; font-size:0.92rem; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:0.45rem;">
                       <span class="badge badge-err">1</span>
-                      הכדור קטן מדי ונעלם ברעש (<span class="mono" dir="ltr">4×6 px</span> בפריים <span class="mono" dir="ltr">512×512</span>)
+                      הכדור קטן מדי ונעלם ברעש (<span class="mono" dir="ltr">4×6 px</span> בפריים <span class="mono"
+                        dir="ltr">512×512</span>)
                     </h4>
                     <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.55; margin:0;">
-                      הקטנת הפריים לגלאי מעלימה את הכדור: <strong>19/33</strong> פגיעות קיר הגיעו בלי זיהוי כדור. בנוסף, ב־<strong>92</strong> פריימים עצמים ברקע (נעליים, פרק יד) קיבלו ציון גבוה מהכדור המטושטש.
+                      הקטנת הפריים לגלאי מעלימה את הכדור: <strong>19/33</strong> פגיעות קיר הגיעו בלי זיהוי כדור. בנוסף,
+                      ב־<strong>92</strong> פריימים עצמים ברקע (נעליים, פרק יד) קיבלו ציון גבוה מהכדור המטושטש.
                     </p>
                   </div>
                   <svg viewBox="0 0 320 116" width="100%" height="116" role="img"
                     aria-label="השוואת גודל הכדור הזעיר 4×6 פיקסלים בתוך פריים 512×512 והגדלה פי 12 מול מסיח"
                     style="background:#f8fafc; border:1px solid var(--border-subtle); border-radius:10px;">
                     <!-- 512x512 frame box -->
-                    <rect x="196" y="12" width="108" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                    <rect x="196" y="12" width="108" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1"
+                      stroke-width="1.2" />
                     <line x1="196" y1="68" x2="304" y2="68" stroke="#e2e8f0" stroke-width="1" />
                     <rect x="202" y="84" width="96" height="14" rx="3" fill="#f1f5f9" />
-                    <text x="250" y="94" text-anchor="middle" font-size="7.5" font-family="monospace" fill="#64748b">512×512 · true scale</text>
+                    <text x="250" y="94" text-anchor="middle" font-size="7.5" font-family="monospace"
+                      fill="#64748b">512×512 · true scale</text>
                     <!-- Tiny 4x6 ball -->
-                    <rect x="234" y="40" width="4" height="6" rx="2" fill="#eab308" stroke="#16a34a" stroke-width="0.6" />
+                    <rect x="234" y="40" width="4" height="6" rx="2" fill="#eab308" stroke="#16a34a"
+                      stroke-width="0.6" />
                     <!-- Dashed connector to loupe -->
                     <line x1="234" y1="43" x2="146" y2="48" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
                     <!-- Loupe x12 -->
                     <circle cx="114" cy="54" r="32" fill="#ffffff" stroke="#10b981" stroke-width="1.8" />
-                    <ellipse cx="114" cy="54" rx="10" ry="14" fill="#facc15" stroke="#16a34a" stroke-width="1.2" opacity="0.88" />
-                    <rect x="98" y="79" width="32" height="14" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1" />
-                    <text x="114" y="89" text-anchor="middle" font-size="8.5" font-weight="700" font-family="monospace" fill="#047857">×12</text>
+                    <ellipse cx="114" cy="54" rx="10" ry="14" fill="#facc15" stroke="#16a34a" stroke-width="1.2"
+                      opacity="0.88" />
+                    <rect x="98" y="79" width="32" height="14" rx="7" fill="#ecfdf5" stroke="#10b981"
+                      stroke-width="1" />
+                    <text x="114" y="89" text-anchor="middle" font-size="8.5" font-weight="700" font-family="monospace"
+                      fill="#047857">×12</text>
                     <!-- Distractor box -->
-                    <rect x="16" y="28" width="46" height="52" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3 2" />
+                    <rect x="16" y="28" width="46" height="52" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2"
+                      stroke-dasharray="3 2" />
                     <circle cx="39" cy="49" r="8" fill="#fca5a5" stroke="#dc2626" stroke-width="1" />
-                    <text x="39" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#b91c1c">מסיח 0.92</text>
+                    <text x="39" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#b91c1c">מסיח
+                      0.92</text>
                   </svg>
                 </div>
 
-                <div class="sub-card-white" style="padding:0.95rem 1.05rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+                <div class="sub-card-white"
+                  style="padding:0.95rem 1.05rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
                   <div>
-                    <h4 style="margin:0 0 0.35rem; font-size:0.92rem; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:0.45rem;">
+                    <h4
+                      style="margin:0 0 0.35rem; font-size:0.92rem; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:0.45rem;">
                       <span class="badge badge-warn">2</span>
                       סף בלימה מחמיר מדי (<span class="mono" dir="ltr">−4.0 px/fr</span>)
                     </h4>
                     <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.55; margin:0;">
-                      כדי לזהות פגיעה בקיר נדרשה ירידת מהירות חדה שהותאמה לחדר קטן. במגרש רחב פגיעות האמת נמדדו רק ב־<strong>−2.65</strong> עד <strong>−3.14 px/fr</strong> — ולכן <strong>12/33</strong> פגיעות אמיתיות נפסלו.
+                      כדי לזהות פגיעה בקיר נדרשה ירידת מהירות חדה שהותאמה לחדר קטן. במגרש רחב פגיעות האמת נמדדו רק
+                      ב־<strong>−2.65</strong> עד <strong>−3.14 px/fr</strong> — ולכן <strong>12/33</strong> פגיעות
+                      אמיתיות נפסלו.
                     </p>
                   </div>
                   <svg viewBox="0 0 320 116" width="100%" height="116" role="img"
@@ -9339,29 +9334,42 @@
                     style="background:#f8fafc; border:1px solid var(--border-subtle); border-radius:10px;">
                     <!-- Scale bar: x=24..296 corresponds to -5.0..-1.0 (68px per unit) -->
                     <!-- Accepted zone (-5.0 to -4.0: x=24..92) -->
-                    <rect x="24" y="42" width="68" height="16" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="1.2" />
+                    <rect x="24" y="42" width="68" height="16" rx="4" fill="#d1fae5" stroke="#10b981"
+                      stroke-width="1.2" />
                     <!-- Rejected zone (-4.0 to -1.0: x=92..296) -->
-                    <rect x="92" y="42" width="204" height="16" rx="4" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2" />
+                    <rect x="92" y="42" width="204" height="16" rx="4" fill="#fee2e2" stroke="#fca5a5"
+                      stroke-width="1.2" />
                     <!-- Real impacts band (-3.14 to -2.65: x=150..184) -->
-                    <rect x="150" y="40" width="34" height="20" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" />
+                    <rect x="150" y="40" width="34" height="20" rx="4" fill="#f59e0b" stroke="#b45309"
+                      stroke-width="1.2" />
                     <!-- Threshold line at -4.0 (x=92) -->
                     <line x1="92" y1="24" x2="92" y2="66" stroke="#0f172a" stroke-width="2" />
-                    <rect x="66" y="10" width="52" height="15" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
-                    <text x="92" y="20.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="monospace" fill="#0f172a">−4.0 סף</text>
+                    <rect x="66" y="10" width="52" height="15" rx="4" fill="#ffffff" stroke="#0f172a"
+                      stroke-width="1" />
+                    <text x="92" y="20.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="monospace"
+                      fill="#0f172a">−4.0 סף</text>
                     <!-- Real impacts callout -->
-                    <rect x="122" y="10" width="90" height="15" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
-                    <text x="167" y="20.5" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">−2.65…−3.14 אמת</text>
+                    <rect x="122" y="10" width="90" height="15" rx="4" fill="#fffbeb" stroke="#d97706"
+                      stroke-width="1" />
+                    <text x="167" y="20.5" text-anchor="middle" font-size="8" font-weight="700"
+                      fill="#92400e">−2.65…−3.14 אמת</text>
                     <!-- Axis ticks -->
-                    <text x="24" y="73" text-anchor="middle" font-size="8" font-family="monospace" fill="#64748b">−5.0</text>
-                    <text x="92" y="73" text-anchor="middle" font-size="8" font-family="monospace" fill="#64748b">−4.0</text>
-                    <text x="160" y="73" text-anchor="middle" font-size="8" font-family="monospace" fill="#64748b">−3.0</text>
-                    <text x="228" y="73" text-anchor="middle" font-size="8" font-family="monospace" fill="#64748b">−2.0</text>
-                    <text x="296" y="73" text-anchor="middle" font-size="8" font-family="monospace" fill="#64748b">−1.0</text>
+                    <text x="24" y="73" text-anchor="middle" font-size="8" font-family="monospace"
+                      fill="#64748b">−5.0</text>
+                    <text x="92" y="73" text-anchor="middle" font-size="8" font-family="monospace"
+                      fill="#64748b">−4.0</text>
+                    <text x="160" y="73" text-anchor="middle" font-size="8" font-family="monospace"
+                      fill="#64748b">−3.0</text>
+                    <text x="228" y="73" text-anchor="middle" font-size="8" font-family="monospace"
+                      fill="#64748b">−2.0</text>
+                    <text x="296" y="73" text-anchor="middle" font-size="8" font-family="monospace"
+                      fill="#64748b">−1.0</text>
                     <!-- Legend -->
                     <rect x="288" y="88" width="8" height="8" rx="2" fill="#d1fae5" stroke="#10b981" stroke-width="1" />
                     <text x="283" y="95" text-anchor="start" font-size="8" fill="#047857" font-weight="600">מתקבל</text>
                     <rect x="226" y="88" width="8" height="8" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
-                    <text x="221" y="95" text-anchor="start" font-size="8" fill="#92400e" font-weight="600">פגיעות אמת שנדחו (12/33)</text>
+                    <text x="221" y="95" text-anchor="start" font-size="8" fill="#92400e" font-weight="600">פגיעות אמת
+                      שנדחו (12/33)</text>
                     <rect x="74" y="88" width="8" height="8" rx="2" fill="#fee2e2" stroke="#fca5a5" stroke-width="1" />
                     <text x="69" y="95" text-anchor="start" font-size="8" fill="#b91c1c" font-weight="600">נפסל</text>
                   </svg>
@@ -9418,7 +9426,15 @@
               </div>
 
               <p style="font-size:0.8rem; color:var(--text-secondary); margin:0 0 0.55rem; line-height:1.55;">
-                <strong>אימון <code>v2</code> ויציבות בחדר הבית:</strong> בהמשך לאימון הביניים המדויק (<span class="mono">149</span> תמ׳ אימון, <span class="mono">48</span> אימות, <span class="mono">13</span> אפוקים, <span class="mono">99.12% mAP@50</span>), אושררו <span class="mono">37</span> פריימים קשים נגד מסיחים למערך <code>v2</code> (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות, עצירה מוקדמת באפוק <span class="mono">17/20</span>, שיא EMA <span class="mono">mAP@50:95 = 0.7729</span> ו־<strong class="mono">98.07% mAP@50</strong>, משקל <code>2fed23dd</code>). בחדר המקורי נשמרו תוצאות ה־Holdout ללא רגרסיה (<code>s05</code>: <span class="mono">4/0/3</span>, <code>s07</code>: <span class="mono">6/0/2</span>), וב־<code>YouTube 04</code> זיהוי הכדור עלה ל־<strong class="mono">82.9% AP@50</strong>.
+                <strong>אימון <code>v2</code> ויציבות בחדר הבית:</strong> בהמשך לאימון הביניים המדויק (<span
+                  class="mono">149</span> תמ׳ אימון, <span class="mono">48</span> אימות, <span class="mono">13</span>
+                אפוקים, <span class="mono">99.12% mAP@50</span>), אושררו <span class="mono">37</span> פריימים קשים נגד
+                מסיחים למערך <code>v2</code> (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות,
+                עצירה מוקדמת באפוק <span class="mono">17/20</span>, שיא EMA <span class="mono">mAP@50:95 = 0.7729</span>
+                ו־<strong class="mono">98.07% mAP@50</strong>, משקל <code>2fed23dd</code>). בחדר המקורי נשמרו תוצאות
+                ה־Holdout ללא רגרסיה (<code>s05</code>: <span class="mono">4/0/3</span>, <code>s07</code>: <span
+                  class="mono">6/0/2</span>), וב־<code>YouTube 04</code> זיהוי הכדור עלה ל־<strong class="mono">82.9%
+                  AP@50</strong>.
               </p>
 
               <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">
@@ -9483,7 +9499,15 @@
         <summary>מתודולוגיה ונספח ראיות מלא (19 דוחות וקובצי נתונים)</summary>
         <div style="padding-top: 0.65rem;">
           <p style="font-size:0.81rem; color:var(--text-secondary); margin:0 0 0.85rem; line-height:1.55;">
-            <strong>פרוטוקול המערך (סבב 1: <span class="mono">149/48</span> ← <span class="mono">v2</span>: <span class="mono">174/60</span>):</strong> תחילה אוחדו <span class="mono">111</span> תמונות מהחדר המקורי עם <span class="mono">38</span> מ־<code>YouTube 01–02</code> (אימות: <span class="mono">38</span> מ־<code>s03</code> + <span class="mono">10</span> מ־<code>YT03</code>; <span class="mono">13</span> אפוקים). בהמשך הורחב המערך ל־<code>v2</code> עם <span class="mono">37</span> פריימים קשים (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות, <span class="mono">17/20</span> אפוקים). סרטוני המבחן (<code>s04</code>, <code>s05</code>, <code>s07</code>, <code>YT04</code>, ו־<code>YT07</code> השמור) הוחרגו במלואם למניעת דליפה, והאימון רץ מקומית על <code>GTX 1660 SUPER</code> (<span class="mono">487</span> טנזורים).
+            <strong>פרוטוקול המערך (סבב 1: <span class="mono">149/48</span> ← <span class="mono">v2</span>: <span
+                class="mono">174/60</span>):</strong> תחילה אוחדו <span class="mono">111</span> תמונות מהחדר המקורי עם
+            <span class="mono">38</span> מ־<code>YouTube 01–02</code> (אימות: <span class="mono">38</span>
+            מ־<code>s03</code> + <span class="mono">10</span> מ־<code>YT03</code>; <span class="mono">13</span> אפוקים).
+            בהמשך הורחב המערך ל־<code>v2</code> עם <span class="mono">37</span> פריימים קשים (<span
+              class="mono">174</span> אימון / <span class="mono">60</span> אימות, <span class="mono">17/20</span>
+            אפוקים). סרטוני המבחן (<code>s04</code>, <code>s05</code>, <code>s07</code>, <code>YT04</code>,
+            ו־<code>YT07</code> השמור) הוחרגו במלואם למניעת דליפה, והאימון רץ מקומית על <code>GTX 1660 SUPER</code>
+            (<span class="mono">487</span> טנזורים).
           </p>
 
           <div class="table-wrap" id="youtube-file-index" style="margin-bottom: 0.85rem;">
@@ -9562,7 +9586,8 @@
         <p>
           משקלי <code>v2</code> (<span class="mono">37</span> פריימים קשים) + <strong>תיקון #1</strong> (נרמול גלאי הדחף
           + <span class="mono">2D</span>) + <strong>תיקון #2</strong> (<code>Wall-Crop</code> בקירות רחוקים) פעילים
-          כעת הן בשרת המקומי והן באפליקציה הציבורית ב־<strong>Hugging Face Spaces</strong> (כולל סשן דמו מובנה, הורדת משקלים על פי דרישה ומאגר GitHub עצמאי).
+          כעת הן בשרת המקומי והן באפליקציה הציבורית ב־<strong>Hugging Face Spaces</strong> (כולל סשן דמו מובנה, הורדת
+          משקלים על פי דרישה ומאגר GitHub עצמאי).
           <strong>השיעור המרכזי:</strong> פירוק לשלבים הוכיח שאלגוריתם הזיווג כבר עבד ב־<span class="mono">100%</span>,
           והכשל נבע מכדור של <span class="mono">4×6px</span> ומסף של חדר אחר -<em>מודל טוב רואה פיקסלים; מערכת הנדסית
             טובה מבינה את המגרש.</em>
@@ -9570,13 +9595,143 @@
       </div>
     </section>
 
+    <!-- 09. MULTI-ENVIRONMENT DETECTION PROOF -->
+    <section class="section-card" id="product-ux" aria-labelledby="product-ux-title">
+      <div class="section-header">
+        <div>
+          <span class="section-step-num">09 · זיהוי רב־סביבות</span>
+          <h2 id="product-ux-title">הוכחת זיהוי רב־סביבתית מתוך סרטוני המערכת</h2>
+          <p>פריימים נבחרים מתוצרי האפליקציה על סרטונים מהאינטרנט (YouTube) ומהסשן הביתי — במצלמות, תאורה ורקעים שונים.
+          </p>
+        </div>
+        <span class="badge badge-ok">6 סביבות שונות</span>
+      </div>
+
+      <div class="ux-env-grid">
+        <article class="ux-env-card">
+          <button type="button" class="ux-env-thumb" data-lightbox="assets/ux/frame-yt01-backhand.jpg"
+            data-title="YouTube 01 · מגרש חוץ (חבטות Forehand ו־Backhand)"
+            data-caption="פריים מתוך סרטון YouTube 01 (פריים 931 / 1,034): 11 מגעים מזוהים (5 Forehand / 6 Backhand), 6 זוגות מזווגים, מהירות 31 קמ״ש ומפת פגיעות דו־צדדית על הקיר.">
+            <img src="assets/ux/frame-yt01-backhand.jpg" alt="זיהוי YouTube 01 במגרש חוץ עם 11 מגעים ומהירות 31 קמ״ש"
+              loading="lazy" />
+          </button>
+          <div class="ux-env-body">
+            <div class="ux-env-top">
+              <span class="badge badge-ok">YouTube 01</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">Frame 931</span>
+            </div>
+            <h4 class="ux-env-title">מגרש חוץ · קיר חום ומשטח ירוק</h4>
+            <p class="ux-env-desc">זיהוי שלד יציב תוך כדי תנועת Backhand מלאה, סיווג מדויק לשני הצדדים ומפת פגיעות
+              מבוזרת על הקיר הרחב.</p>
+            <div class="ux-env-stats mono">11 contacts · 5 FH / 6 BH · 31 km/h</div>
+          </div>
+        </article>
+
+        <article class="ux-env-card">
+          <button type="button" class="ux-env-thumb" data-lightbox="assets/ux/frame-yt02-outdoor.jpg"
+            data-title="YouTube 02 · מגרש חוץ (קיר ירוק כהה ומשטח אדום)"
+            data-caption="פריים מתוך סרטון YouTube 02 (פריים 218 / 435): זיהוי כדור על רקע קיר ירוק כהה וסימוני מטרה מצוירים, 2 מגעים מזווגים (2/0 FH) ומהירות 21 קמ״ש.">
+            <img src="assets/ux/frame-yt02-outdoor.jpg" alt="זיהוי YouTube 02 מול קיר ירוק כהה ומשטח אדום"
+              loading="lazy" />
+          </button>
+          <div class="ux-env-body">
+            <div class="ux-env-top">
+              <span class="badge badge-ok">YouTube 02</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">Frame 218</span>
+            </div>
+            <h4 class="ux-env-title">מגרש חוץ · קיר ירוק וסימוני מטרה</h4>
+            <p class="ux-env-desc">הפרדה נקייה בין כדור המשחק לבין סימוני מטרה עגולים קבועים על הקיר, עם זיווג מלא
+              ומדידת מהירות עקבית.</p>
+            <div class="ux-env-stats mono">2 contacts · 2 paired · 21 km/h</div>
+          </div>
+        </article>
+
+        <article class="ux-env-card">
+          <button type="button" class="ux-env-thumb" data-lightbox="assets/ux/frame-home-contact.jpg"
+            data-title="הסשן הביתי · רגע מגע מחבט מול קיר לבן ומראה"
+            data-caption="פריים מתוך הסשן הביתי (פריים 256 / 466): לכידת מגע המחבט והמסלול האנכי של הכדור, 6 מגעים (5 מזווגים, 5/0 FH) במהירות 13 קמ״ש (שיא 18 קמ״ש) גם מול השתקפות המראה.">
+            <img src="assets/ux/frame-home-contact.jpg" alt="הסשן הביתי ברגע מגע מחבט מול קיר לבן ומראה"
+              loading="lazy" />
+          </button>
+          <div class="ux-env-body">
+            <div class="ux-env-top">
+              <span class="badge badge-info">הסשן הביתי</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">Frame 256</span>
+            </div>
+            <h4 class="ux-env-title">חדר ביתי · קיר לבן ומראה</h4>
+            <p class="ux-env-desc">זיהוי רצף מגעים ונתיב כדור מלא בחדר ביתי צפוף, בלי להטעות משלד חלקי או מהשתקפות המראה
+              שברקע.</p>
+            <div class="ux-env-stats mono">6 contacts · 5 paired · 13 km/h (peak 18)</div>
+          </div>
+        </article>
+
+        <article class="ux-env-card">
+          <button type="button" class="ux-env-thumb" data-lightbox="assets/ux/frame-indoor-green.jpg"
+            data-title="אולם פנים · קיר ירוק עם כיתוב ומסכים"
+            data-caption="אולם אימון סגור (פריים 158 / 287): מעקב מסלול פגיעה והחזרה מהקיר בזווית חדה, 4 מגעי Forehand ומהירות 23 קמ״ש (שיא 27 קמ״ש).">
+            <img src="assets/ux/frame-indoor-green.jpg" alt="זיהוי באולם אימון פנים עם קיר ירוק ומסכים"
+              loading="lazy" />
+          </button>
+          <div class="ux-env-body">
+            <div class="ux-env-top">
+              <span class="badge badge-neutral">אולם פנים · ירוק</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">Frame 158</span>
+            </div>
+            <h4 class="ux-env-title">אולם סגור · קיר ירוק עם טקסט</h4>
+            <p class="ux-env-desc">התמודדות מוצלחת עם תאורת פנים ותפאורת טקסט ומסכים על הקיר, כולל לכידת מסלול ה־V בין
+              המגע לקיר.</p>
+            <div class="ux-env-stats mono">4 contacts · 4/0 FH · 23 km/h (peak 27)</div>
+          </div>
+        </article>
+
+        <article class="ux-env-card">
+          <button type="button" class="ux-env-thumb" data-lightbox="assets/ux/frame-indoor-blue.jpg"
+            data-title="אולם פנים · קיר כחול עם צורות גאומטריות"
+            data-caption="אולם סגור עם קיר כחול וצורות גאומטריות (פריים 572 / 650): 9 מגעי Forehand מזוהים, 5 פגיעות מזווגות ומהירות 27 קמ״ש (שיא 30 קמ״ש).">
+            <img src="assets/ux/frame-indoor-blue.jpg" alt="זיהוי באולם פנים מול קיר כחול וצורות גאומטריות"
+              loading="lazy" />
+          </button>
+          <div class="ux-env-body">
+            <div class="ux-env-top">
+              <span class="badge badge-neutral">אולם פנים · כחול</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">Frame 572</span>
+            </div>
+            <h4 class="ux-env-title">אולם סגור · קיר כחול וצורות</h4>
+            <p class="ux-env-desc">זיהוי עקבי של שחקן מאחור ומיקום פגיעות על קיר כחול עתיר עיטורים (עיגול, משולש ומשושה)
+              ללא זיהויי שווא.</p>
+            <div class="ux-env-stats mono">9 contacts · 9/0 FH · 27 km/h (peak 30)</div>
+          </div>
+        </article>
+
+        <article class="ux-env-card">
+          <button type="button" class="ux-env-thumb" data-lightbox="assets/ux/frame-outdoor-red.jpg"
+            data-title="מגרש חוץ רחב · צילום רוחבי מול קיר אדום"
+            data-caption="מגרש חוץ רחב בצילום רוחבי (פריים 180 / 22,722): 4 מגעים מזוהים (2 Forehand / 2 Backhand), 4 פגיעות מזווגות ומהירות 16 קמ״ש (שיא 29 קמ״ש) כשהשחקן ונקודות הקיר מופרדים בבירור.">
+            <img src="assets/ux/frame-outdoor-red.jpg" alt="זיהוי במגרש חוץ רחב בצילום רוחבי מול קיר אדום"
+              loading="lazy" />
+          </button>
+          <div class="ux-env-body">
+            <div class="ux-env-top">
+              <span class="badge badge-ok">חוץ · צילום רחוק</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">Frame 180</span>
+            </div>
+            <h4 class="ux-env-title">מגרש חוץ רחב · קיר אדום ומשטח כחול</h4>
+            <p class="ux-env-desc">הוכחת פעולה בצילום רוחבי רחוק: שילוב <code>Wall-Crop</code> ו־<code>v2</code> מזהה
+              שחקן, שלד ופגיעות קיר בלי להטעות מכדור רזרבי בצד המגרש.</p>
+            <div class="ux-env-stats mono">4 contacts · 2 FH / 2 BH · 16 km/h (peak 29)</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- 10. FUTURE WORK & PRODUCT VISION -->
     <section class="section-card" id="roadmap">
       <div class="section-header">
         <div>
-          <span class="section-step-num">10 ·המשך עבודה</span>
+          <span class="section-step-num">10 · המשך עבודה</span>
           <h2>הפער שנשאר, המשך העבודה והחזון למימוש</h2>
-          <p>אחרי שהזיווג ב־YouTube קפץ פי 7.5 והמערכת נפרסה אונליין ב־Hugging Face Spaces (עם סשן דמו מוכן), שלושת צעדי ההמשך נגזרים ישירות ממה שעדיין מגביל
+          <p>אחרי שהזיווג ב־YouTube קפץ פי 7.5 והמערכת נפרסה אונליין ב־Hugging Face Spaces (עם סשן דמו מוכן), שלושת צעדי
+            ההמשך נגזרים ישירות ממה שעדיין מגביל
             אותנו כיום - תקרת הכדור הקטן בקיר (<span class="mono">58.1% Recall</span>) ועיבוד בזמן אמת.</p>
         </div>
       </div>
@@ -9622,6 +9777,179 @@
           לפיזיקה של העולם האמיתי.
         </p>
       </div>
+    </section>
+
+    <!-- APPENDIX · 27-STAGE LOG (moved from former chapter 07; collapsed by default for progressive disclosure) -->
+    <section class="section-card" id="journey" aria-labelledby="journey-title">
+      <div class="section-header">
+        <div>
+          <span class="section-step-num">נספח · יומן המחקר</span>
+          <h2 id="journey-title">יומן 27 השלבים, למי שרוצה את הפירוט המלא</h2>
+          <p>כל שלב הוא ניסוי עם תוצאה, החלטה וגבול. הפרקים מסוכמים כאן; המשך הפירוט נפתח בלחיצה.</p>
+        </div>
+      </div>
+
+      <details class="accordion test-review-details" id="journey-log-details">
+        <summary>פתיחת היומן המלא · שלבים 01–27</summary>
+      <div class="accordion" id="journeyAccordion">
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 01-05</span><span class="acc-title">נעילת חוזה הנתונים,
+                תיוג ידני בלתי-תלוי והפרדת סשנים</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>הגדרנו חוזה נתונים קשיח (MP4, 30/60 FPS, אימות Hash ל-6/6 סרטונים). תייגנו ידנית בלי לראות את פלט המודל
+              (<bdi dir="ltr">Blind Labeling</bdi>) 70 מגעים, 67 אירועי קיר (מהם 65 ודאיים להערכה)
+              ו-6 כיולי ROI, ובנינו דאטהסט של 187 תמונות ל-3 מחלקות
+              (<code>player, tennis_ball, tennis_racket</code>).</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההחלטה:</strong> גרסה v2 (<span class="mono">111/38/38</span>) שהעבירה
+                את 04 למבחן פנימי נקי ונעלה את 05 בחוץ.</div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> 187 תמונות שצולמו בסצנת פנים אחידה יחסית.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 06-08</span><span class="acc-title">אימון RF-DETR Small
+                והפער בין תמונות לווידאו</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>אימון של 27 אפוקים (512×512, Early Stopping=15) הגיע ל-<span class="mono">97.7% mAP@50</span> והשהיה
+              חציונית של <span class="mono">8.9 ms</span>. בהרצה מלאה על 569 פריימים ב-05 (12:48 דקות) כיסוי הכדור עמד
+              על <span class="mono">48.9%</span> בביטחון חציוני של <span class="mono">0.857</span>.</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>התגלית:</strong> <code>player</code> ו-<code>racket</code> ב-100%, בזמן
+                ש-<code>tennis_ball</code> יורד ל-93% בטשטוש תנועה.</div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> כיסוי פלט בווידאו אינו Recall כי אין תיבות GT לכל פריים.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 09-10</span><span class="acc-title">MediaPipe Pose
+                ומבחן המיקום של Kalman</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>MediaPipe Pose הגיע לכיסוי של <span class="mono">88.3%-99.3%</span> על שחקן, עם מדיניות <code>null</code>
+              מתחת ל-0.65. במעקב כדור (Kalman 4-מצבים + Recovery, Gate 180px, Coasting 8fr), מדידה ידנית של 292 פריימים
+              הראתה ש-Raw מדויק בהרבה.</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההחלטה:</strong> אירועים רצים על Raw בלבד; Recovery נשאר ניסויי וכבוי.
+              </div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> הפלט הוא 2D וזוויות המפרקים עדיין מחכות לתיקוף ביומכני.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 11-18</span><span class="acc-title">הכרעת פריים 613,
+                נוסחת Wall Impulse ומעבר ל-Contact NMS</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>כללי היפוך אנכי וקוסינוס 0.55 נכשלו (0/4 ב-01). אחרי שזיהינו ידנית שפריים 613 הוא רצפה (<code>r3</code>),
+              ניסחנו את <strong>Wall Impulse</strong> (0 FP ב-Train וב-Val). בשלב 18 גילינו ששרשור טרנזיטיבי בלע 7 מ-13
+              החמצות מגע, ועברנו ל-<strong>Contact NMS</strong> שמדכא רק שכנים ישירים ב-±25.</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההחלטה:</strong> פריים 613 = רצפה + נעילת <code>contact-nms-v1</code>
+                וזיווג בחלון 0.20-1.50s.</div>
+              <div class="acc-pill-box"><strong>התוצאה:</strong> 100% P בקיר ב-Train וב-Val, ו-100% P בזיווג Val ב-±5
+                (8/8).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 19-20</span><span class="acc-title"><bdi
+                  dir="ltr">Blind Final Test</bdi>
+                (Session 05) וחיבור אפליקציית ה-Web</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>פתחנו את <code>session05</code> פעם אחת עם <code>--allow-test</code> בלי לשנות אף פרמטר: קיר 4/7 (P
+              100%), מגעים 6/9 ב-±5 (F1 75.0%), זיווג 4/4 ב-±5 (P 100%), סיווג 100% (5/5) ושגיאת מהירות של 0.00-1.20
+              קמ״ש. אחר כך חיברנו הכול ל-FastAPI + SSE, אשף 4 שלבים, העלאה מדורגת ווידאו מסונכרן.</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההישג:</strong> אימות מלא מקצה לקצה ומוצר Web עובד בלייב.</div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> עיבוד Batch לאחר העלאה וכיסוי הכדור בטשטוש תנועה.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 21-22</span><span class="acc-title">סריקה במעבר אחד
+                (SSE) וסבב אימון YouTube מקומי</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>בשלב 21 אוחדה הסריקה למעבר יחיד (<code>StreamingSessionAnalyzer</code>) עם העלאה מדורגת
+              ב־<code>4MB chunks</code> והזרמת חבטות ב־SSE. בשלב 22 אומן מקומית גלאי <code>RF-DETR Small</code> חדש (19
+              אפוקים) על מערך משולב של <span class="mono">149</span> תמונות אימון ו־<span class="mono">48</span> אימות
+              עם סרטוני YouTube.</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההישג:</strong> זינוק בזיהוי הכדור ב־<code>YouTube 04</code> (<span
+                  class="mono">31.9%</span> ← <span class="mono">82.9% AP@50</span>).</div>
+              <div class="acc-pill-box"><strong>הגבול בשלב 22:</strong> הוחמצו פגיעות הקיר (0/6); הצעד הבא תועד והושלם
+                בשלבים 23-26.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלבים 23-26</span><span class="acc-title">אבחון מסיחים, אימון
+                v2 (37 פריימים קשים) ותיקוני קיר 1+2</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>אבחון מדורג בודד את צוואר הבקבוק (הזיווג עצמו 31/31 תקין;TrackNet/YOLO נפסלו כחלופה ישירה) ומיפה מסיחי
+              נעליים וסימוני קיר. אושרו <span class="mono">37</span> פריימים קשים למערך <code>v2</code> (<span
+                class="mono">174</span> אימון / <span class="mono">60</span> אימות, <span class="mono">17/20</span>
+              אפוקים, <span class="mono">98.07% mAP@50</span>), והוטמעו נרמול FPS/רזולוציה + גיבוי 2D (תיקון #1)
+              ו־<code>Wall-Crop</code> מותנה בקירות רחוקים (<code>coverage &lt; 0.42</code>, תיקון #2).</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההישג (11 סרטוני GT):</strong> זיווג עלה מ־<span
+                  class="mono">46.5%</span> ל־<span class="mono">60.6% F1</span> (פי <span class="mono">7.5</span>
+                ב־YouTube), עם <span class="mono">0 FP</span> בקיר ב־Holdout.</div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> <span class="mono">58.1% Recall</span> בקיר במגרשים
+                רחבים נותר צוואר הבקבוק הפעיל (פרק 10).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger">
+            <span class="acc-left"><span class="acc-stage">שלב 27</span><span class="acc-title">מאגר GitHub עצמאי, פריסת
+                Hugging Face Spaces וסשן דמו מוכן</span></span>
+            <span class="acc-chevron">▾</span>
+          </button>
+          <div class="acc-content">
+            <p>המערכת נארזה לתוך מאגר GitHub עצמאי (<code>micmicmi/tennis-ai-coach</code>) ונפרסה אונליין ב־Hugging Face
+              Spaces (<code>mickeyjul07/tennis-ai-coach</code>, Gradio SDK + ZeroGPU). נוספו התאמת גלאי
+              <code>local/auto</code>, הורדת משקל <code>v2</code> על פי דרישה (<code>DETECTOR_WEIGHTS_URL</code>), סשן
+              דמו מנותח מראש (<code>POST /demo/session</code>: <span class="mono">597</span> פ׳, <span
+                class="mono">9</span> חבטות, <span class="mono">4</span> זוגות), ונכסי מדיה עצמאיים בדוח המחקר.</p>
+            <div class="acc-meta-grid">
+              <div class="acc-pill-box"><strong>ההישג:</strong> אפליקציה ודוח מחקר חיים ברשת בלחיצת כפתור, עם דוגמה
+                מוכנה לצפייה מיידית.</div>
+              <div class="acc-pill-box"><strong>הגבול:</strong> עיבוד וידאו חדש על CPU בענן איטי מעיבוד GPU מקומי,
+                ונדרשת הורדת משקל <span class="mono">127.5 MB</span> בהרצה ראשונה.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </details>
     </section>
   </main>
 
@@ -10400,14 +10728,6 @@
       docBodyEl.innerHTML = entry.html;
       docPathEl.textContent = entry.path;
       if (!docDialog.open) docDialog.showModal();
-      return true;
-    }
-
-    if (docDialog) {
-      docDialog.querySelectorAll('[data-close-doc-viewer]').forEach(btn => {
-        btn.addEventListener('click', () => docDialog.close());
-      });
-      docDialog.addEventListener('close', () => {
         if (lastDocTrigger && typeof lastDocTrigger.focus === 'function') lastDocTrigger.focus();
       });
       docDialog.addEventListener('click', e => {
@@ -10518,7 +10838,8 @@
 
       const cards = [
         document.getElementById('ch09-investigation-details'),
-        document.getElementById('youtube-data-protocol-details')
+        document.getElementById('youtube-data-protocol-details'),
+        document.getElementById('journey-log-details')
       ].filter(Boolean);
       let printStates = [];
       window.addEventListener('beforeprint', () => {
