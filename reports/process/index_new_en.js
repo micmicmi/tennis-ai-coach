@@ -1101,7 +1101,7 @@
       path: 'docs/ONLINE_DEPLOYMENT_2026-12-02.md',
       html: `
         <p><strong>Packaging &amp; Cloud Hosting:</strong> Separated code and essentials from >1 GB raw videos and secrets into a standalone GitHub repo (<code>micmicmi/tennis-ai-coach</code>, <span class="mono">515</span> files, ~<span class="mono">47 MB</span>) and deployed live on <strong>Hugging Face Spaces</strong> (<code>mickeyjul07/tennis-ai-coach</code>, Gradio SDK + ZeroGPU) running the upgraded <code>v2</code> detector (<span class="mono">DETECTOR_MODE=local</span>, <code>auto</code> device, on-demand <span class="mono">127.5 MB</span> weight fetch).</p>
-        <p><strong>Bundled Demo Session &amp; Live Checks:</strong> <code>POST /demo/session</code> clones a pre-analyzed session (<span class="mono">597</span> frames, <span class="mono">9</span> strokes, <span class="mono">4</span> paired wall impacts, <span class="mono">31.45 km/h</span> peak) directly in the wizard. Live <code>/health</code>, <code>/demo/session</code>, and self-contained Research Report endpoints verified <span class="mono">HTTP 200/201/206</span>.</p>
+        <p><strong>API Demo Session &amp; Live Checks:</strong> <code>POST /demo/session</code> clones a pre-analyzed session (<span class="mono">597</span> frames, <span class="mono">9</span> strokes, <span class="mono">4</span> paired wall impacts, <span class="mono">31.45 km/h</span> peak) via API while keeping the opening upload wizard clean and gender-neutral. Live <code>/health</code>, <code>/demo/session</code>, and self-contained Research Report endpoints verified <span class="mono">HTTP 200/201/206</span>.</p>
       `
     },
     'HARD_FRAME_DIAGNOSIS_2026-11-30.md': {

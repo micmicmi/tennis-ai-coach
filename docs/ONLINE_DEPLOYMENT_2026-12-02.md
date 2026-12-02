@@ -13,7 +13,7 @@
 כדי לאפשר למבקרים ברשת להתנסות מיד בתוצאות מלאות בלי להמתין לריצת גלאי על וידאו חדש:
 
 - **סשן דמו מובנה (`demo/session/`):** הופק מסשן מאומת (`597` פריימים, מרחק קיר `3.5` מ׳, `handedness="right"`, `9` חבטות — כולן `Forehand` — ו־`4` פגיעות קיר מזווגות, שיא מהירות `31.45 km/h`), כולל קובץ הווידאו (`4.87 MB`), `overlay.json`, `result.json`, `calibration.json` ו־`session.json`.
-- **שיבוט מיידי ב־API ובאשף:** נקודת הקצה `POST /demo/session` משכפלת את ספריית `demo/session/` לסשן חדש ב־`SESSION_ROOT` (`/tmp/tennis_sessions` בענן), ובשלב 1 באשף (`web/app_modern.html`, `web/app_wizard.js`) נוסף כפתור **`צפה בדוגמה מוכנה`** (`loadDemoSession()`), לצד קישור ישיר לדוח המחקר בכותרת העליונה (`#research-nav-link` ← `/research/index_new.html`).
+- **שיבוט סשן דמו ב־API:** נקודת הקצה `POST /demo/session` משכפלת את ספריית `demo/session/` לסשן חדש ב־`SESSION_ROOT` (`/tmp/tennis_sessions` בענן). בממשק המשתמש הראשי הושאר מסך ההעלאה הנקי (ללא כפתור דמו גלוי, לבקשת המשתמשת), לצד קישור ישיר לדוח המחקר בכותרת העליונה (`#research-nav-link` ← `/research/index_new.html`) והתאמת הקופי באפליקציה ללשון רבים נייטרלית.
 - **ניטור תקינות (`GET /health`):** מחזיר את מצב הגלאי (`DETECTOR_MODE`), ההתקן (`LOCAL_DETECTOR_DEVICE`), והאם קובץ המשקל (`weights.pt`) קיים מקומית על הדיסק.
 
 ## 3. דוח מחקר עצמאי ואריזת קוד נקייה

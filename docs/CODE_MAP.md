@@ -47,7 +47,7 @@
 | קובץ | תפקיד |
 |---|---|
 | `serve.py` / `run_app.bat` / `hf_space/app.py` | הפעלת שרת `uvicorn` (מקומי ב־`127.0.0.1:8010` / `HOST`/`PORT`) או עטיפת Hugging Face `Gradio + ZeroGPU`. |
-| `web/app_modern.html`, `web/app_wizard.{js,css}`, `web/design_system.css` | אשף בן 4 שלבים, כפתור הדגמה מוכנה (`loadDemoSession()`), העלאת 4 MiB ברקע, SSE וקישור ישיר לדוח המחקר (`#research-nav-link`). |
+| `web/app_modern.html`, `web/app_wizard.{js,css}`, `web/design_system.css` | אשף בן 4 שלבים, העלאת 4 MiB ברקע, SSE, קופי נייטרלי ברבים וקישור ישיר לדוח המחקר (`#research-nav-link`). |
 | `web/canvas_player.js` | נגן מקור עם שכבות מסונכרנות ומסלול כדור שנקטע בזיהוי לא רציף; חלון ההגדלה מנוהל באשף. |
 | `web/coach_insights.js` | לוגיקת הצגת המלצות אימון ב־UI מוגבלות בראיות (`evidence-gated`). |
 | `web/classic/` | קובצי הממשק הקלאסי חסרים ומסומנים למחיקה ב־Git, אך נתיבים ישנים עדיין מפנים אליהם. |

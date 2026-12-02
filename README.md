@@ -43,11 +43,12 @@
 * **שלבים 11–16:** גלאי מגעי מחבט (`Contact`), שלילת כללים אנכיים/קוסינוס לקיר, נעילת `Wall Impulse` (`100% Precision`, `0 FP`), ומימוש שכבת הזיווג ומהירות הכדור (`analytics/pairing.py`).
 * **שלבים 17–19 (`ADR-025`–`ADR-028`):** הרצת `Validation` חד־פעמית (`03, 04`), מעבר לברירת המחדל `Contact NMS` + תיקון `handedness`, והרצת `Blind Final Test` חד־פעמית על `session05`.
 * **שלבים 20–21 (`ADR-029`–`ADR-031`):** בניית אפליקציית ה־Web המלאה, הוספת הזרמת SSE וסריקה מדורגת במעבר אחד, קידום הדוח המאוחד [reports/process/index_new.html](reports/process/index_new.html) וסנכרון ה־PDF.
-* **שלב 22 — בעבודה:** אימון מקומי, בדיקת אירועי YouTube 04 וניסוי הביקורת על session05 הושלמו. האפליקציה הוגדרה להשתמש במשקלי Roboflow המקוריים המותאמים; נדרש מבחן חדש לאחר כוונון או בחירת מודל לפי תוצאות המבחנים.
+* **שלבים 22–26 (`ADR-033`):** אימון `v2` על `37` פריימים קשים (`174/60`, `98.07% mAP@50`), הטמעת נרמול `Wall Impulse` (`Fix #1`) וחיתוך `Wall-Crop` מותנה (`Fix #2`), שהעלו את הזיווג ל־`60.6% F1` על `11` סרטוני ה־GT (`7,516` פריימים) ואת YouTube פי `7.5`.
+* **שלב 27 (`ADR-034`):** אריזה נקייה ל־GitHub (`micmicmi/tennis-ai-coach`), פריסה חיה ב־Hugging Face Spaces (`Gradio SDK + ZeroGPU`), נקודת קצה `POST /demo/session`, והתאמת הדוחות והממשק.
 
 ## גרסה חיה ברשת (Hugging Face Spaces + GitHub)
 
-* **אפליקציית ה־Web החיה:** https://mickeyjul07-tennis-ai-coach.hf.space/ (כולל כפתור **צפייה בסשן לדוגמה (Demo)** וניתוח סרטונים עם משקלי `v2`)
+* **אפליקציית ה־Web החיה:** https://mickeyjul07-tennis-ai-coach.hf.space/ (האשף המלא עם משקלי `v2` ותיקוני הקיר `#1` ו־`#2`)
 * **דוח המחקר וההנדסה ברשת:** https://mickeyjul07-tennis-ai-coach.hf.space/research/index_new.html
 * **עמוד ה־Space ב־Hugging Face:** https://huggingface.co/spaces/mickeyjul07/tennis-ai-coach
 * **מאגר GitHub:** https://github.com/micmicmi/tennis-ai-coach
@@ -62,7 +63,7 @@
 
 או בלחיצה על `run_app.bat`.
 
-* **ממשק המוצר:** `http://127.0.0.1:8010/` (כולל כפתור **צפייה בסשן לדוגמה (Demo)** לצפייה מיידית ללא העלאת סרטון)
+* **ממשק המוצר:** `http://127.0.0.1:8010/` (זמין גם נתיב API לשיבוט סשן דמו מובנה דרך `POST /demo/session`)
 * **דוח המחקר וההנדסה:** `http://127.0.0.1:8010/research/index_new.html`
 * **בדיקת תקינות (`Health`):** `http://127.0.0.1:8010/health`
 
@@ -73,7 +74,7 @@
 ## פריסה ברשת (GitHub + Hugging Face Spaces)
 
 1. **GitHub:** המאגר מכיל את קוד האפליקציה, הממשק (`web/`), דוח המחקר העצמאי (`reports/process/`), מודל ה־Pose (`models/pose/pose_landmarker_full.task`, `8.96 MB`), וסשן הדמו (`demo/session/`). משקלי `weights.pt` (`121.6 MB`) אינם נשמרים ב־GitHub (מעל מגבלת `100 MB`).
-2. **Hugging Face Spaces (Docker, `16 GB RAM`):** קבצי `Dockerfile`, `requirements-prod.txt` ו־`SPACE_README.md` בונים שרת `FastAPI` מלא בפורט `7860` עם `ffmpeg`, `MediaPipe Pose` ו־`RFDETRSmall` על `CPU`.
+2. **Hugging Face Spaces (`Gradio SDK + ZeroGPU`):** קבצי `hf_space/` (`app.py`, `requirements.txt`, `packages.txt`) ו־`SPACE_README.md` עוטפים את שרת `FastAPI` של האפליקציה עם `MediaPipe Pose` ו־`RFDETRSmall` (וקיים גם `Dockerfile` להפעלת קונטיינר מלאה בפורט `7860`).
 3. **טעינת משקלי `v2` בענן:** העלו את `models/rfdetr_small_hard_frames_v2/weights.pt` ישירות ל־Space דרך Git LFS או למודל ב־Hugging Face Hub והגדירו `HF_WEIGHTS_REPO_ID=<user>/<repo>` (או `DETECTOR_WEIGHTS_URL`) במשתני הסביבה של ה־Space; השרת יוריד אותו אוטומטית בהרצה הראשונה.
 
 אימות חוזה הנתונים, בדיקות האפליקציה, הדוח וה־Lint:

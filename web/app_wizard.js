@@ -61,7 +61,7 @@ if (typeof document !== 'undefined') (() => {
       stepAriaWord: 'שלב ',
       formAria: 'פרטי האימון',
       formTitle: 'פרטי האימון',
-      formSub: 'כדי להתאים את הניתוח לסרטון שלך',
+      formSub: 'כדי להתאים את הניתוח לסרטון שלכם',
       handednessLabel: 'יד חובטת דומיננטית',
       handRightOpt: 'יד ימין (Right-handed)',
       handLeftOpt: 'יד שמאל (Left-handed)',
@@ -70,15 +70,15 @@ if (typeof document !== 'undefined') (() => {
       distanceHelp: 'המרחק משמש לאומדן מהירות הכדור; התוצאה תלויה בדיוק ההערכה.',
       submitHidden: 'המשך',
       uploadStepLabel: '01 / מתחילים בסרטון',
-      uploadHeading: 'סרטון האימון שלך',
-      uploadSub: 'גררי לכאן סרטון או בחרי קובץ מהמכשיר',
+      uploadHeading: 'סרטון האימון שלכם',
+      uploadSub: 'גררו לכאן סרטון או בחרו קובץ מהמכשיר',
       chipDuration: 'מומלץ 15–25 שניות',
       chipSize: 'עד 500MB',
       chooseVideoBtn: 'בחירת סרטון מהמכשיר',
       noVideoYet: 'טרם נבחר סרטון',
       tipAria: 'טיפ לצילום',
       tipStrong: 'טיפ לפני שמתחילים',
-      tipBody: 'מקמי את המצלמה כך שהשחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק מהאירועים עלולים לא להתגלות.',
+      tipBody: 'מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק מהאירועים עלולים לא להתגלות.',
       uploadStatusInit: 'אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת האפליקציה.',
       sourceFrameAlt: 'פריים לכיול הקיר',
       calCanvasAria: 'סימון ארבע פינות הקיר באמצעות העכבר או מגע',
@@ -102,22 +102,19 @@ if (typeof document !== 'undefined') (() => {
       researchNavText: 'דוח המחקר ↗',
       researchLink: 'איך המערכת עובדת — דוח המחקר ↗',
       researchHref: '/research/index_new.html',
-      demoBtn: 'צפייה בסשן לדוגמה (Demo)',
-      demoBtnLoading: 'טוען סשן לדוגמה…',
-      demoLoadedDetails: 'סשן הדוגמה נטען לצפייה.',
       helpBackBtn: 'חזרה לאימון',
       expandedTitle: 'כיול מוגדל',
       expandedBackBtn: 'חזרה לכיול',
-      requestErrorFallback: 'הבקשה לא הושלמה. בדקי את הנתונים ונסי שוב.',
+      requestErrorFallback: 'הבקשה לא הושלמה. בדקו את הנתונים ונסו שוב.',
       step2Msg: 'סמנו 4 פינות של אזור הקיר; הכיול יישמר אוטומטית עם סיום ההעלאה.',
       cancelUpload: 'ביטול העלאה',
       cancelAnalysis: 'ביטול ניתוח',
       back: 'חזרה',
-      creatingSession: 'יוצרת אימון…',
+      creatingSession: 'יוצר אימון…',
       continueCal: 'המשך לכיול הקיר',
       uploadAndMark: 'העלאה וסימון הקיר',
       uploadingVideo: 'הסרטון בהעלאה…',
-      savingCal: 'שומרת כיול…',
+      savingCal: 'שומר כיול…',
       saveAndContinue: 'שמירת כיול והמשך',
       viewResults: 'צפייה בתוצאות',
       reloadResults: 'טעינת תוצאות מחדש',
@@ -128,16 +125,16 @@ if (typeof document !== 'undefined') (() => {
       badgeUnit: 'מ׳',
       localPreviewErr: 'התצוגה המקומית אינה זמינה. נטען פריים מהשרת לאחר ההעלאה.',
       waitCurrentOp: 'יש להמתין לסיום הפעולה הנוכחית לפני בחירת סרטון נוסף.',
-      invalidFileErr: 'בחרי סרטון MP4, MOV, M4V או AVI, בגודל עד 500MB ושאינו ריק.',
+      invalidFileErr: 'בחרו סרטון MP4, MOV, M4V או AVI, בגודל עד 500MB ושאינו ריק.',
       confirmReplaceVideo: 'החלפת סרטון תיצור אימון חדש. להמשיך?',
-      videoSelectedStatus: 'הסרטון נבחר. לחצי על "העלאה וסימון הקיר" להמשך.',
-      calUploadComplete: 'ההעלאה הושלמה. סמני ארבע פינות ושמרי את הכיול.',
+      videoSelectedStatus: 'הסרטון נבחר. לחצו על "העלאה וסימון הקיר" להמשך.',
+      calUploadComplete: 'ההעלאה הושלמה. סמנו ארבע פינות ושמרו את הכיול.',
       calUploadingBg: text => text + ' — אפשר כבר לסמן פינות ולשמור.',
       chooseVideoBeforeUpload: 'יש לבחור סרטון אימון לפני ההעלאה.',
       uploadNotComplete: 'ההעלאה לא הושלמה: ',
-      qNeed4: 'סמני ארבע פינות של אזור הקיר.',
-      qCrossed: 'הנקודות מצטלבות או אינן קמורות. אפסי וסמני לפי הסדר.',
-      qTooSmall: 'שטח הכיול קטן מדי. בחרי פינות רחוקות יותר זו מזו.',
+      qNeed4: 'סמנו ארבע פינות של אזור הקיר.',
+      qCrossed: 'הנקודות מצטלבות או אינן קמורות. אפסו וסמנו לפי הסדר.',
+      qTooSmall: 'שטח הכיול קטן מדי. בחרו פינות רחוקות יותר זו מזו.',
       qSmallWarn: 'הכיול תקין; שטח קיר קטן עלול לפגוע בדיוק.',
       qGood: 'ארבע הפינות תקינות ומוכנות לשמירה.',
       confirmCalEdit: 'שינוי הכיול ידרוש ניתוח חדש. להמשיך?',
@@ -148,12 +145,12 @@ if (typeof document !== 'undefined') (() => {
       liveWallSuffix: n => n === 1 ? ' · פגיעת קיר אחת' : ' · ' + n + ' פגיעות קיר',
       analysisStarted: 'הניתוח התחיל',
       analysisCancelHint: 'אפשר לבטל את הניתוח. אין צורך להשאיר את הסרטון מתנגן.',
-      sseDisconnected: 'החיבור לעדכונים נותק; מנסה להתחבר ובודקת את מצב הניתוח.',
+      sseDisconnected: 'החיבור לעדכונים נותק; מנסה להתחבר ולבדוק את מצב הניתוח.',
       stageLabels: { queued: 'ממתין בתור', setup: 'טעינת מודלים', analysis: 'זיהוי ומעקב', events: 'חישוב אירועים', results_ready: 'התוצאות מוכנות', rendering: 'הכנת סרטון מסומן', complete: 'הניתוח הושלם', failed: 'הניתוח לא הושלם', cancelled: 'הניתוח בוטל' },
       stageProgressDefault: 'הניתוח מתקדם',
       analyzingVideoDefault: 'מנתח את הסרטון',
       setupDetails: 'המודלים נטענים והפריים הראשון מתכונן. בפעם הראשונה הפעולה עשויה להימשך מספר דקות.',
-      frameDetails: n => `נסרקו ${n} פריימים. הניתוח מתבצע במחשב שלך.`,
+      frameDetails: n => `נסרקו ${n} פריימים. הניתוח מתבצע כעת.`,
       scanningDetails: 'הסרטון נסרק ומזוהים אירועי האימון.',
       preparingMp4Pct: pct => 'מכין קובץ MP4 להורדה… ' + pct + '%',
       mp4Ready: 'קובץ ה-MP4 מוכן להורדה.',
@@ -162,28 +159,28 @@ if (typeof document !== 'undefined') (() => {
       resultsSavedMsg: 'תוצאות הניתוח נשמרו. אפשר לצפות בנתונים.',
       analysisCancelledMsg: 'הניתוח בוטל. אפשר להתחיל שוב.',
       analysisFailedMsg: 'הניתוח נכשל. אפשר לנסות שוב.',
-      noImpactsMsg: 'לא נמצאה פגיעת קיר שזווגה לחבטה. ייתכן שפגיעות או חבטות הוחמצו, או שזוהו ללא זיווג; ללא זיווג לא ניתן לחשב מהירות או מיקום פגיעה לחבטה. ודאי שהכדור והקיר נראים היטב ושאזור הקיר סומן במדויק.',
+      noImpactsMsg: 'לא נמצאה פגיעת קיר שזווגה לחבטה. ייתכן שפגיעות או חבטות הוחמצו, או שזוהו ללא זיווג; ללא זיווג לא ניתן לחשב מהירות או מיקום פגיעה לחבטה. ודאו שהכדור והקיר נראים היטב ושאזור הקיר סומן במדויק.',
       insightsLiveReady: 'התובנות והנגן המסונכרן מוכנים לצפייה כעת.',
       insightsVideoPending: 'התובנות זמינות כעת. הסרטון המסומן יוצג בסיום הכנתו.',
       placeholderPending: 'הסרטון המסומן בהכנה… התובנות זמינות למטה.',
       placeholderNone: 'אין סרטון מסומן זמין לאימון הזה. אפשר להתחיל אימון חדש.',
       preparingMp4: 'מכין קובץ MP4 להורדה…',
       pressPlay: 'לחצו על פליי בנגן כדי להתחיל.',
-      uploadAbortedMsg: 'ההעלאה בוטלה. בחרי את הסרטון מחדש לפני ניסיון נוסף.',
+      uploadAbortedMsg: 'ההעלאה בוטלה. בחרו את הסרטון מחדש לפני ניסיון נוסף.',
       confirmNewSession: 'להתחיל אימון חדש? קובצי התוצאה נשמרים בשרת.',
       uploadStatusReset: 'אפשר לכייל את הקיר בזמן שהסרטון עולה ברקע.',
       newSessionBadge: 'אימון חדש',
       prevUploadInterrupted: 'העלאת הסרטון הקודמת נקטעה לפני שהושלמה.',
-      prevUploadInterruptedMsg: 'העלאת הסרטון הקודמת נקטעה באמצע. בחרי שוב את הקובץ המקומי או התחילי אימון חדש.',
+      prevUploadInterruptedMsg: 'העלאת הסרטון הקודמת נקטעה באמצע. בחרו שוב את הקובץ המקומי או התחילו אימון חדש.',
       alreadyUploadedDetails: 'סרטון האימון כבר הועלה לשרת. אפשר להמשיך לכיול.',
       interruptedAnalysisMsg: 'הניתוח הקודם הופסק כשהשרת נסגר. אפשר להתחיל אותו מחדש.',
-      sessionRestoredSelectFile: 'האימון שוחזר. בחרי שוב את הקובץ המקומי.',
+      sessionRestoredSelectFile: 'האימון שוחזר. בחרו שוב את הקובץ המקומי.',
       restoreFailedMsg: 'לא ניתן לשחזר את האימון הקודם. אפשר להתחיל אימון חדש.',
       browserCodecFallback: 'הדפדפן לא תומך בקידוד המקומי. מכין סרטון MP4 תואם…',
       cannotPlayInBrowser: 'לא ניתן לנגן את הסרטון בדפדפן. אפשר להוריד אותו ולצפות במחשב.',
       helpSteps: [
-        'בחרי יד דומיננטית, מרחק ממקום החבטה לקיר וסרטון אימון. פריים מקומי מאפשר לכייל את הקיר בזמן שהקובץ עולה ברקע.',
-        'בחרי פריים שבו הקיר ברור. סמני שמאל־עליון, ימין־עליון, ימין־תחתון ושמאל־תחתון. שינוי הפריים מאפס את הנקודות; איפוס מאפשר לסמן מחדש.',
+        'בחרו יד דומיננטית, מרחק ממקום החבטה לקיר וסרטון אימון. פריים מקומי מאפשר לכייל את הקיר בזמן שהקובץ עולה ברקע.',
+        'בחרו פריים שבו הקיר ברור. סמנו שמאל־עליון, ימין־עליון, ימין־תחתון ושמאל־תחתון. שינוי הפריים מאפס את הנקודות; איפוס מאפשר לסמן מחדש.',
         'הניתוח סורק את הסרטון כולו ואז מחשב אירועים. אפשר לבטל. כשהנתונים מוכנים אפשר לצפות בהם לפני סיום הכנת הסרטון המסומן.',
         'לחצו על פליי לצפייה בסרטון המסומן בתצוגה רחבה. חזרה או Escape מחזירים למסך. תובנות האימון מופיעות מתחת לסרטון, ואפשר להוריד אותו כשיצירתו מסתיימת.'
       ],
@@ -252,9 +249,6 @@ if (typeof document !== 'undefined') (() => {
       researchNavText: 'Research Report ↗',
       researchLink: 'How the system works — Research Report ↗',
       researchHref: '/research/index_new.html?lang=en',
-      demoBtn: 'Load Sample Demo Session',
-      demoBtnLoading: 'Loading sample session…',
-      demoLoadedDetails: 'Sample demo session loaded.',
       helpBackBtn: 'Back to session',
       expandedTitle: 'Expanded Calibration',
       expandedBackBtn: 'Back to calibration',
@@ -1454,8 +1448,6 @@ if (typeof document !== 'undefined') (() => {
       navResearch.textContent = L.researchNavText;
       navResearch.setAttribute('href', L.researchHref);
     }
-    const demoBtn = $('#load-demo-btn');
-    if (demoBtn && !state.creating) demoBtn.textContent = L.demoBtn;
     const rLink = $('#help-dialog .research-link');
     if (rLink) {
       rLink.textContent = L.researchLink;
@@ -1494,41 +1486,6 @@ if (typeof document !== 'undefined') (() => {
     updateActions();
   }
   function setTextSafe(sel, val) { const el = $(sel); if (el) el.textContent = val; }
-  async function loadDemoSession() {
-    if (state.busy || state.creating || state.uploadingInitialChunk || state.jobBusy) return;
-    const L = t();
-    const demoBtn = $('#load-demo-btn');
-    state.busy = true; state.creating = true;
-    if (demoBtn) { demoBtn.disabled = true; demoBtn.textContent = L.demoBtnLoading; }
-    updateActions();
-    try {
-      const session = await post('/demo/session', {});
-      abortPartialUpload(); stopEvents(); clearResults(); releaseSource(); state.generation++;
-      state.sessionId = session.session_id;
-      state.settings = { handedness: session.handedness, wall_distance_m: session.wall_distance_m };
-      $('#handedness').value = session.handedness; $('#wall-distance').value = session.wall_distance_m;
-      if (sessionBadge) sessionBadge.textContent = L.badgeHand(session.handedness) + ' · ' + session.wall_distance_m + ' ' + L.badgeUnit;
-      state.file = null;
-      state.uploaded = true;
-      state.uploadComplete = true;
-      state.uploadedBytes = Number(session.uploaded_bytes) || 0;
-      state.uploadTotalBytes = Number(session.upload_total_bytes) || 0;
-      state.calibrated = true;
-      state.render = false;
-      state.videoReady = false;
-      state.sourceUrl = session.source_video_url || ('/sessions/' + session.session_id + '/source-video');
-      $('#file-details').textContent = L.demoLoadedDetails;
-      await loadResult();
-      go(4, true);
-    } catch (error) {
-      message(error.message, true);
-    } finally {
-      state.busy = false; state.creating = false;
-      if (demoBtn) { demoBtn.disabled = false; demoBtn.textContent = t().demoBtn; }
-      updateActions();
-    }
-  }
-  $('#load-demo-btn')?.addEventListener('click', loadDemoSession);
   $('#lang-toggle')?.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'he' : 'en'));
   new ResizeObserver(fitCalibration).observe($('#workspace'));
   window.addEventListener('beforeunload', () => { persist(); stopEvents(); abortPartialUpload(true); });

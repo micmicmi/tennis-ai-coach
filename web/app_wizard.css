@@ -3052,26 +3052,6 @@ body {
   margin: 6px 0;
 }
 
-.setup-footer-row {
-  margin-top: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.demo-launch-btn {
-  white-space: nowrap;
-  padding: 9px 16px;
-  font-size: 0.9rem;
-}
-
-.setup-footer-row #upload-status {
-  padding-top: 0;
-  margin: 0;
-}
-
 #workspace.app-workspace .action-bar {
   padding: 16px 26px;
   border-bottom-left-radius: 22px;
