@@ -276,3 +276,40 @@ def test_wall_impulse_adaptive_60fps_720p_and_2d_rebound_fallback():
     res_h = detect_wall_impulses(h_frames, h_tracks, h_wall, adaptive, fps=30.0)
     assert [e["frame_index"] for e in res_h["events"]] == [2]
 
+    # Distant-camera 2D rebound (~4.0 px/frame >= 3.5) is caught when cosine <= 0.65,
+    # whereas straight-line speed drop of ~4.0 px/frame (cosine > 0.65) stays rejected.
+    assert WallImpulseConfig().min_2d_impulse_px == 3.5
+    pts_distant = (
+        (360.0, 420.0, 12, 12),
+        (362.0, 420.0, 12, 12),
+        (364.0, 420.0, 12, 12),
+        (362.0, 420.0, 12, 12),
+        (360.0, 420.0, 12, 12),
+    )
+    d_frames = tuple(
+        FrameDetections(i, 1080, 1920, (Detection("tennis_ball", 0.9, x, y, w, h),))
+        for i, (x, y, w, h) in enumerate(pts_distant)
+    )
+    d_tracks = [
+        {"frame_index": i, "x": x, "y": y, "confidence": 0.9, "segment_id": 1, "observed": True}
+        for i, (x, y, _, _) in enumerate(pts_distant)
+    ]
+    assert [e["frame_index"] for e in detect_wall_impulses(d_frames, d_tracks, h_wall, adaptive, fps=30.0)["events"]] == [2]
+
+    pts_straight = (
+        (360.0, 420.0, 12, 12),
+        (365.0, 420.0, 12, 12),
+        (370.0, 420.0, 12, 12),
+        (371.0, 420.0, 12, 12),
+        (372.0, 420.0, 12, 12),
+    )
+    s_frames = tuple(
+        FrameDetections(i, 1080, 1920, (Detection("tennis_ball", 0.9, x, y, w, h),))
+        for i, (x, y, w, h) in enumerate(pts_straight)
+    )
+    s_tracks = [
+        {"frame_index": i, "x": x, "y": y, "confidence": 0.9, "segment_id": 1, "observed": True}
+        for i, (x, y, _, _) in enumerate(pts_straight)
+    ]
+    assert not detect_wall_impulses(s_frames, s_tracks, h_wall, adaptive, fps=30.0)["events"]
+

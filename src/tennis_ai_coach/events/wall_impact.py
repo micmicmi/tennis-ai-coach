@@ -72,7 +72,7 @@ class WallImpulseConfig:
     reference_height_px: float = 1920.0
     min_speed_for_ratio_guard_px: float = 8.0
     enable_2d_rebound_fallback: bool = False
-    min_2d_impulse_px: float = 5.0
+    min_2d_impulse_px: float = 3.5
     max_2d_rebound_cosine: float = 0.65
 
     def __post_init__(self):
