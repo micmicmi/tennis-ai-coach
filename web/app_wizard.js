@@ -481,6 +481,8 @@ if (typeof document !== 'undefined') (() => {
     if (state.step === 4 && step !== 4) $('#result-video').pause();
     state.step = step;
     panels.forEach((id, i) => { $('#' + id).hidden = i + 1 !== step; });
+    const filmingTip = $('.filming-tip');
+    if (filmingTip) filmingTip.hidden = step !== 1;
     renderStepHeader();
     const stepTitle = $('#step-title');
     if (expandCalibration) expandCalibration.hidden = step !== 2;

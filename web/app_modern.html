@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="light dark">
   <title>Tennis AI Coach - האימון שלי</title>
   <link rel="stylesheet" href="/design_system.css">
-  <link rel="stylesheet" href="/app_wizard.css?v=20261128">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261202-tip">
   <script src="/coach_insights.js" defer></script>
   <script src="/canvas_player.js?v=20261120" defer></script>
-  <script src="/app_wizard.js?v=20261128-wall-message" defer></script>
+  <script src="/app_wizard.js?v=20261202-tip" defer></script>
 </head>
 
 <body>
@@ -41,6 +41,13 @@
       </ol>
       <p id="compact-step">שלב 1 מתוך 4 — אימון וסרטון</p>
     </nav>
+    <aside class="filming-tip" aria-label="טיפ לצילום">
+      <span class="tip-mark" aria-hidden="true">✦</span>
+      <div><strong>טיפ לפני שמתחילים</strong>
+        <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
+          מהאירועים עלולים לא להתגלות.</p>
+      </div>
+    </aside>
     <div class="workspace-card">
       <div class="workspace-heading">
         <div>
@@ -94,13 +101,6 @@
             </label>
             <p id="file-details">טרם נבחר סרטון</p>
           </div>
-          <aside class="filming-tip" aria-label="טיפ לצילום">
-            <span class="tip-mark" aria-hidden="true">✦</span>
-            <div><strong>טיפ לפני שמתחילים</strong>
-              <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
-                מהאירועים עלולים לא להתגלות.</p>
-            </div>
-          </aside>
           <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת
             האפליקציה.</p>
         </section>

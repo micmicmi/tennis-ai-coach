@@ -3994,16 +3994,22 @@ dialog {
 .setup-form-intro p { color: var(--text-secondary); font-size: 13px; }
 .section-number { color: var(--accent-link); font-weight: 800; font-size: 13px; padding-top: 3px; }
 #setup-panel .form-field { width: 100%; }
+@keyframes filmingTipFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .filming-tip {
-  grid-column: 1 / -1;
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  padding: 14px 16px;
+  padding: 14px 18px;
+  border: 1px solid rgba(0, 168, 107, 0.24);
   border-inline-start: 3px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--surface-accent);
+  animation: filmingTipFadeIn 800ms ease-out 180ms both;
 }
+.filming-tip[hidden] { display: none; }
 .tip-mark { color: var(--accent-link); font-size: 19px; line-height: 1.4; }
 .filming-tip strong { font-size: 14px; }
 .filming-tip p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
@@ -4013,7 +4019,7 @@ dialog {
   #setup-panel .upload-box, #setup-panel .setup-form-inline { grid-column: 1; grid-row: auto; }
   #setup-panel .upload-box { grid-row: 1; }
   #setup-panel .setup-form-inline { grid-row: 2; }
-  #setup-panel .filming-tip, #setup-panel .setup-footer-row { grid-column: 1; }
+  #setup-panel .setup-footer-row { grid-column: 1; }
 }
 
 /* LTR overrides for English mode without altering visual design */
