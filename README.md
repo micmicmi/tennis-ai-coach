@@ -22,7 +22,7 @@
 
 * **אשף Web ב־4 שלבים (`/` ב־[web/app_modern.html](web/app_modern.html)):** אימון וסרטון, כיול הקיר, ניתוח ותוצאות בלשון רבים נייטרלית, בחירת יד דומיננטית ומרחק מהקיר (`2.0–6.0 מ'`), כיול ב־4 פינות ותובנות זהירות המבוססות על הנתונים הזמינים (ללא כפתור דמו גלוי ב־Step 1, תוך שמירת `POST /demo/session` ב־API).
 * **סריקת ניתוח במעבר אחד והעלאה מדורגת (`StreamingSessionAnalyzer`, `ProgressiveVideoReader`):** העלאת וידאו ברקע ב־chunks של `4MB` במקביל לכיול (`PUT /sessions/{id}/upload-chunk`), זיהוי מקומי/אוטומטי עם `Wall-Crop` מותנה בסיום הסריקה, והזרמת חבטות בזמן אמת דרך SSE (`GET /sessions/{id}/events`).
-* **דוח המחקר וההנדסה הרשמי:** [reports/process/index_new.html](reports/process/index_new.html) זמין מתוך האפליקציה בנתיב `/research/index_new.html` (ובאנגלית ב־`?lang=en` דרך [`index_new_en.js`](reports/process/index_new_en.js)), כולל נכסי מדיה פנימיים תחת `reports/process/assets/media/` וקישור דו־כיווני אל `/`. הדוח מיוצא גם כ־[TENNIS_AI_COACH_PROCESS_REPORT.pdf](TENNIS_AI_COACH_PROCESS_REPORT.pdf).
+* **דוח המחקר וההנדסה הרשמי:** [reports/process/index_new.html](reports/process/index_new.html) זמין מתוך האפליקציה בנתיב `/research/index_new.html` (ובאנגלית ב־`?lang=en` דרך [`index_new_en.js`](reports/process/index_new_en.js)), כולל נכסי מדיה פנימיים תחת `reports/process/assets/media/` וקישור דו־כיווני אל `/` (עותק ההדפסה המקומי `TENNIS_AI_COACH_PROCESS_REPORT.pdf` נשמר מקומית בלבד).
 * **צפייה ותיקוני שימושיות:** נגן canvas מציג תוצאות לצד סרטון המקור לפני ייצוא MP4; צפייה מוגדלת נפתחת בחלון לייטבוקס השומר על יחס הממדים הטבעי של המדיה. מסלול הכדור נקטע בפערי זיהוי, קפיצות והיפוכים חדים (`Kalman` נשאר כבוי).
 
 ## ציוני דרך (שלבים 0–27)
@@ -79,7 +79,7 @@ node tests/coach_insights_checks.cjs
 ## מסמכי כניסה
 
 * [reports/process/index_new.html](reports/process/index_new.html) — דוח התהליך והמחקר הרשמי (עברית + אנגלית דרך [index_new_en.js](reports/process/index_new_en.js)).
-* [TENNIS_AI_COACH_PROCESS_REPORT.pdf](TENNIS_AI_COACH_PROCESS_REPORT.pdf) — עותק הדפסה מעודכן של הדוח הרשמי (סונכרן ל־`02.12.2026`).
+* `TENNIS_AI_COACH_PROCESS_REPORT.pdf` — עותק הדפסה מקומי של הדוח הרשמי (לשימוש אישי/מקומי בלבד; מוחרג מ־GitHub דרך `prepare_release_repo.py`).
 * [docs/ONLINE_DEPLOYMENT_2026-12-02.md](docs/ONLINE_DEPLOYMENT_2026-12-02.md) — דוח הפריסה ל־GitHub ו־Hugging Face Spaces, הורדת משקלי `v2` וסשן הדמו.
 * [docs/HARD_FRAMES_V2_RETRAIN_2026-11-30.md](docs/HARD_FRAMES_V2_RETRAIN_2026-11-30.md) ו־[docs/WALL_PAIRING_FIX1_FIX2_2026-12-01.md](docs/WALL_PAIRING_FIX1_FIX2_2026-12-01.md) — אימון `v2` (`174/60`), תיקוני הקיר `#1+#2` ומבחן 11 סרטוני GT.
 * [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) — תמונת מצב עדכנית לפי שלבים.

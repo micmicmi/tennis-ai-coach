@@ -31,7 +31,10 @@ def should_include(rel: pathlib.Path, *, include_weights: bool = False) -> bool:
     """Return True when a repository path belongs in the clean standalone release."""
     parts = rel.parts
     name = rel.name
-    if name in {".env", "desktop.ini", "Thumbs.db", ".DS_Store"} or name.endswith((".pyc", ".pyo")):
+    if (
+        name in {".env", "desktop.ini", "Thumbs.db", ".DS_Store", "TENNIS_AI_COACH_PROCESS_REPORT.pdf"}
+        or name.endswith((".pyc", ".pyo"))
+    ):
         return False
     if any(part in SKIP_DIRS for part in parts):
         return False
