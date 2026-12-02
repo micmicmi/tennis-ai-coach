@@ -23,6 +23,7 @@ SKIP_DIRS = {
     "outputs",
     "graphify-out",
     "tennis_defense_audit",
+    "hf_space",
 }
 
 
@@ -89,6 +90,14 @@ def export_repo(target: pathlib.Path, *, hf_space: bool = False, include_weights
         space_readme = ROOT / "SPACE_README.md"
         if space_readme.is_file():
             shutil.copy2(space_readme, target / "README.md")
+        hf_dir = ROOT / "hf_space"
+        for filename in ("app.py", "requirements.txt", "packages.txt"):
+            src_file = hf_dir / filename
+            if src_file.is_file():
+                dst_file = target / filename
+                shutil.copy2(src_file, dst_file)
+                count += 1
+                total_bytes += dst_file.stat().st_size
     return count, total_bytes
 
 
