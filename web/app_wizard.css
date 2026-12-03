@@ -2728,7 +2728,7 @@ dialog::backdrop {
 
 .coach-insights {
   padding: 10px;
-  max-height: 34dvh;
+  max-height: 40dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable
@@ -3660,12 +3660,19 @@ select {
 }
 
 @keyframes downloadSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes downloadIndeterminate {
-  0% { transform: translateX(120%); }
-  100% { transform: translateX(-160%); }
+  0% {
+    transform: translateX(120%);
+  }
+
+  100% {
+    transform: translateX(-160%);
+  }
 }
 
 .coach-insights {
@@ -3674,7 +3681,7 @@ select {
   border-color: var(--border-subtle);
   border-inline-start-color: var(--accent);
   box-shadow: none;
-  overflow-y: visible
+  overflow-y: visible;
 }
 
 .coach-heading h2,
@@ -4084,14 +4091,25 @@ dialog {
   font-weight: 750;
   letter-spacing: .04em;
 }
-#step-title { font-size: 25px; }
+
+#step-title {
+  font-size: 25px;
+}
+
 #setup-panel {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr);
   align-items: stretch;
   gap: 20px;
 }
-#setup-panel .upload-box { grid-column: 1; grid-row: 1; position: relative; padding: 46px 24px 28px; }
+
+#setup-panel .upload-box {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  padding: 46px 24px 28px;
+}
+
 .upload-step-label {
   position: absolute;
   inset-block-start: 16px;
@@ -4100,7 +4118,12 @@ dialog {
   font-size: 12px;
   font-weight: 700;
 }
-#setup-panel .upload-box h3 { margin: 0; font-size: 20px; }
+
+#setup-panel .upload-box h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
 #setup-panel .setup-form-inline {
   grid-column: 2;
   grid-row: 1;
@@ -4112,15 +4135,44 @@ dialog {
   border-radius: 14px;
   background: var(--surface-subtle);
 }
-.setup-form-intro { display: flex; gap: 10px; align-items: flex-start; }
-.setup-form-intro h3 { margin: 0; font-size: 16px; }
-.setup-form-intro p { color: var(--text-secondary); font-size: 13px; }
-.section-number { color: var(--accent-link); font-weight: 800; font-size: 13px; padding-top: 3px; }
-#setup-panel .form-field { width: 100%; }
-@keyframes filmingTipFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+
+.setup-form-intro {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
 }
+
+.setup-form-intro h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.setup-form-intro p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.section-number {
+  color: var(--accent-link);
+  font-weight: 800;
+  font-size: 13px;
+  padding-top: 3px;
+}
+
+#setup-panel .form-field {
+  width: 100%;
+}
+
+@keyframes filmingTipFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .filming-tip {
   display: flex;
   gap: 12px;
@@ -4132,34 +4184,75 @@ dialog {
   background: var(--surface-accent);
   animation: filmingTipFadeIn 800ms ease-out 180ms both;
 }
-.filming-tip[hidden] { display: none; }
-.tip-mark { color: var(--accent-link); font-size: 19px; line-height: 1.4; }
-.filming-tip strong { font-size: 14px; }
-.filming-tip p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
-#setup-panel .setup-footer-row { grid-column: 1 / -1; }
+
+.filming-tip[hidden] {
+  display: none;
+}
+
+.tip-mark {
+  color: var(--accent-link);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.filming-tip strong {
+  font-size: 14px;
+}
+
+.filming-tip p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#setup-panel .setup-footer-row {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 760px) {
-  #setup-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  #setup-panel .upload-box, #setup-panel .setup-form-inline { grid-column: 1; grid-row: auto; }
-  #setup-panel .upload-box { grid-row: 1; }
-  #setup-panel .setup-form-inline { grid-row: 2; }
-  #setup-panel .setup-footer-row { grid-column: 1; }
+  #setup-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #setup-panel .upload-box,
+  #setup-panel .setup-form-inline {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #setup-panel .upload-box {
+    grid-row: 1;
+  }
+
+  #setup-panel .setup-form-inline {
+    grid-row: 2;
+  }
+
+  #setup-panel .setup-footer-row {
+    grid-column: 1;
+  }
 }
 
 /* LTR overrides for English mode without altering visual design */
 html[dir="ltr"] select {
   background-position: right 14px center;
 }
+
 html[dir="ltr"] .skip-link {
   right: auto;
   left: 10px;
 }
+
 html[dir="ltr"] .expand-calibration {
   left: auto;
   right: 8px;
 }
+
 html[dir="ltr"] .coach-tips {
   padding: 0 0 0 20px;
 }
+
 html[dir="ltr"] .coach-tips li::before {
   right: auto;
   left: -20px;
