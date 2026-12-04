@@ -1331,7 +1331,10 @@
     }
 
     .table-wrap {
-      overflow-x: hidden;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
       background: #fff;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
@@ -5433,8 +5436,6 @@
           <div>
             <span class="decision-pill">Ground Truth &amp; Predictions</span>
             <div style="display:flex; align-items:center; gap:0.5rem; margin:0.45rem 0;">
-              <span
-                style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--court-emerald); flex-shrink:0;"></span>
               <strong style="color:var(--court-emerald); font-size:0.9rem;">נמדד ישירות · נתוני גלם וחיזויי
                 גלאים</strong>
             </div>
@@ -5454,8 +5455,6 @@
           <div>
             <span class="decision-pill">Physical Estimations</span>
             <div style="display:flex; align-items:center; gap:0.5rem; margin:0.45rem 0;">
-              <span
-                style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--sky-blue); flex-shrink:0;"></span>
               <strong style="color:var(--sky-blue); font-size:0.9rem;">מוערך בקירוב · חישוב פיזיקלי</strong>
             </div>
             <ul
@@ -5474,8 +5473,6 @@
           <div>
             <span class="decision-pill">Algorithmic Inferences</span>
             <div style="display:flex; align-items:center; gap:0.5rem; margin:0.45rem 0;">
-              <span
-                style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--amber-warn); flex-shrink:0;"></span>
               <strong style="color:var(--amber-warn); font-size:0.9rem;">מוסק · היוריסטיקה וספים אלגוריתמיים</strong>
             </div>
             <ul

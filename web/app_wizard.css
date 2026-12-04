@@ -2943,6 +2943,17 @@ body {
   font-weight: 850;
   font-size: 14px;
   margin-inline-end: 6px;
+  color: #fff;
+}
+
+.brand-tc-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #workspace.app-workspace .workspace-card {
