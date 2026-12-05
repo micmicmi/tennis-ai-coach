@@ -179,7 +179,7 @@ select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300f098' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 14px center;
-  padding-inline-start: 38px
+  /* padding-inline-start: 38px */
 }
 
 input:focus,
@@ -3758,7 +3758,7 @@ select {
 
 .coach-tips {
   padding: 0;
-  padding-inline-start: 8px
+  padding-inline-start: 0px
 }
 
 .coach-tips li {
@@ -4334,7 +4334,7 @@ html[dir="ltr"] .coach-tips li::before {
   position: relative;
   margin: 0;
   padding: 6px 24px 0;
-  background: var(--surface-subtle, #ffffff);
+  background: var(#ffffff);
   border-bottom: 1px solid var(--border-subtle, #ffffff);
   border-top-left-radius: inherit;
   border-top-right-radius: inherit;
@@ -4378,7 +4378,7 @@ html[dir="ltr"] .coach-tips li::before {
 }
 
 .workspace-card .stepper button:hover:not(:disabled) {
-  background: rgba(4, 120, 87, 0.05);
+  /* background: rgba(4, 120, 87, 0.05); */
   color: var(--text, #0f172a);
 }
 
