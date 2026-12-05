@@ -1512,7 +1512,7 @@ if (typeof document !== 'undefined') (() => {
       }
       clearResults();
       releaseSource();
-      const session = await post('/demo/session', {});
+      const session = await (await post('/demo/session', {})).json();
       state.sessionId = session.session_id;
       state.settings = { handedness: session.handedness, wall_distance_m: session.wall_distance_m };
       $('#handedness').value = session.handedness;
