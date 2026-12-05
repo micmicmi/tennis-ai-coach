@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Tennis AI Coach - האימון שלי</title>
   <link rel="stylesheet" href="/design_system.css">
-  <link rel="stylesheet" href="/app_wizard.css?v=20261205-step4">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261205-tip">
   <script src="/coach_insights.js" defer></script>
   <script src="/canvas_player.js?v=20261120" defer></script>
   <script src="/app_wizard.js?v=20261205-fold" defer></script>
@@ -27,7 +27,8 @@
       <strong>Tennis AI Coach<small>מערכת אימון וניתוח וידאו מול קיר</small></strong>
     </a>
     <nav aria-label="ניווט">
-      <a id="research-nav-link" class="text-button" href="/research/index_new.html" target="_blank" rel="noopener">דוח המחקר ↗</a>
+      <a id="research-nav-link" class="text-button" href="/research/index_new.html" target="_blank" rel="noopener">דוח
+        המחקר ↗</a>
       <button id="lang-toggle" class="text-button" type="button" aria-label="Switch language to English">EN</button>
       <button id="help-button" class="text-button" type="button">עזרה</button>
     </nav>
@@ -58,7 +59,7 @@
       <div class="stage-content">
         <section id="setup-panel" class="stage" aria-labelledby="step-title">
           <form id="session-form" class="setup-form setup-form-inline" aria-label="פרטי האימון">
-            <div class="setup-form-intro"><span class="section-number">02</span>
+            <div class="setup-form-intro"><span class="section-number" style="color: #007a4e;">02</span>
               <div>
                 <h3>פרטי האימון</h3>
                 <p>כדי להתאים את הניתוח לסרטון שלכם</p>
@@ -76,17 +77,12 @@
               <label for="wall-distance">מרחק משוער מהקיר (2–6 מטר)</label>
               <input id="wall-distance" type="number" min="2.0" max="6.0" step="0.1" value="3.0" inputmode="decimal"
                 required aria-describedby="distance-help">
-              <small id="distance-help" class="field-help">טווח מותר: 2–6 מטר (ברירת מחדל: 3.0 מ׳). המרחק משמש לאומדן מהירות הכדור; התוצאה תלויה בדיוק ההערכה.</small>
+              <small id="distance-help" class="field-help">המרחק משמש לאומדן
+                מהירות הכדור; התוצאה תלויה בדיוק ההערכה.</small>
             </div>
             <button type="submit" hidden tabindex="-1">המשך</button>
           </form>
           <div id="upload-dropzone" class="upload-box">
-            <aside class="filming-tip" aria-label="טיפ לצילום">
-              <div><strong>טיפ לפני שמתחילים</strong>
-                <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
-                  מהאירועים עלולים לא להתגלות.</p>
-              </div>
-            </aside>
             <h3>סרטון האימון שלכם</h3>
             <p class="upload-sub">גררו לכאן סרטון או בחרו קובץ מהמכשיר</p>
             <div class="upload-format-chips">
@@ -102,6 +98,13 @@
             </label>
             <p id="file-details">טרם נבחר סרטון</p>
           </div>
+          <aside class="filming-tip" aria-label="טיפ לצילום">
+            <div><strong>טיפ לפני שמתחילים</strong>
+              <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור,
+                חלק
+                מהאירועים עלולים לא להתגלות.</p>
+            </div>
+          </aside>
         </section>
         <section id="calibration-panel" class="stage calibration-layout" hidden aria-labelledby="step-title">
           <div class="calibration-viewport" id="calibration-viewport">
@@ -194,8 +197,11 @@
               <p id="coach-feedback" class="visually-hidden" role="status" aria-live="polite"></p>
             </section>
             <div class="video-actions">
-              <a id="download-video" class="download-video" href="#" hidden><span
-                  class="download-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M3 13.25h10"/></svg></span><span class="download-label">הורדת הסרטון</span></a>
+              <a id="download-video" class="download-video" href="#" hidden><span class="download-icon"
+                  aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M3 13.25h10" />
+                  </svg></span><span class="download-label">הורדת הסרטון</span></a>
               <div id="download-progress-track" class="download-progress-track" hidden aria-hidden="true">
                 <div id="download-progress-fill" class="download-progress-fill"></div>
               </div>
@@ -211,7 +217,8 @@
         <button id="wizard-next" class="primary" type="button">העלאה וסימון הקיר</button>
       </div>
       <p id="workflow-status" role="status" aria-live="polite"></p>
-      <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת האפליקציה.</p>
+      <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת
+        האפליקציה.</p>
     </footer>
   </main>
   <dialog id="wide-player" aria-labelledby="wide-player-title">
