@@ -66,11 +66,11 @@ if (typeof document !== 'undefined') (() => {
       formTitle: 'פרטי האימון',
       formSub: 'כדי להתאים את הניתוח לסרטון שלכם',
       handednessLabel: 'יד חובטת דומיננטית',
-      handRightOpt: 'יד ימין (Right-handed)',
+      handRightOpt: 'יד ימין (Right-handed · ברירת מחדל)',
       handLeftOpt: 'יד שמאל (Left-handed)',
       handHelp: 'בחירת היד מסווגת חבטות Forehand / Backhand.',
-      distanceLabel: 'מרחק משוער מהקיר (במטרים)',
-      distanceHelp: 'המרחק משמש לאומדן מהירות הכדור; התוצאה תלויה בדיוק ההערכה.',
+      distanceLabel: 'מרחק משוער מהקיר (2–6 מטר)',
+      distanceHelp: 'טווח מותר: 2–6 מטר (ברירת מחדל: 3.0 מ׳). המרחק משמש לאומדן מהירות הכדור; התוצאה תלויה בדיוק ההערכה.',
       submitHidden: 'המשך',
       uploadStepLabel: '01 / מתחילים בסרטון',
       uploadHeading: 'סרטון האימון שלכם',
@@ -216,11 +216,11 @@ if (typeof document !== 'undefined') (() => {
       formTitle: 'Session Details',
       formSub: 'To tailor the analysis to your video',
       handednessLabel: 'Dominant hitting hand',
-      handRightOpt: 'Right hand (Right-handed)',
+      handRightOpt: 'Right hand (Right-handed · Default)',
       handLeftOpt: 'Left hand (Left-handed)',
       handHelp: 'Handedness determines Forehand / Backhand classification.',
-      distanceLabel: 'Estimated distance from wall (meters)',
-      distanceHelp: 'Used to estimate ball speed; accuracy depends on this estimate.',
+      distanceLabel: 'Estimated distance from wall (2–6 m)',
+      distanceHelp: 'Allowed range: 2–6 m (default: 3.0 m). Used to estimate ball speed; accuracy depends on this estimate.',
       submitHidden: 'Continue',
       uploadStepLabel: '01 / Start with a video',
       uploadHeading: 'Your practice video',
@@ -491,6 +491,8 @@ if (typeof document !== 'undefined') (() => {
     panels.forEach((id, i) => { $('#' + id).hidden = i + 1 !== step; });
     const filmingTip = $('.filming-tip');
     if (filmingTip) filmingTip.hidden = step !== 1;
+    const uploadStatus = $('#upload-status');
+    if (uploadStatus) uploadStatus.hidden = step !== 1;
     renderStepHeader();
     const stepTitle = $('#step-title');
     if (expandCalibration) expandCalibration.hidden = step !== 2;

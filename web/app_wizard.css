@@ -4407,12 +4407,124 @@ html[dir="ltr"] .coach-tips li::before {
 }
 
 #setup-panel .filming-tip {
-  grid-column: 1 / -1;
-  margin: 4px 0 0;
-  padding: 11px 15px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(5, 150, 105, 0.25);
   border-inline-start: 3px solid var(--accent, #047857);
-  background: var(--surface-subtle, #f8fafc);
+  background: var(--surface-accent, #ecfdf5);
   box-shadow: none;
+  text-align: start;
+  animation: none;
+}
+
+#setup-panel .filming-tip strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+#setup-panel .filming-tip p {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* Above-the-fold compact spacing + centered external action bar */
+#workspace.app-workspace {
+  padding-block: 10px 18px;
+  gap: 10px;
+}
+
+.app-hero-header {
+  margin: 2px auto 0;
+  gap: 6px;
+}
+
+.app-hero-title {
+  font-size: clamp(26px, 3vw, 35px);
+}
+
+.app-hero-lead {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hero-demo-actions {
+  margin-top: 2px;
+}
+
+.hero-demo-btn {
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+#workspace.app-workspace .stage-content {
+  padding: 16px 20px;
+}
+
+#setup-panel {
+  gap: 14px;
+}
+
+#setup-panel .setup-form-inline {
+  padding: 16px;
+  gap: 12px;
+}
+
+#setup-panel .upload-box {
+  padding: 14px 18px 16px;
+  min-height: 0;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+#setup-panel .upload-box h3 {
+  font-size: 18.5px;
+}
+
+#setup-panel .upload-action-btn {
+  margin: 2px 0;
+}
+
+#workspace.app-workspace > .action-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 0 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+}
+
+#workspace.app-workspace > .action-bar .navigation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#workspace.app-workspace > .action-bar #wizard-next {
+  min-width: 195px;
+  min-height: 44px;
+  padding: 10px 26px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#workspace.app-workspace > .action-bar #workflow-status,
+#workspace.app-workspace > .action-bar #upload-status {
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+}
+
+#workspace.app-workspace > .action-bar #workflow-status:empty {
+  display: none;
 }

@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="light dark">
   <title>Tennis AI Coach - האימון שלי</title>
   <link rel="stylesheet" href="/design_system.css">
-  <link rel="stylesheet" href="/app_wizard.css?v=20261205-stepper">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261205-fold">
   <script src="/coach_insights.js" defer></script>
   <script src="/canvas_player.js?v=20261120" defer></script>
-  <script src="/app_wizard.js?v=20261205-demo2" defer></script>
+  <script src="/app_wizard.js?v=20261205-fold" defer></script>
 </head>
 
 <body>
@@ -67,25 +67,26 @@
             <div class="form-field">
               <label for="handedness">יד חובטת דומיננטית</label>
               <select id="handedness">
-                <option value="right">יד ימין (Right-handed)</option>
+                <option value="right">יד ימין (Right-handed · ברירת מחדל)</option>
                 <option value="left">יד שמאל (Left-handed)</option>
               </select>
               <small class="field-help">בחירת היד מסווגת חבטות Forehand / Backhand.</small>
             </div>
             <div class="form-field">
-              <label for="wall-distance">מרחק משוער מהקיר (במטרים)</label>
+              <label for="wall-distance">מרחק משוער מהקיר (2–6 מטר)</label>
               <input id="wall-distance" type="number" min="2.0" max="6.0" step="0.1" value="3.0" inputmode="decimal"
                 required aria-describedby="distance-help">
-              <small id="distance-help" class="field-help">המרחק משמש לאומדן מהירות הכדור; התוצאה תלויה בדיוק
-                ההערכה.</small>
+              <small id="distance-help" class="field-help">טווח מותר: 2–6 מטר (ברירת מחדל: 3.0 מ׳). המרחק משמש לאומדן מהירות הכדור; התוצאה תלויה בדיוק ההערכה.</small>
             </div>
             <button type="submit" hidden tabindex="-1">המשך</button>
           </form>
           <div id="upload-dropzone" class="upload-box">
-            <span class="upload-step-label">01 / מתחילים בסרטון</span>
-            <div class="upload-icon-circle" aria-hidden="true">
-              <span class="upload-arrow-glyph">↑</span>
-            </div>
+            <aside class="filming-tip" aria-label="טיפ לצילום">
+              <div><strong>טיפ לפני שמתחילים</strong>
+                <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
+                  מהאירועים עלולים לא להתגלות.</p>
+              </div>
+            </aside>
             <h3>סרטון האימון שלכם</h3>
             <p class="upload-sub">גררו לכאן סרטון או בחרו קובץ מהמכשיר</p>
             <div class="upload-format-chips">
@@ -101,15 +102,6 @@
             </label>
             <p id="file-details">טרם נבחר סרטון</p>
           </div>
-          <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת
-            האפליקציה.</p>
-          <aside class="filming-tip" aria-label="טיפ לצילום">
-            <span class="tip-mark" aria-hidden="true">✦</span>
-            <div><strong>טיפ לפני שמתחילים</strong>
-              <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
-                מהאירועים עלולים לא להתגלות.</p>
-            </div>
-          </aside>
         </section>
         <section id="calibration-panel" class="stage calibration-layout" hidden aria-labelledby="step-title">
           <div class="calibration-viewport" id="calibration-viewport">
@@ -212,14 +204,15 @@
           </div>
         </section>
       </div>
-      <footer class="action-bar">
-        <p id="workflow-status" role="status" aria-live="polite"></p>
-        <div class="navigation-actions">
-          <button id="wizard-back" class="secondary" type="button" hidden>חזרה</button>
-          <button id="wizard-next" class="primary" type="button">העלאה וסימון הקיר</button>
-        </div>
-      </footer>
     </div>
+    <footer class="action-bar">
+      <div class="navigation-actions">
+        <button id="wizard-back" class="secondary" type="button" hidden>חזרה</button>
+        <button id="wizard-next" class="primary" type="button">העלאה וסימון הקיר</button>
+      </div>
+      <p id="workflow-status" role="status" aria-live="polite"></p>
+      <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת האפליקציה.</p>
+    </footer>
   </main>
   <dialog id="wide-player" aria-labelledby="wide-player-title">
     <div class="wide-player-heading">
