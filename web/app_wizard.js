@@ -520,6 +520,8 @@ if (typeof document !== 'undefined') (() => {
       if (step === state.step) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
+    const demoActions = $('.hero-demo-actions');
+    if (demoActions) demoActions.hidden = !!(state.file || state.uploaded || state.step > 1);
     back.hidden = state.step === 1;
     back.disabled = state.creating || state.saving || state.loadingPreview || state.cancelling;
     back.textContent = state.uploadingInitialChunk ? L.cancelUpload :
