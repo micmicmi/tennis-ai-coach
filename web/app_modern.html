@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="light dark">
   <title>Tennis AI Coach - האימון שלי</title>
   <link rel="stylesheet" href="/design_system.css">
-  <link rel="stylesheet" href="/app_wizard.css?v=20261204-logo">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261205-stepper">
   <script src="/coach_insights.js" defer></script>
   <script src="/canvas_player.js?v=20261120" defer></script>
-  <script src="/app_wizard.js?v=20261202-tip" defer></script>
+  <script src="/app_wizard.js?v=20261205-stepper" defer></script>
 </head>
 
 <body>
@@ -37,30 +37,24 @@
       <p class="hero-kicker" style="color: var(--accent);">האימון שלך, מזווית חדשה</p>
       <h1 class="app-hero-title">מעלים סרטון. לומדים מכל חבטה.</h1>
       <p class="app-hero-lead">צלמו אימון מול קיר, סמנו את אזור המשחק וקבלו ניתוח של החבטות שזוהו בסרטון.</p>
+      <div class="hero-demo-actions">
+        <button id="demo-launch-btn" class="hero-demo-btn" type="button">
+          <span class="hero-demo-play" aria-hidden="true">▶</span>
+          <span class="hero-demo-label">צפו בוידאו מנותח</span>
+        </button>
+      </div>
     </section>
-    <nav class="step-navigation" aria-label="שלבי האימון">
-      <ol class="stepper">
-        <li><button data-step="1" aria-current="step"><span>1</span>אימון וסרטון</button></li>
-        <li><button data-step="2" disabled><span>2</span>כיול הקיר</button></li>
-        <li><button data-step="3" disabled><span>3</span>ניתוח</button></li>
-        <li><button data-step="4" disabled><span>4</span>תוצאות</button></li>
-      </ol>
-      <p id="compact-step">שלב 1 מתוך 4 — אימון וסרטון</p>
-    </nav>
-    <aside class="filming-tip" aria-label="טיפ לצילום">
-      <span class="tip-mark" aria-hidden="true">✦</span>
-      <div><strong>טיפ לפני שמתחילים</strong>
-        <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
-          מהאירועים עלולים לא להתגלות.</p>
-      </div>
-    </aside>
     <div class="workspace-card">
-      <div class="workspace-heading">
-        <div>
-          <p class="eyebrow" id="step-caption">הגדרת פרטי אימון והעלאת סרטון</p>
-          <h2 id="step-title" tabindex="-1">אימון וסרטון</h2>
-        </div>
-      </div>
+      <nav class="step-navigation" aria-label="שלבי האימון">
+        <ol class="stepper">
+          <li><button data-step="1" aria-current="step"><span>1</span>אימון וסרטון</button></li>
+          <li><button data-step="2" disabled><span>2</span>כיול הקיר</button></li>
+          <li><button data-step="3" disabled><span>3</span>ניתוח</button></li>
+          <li><button data-step="4" disabled><span>4</span>תוצאות</button></li>
+        </ol>
+        <p id="compact-step">שלב 1 מתוך 4 — אימון וסרטון</p>
+      </nav>
+      <h2 id="step-title" class="visually-hidden" tabindex="-1">אימון וסרטון</h2>
       <div class="stage-content">
         <section id="setup-panel" class="stage" aria-labelledby="step-title">
           <form id="session-form" class="setup-form setup-form-inline" aria-label="פרטי האימון">
@@ -109,6 +103,13 @@
           </div>
           <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת
             האפליקציה.</p>
+          <aside class="filming-tip" aria-label="טיפ לצילום">
+            <span class="tip-mark" aria-hidden="true">✦</span>
+            <div><strong>טיפ לפני שמתחילים</strong>
+              <p>מקמו את המצלמה כך שהשחקן או השחקנית, הכדור והקיר ייראו ככל האפשר לאורך האימון. כשהגוף מסתיר את הכדור, חלק
+                מהאירועים עלולים לא להתגלות.</p>
+            </div>
+          </aside>
         </section>
         <section id="calibration-panel" class="stage calibration-layout" hidden aria-labelledby="step-title">
           <div class="calibration-viewport" id="calibration-viewport">

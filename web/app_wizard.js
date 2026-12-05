@@ -51,6 +51,9 @@ if (typeof document !== 'undefined') (() => {
       heroKicker: 'האימון שלך, מזווית חדשה',
       heroTitle: 'מעלים סרטון. לומדים מכל חבטה.',
       heroLead: 'צלמו אימון מול קיר, סמנו את אזור המשחק וקבלו ניתוח של החבטות שזוהו בסרטון.',
+      demoBtnText: 'צפו בוידאו מנותח',
+      demoBtnLoading: 'טוען דוגמה מנותחת...',
+      demoLoadedMsg: 'נטען סשן הדגמה מנותח (9 חבטות · 4 פגיעות קיר).',
       stepsAria: 'שלבי האימון',
       names: ['אימון וסרטון', 'כיול הקיר', 'ניתוח', 'תוצאות'],
       captions: ['הגדרת פרטי אימון והעלאת סרטון', 'ארבע פינות מגדירות את אזור המטרה בקיר', 'עיבוד וידאו וזיהוי אירועים ברקע', 'תוצאות אימון, מד מהירות ודגשי מאמן'],
@@ -198,6 +201,9 @@ if (typeof document !== 'undefined') (() => {
       heroKicker: 'Your practice, from a new angle',
       heroTitle: 'Upload a video. Learn from every stroke.',
       heroLead: 'Film a wall-tennis session, mark the play zone, and get an automated breakdown of every detected stroke.',
+      demoBtnText: 'Watch analyzed video',
+      demoBtnLoading: 'Loading analyzed demo...',
+      demoLoadedMsg: 'Loaded pre-analyzed demo session (9 strokes · 4 wall impacts).',
       stepsAria: 'Session Steps',
       names: ['Session & Video', 'Wall Calibration', 'Analysis', 'Results'],
       captions: ['Configure session details and upload a video', 'Four corners define the target zone on the wall', 'Video processing and event detection in background', 'Session results, ball speed, and coaching insights'],
@@ -474,6 +480,8 @@ if (typeof document !== 'undefined') (() => {
     if (stepCaption) stepCaption.textContent = L.captions[step - 1];
     const compactStep = $('#compact-step');
     if (compactStep) compactStep.textContent = L.stepOf(step, L.names[step - 1]);
+    const nav = $('.step-navigation');
+    if (nav) nav.style.setProperty('--wizard-progress', (step / 4) * 100 + '%');
   }
   function go(step, force = false) {
     if (!force && !canVisit(step)) return;
@@ -1399,6 +1407,7 @@ if (typeof document !== 'undefined') (() => {
     setText('.hero-kicker', L.heroKicker);
     setText('.app-hero-title', L.heroTitle);
     setText('.app-hero-lead', L.heroLead);
+    if (!state.loadingDemo) setText('#demo-launch-btn .hero-demo-label', L.demoBtnText);
     setAttr('.step-navigation', 'aria-label', L.stepsAria);
     setAttr('#session-form', 'aria-label', L.formAria);
     setText('.setup-form-intro h3', L.formTitle);
@@ -1488,6 +1497,56 @@ if (typeof document !== 'undefined') (() => {
     updateActions();
   }
   function setTextSafe(sel, val) { const el = $(sel); if (el) el.textContent = val; }
+  async function launchDemoSession() {
+    if (state.loadingDemo || state.creating || state.saving) return;
+    const L = t();
+    const btn = $('#demo-launch-btn');
+    const label = $('#demo-launch-btn .hero-demo-label');
+    state.loadingDemo = true;
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    if (label) label.textContent = L.demoBtnLoading;
+    try {
+      if (state.uploadingInitialChunk || state.bgUploadActive) {
+        state.operation?.abort();
+        abortPartialUpload();
+      }
+      clearResults();
+      releaseSource();
+      const session = await post('/demo/session', {});
+      state.sessionId = session.session_id;
+      state.settings = { handedness: session.handedness, wall_distance_m: session.wall_distance_m };
+      $('#handedness').value = session.handedness;
+      $('#wall-distance').value = session.wall_distance_m;
+      if (sessionBadge) {
+        sessionBadge.textContent = L.badgeHand(session.handedness) + ' · ' + session.wall_distance_m + ' ' + L.badgeUnit;
+      }
+      state.uploaded = true;
+      state.uploadComplete = true;
+      state.uploadedBytes = Number(session.uploaded_bytes) || 0;
+      state.uploadTotalBytes = Number(session.upload_total_bytes) || 0;
+      state.uploadError = null;
+      state.needsNewSession = false;
+      state.calibrated = true;
+      state.render = false;
+      state.videoReady = false;
+      state.generation++;
+      state.maxStep = 4;
+      $('#file-details').textContent = L.alreadyUploadedDetails;
+      renderBackgroundUploadStatus();
+      await loadResult();
+      go(4, true);
+      message(L.demoLoadedMsg);
+      $('#workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (error) {
+      message(error.message, true);
+    } finally {
+      state.loadingDemo = false;
+      if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+      if (label) label.textContent = t().demoBtnText;
+      updateActions();
+    }
+  }
+  $('#demo-launch-btn')?.addEventListener('click', launchDemoSession);
   $('#lang-toggle')?.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'he' : 'en'));
   new ResizeObserver(fitCalibration).observe($('#workspace'));
   window.addEventListener('beforeunload', () => { persist(); stopEvents(); abortPartialUpload(true); });
