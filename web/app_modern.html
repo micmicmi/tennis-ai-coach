@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="light dark">
   <title>Tennis AI Coach - האימון שלי</title>
   <link rel="stylesheet" href="/design_system.css">
-  <link rel="stylesheet" href="/app_wizard.css?v=20261205-tip">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261205-cal">
   <script src="/coach_insights.js" defer></script>
   <script src="/canvas_player.js?v=20261120" defer></script>
-  <script src="/app_wizard.js?v=20261205-demo3" defer></script>
+  <script src="/app_wizard.js?v=20261205-cal" defer></script>
 </head>
 
 <body>
@@ -115,6 +115,16 @@
                 aria-describedby="calibration-instructions"></canvas>
             </div>
             <p id="preview-placeholder">מכין פריים לכיול…</p>
+            <div id="calibration-guide" class="calibration-guide" aria-hidden="true">
+              <svg viewBox="0 0 180 120" fill="none">
+                <rect class="cal-guide-wall" x="26" y="20" width="128" height="78" rx="4" />
+                <g class="cal-guide-step pt1"><circle cx="26" cy="20" r="10" /><text x="26" y="20.5">1</text></g>
+                <g class="cal-guide-step pt2"><circle cx="154" cy="20" r="10" /><text x="154" y="20.5">2</text></g>
+                <g class="cal-guide-step pt3"><circle cx="154" cy="98" r="10" /><text x="154" y="98.5">3</text></g>
+                <g class="cal-guide-step pt4"><circle cx="26" cy="98" r="10" /><text x="26" y="98.5">4</text></g>
+              </svg>
+              <span class="cal-guide-caption">לחצו על 4 פינות הקיר לפי הסדר</span>
+            </div>
           </div>
           <div class="calibration-tools">
             <p class="calibration-instructions" id="calibration-instructions">סמנו 4 פינות של אזור הקיר: שמאל־עליון,

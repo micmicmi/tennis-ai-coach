@@ -4441,6 +4441,87 @@ input[type="number"]::-webkit-outer-spin-button {
   opacity: 1;
 }
 
+/* Floating animated calibration guide */
+.calibration-guide {
+  position: absolute;
+  inset-block-end: 14px;
+  inset-inline-start: 14px;
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.calibration-guide[hidden] {
+  display: none;
+}
+
+.calibration-guide svg {
+  width: 148px;
+  height: auto;
+  display: block;
+}
+
+.cal-guide-wall {
+  stroke: #ffe34d;
+  stroke-width: 2;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: calWallDraw 3.6s ease-in-out infinite;
+}
+
+.cal-guide-step circle {
+  fill: #047857;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.cal-guide-step text {
+  fill: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.cal-guide-step {
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cal-guide-step.pt1 { animation: calPtPulse 3.6s ease-in-out infinite 0s; }
+.cal-guide-step.pt2 { animation: calPtPulse 3.6s ease-in-out infinite 0.55s; }
+.cal-guide-step.pt3 { animation: calPtPulse 3.6s ease-in-out infinite 1.1s; }
+.cal-guide-step.pt4 { animation: calPtPulse 3.6s ease-in-out infinite 1.65s; }
+
+.cal-guide-caption {
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@keyframes calPtPulse {
+  0%, 10% { opacity: 0.25; transform: scale(0.85); }
+  20%, 78% { opacity: 1; transform: scale(1.08); }
+  90%, 100% { opacity: 0.25; transform: scale(0.85); }
+}
+
+@keyframes calWallDraw {
+  0%, 15% { stroke-dashoffset: 420; }
+  62%, 82% { stroke-dashoffset: 0; }
+  95%, 100% { stroke-dashoffset: 420; }
+}
+
 /* Above-the-fold compact spacing + centered external action bar */
 #workspace.app-workspace {
   padding-block: 40px 20px;

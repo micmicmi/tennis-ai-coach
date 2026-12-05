@@ -855,7 +855,23 @@ if (typeof document !== 'undefined') (() => {
       state.points.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
       if (state.points.length === 4) ctx.closePath(); ctx.stroke();
     }
-    state.points.forEach((p, i) => { ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(7, canvas.width / 150), 0, Math.PI * 2); ctx.fill(); ctx.fillText(String(i + 1), p.x + 12, p.y - 12); });
+    const r = Math.max(18, canvas.width / 42);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 ' + Math.round(r * 1.15) + 'px Heebo, sans-serif';
+    state.points.forEach((p, i) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#047857';
+      ctx.fill();
+      ctx.lineWidth = Math.max(2.5, r / 6);
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(String(i + 1), p.x, p.y + 1);
+    });
+    const guide = $('#calibration-guide');
+    if (guide) guide.hidden = state.points.length > 0;
     const q = quality(); $('#point-count').textContent = t().pointCount(state.points.length);
     $('#expanded-point-count').textContent = $('#point-count').textContent;
     $('#calibration-quality').textContent = q.text; $('#calibration-quality').className = 'quality ' + (q.valid ? 'good' : 'invalid');
@@ -1443,6 +1459,7 @@ if (typeof document !== 'undefined') (() => {
     setAttr('#calibration-canvas', 'aria-label', L.calCanvasAria);
     setText('#preview-placeholder', L.previewPlaceholder);
     setText('#calibration-instructions', L.calInstructions);
+    setText('.cal-guide-caption', currentLang === 'en' ? 'Click the 4 wall corners in order' : 'לחצו על 4 פינות הקיר לפי הסדר');
     const fpLabel = $('.frame-picker');
     if (fpLabel?.firstChild?.nodeType === 3) fpLabel.firstChild.nodeValue = L.framePickerLabel;
     setText('#reset-points', L.resetBtn);
