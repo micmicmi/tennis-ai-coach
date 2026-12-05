@@ -4528,3 +4528,21 @@ html[dir="ltr"] .coach-tips li::before {
 #workspace.app-workspace > .action-bar #workflow-status:empty {
   display: none;
 }
+
+/* Step 4 clean flat coach sidebar matching mockup */
+#result-panel .coach-insights {
+  background: transparent;
+  border: none;
+  border-inline-start: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 0;
+}
+
+#result-panel .coach-heading {
+  margin-bottom: 10px;
+}
+
+#result-panel .result-sidebar {
+  gap: 14px;
+}
