@@ -1601,7 +1601,7 @@ if (typeof document !== 'undefined') (() => {
       category: 'outdoor',
       badgeStyle: 'ok',
       videoSrc: '/artifacts/roboflow/tennis-analysis_09_9s.mp4',
-      poster: '/research/process/assets/ux/frame-outdoor-red.jpg',
+      poster: '/research/assets/ux/frame-outdoor-red.jpg',
       he: { title: 'מגרש חוץ רחב · קיר אדום ומשטח כחול', tag: 'חוץ · צילום רחוק' },
       en: { title: 'Wide Outdoor Court · Red Wall & Blue Surface', tag: 'Outdoor · Wide' }
     },
@@ -1610,7 +1610,7 @@ if (typeof document !== 'undefined') (() => {
       category: 'outdoor',
       badgeStyle: 'ok',
       videoSrc: '/artifacts/roboflow/tennis-analysis _youtube.mp4',
-      poster: '/research/process/assets/ux/frame-yt01-backhand.jpg',
+      poster: '/research/assets/ux/frame-yt01-backhand.jpg',
       he: { title: 'מגרש חוץ · קיר חום ומשטח ירוק', tag: 'YouTube 01' },
       en: { title: 'Outdoor Court · Brown Wall & Green Surface', tag: 'YouTube 01' }
     },
@@ -1619,7 +1619,7 @@ if (typeof document !== 'undefined') (() => {
       category: 'outdoor',
       badgeStyle: 'ok',
       videoSrc: '/artifacts/roboflow/tennis-analysis youtube_2.mp4',
-      poster: '/research/process/assets/ux/frame-yt02-outdoor.jpg',
+      poster: '/research/assets/ux/frame-yt02-outdoor.jpg',
       he: { title: 'מגרש חוץ · קיר ירוק וסימוני מטרה', tag: 'YouTube 02' },
       en: { title: 'Outdoor Court · Green Wall & Target Marks', tag: 'YouTube 02' }
     },
@@ -1628,7 +1628,7 @@ if (typeof document !== 'undefined') (() => {
       category: 'indoor',
       badgeStyle: 'info',
       videoSrc: '/artifacts/roboflow/tennis-analysis)3.mp4',
-      poster: '/research/process/assets/ux/frame-home-contact.jpg',
+      poster: '/research/assets/ux/frame-home-contact.jpg',
       he: { title: 'חדר ביתי · קיר לבן ומראה', tag: 'הסשן הביתי' },
       en: { title: 'Home Room · White Wall & Mirror', tag: 'Home Session' }
     },
@@ -1637,7 +1637,7 @@ if (typeof document !== 'undefined') (() => {
       category: 'indoor',
       badgeStyle: 'neutral',
       videoSrc: '/artifacts/roboflow/tennis-analysis _90.mp4',
-      poster: '/research/process/assets/ux/frame-indoor-green.jpg',
+      poster: '/research/assets/ux/frame-indoor-green.jpg',
       he: { title: 'אולם סגור · קיר ירוק עם טקסט', tag: 'אולם פנים · ירוק' },
       en: { title: 'Indoor Hall · Green Wall & Signage', tag: 'Indoor · Green' }
     },
@@ -1646,7 +1646,7 @@ if (typeof document !== 'undefined') (() => {
       category: 'indoor',
       badgeStyle: 'neutral',
       videoSrc: '/artifacts/roboflow/tennis-analysis_10.mp4',
-      poster: '/research/process/assets/ux/frame-indoor-blue.jpg',
+      poster: '/research/assets/ux/frame-indoor-blue.jpg',
       he: { title: 'אולם סגור · קיר כחול וצורות', tag: 'אולם פנים · כחול' },
       en: { title: 'Indoor Hall · Blue Wall & Shapes', tag: 'Indoor · Blue' }
     }
