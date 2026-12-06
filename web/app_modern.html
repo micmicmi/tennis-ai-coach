@@ -230,6 +230,20 @@
       <p id="upload-status" class="muted" role="status">אפשר לסמן את הקיר בזמן שהסרטון עולה. הניתוח מתבצע בשרת
         האפליקציה.</p>
     </footer>
+    <section id="gallery-strip" class="gallery-strip-section" aria-label="גלריית דוגמאות מהמערכת">
+      <div class="gallery-strip-header">
+        <div class="gallery-strip-title-wrap">
+          <h3 id="gallery-heading">גלריית דוגמאות מהמערכת</h3>
+          <p id="gallery-subheading">צפו בתוצאות זיהוי אמיתיות ממגרשי חוץ, אולמות סגורים ואימון ביתי לפני שמעלים סרטון משלכם.</p>
+        </div>
+        <div class="gallery-filters" role="group" aria-label="סינון דוגמאות">
+          <button class="gallery-filter-btn" type="button" data-filter="all" aria-pressed="true">הכל (6)</button>
+          <button class="gallery-filter-btn" type="button" data-filter="outdoor" aria-pressed="false">מגרש חוץ</button>
+          <button class="gallery-filter-btn" type="button" data-filter="indoor" aria-pressed="false">פנים ובית</button>
+        </div>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
   </main>
   <dialog id="wide-player" aria-labelledby="wide-player-title">
     <div class="wide-player-heading">
@@ -249,6 +263,25 @@
     </div>
     <div id="expanded-host"></div>
     <form method="dialog"><button class="primary">חזרה לכיול</button></form>
+  </dialog>
+  <dialog id="gallery-preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div class="dialog-title-group">
+          <span class="gallery-tag" id="preview-dialog-tag">דוגמה מנותחת</span>
+          <h2 id="preview-dialog-title">כותרת דוגמה</h2>
+        </div>
+        <button id="close-preview-dialog" class="secondary dialog-close" type="button" aria-label="סגירת תצוגה מקדימה">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-video-wrap">
+          <video id="preview-dialog-video" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="dialog-cta-box">
+          <button id="preview-try-own-btn" class="primary dialog-cta-btn" type="button">אהבתם? העלו סרטון שלכם לניתוח ←</button>
+        </div>
+      </div>
+    </div>
   </dialog>
 </body>
 

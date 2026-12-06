@@ -54,6 +54,15 @@ if (typeof document !== 'undefined') (() => {
       demoBtnText: 'צפו בוידאו מנותח',
       demoBtnLoading: 'טוען דוגמה מנותחת...',
       demoLoadedMsg: 'נטען סשן הדגמה מנותח (9 חבטות · 4 פגיעות קיר).',
+      galleryHeading: 'גלריית דוגמאות מהמערכת',
+      gallerySubheading: 'צפו בתוצאות זיהוי אמיתיות ממגרשי חוץ, אולמות סגורים ואימון ביתי לפני שמעלים סרטון משלכם.',
+      galleryFilterAll: 'הכל (6)',
+      galleryFilterOutdoor: 'מגרש חוץ',
+      galleryFilterIndoor: 'פנים ובית',
+      galleryPlayBadge: 'צפו בוידאו',
+      galleryCtaBtn: 'אהבתם? העלו סרטון שלכם לניתוח ←',
+      galleryCloseAria: 'סגירת תצוגה מקדימה',
+      galleryWatchPrefix: 'צפייה בדוגמה: ',
       stepsAria: 'שלבי האימון',
       names: ['אימון וסרטון', 'כיול הקיר', 'ניתוח', 'תוצאות'],
       captions: ['הגדרת פרטי אימון והעלאת סרטון', 'ארבע פינות מגדירות את אזור המטרה בקיר', 'עיבוד וידאו וזיהוי אירועים ברקע', 'תוצאות אימון, מד מהירות ודגשי מאמן'],
@@ -204,6 +213,15 @@ if (typeof document !== 'undefined') (() => {
       demoBtnText: 'Watch analyzed video',
       demoBtnLoading: 'Loading analyzed demo...',
       demoLoadedMsg: 'Loaded pre-analyzed demo session (9 strokes · 4 wall impacts).',
+      galleryHeading: 'Analyzed Example Gallery',
+      gallerySubheading: 'Preview real detection results from outdoor courts, indoor halls, and home practice before uploading your own video.',
+      galleryFilterAll: 'All (6)',
+      galleryFilterOutdoor: 'Outdoor court',
+      galleryFilterIndoor: 'Indoor & home',
+      galleryPlayBadge: 'Watch video',
+      galleryCtaBtn: 'Like it? Upload your own video →',
+      galleryCloseAria: 'Close preview',
+      galleryWatchPrefix: 'Watch example: ',
       stepsAria: 'Session Steps',
       names: ['Session & Video', 'Wall Calibration', 'Analysis', 'Results'],
       captions: ['Configure session details and upload a video', 'Four corners define the target zone on the wall', 'Video processing and event detection in background', 'Session results, ball speed, and coaching insights'],
@@ -522,6 +540,8 @@ if (typeof document !== 'undefined') (() => {
     });
     const demoActions = $('.hero-demo-actions');
     if (demoActions) demoActions.hidden = !!(state.file || state.uploaded || state.step > 1);
+    const galleryStrip = $('#gallery-strip');
+    if (galleryStrip) galleryStrip.hidden = state.step !== 1;
     back.hidden = state.step === 1;
     back.disabled = state.creating || state.saving || state.loadingPreview || state.cancelling;
     back.textContent = state.uploadingInitialChunk ? L.cancelUpload :
@@ -1428,6 +1448,14 @@ if (typeof document !== 'undefined') (() => {
     setText('.app-hero-title', L.heroTitle);
     setText('.app-hero-lead', L.heroLead);
     if (!state.loadingDemo) setText('#demo-launch-btn .hero-demo-label', L.demoBtnText);
+    setText('#gallery-heading', L.galleryHeading);
+    setText('#gallery-subheading', L.gallerySubheading);
+    setText('.gallery-filter-btn[data-filter="all"]', L.galleryFilterAll);
+    setText('.gallery-filter-btn[data-filter="outdoor"]', L.galleryFilterOutdoor);
+    setText('.gallery-filter-btn[data-filter="indoor"]', L.galleryFilterIndoor);
+    setText('#preview-try-own-btn', L.galleryCtaBtn);
+    setAttr('#close-preview-dialog', 'aria-label', L.galleryCloseAria);
+    if (typeof renderGallery === 'function') renderGallery(activeGalleryFilter);
     setAttr('.step-navigation', 'aria-label', L.stepsAria);
     setAttr('#session-form', 'aria-label', L.formAria);
     setText('.setup-form-intro h3', L.formTitle);
@@ -1567,6 +1595,139 @@ if (typeof document !== 'undefined') (() => {
       updateActions();
     }
   }
+  const GALLERY_ITEMS = [
+    {
+      id: 'outdoor-red',
+      category: 'outdoor',
+      badgeStyle: 'ok',
+      videoSrc: '/artifacts/roboflow/tennis-analysis_09_9s.mp4',
+      poster: '/research/process/assets/ux/frame-outdoor-red.jpg',
+      he: { title: 'מגרש חוץ רחב · קיר אדום ומשטח כחול', tag: 'חוץ · צילום רחוק' },
+      en: { title: 'Wide Outdoor Court · Red Wall & Blue Surface', tag: 'Outdoor · Wide' }
+    },
+    {
+      id: 'yt01',
+      category: 'outdoor',
+      badgeStyle: 'ok',
+      videoSrc: '/artifacts/roboflow/tennis-analysis _youtube.mp4',
+      poster: '/research/process/assets/ux/frame-yt01-backhand.jpg',
+      he: { title: 'מגרש חוץ · קיר חום ומשטח ירוק', tag: 'YouTube 01' },
+      en: { title: 'Outdoor Court · Brown Wall & Green Surface', tag: 'YouTube 01' }
+    },
+    {
+      id: 'yt02',
+      category: 'outdoor',
+      badgeStyle: 'ok',
+      videoSrc: '/artifacts/roboflow/tennis-analysis youtube_2.mp4',
+      poster: '/research/process/assets/ux/frame-yt02-outdoor.jpg',
+      he: { title: 'מגרש חוץ · קיר ירוק וסימוני מטרה', tag: 'YouTube 02' },
+      en: { title: 'Outdoor Court · Green Wall & Target Marks', tag: 'YouTube 02' }
+    },
+    {
+      id: 'home-session',
+      category: 'indoor',
+      badgeStyle: 'info',
+      videoSrc: '/artifacts/roboflow/tennis-analysis)3.mp4',
+      poster: '/research/process/assets/ux/frame-home-contact.jpg',
+      he: { title: 'חדר ביתי · קיר לבן ומראה', tag: 'הסשן הביתי' },
+      en: { title: 'Home Room · White Wall & Mirror', tag: 'Home Session' }
+    },
+    {
+      id: 'indoor-green',
+      category: 'indoor',
+      badgeStyle: 'neutral',
+      videoSrc: '/artifacts/roboflow/tennis-analysis _90.mp4',
+      poster: '/research/process/assets/ux/frame-indoor-green.jpg',
+      he: { title: 'אולם סגור · קיר ירוק עם טקסט', tag: 'אולם פנים · ירוק' },
+      en: { title: 'Indoor Hall · Green Wall & Signage', tag: 'Indoor · Green' }
+    },
+    {
+      id: 'indoor-blue',
+      category: 'indoor',
+      badgeStyle: 'neutral',
+      videoSrc: '/artifacts/roboflow/tennis-analysis_10.mp4',
+      poster: '/research/process/assets/ux/frame-indoor-blue.jpg',
+      he: { title: 'אולם סגור · קיר כחול וצורות', tag: 'אולם פנים · כחול' },
+      en: { title: 'Indoor Hall · Blue Wall & Shapes', tag: 'Indoor · Blue' }
+    }
+  ];
+
+  let activeGalleryFilter = 'all';
+
+  function renderGallery(filter) {
+    const grid = $('#gallery-grid');
+    if (!grid) return;
+    const L = t();
+    const langKey = currentLang === 'en' ? 'en' : 'he';
+    const items = filter === 'all' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(item => item.category === filter);
+    grid.innerHTML = '';
+    items.forEach(item => {
+      const meta = item[langKey];
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'gallery-card';
+      card.setAttribute('aria-label', L.galleryWatchPrefix + meta.title);
+      card.innerHTML =
+        '<div class="gallery-thumb">' +
+        '<img src="' + item.poster + '" alt="' + meta.title + '" loading="lazy">' +
+        '<span class="gallery-play-badge"><span class="gallery-play-dot"></span>' + L.galleryPlayBadge + '</span>' +
+        '</div>';
+      card.addEventListener('click', () => openGalleryPreview(item));
+      grid.appendChild(card);
+    });
+  }
+
+  function openGalleryPreview(item) {
+    const dialog = $('#gallery-preview-dialog');
+    const dialogVideo = $('#preview-dialog-video');
+    const dialogTitle = $('#preview-dialog-title');
+    const dialogTag = $('#preview-dialog-tag');
+    if (!dialog || !dialogVideo) return;
+    const meta = item[currentLang === 'en' ? 'en' : 'he'];
+    if (dialogTitle) dialogTitle.textContent = meta.title;
+    if (dialogTag) {
+      dialogTag.textContent = meta.tag;
+      dialogTag.className = item.badgeStyle === 'info' ? 'gallery-tag external' : 'gallery-tag';
+    }
+    dialogVideo.src = item.videoSrc;
+    dialogVideo.poster = item.poster;
+    dialog.showModal();
+    dialogVideo.play().catch(() => {});
+  }
+
+  function closeGalleryPreview() {
+    const dialog = $('#gallery-preview-dialog');
+    const dialogVideo = $('#preview-dialog-video');
+    if (dialogVideo) {
+      dialogVideo.pause();
+      dialogVideo.removeAttribute('src');
+      dialogVideo.load();
+    }
+    if (dialog && dialog.open) dialog.close();
+  }
+
+  $('#close-preview-dialog')?.addEventListener('click', closeGalleryPreview);
+  $('#gallery-preview-dialog')?.addEventListener('click', (e) => {
+    if (e.target === $('#gallery-preview-dialog')) closeGalleryPreview();
+  });
+  $('#preview-try-own-btn')?.addEventListener('click', () => {
+    closeGalleryPreview();
+    const dropzone = $('#upload-dropzone');
+    if (dropzone) {
+      dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      dropzone.classList.add('highlight-pulse');
+      setTimeout(() => dropzone.classList.remove('highlight-pulse'), 1800);
+    }
+  });
+  document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGalleryFilter = btn.dataset.filter || 'all';
+      document.querySelectorAll('.gallery-filter-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      renderGallery(activeGalleryFilter);
+    });
+  });
+
   $('#demo-launch-btn')?.addEventListener('click', launchDemoSession);
   $('#lang-toggle')?.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'he' : 'en'));
   new ResizeObserver(fitCalibration).observe($('#workspace'));
