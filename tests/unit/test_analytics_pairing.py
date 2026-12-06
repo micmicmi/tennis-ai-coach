@@ -7,6 +7,7 @@ import pytest
 from tennis_ai_coach.analytics import (
     PairingConfig,
     classify_stroke,
+    classify_stroke_with_fallback,
     estimated_speed_kmh,
     flight_window_frames,
     heuristic_quality_score,
@@ -179,3 +180,70 @@ def test_match_pairs_handles_crossed_intervals_and_tolerances() -> None:
     assert summary["fn"] == 1
     assert summary["unmatched_predictions"] == [{"contact_frame": 300, "wall_frame": 320}]
     assert summary["unmatched_references"] == [{"contact_frame": 500, "wall_frame": 520}]
+
+
+def test_classify_stroke_with_fallback_recovers_missing_pose_within_window() -> None:
+    pose_valid = _make_pose(left_x=0.4, right_x=0.6)
+    info, used_pose = classify_stroke_with_fallback(
+        700.0,
+        50,
+        {48: pose_valid},
+        handedness="right",
+    )
+    assert info["stroke"] == "forehand"
+    assert info["reason"] is None
+    assert used_pose is pose_valid
+
+    # Beyond ±3 default window should remain unknown.
+    info_far, used_far = classify_stroke_with_fallback(
+        700.0,
+        50,
+        {54: pose_valid},
+        handedness="right",
+    )
+    assert info_far["stroke"] == "unknown"
+    assert info_far["reason"] == "missing_pose"
+    assert used_far is None
+
+
+def test_classify_stroke_with_fallback_recovers_narrow_shoulders() -> None:
+    pose_narrow = _make_pose(left_x=0.500, right_x=0.502)  # 2 px width < 5 px
+    pose_valid = _make_pose(left_x=0.4, right_x=0.6)
+    info, used_pose = classify_stroke_with_fallback(
+        300.0,
+        20,
+        {20: pose_narrow, 21: pose_valid},
+        handedness="right",
+    )
+    assert info["stroke"] == "backhand"
+    assert info["reason"] is None
+    assert used_pose is pose_valid
+
+
+def test_classify_stroke_with_fallback_does_not_override_ambiguous_center() -> None:
+    pose_center = _make_pose(left_x=0.4, right_x=0.6)  # midpoint 500 px
+    pose_shifted = _make_pose(left_x=0.2, right_x=0.4)  # midpoint 300 px
+    info, used_pose = classify_stroke_with_fallback(
+        505.0,
+        30,
+        {30: pose_center, 29: pose_shifted},
+        handedness="right",
+    )
+    assert info["stroke"] == "unknown"
+    assert info["reason"] == "ambiguous_center_offset"
+    assert used_pose is pose_center
+
+
+def test_classify_stroke_with_fallback_disabled_when_window_zero() -> None:
+    pose_valid = _make_pose(left_x=0.4, right_x=0.6)
+    cfg = PairingConfig(pose_fallback_window_frames=0)
+    info, used_pose = classify_stroke_with_fallback(
+        700.0,
+        50,
+        {49: pose_valid},
+        handedness="right",
+        config=cfg,
+    )
+    assert info["stroke"] == "unknown"
+    assert info["reason"] == "missing_pose"
+    assert used_pose is None

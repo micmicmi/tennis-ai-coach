@@ -1,8 +1,18 @@
-# תמונת מצב — מעודכן ל־02.12.2026
+# תמונת מצב — מעודכן ל־06.12.2026
 
 סרטוני המקור בתיקיית `data/incoming` מוספרו YouTube 01–12, כולל שתי גרסאות לסרטון 06. [מיפוי שמות ומזהי מקור](YOUTUBE_VIDEO_INDEX.md).
 
 ## השלבים הבאים שסוכמו
+
+- **סדרת ניסויים `v3` והטמעת `v3-E4` (06.12.2026 — `v3-E4` הוטמע בקוד הייצור ואומת):** הורצו במבודד ניסויי Ablation (`v3-E1` עד `v3-E6`) על מטמון ה־GT (`outputs/full_pipeline_all_gt_20261201/`) ועל סשני YouTube האחרונים תחת שער אפס־רגרסיה בסשן הביתי:
+  - **`v3-E4` (חלון Pose סמוך `c_frame ± 3` ל־`missing_pose` / `narrow_shoulders`) — GO והוטמע:** הוטמע ב־`src/tennis_ai_coach/analytics/pairing.py` (`PairingConfig.pose_fallback_window_frames=3`, `classify_stroke_with_fallback`) וב־`src/tennis_ai_coach/streaming.py` (`_build_shot`), עם בדיקות יחידה חדשות (`tests/unit/test_analytics_pairing.py`) ואימות מלא על `StreamingSessionAnalyzer` החי מול כל 11 סרטוני ה־GT (`0` רגרסיה ו־`0` היפוכי FH↔BH): ב־`indoor_all_7` `40/41 (97.6%, 8 unk) → 42/43 (97.7%, 6 unk)`, ב־`session07_holdout` `6/6 → 7/7 (100%, 0 unk)`, ב־`youtube_all_4` `25/25 → 26/26 (100%, 0 unk)`, וב־`all_11` `65/66 (98.5%) → 68/69 (98.6%)`. בסשנים האחרונים: `80525b9c` ירד מ־`23` ל־`3` `unknown` (`20/20 narrow_shoulders` שוחזרו), `22ebd170` מ־`2` ל־`0`, `b2de65ed` מ־`5` ל־`4`.
+  - **`v3-E1` (`max_v` עד `1.04` תחת `coverage < 0.42`) — NO-GO:** `0` שינוי בבית, אך `+0 TP` ו־`+2..+6 FP` ב־`youtube_all_4` (`W F1: 67.9% → 61.0%`).
+  - **`v3-E2` (סינון מטרות סטטיות עגולות בקיר `K ∈ {8,12,15}`) — NO-GO:** ב־`K=8/12` פוגע בפגיעות אמת חוזרות באותו אזור (`yt4` `W F1: 70.4% → 43.5%/64.2%`, `session07` `85.7% → 76.9%`), וב־`K=15` מסנן `0` מטרות ב־`c386e5d4`.
+  - **`v3-E3` (ריכוך ספי `wall_impact.py` תחת `< 0.42`) — NO-GO:** אבחון הוכיח כי `10/15` (`66.7%`) מהחמצות הקיר ב־`yt4` הן פערי זיהוי כדור מוחלטים; ריכוך ספים הוסיף `+0 TP` ורק העלה FP.
+  - **`v3-E6` (`TrackNet` ממוקד־חלונות) — NO-GO:** מגע `+0 TP/+0 FP`; קיר `P F1: 65.0% → 65.1%` (`+0.1%`, נכשל בסף `+5%`).
+  - **הצעד הבא המומלץ:** עבור החמצות פגיעות הקיר ב־YouTube (`youtube_01`, `youtube_04`, `c386e5d4`) — אימון מחדש `v3` מונחה־נתונים (Hard-Negatives למטרות קיר + Hard-Positives לכדור רחוק/60fps). [תוכנית וטבלת התוצאות המלאה](superpowers/plans/2026-12-06-v3-experiments-plan.md).
+
+- **גלריית וידאו מנותח באפליקציית ה־Web וסנכרון מלא (06.12.2026 — הושלם):** נוספה רצועת גלריית דוגמאות מנותחות מחוץ לכרטיס האשף ומתחת לכפתור ההעלאה בשלב 1 (`web/app_modern.html`, `web/app_wizard.css`, `web/app_wizard.js`), עם מודאל נקי המציג את הסרטון בלבד וכפתור CTA מתחתיו (`width: fit-content`, כפתור `300px` בדסקטופ). 6 סרטוני הגלריה הועברו ל־`demo/gallery/*.mp4` עם מיזוג פסי הקול המקוריים (`[video, audio]`) ומוגשים דרך נתיב ייעודי `GET /demo/gallery/{filename}` ב־`src/tennis_ai_coach/api/app.py`. השינויים אומתו בבדיקות ונדחפו ל־GitHub (`3f60c48`) ול־Hugging Face Spaces (`b73c2e6`).
 
 0. **פריסה מקוונת (GitHub + Hugging Face Spaces), סשן דמו ודוח מחקר עצמאי — הושלם (`02.12.2026`):**
    - **אריזת קוד נקייה ל־GitHub (`micmicmi/tennis-ai-coach`):** באמצעות [`scripts/prepare_release_repo.py`](../scripts/prepare_release_repo.py) יוצא מאגר עצמאי ונקי (`515` קבצים, ~`47.06 MB`) ללא סרטוני גלם כבדים וללא קובצי `.env`.

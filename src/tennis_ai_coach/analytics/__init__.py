@@ -4,6 +4,7 @@
 from .pairing import (
     PairingConfig,
     classify_stroke,
+    classify_stroke_with_fallback,
     estimated_speed_kmh,
     flight_window_frames,
     heuristic_quality_score,
@@ -14,6 +15,7 @@ from .pairing import (
 __all__ = [
     "PairingConfig",
     "classify_stroke",
+    "classify_stroke_with_fallback",
     "estimated_speed_kmh",
     "flight_window_frames",
     "heuristic_quality_score",

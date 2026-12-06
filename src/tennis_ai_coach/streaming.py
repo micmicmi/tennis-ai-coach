@@ -9,7 +9,7 @@ from typing import Any, Literal
 
 from tennis_ai_coach.analytics.pairing import (
     PairingConfig,
-    classify_stroke,
+    classify_stroke_with_fallback,
     flight_window_frames,
     heuristic_quality_score,
     pair_contacts_and_impacts,
@@ -230,13 +230,15 @@ class StreamingSessionAnalyzer:
         entry: dict[str, Any],
     ) -> dict[str, Any]:
         """Build a shot record from a contact, pairing and available pose."""
-        pose_frame = self._poses.get(c_frame)
-        stroke_info = classify_stroke(
+        exact_pose = self._poses.get(c_frame)
+        stroke_info, fallback_pose = classify_stroke_with_fallback(
             self._ball_x_map.get(c_frame),
-            pose_frame,
+            c_frame,
+            self._poses,
             handedness=self.handedness,
             config=self.pairing_config,
         )
+        pose_frame = exact_pose if exact_pose is not None else fallback_pose
         metrics = pose_metrics(pose_frame) if pose_frame is not None else {}
         q_score = heuristic_quality_score(
             contact_score=entry["contact_score"],

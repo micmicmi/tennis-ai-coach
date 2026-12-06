@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 from collections import deque
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 
 from tennis_ai_coach.calibration import WallHomography, validate_player_wall_distance
@@ -26,6 +26,7 @@ class PairingConfig:
     shoulder_min_visibility: float = MIN_VISIBILITY
     min_shoulder_width_px: float = 5.0
     stroke_margin_ratio: float = 0.15
+    pose_fallback_window_frames: int = 3
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.min_flight_seconds) or self.min_flight_seconds <= 0:
@@ -42,6 +43,8 @@ class PairingConfig:
             raise ValueError("min_shoulder_width_px must be finite and positive")
         if not math.isfinite(self.stroke_margin_ratio) or self.stroke_margin_ratio < 0:
             raise ValueError("stroke_margin_ratio must be finite and non-negative")
+        if type(self.pose_fallback_window_frames) is not int or self.pose_fallback_window_frames < 0:
+            raise ValueError("pose_fallback_window_frames must be a non-negative integer")
 
 
 def _validate_fps(fps: float) -> float:
@@ -161,6 +164,46 @@ def classify_stroke(
         "normalized_offset": round(dx, 4),
         "reason": None,
     }
+
+
+_POSE_RECOVERABLE_REASONS = frozenset(
+    {"missing_pose", "missing_shoulders", "low_shoulder_visibility", "narrow_shoulders"}
+)
+
+
+def classify_stroke_with_fallback(
+    ball_x: float | None,
+    contact_frame: int,
+    poses_by_frame: Mapping[int, PoseFrame],
+    *,
+    handedness: str = "right",
+    config: PairingConfig | None = None,
+) -> tuple[dict, PoseFrame | None]:
+    """סיווג חבטה עם גיבוי לפריימי Pose סמוכים בעת כשל שלד רגעי (v3-E4).
+
+    בודקת תחילה את פריים המגע עצמו; רק אם התקבל unknown עקב שלד חסר או
+    כתפיים צרות/מוסתרות (לא ambiguous_center_offset), מחפשת את הפריים
+    הסמוך הקרוב ביותר בטווח ±pose_fallback_window_frames.
+    """
+    config = config or PairingConfig()
+    exact_pose = poses_by_frame.get(contact_frame)
+    base = classify_stroke(ball_x, exact_pose, handedness=handedness, config=config)
+    if (
+        base["stroke"] != "unknown"
+        or base["reason"] not in _POSE_RECOVERABLE_REASONS
+        or config.pose_fallback_window_frames <= 0
+    ):
+        return base, exact_pose
+
+    for delta in range(1, config.pose_fallback_window_frames + 1):
+        for offset in (-delta, delta):
+            cand_pose = poses_by_frame.get(contact_frame + offset)
+            if cand_pose is None:
+                continue
+            cand = classify_stroke(ball_x, cand_pose, handedness=handedness, config=config)
+            if cand["stroke"] != "unknown":
+                return cand, cand_pose
+    return base, exact_pose
 
 
 def heuristic_quality_score(
