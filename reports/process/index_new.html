@@ -5301,7 +5301,7 @@
       <a href="#youtube-training" class="subnav-link"><span class="subnav-idx">08</span> סבב נוסף</a>
       <a href="#product-ux" class="subnav-link"><span class="subnav-idx">09</span> זיהוי בסביבות</a>
       <a href="#roadmap" class="subnav-link"><span class="subnav-idx">10</span> המשך עבודה</a>
-      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 27 שלבים</a>
+      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 28 שלבים</a>
     </div>
   </nav>
 
@@ -9947,13 +9947,15 @@
                 נוספות) חולצה עקומת התקף־אודיו (<bdi dir="ltr">Positive Spectral Flux</bdi>) בתדרי פגיעת כדור
                 (<span class="mono">300–4500 Hz</span>) עם חיסור רקע מתגלגל (<span class="mono">160 ms</span>) לדיכוי
                 דיבור ומוזיקה. המנגנון (<code>src/tennis_ai_coach/events/audio_wall.py</code>) מופעל <strong>רק תחת שער
-                הגנה לקירות מרוחקים</strong> (<code>wall_coverage_ratio &lt; 0.42</code> — אפס הרצה ואפס שינוי בבית),
-                ורק עבור חבטות שנותרו ללא פגיעת קיר חזותית: בחלון המעוף שאחרי המגע (<span class="mono">0.20–0.75 s</span>
+                  הגנה לקירות מרוחקים</strong> (<code>wall_coverage_ratio &lt; 0.42</code> - אפס הרצה ואפס שינוי בבית),
+                ורק עבור חבטות שנותרו ללא פגיעת קיר חזותית: בחלון המעוף שאחרי המגע (<span class="mono">0.20–0.75
+                  s</span>
                 ועד <span class="mono">0.15 s</span> לפני החבטה הבאה) מאותר פיק האודיו החד ביותר שעובר
                 <code>z &gt;= 2.0</code>. במקביל הוטמע <code>v3-E4</code> (גיבוי חלון Pose סמוך
                 <code>c_frame ± 3</code> ל־<code>missing_pose</code> / <code>narrow_shoulders</code>, שהעלה את סיווג
                 החבטות ב־GT ל־<span class="mono">68/69</span>, <span class="mono">98.6%</span> ו־<span
-                  class="mono">100%</span> ב־<code>session07</code> וב־YouTube).</p>
+                  class="mono">100%</span> ב־<code>session07</code> וב־YouTube).
+              </p>
 
               <div class="table-wrap" style="margin: 0.85rem 0;">
                 <table>
@@ -9961,7 +9963,8 @@
                     <tr>
                       <th>קבוצת מבחן (<bdi dir="ltr" class="mono">tol=5</bdi>)</th>
                       <th>קו בסיס <bdi dir="ltr" class="mono">v2</bdi> (וידאו בלבד)</th>
-                      <th><bdi dir="ltr" class="mono">v3-E7</bdi> (וידאו + Audio Peaks, <bdi dir="ltr" class="mono">z &gt;= 2.0</bdi>)</th>
+                      <th><bdi dir="ltr" class="mono">v3-E7</bdi> (וידאו + Audio Peaks, <bdi dir="ltr" class="mono">z
+                          &gt;= 2.0</bdi>)</th>
                       <th>שינוי (הדלתא)</th>
                     </tr>
                   </thead>
@@ -9984,7 +9987,8 @@
                       <td class="mono"><strong><bdi dir="ltr">27/5/6 (P 84.4%, R 81.8%, F1 83.1%)</bdi></strong></td>
                       <td>
                         <span class="badge badge-ok" dir="ltr">+12.7% F1</span>
-                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;"><bdi dir="ltr">+8 TP · +24.2% Recall</bdi></span>
+                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;"><bdi
+                            dir="ltr">+8 TP · +24.2% Recall</bdi></span>
                       </td>
                     </tr>
                     <tr class="row-highlight">
@@ -9993,16 +9997,19 @@
                       <td class="mono"><strong><bdi dir="ltr">23/5/8 (P 82.1%, R 74.2%, F1 78.0%)</bdi></strong></td>
                       <td>
                         <span class="badge badge-ok" dir="ltr">+11.3% F1</span>
-                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;"><bdi dir="ltr">+7 TP · +22.6% Recall</bdi></span>
+                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;"><bdi
+                            dir="ltr">+7 TP · +22.6% Recall</bdi></span>
                       </td>
                     </tr>
                     <tr class="row-highlight">
                       <td><strong><bdi dir="ltr" class="mono">youtube_04</bdi></strong> (מבחן שמור!)</td>
                       <td class="mono"><bdi dir="ltr">W 2/0/4 (50.0%) · P 2/0/4 (50.0%)</bdi></td>
-                      <td class="mono"><strong><bdi dir="ltr">W 4/0/2 (100% P, 66.7% R, 80.0% F1) · P 4/0/2 (80.0%)</bdi></strong></td>
+                      <td class="mono"><strong><bdi dir="ltr">W 4/0/2 (100% P, 66.7% R, 80.0% F1) · P 4/0/2
+                            (80.0%)</bdi></strong></td>
                       <td>
                         <span class="badge badge-ok" dir="ltr">+30.0% F1 · 0 FP</span>
-                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;">פי 2 Recall (<bdi dir="ltr">33.3% → 66.7%</bdi>)</span>
+                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;">פי 2 Recall
+                          (<bdi dir="ltr">33.3% → 66.7%</bdi>)</span>
                       </td>
                     </tr>
                     <tr class="row-total">
@@ -10011,7 +10018,9 @@
                       <td class="mono"><strong><bdi dir="ltr">W 71/7/34 (77.6%) · P 55/10/47 (65.9%)</bdi></strong></td>
                       <td>
                         <span class="badge badge-ok" dir="ltr">+4.3% W F1 · +4.4% P F1</span>
-                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem; color:#cbd5e1;"><bdi dir="ltr">+8 W TP · +7 P TP</bdi></span>
+                        <span class="mono"
+                          style="display:block; margin-top:0.25rem; font-size:0.78rem; color:#cbd5e1;"><bdi dir="ltr">+8
+                            W TP · +7 P TP</bdi></span>
                       </td>
                     </tr>
                   </tbody>
@@ -10024,16 +10033,18 @@
                 (<code>wall_x, wall_y</code>): המערכת משתמשת במיקום כדור חזותי אמיתי רק אם קיימת תצפית כדור בתוך הקיר
                 המכויל בטווח <code>±3</code> פריימים; אם הכדור נעלם לגמרי בווידאו, <code>wall_x, wall_y</code> נשארים
                 <code>None</code> כדי שלא תצויר נקודה מומצאת על מפת החום. בסרטון ללא פס קול (או עם מוזיקת רקע חזקה),
-                המנגנון מדלג בצורה חלקה וחוזר להתנהגות הווידאו הרגילה.</p>
+                המנגנון מדלג בצורה חלקה וחוזר להתנהגות הווידאו הרגילה.
+              </p>
 
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>השורה התחתונה (ההישג):</strong> <span class="mono">v3-E7</span> הוא
-                  הניסוי היחיד בסדרת v3 שעבר את כל קריטריוני ה־Go/No-Go בהפרש גדול — קפיצה של <span
-                    class="mono">+12.7% F1</span> בפגיעות קיר ב־YouTube ו־<span class="mono">+30.0% F1</span> במבחן
+                  הניסוי היחיד בסדרת v3 שעבר את כל קריטריוני ה־Go/No-Go בהפרש גדול — קפיצה של <span class="mono">+12.7%
+                    F1</span> בפגיעות קיר ב־YouTube ו־<span class="mono">+30.0% F1</span> במבחן
                   השמור <code>youtube_04</code> עם <span class="mono">0 FP</span> ו־<span class="mono">0</span> רגרסיה
                   בסשן הביתי.</div>
                 <div class="acc-pill-box"><strong>הגבול:</strong> דורש פס קול עם צליל פגיעה מובחן; אינו מספק קואורדינטת
-                  <code>(x, y)</code> למפת החום כאשר הכדור נעדר לחלוטין מהווידאו סביב רגע הפגיעה.</div>
+                  <code>(x, y)</code> למפת החום כאשר הכדור נעדר לחלוטין מהווידאו סביב רגע הפגיעה.
+                </div>
               </div>
             </div>
           </div>
