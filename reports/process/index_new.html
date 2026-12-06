@@ -9745,18 +9745,18 @@
       </div>
     </section>
 
-    <!-- APPENDIX · 27-STAGE LOG (moved from former chapter 07; collapsed by default for progressive disclosure) -->
+    <!-- APPENDIX · 28-STAGE LOG (moved from former chapter 07; collapsed by default for progressive disclosure) -->
     <section class="section-card" id="journey" aria-labelledby="journey-title">
       <div class="section-header">
         <div>
           <span class="section-step-num">נספח · יומן המחקר</span>
-          <h2 id="journey-title">יומן 27 השלבים, למי שרוצה את הפירוט המלא</h2>
+          <h2 id="journey-title">יומן 28 השלבים, למי שרוצה את הפירוט המלא</h2>
           <p>כל שלב הוא ניסוי עם תוצאה, החלטה וגבול. הפרקים מסוכמים כאן; המשך הפירוט נפתח בלחיצה.</p>
         </div>
       </div>
 
       <details class="accordion test-review-details" id="journey-log-details">
-        <summary>פתיחת היומן המלא · שלבים 01–27</summary>
+        <summary>פתיחת היומן המלא · שלבים 01–28</summary>
         <div class="accordion" id="journeyAccordion" style="padding-right: 0;">
           <div class="acc-item">
             <button class="acc-trigger">
@@ -9927,6 +9927,113 @@
                   מוכנה לצפייה מיידית.</div>
                 <div class="acc-pill-box"><strong>הגבול:</strong> עיבוד וידאו חדש על CPU בענן איטי מעיבוד GPU מקומי,
                   ונדרשת הורדת משקל <span class="mono">127.5 MB</span> בהרצה ראשונה.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger">
+              <span class="acc-left"><span class="acc-stage">שלב 28</span><span class="acc-title">היתוך אודיו
+                  (Audio Peaks · <span class="mono">v3-E7</span>) לשחזור פגיעות קיר ו־Pose סמוך
+                  (<span class="mono">v3-E4</span>)</span></span>
+              <span class="acc-chevron">▾</span>
+            </button>
+            <div class="acc-content">
+              <p><strong>איך הניסוי עבד:</strong> לאחר שסדרת ניסויי Ablation (<code>v3-E1</code>, <code>E2</code>,
+                <code>E3</code>, <code>E6</code>) הראתה ש־<span class="mono">66.7%</span> מהחמצות הקיר ב־YouTube הן
+                פערי זיהוי כדור מוחלטים שתיקונים היוריסטיים ו־TrackNet אינם פותרים, נבחן מקור אות שני בלתי־תלוי
+                בפיקסלים — <strong>פיקים חדים בפס הקול (Audio Peaks)</strong>. באמצעות <code>ffmpeg</code> +
+                <code>numpy</code> בלבד (פחות מ־<span class="mono">0.2</span> שניות לסרטון, ללא GPU וללא ספריות
+                נוספות) חולצה עקומת התקף־אודיו (<bdi dir="ltr">Positive Spectral Flux</bdi>) בתדרי פגיעת כדור
+                (<span class="mono">300–4500 Hz</span>) עם חיסור רקע מתגלגל (<span class="mono">160 ms</span>) לדיכוי
+                דיבור ומוזיקה. המנגנון (<code>src/tennis_ai_coach/events/audio_wall.py</code>) מופעל <strong>רק תחת שער
+                הגנה לקירות מרוחקים</strong> (<code>wall_coverage_ratio &lt; 0.42</code> — אפס הרצה ואפס שינוי בבית),
+                ורק עבור חבטות שנותרו ללא פגיעת קיר חזותית: בחלון המעוף שאחרי המגע (<span class="mono">0.20–0.75 s</span>
+                ועד <span class="mono">0.15 s</span> לפני החבטה הבאה) מאותר פיק האודיו החד ביותר שעובר
+                <code>z &gt;= 2.0</code>. במקביל הוטמע <code>v3-E4</code> (גיבוי חלון Pose סמוך
+                <code>c_frame ± 3</code> ל־<code>missing_pose</code> / <code>narrow_shoulders</code>, שהעלה את סיווג
+                החבטות ב־GT ל־<span class="mono">68/69</span>, <span class="mono">98.6%</span> ו־<span
+                  class="mono">100%</span> ב־<code>session07</code> וב־YouTube).</p>
+
+              <div class="table-wrap" style="margin: 0.85rem 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>קבוצת מבחן (<bdi dir="ltr" class="mono">tol=5</bdi>)</th>
+                      <th>קו בסיס <bdi dir="ltr" class="mono">v2</bdi> (וידאו בלבד)</th>
+                      <th><bdi dir="ltr" class="mono">v3-E7</bdi> (וידאו + Audio Peaks, <bdi dir="ltr" class="mono">z &gt;= 2.0</bdi>)</th>
+                      <th>שינוי (הדלתא)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong><bdi dir="ltr" class="mono">indoor_all_7</bdi></strong> (שער הבית)</td>
+                      <td class="mono"><bdi dir="ltr">W 44/2/28 (74.6%) · P 32/5/39 (59.3%)</bdi></td>
+                      <td class="mono"><bdi dir="ltr">W 44/2/28 (74.6%) · P 32/5/39 (59.3%)</bdi></td>
+                      <td><span class="badge badge-neutral">0 רגרסיה · 0 שינוי</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><bdi dir="ltr" class="mono">session07</bdi></strong> (Holdout ביתי)</td>
+                      <td class="mono"><bdi dir="ltr">W 6/0/2 (85.7%) · P 5/1/3 (71.4%)</bdi></td>
+                      <td class="mono"><bdi dir="ltr">W 6/0/2 (85.7%) · P 5/1/3 (71.4%)</bdi></td>
+                      <td><span class="badge badge-neutral">0 רגרסיה · 0 שינוי</span></td>
+                    </tr>
+                    <tr class="row-highlight">
+                      <td><strong><bdi dir="ltr" class="mono">youtube_all_4</bdi></strong> · פגיעות קיר</td>
+                      <td class="mono"><bdi dir="ltr">19/2/14 (P 90.5%, R 57.6%, F1 70.4%)</bdi></td>
+                      <td class="mono"><strong><bdi dir="ltr">27/5/6 (P 84.4%, R 81.8%, F1 83.1%)</bdi></strong></td>
+                      <td>
+                        <span class="badge badge-ok" dir="ltr">+12.7% F1</span>
+                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;"><bdi dir="ltr">+8 TP · +24.2% Recall</bdi></span>
+                      </td>
+                    </tr>
+                    <tr class="row-highlight">
+                      <td><strong><bdi dir="ltr" class="mono">youtube_all_4</bdi></strong> · זיווג חבטה–קיר</td>
+                      <td class="mono"><bdi dir="ltr">16/1/15 (P 94.1%, R 51.6%, F1 66.7%)</bdi></td>
+                      <td class="mono"><strong><bdi dir="ltr">23/5/8 (P 82.1%, R 74.2%, F1 78.0%)</bdi></strong></td>
+                      <td>
+                        <span class="badge badge-ok" dir="ltr">+11.3% F1</span>
+                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;"><bdi dir="ltr">+7 TP · +22.6% Recall</bdi></span>
+                      </td>
+                    </tr>
+                    <tr class="row-highlight">
+                      <td><strong><bdi dir="ltr" class="mono">youtube_04</bdi></strong> (מבחן שמור!)</td>
+                      <td class="mono"><bdi dir="ltr">W 2/0/4 (50.0%) · P 2/0/4 (50.0%)</bdi></td>
+                      <td class="mono"><strong><bdi dir="ltr">W 4/0/2 (100% P, 66.7% R, 80.0% F1) · P 4/0/2 (80.0%)</bdi></strong></td>
+                      <td>
+                        <span class="badge badge-ok" dir="ltr">+30.0% F1 · 0 FP</span>
+                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem;">פי 2 Recall (<bdi dir="ltr">33.3% → 66.7%</bdi>)</span>
+                      </td>
+                    </tr>
+                    <tr class="row-total">
+                      <td><strong><bdi dir="ltr" class="mono">all_11</bdi></strong> (כל 11 סרטוני ה־GT)</td>
+                      <td class="mono"><bdi dir="ltr">W 63/4/42 (73.3%) · P 48/6/54 (61.5%)</bdi></td>
+                      <td class="mono"><strong><bdi dir="ltr">W 71/7/34 (77.6%) · P 55/10/47 (65.9%)</bdi></strong></td>
+                      <td>
+                        <span class="badge badge-ok" dir="ltr">+4.3% W F1 · +4.4% P F1</span>
+                        <span class="mono" style="display:block; margin-top:0.25rem; font-size:0.78rem; color:#cbd5e1;"><bdi dir="ltr">+8 W TP · +7 P TP</bdi></span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>שקיפות ומגבלות:</strong> אות האודיו מספק את <strong>התזמון המדויק של הפגיעה בקיר</strong> ואת
+                <strong>חישוב מהירות הכדור (<span class="mono">km/h</span>)</strong> — המאפשרים זיווג מלא של החבטה
+                (<code>wall_impact_source = "audio_peak"</code>). לגבי מיקום הפגיעה על מפת החום
+                (<code>wall_x, wall_y</code>): המערכת משתמשת במיקום כדור חזותי אמיתי רק אם קיימת תצפית כדור בתוך הקיר
+                המכויל בטווח <code>±3</code> פריימים; אם הכדור נעלם לגמרי בווידאו, <code>wall_x, wall_y</code> נשארים
+                <code>None</code> כדי שלא תצויר נקודה מומצאת על מפת החום. בסרטון ללא פס קול (או עם מוזיקת רקע חזקה),
+                המנגנון מדלג בצורה חלקה וחוזר להתנהגות הווידאו הרגילה.</p>
+
+              <div class="acc-meta-grid">
+                <div class="acc-pill-box"><strong>השורה התחתונה (ההישג):</strong> <span class="mono">v3-E7</span> הוא
+                  הניסוי היחיד בסדרת v3 שעבר את כל קריטריוני ה־Go/No-Go בהפרש גדול — קפיצה של <span
+                    class="mono">+12.7% F1</span> בפגיעות קיר ב־YouTube ו־<span class="mono">+30.0% F1</span> במבחן
+                  השמור <code>youtube_04</code> עם <span class="mono">0 FP</span> ו־<span class="mono">0</span> רגרסיה
+                  בסשן הביתי.</div>
+                <div class="acc-pill-box"><strong>הגבול:</strong> דורש פס קול עם צליל פגיעה מובחן; אינו מספק קואורדינטת
+                  <code>(x, y)</code> למפת החום כאשר הכדור נעדר לחלוטין מהווידאו סביב רגע הפגיעה.</div>
               </div>
             </div>
           </div>
