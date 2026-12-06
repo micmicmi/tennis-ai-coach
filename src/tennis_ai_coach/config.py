@@ -59,6 +59,11 @@ class AppSettings:
     )
     wall_crop_max_coverage: float = float(os.getenv("WALL_CROP_MAX_COVERAGE", "0.42"))
     wall_crop_confidence: float = float(os.getenv("WALL_CROP_CONFIDENCE", "0.25"))
+    audio_wall_recovery: bool = os.getenv("AUDIO_WALL_RECOVERY", "1").lower() not in (
+        "0",
+        "false",
+        "no",
+    )
     detection_workers: int = max(1, min(8, int(os.getenv("DETECTION_WORKERS", "4"))))
     dashboard_size: int = max(720, min(1280, int(os.getenv("DASHBOARD_SIZE", "720"))))
 
