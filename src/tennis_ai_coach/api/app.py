@@ -168,6 +168,16 @@ def create_session(payload: SessionCreate):
     return store.create(payload)
 
 
+@app.get("/demo/gallery/{filename}", include_in_schema=False)
+def demo_gallery_video(filename: str):
+    """Serve a pre-analyzed demo gallery MP4 clip from demo/gallery."""
+    gallery_dir = (PROJECT_ROOT / "demo" / "gallery").resolve()
+    target = (gallery_dir / filename).resolve()
+    if target.parent != gallery_dir or target.suffix.lower() != ".mp4" or not target.is_file():
+        raise HTTPException(404, "Gallery video not found")
+    return FileResponse(target, media_type="video/mp4")
+
+
 @app.post("/demo/session", response_model=SessionResponse, status_code=status.HTTP_201_CREATED)
 def create_demo_session():
     """Clone the bundled pre-analyzed demo session into the active session store."""
