@@ -52,6 +52,12 @@ def test_audio_wall_config_validation() -> None:
         AudioWallConfig(z_threshold=0.0)
     with pytest.raises(ValueError):
         AudioWallConfig(min_flight_seconds=0.8, max_flight_seconds=0.5)
+    with pytest.raises(ValueError):
+        AudioWallConfig(min_contact_z=-0.5)
+    with pytest.raises(ValueError):
+        AudioWallConfig(max_wall_v=0.0)
+    with pytest.raises(ValueError):
+        AudioWallConfig(max_wall_v=1.2)
 
 
 def test_compute_audio_onset_zscores_detects_percussive_impulse() -> None:
@@ -105,6 +111,7 @@ def test_recover_wall_impacts_skips_indoor_high_coverage() -> None:
 
 def test_recover_wall_impacts_pairs_unpaired_shot_and_updates_summary() -> None:
     z = np.zeros(120, dtype=np.float64)
+    z[31] = 3.2  # audible racket strike near contact frame 30
     z[42] = 4.5  # 12 frames after contact 30 = 0.40s at 30fps
     result = _make_result(
         [
@@ -156,6 +163,7 @@ def test_recover_wall_impacts_pairs_unpaired_shot_and_updates_summary() -> None:
 
 def test_recover_wall_impacts_leaves_wall_xy_none_when_no_visual_ball() -> None:
     z = np.zeros(100, dtype=np.float64)
+    z[31] = 2.8  # audible racket strike near contact frame 30
     z[42] = 5.0
     result = _make_result(
         [
@@ -179,6 +187,142 @@ def test_recover_wall_impacts_leaves_wall_xy_none_when_no_visual_ball() -> None:
         wall_distance_m=4.5,
         wall_coverage_ratio=0.25,
         ball_xy_map={},  # no visual ball anywhere
+    )
+    assert recovered == 1
+    assert result["shots"][0]["wall_impact_frame"] == 42
+    assert result["shots"][0]["wall_x"] is None
+    assert result["shots"][0]["wall_y"] is None
+    assert result["debug"]["audio_wall_recoveries"][0]["has_visual_xy"] is False
+
+
+def test_guard_a_vetoes_descending_ball_after_false_contact() -> None:
+    """Guard A: ball moving downward after contact (returning from wall) is vetoed."""
+    z = np.zeros(120, dtype=np.float64)
+    z[31] = 4.0  # even if there were noise near contact
+    z[45] = 5.5  # strong audio peak in flight window (e.g. next racket hit)
+    result = _make_result(
+        [
+            {
+                "stroke_id": 1,
+                "contact_frame": 30,
+                "wall_impact_frame": None,
+                "wall_impact_status": "not_detected",
+                "stroke_type": "forehand",
+                "ball_speed_kmh": None,
+                "wall_x": None,
+                "wall_y": None,
+            }
+        ]
+    )
+    # Ball descending (y increasing) right after frame 30
+    descending_ball = {30: (300.0, 500.0), 31: (305.0, 525.0), 32: (310.0, 550.0), 33: (315.0, 575.0)}
+    recovered = recover_wall_impacts_from_audio(
+        result,
+        onset_zscores=z,
+        fps=30.0,
+        wall=_make_wall(),
+        wall_distance_m=4.5,
+        wall_coverage_ratio=0.30,
+        ball_xy_map=descending_ball,
+    )
+    assert recovered == 0
+    assert result["shots"][0]["wall_impact_frame"] is None
+
+
+def test_guard_a_allows_upward_ball_after_real_contact() -> None:
+    """Guard A: ball moving upward toward the wall (y decreasing) passes."""
+    z = np.zeros(120, dtype=np.float64)
+    z[31] = 3.5
+    z[45] = 5.5
+    result = _make_result(
+        [
+            {
+                "stroke_id": 1,
+                "contact_frame": 30,
+                "wall_impact_frame": None,
+                "wall_impact_status": "not_detected",
+                "stroke_type": "forehand",
+                "ball_speed_kmh": None,
+                "wall_x": None,
+                "wall_y": None,
+            }
+        ]
+    )
+    upward_ball = {30: (300.0, 600.0), 31: (300.0, 560.0), 32: (300.0, 520.0), 33: (300.0, 480.0)}
+    recovered = recover_wall_impacts_from_audio(
+        result,
+        onset_zscores=z,
+        fps=30.0,
+        wall=_make_wall(),
+        wall_distance_m=4.5,
+        wall_coverage_ratio=0.30,
+        ball_xy_map=upward_ball,
+    )
+    assert recovered == 1
+    assert result["shots"][0]["wall_impact_frame"] == 45
+
+
+def test_guard_b_vetoes_silent_false_contact() -> None:
+    """Guard B: contact with no local audio onset (z < min_contact_z) is vetoed."""
+    z = np.zeros(120, dtype=np.float64)
+    z[31] = 0.8  # below default min_contact_z=1.2
+    z[45] = 5.5
+    result = _make_result(
+        [
+            {
+                "stroke_id": 1,
+                "contact_frame": 30,
+                "wall_impact_frame": None,
+                "wall_impact_status": "not_detected",
+                "stroke_type": "forehand",
+                "ball_speed_kmh": None,
+                "wall_x": None,
+                "wall_y": None,
+            }
+        ]
+    )
+    recovered = recover_wall_impacts_from_audio(
+        result,
+        onset_zscores=z,
+        fps=30.0,
+        wall=_make_wall(),
+        wall_distance_m=4.5,
+        wall_coverage_ratio=0.30,
+        ball_xy_map={},
+    )
+    assert recovered == 0
+    assert result["shots"][0]["wall_impact_frame"] is None
+
+
+def test_guard_c_rejects_lower_wall_margin_uv() -> None:
+    """Guard C: visual ball near bottom edge of wall (v > 0.85) is not plotted on heatmap."""
+    z = np.zeros(120, dtype=np.float64)
+    z[31] = 3.5
+    z[42] = 5.0
+    result = _make_result(
+        [
+            {
+                "stroke_id": 1,
+                "contact_frame": 30,
+                "wall_impact_frame": None,
+                "wall_impact_status": "not_detected",
+                "stroke_type": "forehand",
+                "ball_speed_kmh": None,
+                "wall_x": None,
+                "wall_y": None,
+            }
+        ]
+    )
+    # Wall spans y in [100, 500]; y=480 -> v=0.95 (> max_wall_v=0.85)
+    ball_xy_map = {42: (300.0, 480.0)}
+    recovered = recover_wall_impacts_from_audio(
+        result,
+        onset_zscores=z,
+        fps=30.0,
+        wall=_make_wall(),
+        wall_distance_m=4.5,
+        wall_coverage_ratio=0.30,
+        ball_xy_map=ball_xy_map,
     )
     assert recovered == 1
     assert result["shots"][0]["wall_impact_frame"] == 42

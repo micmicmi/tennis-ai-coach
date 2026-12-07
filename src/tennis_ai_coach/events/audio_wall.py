@@ -52,11 +52,17 @@ class AudioWallConfig:
     background_window_seconds: float = 0.16
     background_multiplier: float = 1.2
     z_threshold: float = 2.0
+    min_contact_z: float = 1.2
+    contact_audio_pre_frames: int = 2
+    contact_audio_post_frames: int = 5
+    require_upward_ball_after_contact: bool = True
+    post_contact_direction_window_seconds: float = 0.12
     min_flight_seconds: float = 0.20
     max_flight_seconds: float = 0.75
     next_contact_guard_seconds: float = 0.15
     min_wall_separation_frames: int = 5
     ball_xy_lookup_window_frames: int = 3
+    max_wall_v: float = 0.85
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.max_wall_coverage_ratio <= 1.0:
@@ -69,8 +75,16 @@ class AudioWallConfig:
             raise ValueError("min_freq_hz must be non-negative and less than max_freq_hz")
         if not math.isfinite(self.z_threshold) or self.z_threshold <= 0:
             raise ValueError("z_threshold must be finite and positive")
+        if not math.isfinite(self.min_contact_z) or self.min_contact_z < 0:
+            raise ValueError("min_contact_z must be finite and non-negative")
+        if self.contact_audio_pre_frames < 0 or self.contact_audio_post_frames < 0:
+            raise ValueError("contact audio window bounds must be non-negative")
+        if not math.isfinite(self.post_contact_direction_window_seconds) or self.post_contact_direction_window_seconds <= 0:
+            raise ValueError("post_contact_direction_window_seconds must be finite and positive")
         if not 0.0 < self.min_flight_seconds < self.max_flight_seconds:
             raise ValueError("min_flight_seconds must be positive and less than max_flight_seconds")
+        if not 0.0 < self.max_wall_v <= 1.0:
+            raise ValueError("max_wall_v must be in (0, 1]")
 
 
 def extract_audio_pcm(
@@ -178,16 +192,67 @@ def compute_audio_onset_zscores(
     return (per_frame - float(np.mean(per_frame))) / std
 
 
+def _is_ball_descending_after_contact(
+    contact_frame: int,
+    ball_xy_map: Mapping[int, tuple[float, float]] | None,
+    *,
+    fps: float,
+    window_seconds: float,
+) -> bool:
+    """בדיקת כיוון תנועת הכדור מיד אחרי המגע (שער A למניעת מגע שווא על כדור חוזר).
+
+    מחזירה ``True`` רק כאשר יש לפחות 2 תצפיות כדור בחלון ``[c_frame, c_frame + window]``
+    והשיפוע האנכי חיובי (``dy > 0``, כלומר הכדור יורד לכיוון הרצפה במקום לעלות לקיר).
+    כאשר אין מספיק תצפיות כדור, מחזירה ``False`` כדי לא לפגוע ב־Recall.
+    """
+    if not ball_xy_map or fps <= 0:
+        return False
+    win_frames = max(4, round(window_seconds * fps))
+    pts = [
+        (fi, float(ball_xy_map[fi][1]))
+        for fi in range(contact_frame, contact_frame + win_frames + 1)
+        if fi in ball_xy_map
+    ]
+    if len(pts) < 2:
+        return False
+    fs = np.array([p[0] for p in pts], dtype=np.float64)
+    ys = np.array([p[1] for p in pts], dtype=np.float64)
+    if float(np.ptp(fs)) <= 0.0:
+        return False
+    slope_dy = float(np.polyfit(fs, ys, 1)[0])
+    return slope_dy > 0.0
+
+
+def _contact_audio_peak_z(
+    onset_zscores: np.ndarray,
+    contact_frame: int,
+    *,
+    pre_frames: int,
+    post_frames: int,
+) -> float:
+    """חילוץ שיא אודיו מקומי סביב רגע מגע המחבט (שער B לאימות שמגע אכן התרחש)."""
+    if onset_zscores.size == 0:
+        return 0.0
+    lo = max(0, contact_frame - pre_frames)
+    hi = min(int(onset_zscores.size) - 1, contact_frame + post_frames)
+    if hi < lo:
+        return 0.0
+    return float(np.max(onset_zscores[lo : hi + 1]))
+
+
 def _nearest_visual_wall_uv(
     wall_frame: int,
     ball_xy_map: Mapping[int, tuple[float, float]] | None,
     wall: WallHomography,
     max_window: int,
+    *,
+    max_wall_v: float = 0.85,
 ) -> tuple[float, float] | None:
     """איתור מיקום כדור חזותי סמוך לפריים הפגיעה בתוך הקיר המכויל בלבד.
 
-    אם אין תצפית כדור אמיתית בתוך הקיר בטווח ``±max_window`` פריימים, מחזירה
-    ``None`` כדי לא לצייר נקודה מומצאת על מפת החום.
+    אם אין תצפית כדור אמיתית בתוך הקיר בטווח ``±max_window`` פריימים (ומעל
+    גבול הפרדת הרצפה ``v <= max_wall_v``), מחזירה ``None`` כדי לא לצייר נקודה
+    מומצאת או שולית על מפת החום.
     """
     if not ball_xy_map:
         return None
@@ -200,7 +265,8 @@ def _nearest_visual_wall_uv(
             continue
         if wall.contains(pt):
             u, v = wall.image_to_wall(pt)
-            return round(float(u), 6), round(float(v), 6)
+            if 0.0 <= float(v) <= max_wall_v:
+                return round(float(u), 6), round(float(v), 6)
     return None
 
 
@@ -269,6 +335,25 @@ def recover_wall_impacts_from_audio(
         ):
             continue
         c_frame = int(shot["contact_frame"])
+        # שער A: פסילת מגע שווא על כדור חוזר (הכדור נע כלפי מטה מיד אחרי המגע).
+        if cfg.require_upward_ball_after_contact and _is_ball_descending_after_contact(
+            c_frame,
+            ball_xy_map,
+            fps=fps,
+            window_seconds=cfg.post_contact_direction_window_seconds,
+        ):
+            continue
+        # שער B: אימות קיום פיק אודיו סביב רגע המגע עצמו (מניעת שחזור ממגע שלא התרחש).
+        if cfg.min_contact_z > 0.0:
+            contact_z = _contact_audio_peak_z(
+                onset_zscores,
+                c_frame,
+                pre_frames=cfg.contact_audio_pre_frames,
+                post_frames=cfg.contact_audio_post_frames,
+            )
+            if contact_z < cfg.min_contact_z:
+                continue
+
         next_cs = [c for c in all_contacts if c > c_frame]
         next_c = next_cs[0] if next_cs else num_frames
         w_lo = c_frame + lo_frames
@@ -303,6 +388,7 @@ def recover_wall_impacts_from_audio(
             ball_xy_map,
             wall,
             cfg.ball_xy_lookup_window_frames,
+            max_wall_v=cfg.max_wall_v,
         )
 
         shot["wall_impact_frame"] = wall_frame
