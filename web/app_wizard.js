@@ -159,18 +159,6 @@ if (typeof document !== 'undefined') (() => {
       liveScanning: 'סורק את הסרטון… טרם זוהו חבטות',
       liveStrokes: n => n === 1 ? 'זוהתה עד כה חבטה אחת' : 'זוהו עד כה ' + n + ' חבטות',
       liveWallSuffix: n => n === 1 ? ' · פגיעת קיר אחת' : ' · ' + n + ' פגיעות קיר',
-      liveScanBadgeActive: 'ניתוח חי',
-      liveScanBadgeDone: 'הסריקה הושלמה ✓',
-      liveKpiStrokesLabel: 'חבטות',
-      liveKpiFhBhLabel: 'כף יד / גב יד',
-      liveKpiWallsLabel: 'פגיעות קיר',
-      liveKpiSpeedLabel: 'שיא מהירות',
-      liveFeedTitle: 'אירועים שזוהו בלייב',
-      liveFeedEmpty: 'מחפש כדור, שחקן וחבטות…',
-      liveShotHand: type => type === 'backhand' ? 'גב יד (BH)' : 'כף יד (FH)',
-      liveShotSpeed: kmh => Math.round(kmh) + ' קמ"ש',
-      liveShotWallPaired: 'פגיעה בקיר',
-      liveShotTracking: 'במעקב',
       analysisStarted: 'הניתוח התחיל',
       analysisCancelHint: 'אפשר לבטל את הניתוח. אין צורך להשאיר את הסרטון מתנגן.',
       sseDisconnected: 'החיבור לעדכונים נותק; מנסה להתחבר ולבדוק את מצב הניתוח.',
@@ -334,18 +322,6 @@ if (typeof document !== 'undefined') (() => {
       liveScanning: 'Scanning video… no strokes detected yet',
       liveStrokes: n => n === 1 ? '1 stroke detected so far' : n + ' strokes detected so far',
       liveWallSuffix: n => n === 1 ? ' · 1 wall impact' : ' · ' + n + ' wall impacts',
-      liveScanBadgeActive: 'Live analysis',
-      liveScanBadgeDone: 'Scan complete ✓',
-      liveKpiStrokesLabel: 'Strokes',
-      liveKpiFhBhLabel: 'FH / BH',
-      liveKpiWallsLabel: 'Wall impacts',
-      liveKpiSpeedLabel: 'Peak speed',
-      liveFeedTitle: 'Live detected events',
-      liveFeedEmpty: 'Scanning for ball, player, and strokes…',
-      liveShotHand: type => type === 'backhand' ? 'Backhand (BH)' : 'Forehand (FH)',
-      liveShotSpeed: kmh => Math.round(kmh) + ' km/h',
-      liveShotWallPaired: 'Wall hit',
-      liveShotTracking: 'Tracking',
       analysisStarted: 'Analysis started',
       analysisCancelHint: 'You can cancel anytime. No need to keep the video playing.',
       sseDisconnected: 'Connection to live updates dropped; reconnecting and checking status.',
@@ -412,21 +388,6 @@ if (typeof document !== 'undefined') (() => {
     operation: null, creating: false, saving: false, loadingPreview: false,
     events: null, polling: null, jobBusy: false, cancelling: false,
     liveSummary: null,
-    liveScan: {
-      videoSrc: null,
-      overlay: null,
-      sortedBallFrames: [],
-      shotsByFrame: new Map(),
-      scannedFrame: -1,
-      activeFrame: 0,
-      lastDrawnFrame: -1,
-      scanComplete: false,
-      buffering: true,
-      rvfcHandle: null,
-      rafHandle: null,
-      seekFailed: false,
-      resizeObserver: null,
-    },
     result: null, overlay: null, canvasPlayer: null, livePlayerActive: false, exportingMp4: false,
     loadingResult: null, resultExpected: false, videoReady: false, render: true,
     generation: 0
@@ -510,7 +471,6 @@ if (typeof document !== 'undefined') (() => {
   function clearResults() {
     stopEvents();
     destroyCanvasPlayer();
-    resetLiveScan();
     $('#result-video').pause();
     $('#result-video').removeAttribute('src');
     $('#result-video').dataset.kind = '';
@@ -552,10 +512,6 @@ if (typeof document !== 'undefined') (() => {
   function go(step, force = false) {
     if (!force && !canVisit(step)) return;
     if (state.step === 2 && step !== 2) $('#source-video').pause();
-    if (state.step === 3 && step !== 3) {
-      cancelLiveScanLoop();
-      $('#live-scan-video')?.pause();
-    }
     if (state.step === 4 && step !== 4) $('#result-video').pause();
     state.step = step;
     panels.forEach((id, i) => { $('#' + id).hidden = i + 1 !== step; });
@@ -568,7 +524,6 @@ if (typeof document !== 'undefined') (() => {
     if (expandCalibration) expandCalibration.hidden = step !== 2;
     if (stepTitle) stepTitle.focus({ preventScroll: true });
     if (step === 2) { fitCalibration(); drawPoints(); }
-    if (step === 3 && state.liveScan?.overlay) syncLiveScanPlayback();
     if (step === 4) updateVideoState();
     message(step === 2 ? t().step2Msg : '');
     updateActions();
@@ -988,317 +943,6 @@ if (typeof document !== 'undefined') (() => {
     el.textContent = text;
     el.hidden = !text;
   }
-
-  function cancelLiveScanLoop() {
-    const ls = state.liveScan;
-    const video = $('#live-scan-video');
-    if (ls.rvfcHandle !== null && video && typeof video.cancelVideoFrameCallback === 'function') {
-      video.cancelVideoFrameCallback(ls.rvfcHandle);
-    }
-    if (ls.rafHandle !== null) {
-      cancelAnimationFrame(ls.rafHandle);
-    }
-    ls.rvfcHandle = null;
-    ls.rafHandle = null;
-  }
-
-  function resetLiveScan() {
-    const ls = state.liveScan;
-    cancelLiveScanLoop();
-    if (ls.resizeObserver) {
-      ls.resizeObserver.disconnect();
-      ls.resizeObserver = null;
-    }
-    const video = $('#live-scan-video');
-    if (video) {
-      video.pause();
-      video.playbackRate = 1.0;
-      video.removeAttribute('src');
-      video.load();
-    }
-    const canvas = $('#live-scan-overlay');
-    const ctx = canvas?.getContext('2d');
-    if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    ls.videoSrc = null;
-    ls.overlay = null;
-    ls.sortedBallFrames = [];
-    ls.shotsByFrame = new Map();
-    ls.scannedFrame = -1;
-    ls.activeFrame = 0;
-    ls.lastDrawnFrame = -1;
-    ls.scanComplete = false;
-    ls.buffering = true;
-    ls.seekFailed = false;
-
-    const stage = $('#live-scan-stage');
-    if (stage) {
-      stage.hidden = true;
-      stage.classList.remove('no-video');
-    }
-    const loader = $('#analysis-loader');
-    if (loader) loader.hidden = false;
-    const panel = $('#analysis-panel');
-    if (panel) panel.classList.remove('is-live-scanning');
-    const badge = $('.live-scan-badge');
-    if (badge) badge.classList.remove('is-done');
-    renderLiveScanKpis(null);
-    renderLiveScanShotFeed();
-    setTextSafe('#live-scan-frame-badge', '0');
-  }
-
-  function ensureLiveScanVisible() {
-    const stage = $('#live-scan-stage');
-    const panel = $('#analysis-panel');
-    const loader = $('#analysis-loader');
-    const video = $('#live-scan-video');
-    const ls = state.liveScan;
-    if (!stage || !panel || !video) return;
-
-    const liveSource = state.sourceUrl || (state.uploadComplete && state.sessionId ? '/sessions/' + state.sessionId + '/source-video' : null);
-    const canAttemptVideo = state.localPreview || (!state.sourceUrl && state.uploadComplete);
-    const hasPlayableVideo = !!liveSource && canAttemptVideo && !ls.seekFailed;
-    stage.hidden = false;
-    stage.classList.toggle('no-video', !hasPlayableVideo);
-    panel.classList.add('is-live-scanning');
-    if (loader) loader.hidden = hasPlayableVideo;
-
-    if (hasPlayableVideo && ls.videoSrc !== liveSource) {
-      ls.videoSrc = liveSource;
-      video.src = liveSource;
-    }
-    if (!ls.resizeObserver && typeof ResizeObserver !== 'undefined') {
-      const canvas = $('#live-scan-overlay');
-      if (canvas?.parentElement) {
-        ls.resizeObserver = new ResizeObserver(() => redrawLiveScanOverlay(null, true));
-        ls.resizeObserver.observe(canvas.parentElement);
-      }
-    }
-  }
-
-  function renderLiveScanKpis(summary) {
-    const L = t();
-    setTextSafe('#live-kpi-strokes-label', L.liveKpiStrokesLabel);
-    setTextSafe('#live-kpi-fhbh-label', L.liveKpiFhBhLabel);
-    setTextSafe('#live-kpi-walls-label', L.liveKpiWallsLabel);
-    setTextSafe('#live-kpi-speed-label', L.liveKpiSpeedLabel);
-    setTextSafe('#live-scan-feed-title', L.liveFeedTitle);
-    const badgeLabel = $('#live-scan-badge-label');
-    if (badgeLabel) {
-      const done = $('.live-scan-badge')?.classList.contains('is-done');
-      badgeLabel.textContent = done ? L.liveScanBadgeDone : L.liveScanBadgeActive;
-    }
-
-    const strokes = summary ? Number(summary.total_strokes || 0) : 0;
-    const fh = summary ? Number(summary.forehands || 0) : 0;
-    const bh = summary ? Number(summary.backhands || 0) : 0;
-    const walls = summary ? Number(summary.paired_wall_impacts || 0) : 0;
-    const peak = summary && typeof summary.peak_ball_speed_kmh === 'number'
-      ? Math.round(summary.peak_ball_speed_kmh) + (currentLang === 'en' ? ' km/h' : ' קמ"ש')
-      : '—';
-
-    setTextSafe('#live-kpi-strokes', String(strokes));
-    setTextSafe('#live-kpi-fhbh', fh + ' / ' + bh);
-    setTextSafe('#live-kpi-walls', String(walls));
-    setTextSafe('#live-kpi-speed', peak);
-  }
-
-  function renderLiveScanShotFeed() {
-    const list = $('#live-scan-shots');
-    const empty = $('#live-scan-feed-empty');
-    if (!list) return;
-    const L = t();
-    if (empty) empty.textContent = L.liveFeedEmpty;
-    const ls = state.liveScan;
-    const shots = Array.from(ls.shotsByFrame.values()).sort((a, b) => (b.contact_frame || 0) - (a.contact_frame || 0));
-    if (empty) empty.hidden = shots.length > 0;
-    const fps = Number(ls.overlay?.fps) || 30;
-    const items = shots.slice(0, 30).map(shot => {
-      const li = document.createElement('li');
-      li.className = 'live-scan-shot-item';
-      const main = document.createElement('span');
-      main.className = 'live-scan-shot-main';
-      const num = document.createElement('span');
-      num.className = 'mono';
-      num.textContent = '#' + (shot.stroke_id || '?');
-      const tag = document.createElement('span');
-      tag.className = 'live-scan-shot-tag' + (shot.stroke_type === 'backhand' ? ' is-bh' : '');
-      tag.textContent = L.liveShotHand(shot.stroke_type);
-      const timeSec = document.createElement('span');
-      timeSec.className = 'muted mono';
-      timeSec.textContent = ((Number(shot.contact_frame) || 0) / fps).toFixed(1) + 's';
-      main.append(num, tag, timeSec);
-
-      const meta = document.createElement('span');
-      meta.className = 'live-scan-shot-meta';
-      if (typeof shot.ball_speed_kmh === 'number' && shot.ball_speed_kmh > 0 && shot.ball_speed_kmh < 250) {
-        meta.textContent = L.liveShotSpeed(shot.ball_speed_kmh);
-      } else if (shot.wall_impact_status === 'paired') {
-        meta.textContent = L.liveShotWallPaired;
-      } else {
-        meta.textContent = L.liveShotTracking;
-      }
-      li.append(main, meta);
-      return li;
-    });
-    list.replaceChildren(...items);
-  }
-
-  function redrawLiveScanOverlay(frameOverride = null, force = false) {
-    const ls = state.liveScan;
-    const canvas = $('#live-scan-overlay');
-    const video = $('#live-scan-video');
-    if (!canvas || !ls.overlay || !window.TennisCanvasPlayer?.drawOverlayCanvas) return;
-    const frameIdx = frameOverride !== null ? frameOverride : Math.max(0, ls.activeFrame);
-    if (!force && frameIdx === ls.lastDrawnFrame) return;
-    ls.lastDrawnFrame = frameIdx;
-    window.TennisCanvasPlayer.syncCanvasBacking(canvas);
-    const shots = Array.from(ls.shotsByFrame.values()).sort((a, b) => (a.contact_frame || 0) - (b.contact_frame || 0));
-    const dashState = window.TennisCanvasPlayer.computeFrameDashboardState(shots, [], frameIdx);
-    window.TennisCanvasPlayer.drawOverlayCanvas({
-      canvas,
-      overlay: ls.overlay,
-      dashState,
-      frameIndex: frameIdx,
-      sortedBallFrames: ls.sortedBallFrames,
-      fallbackWidth: video?.videoWidth || state.width,
-      fallbackHeight: video?.videoHeight || state.height,
-    });
-  }
-
-  function scheduleLiveScanLoop() {
-    const ls = state.liveScan;
-    const video = $('#live-scan-video');
-    if (!video || ls.seekFailed || !ls.overlay || state.step !== 3) return;
-    if (ls.rvfcHandle !== null || ls.rafHandle !== null) return;
-    if (video.paused || video.ended) return;
-    if (typeof video.requestVideoFrameCallback === 'function') {
-      ls.rvfcHandle = video.requestVideoFrameCallback((_now, metadata) => {
-        ls.rvfcHandle = null;
-        syncLiveScanPlayback(metadata?.mediaTime ?? video.currentTime);
-      });
-    } else {
-      ls.rafHandle = requestAnimationFrame(() => {
-        ls.rafHandle = null;
-        syncLiveScanPlayback(video.currentTime);
-      });
-    }
-  }
-
-  function syncLiveScanPlayback(mediaTimeOverride = null) {
-    const ls = state.liveScan;
-    const video = $('#live-scan-video');
-    if (!video || ls.seekFailed || !ls.overlay) return;
-    const cp = window.TennisCanvasPlayer;
-    const fps = Number(ls.overlay.fps) || 30;
-    const total = Math.max(Number(ls.overlay.total_frames) || 0, ls.scannedFrame + 1, 1);
-    const mediaTime = mediaTimeOverride !== null ? mediaTimeOverride : video.currentTime;
-    const playFrame = cp?.frameIndexFromMediaTime
-      ? cp.frameIndexFromMediaTime(mediaTime, fps, total)
-      : Math.max(0, Math.min(total - 1, Math.round((Number(mediaTime) || 0) * fps)));
-
-    const frontier = ls.scanComplete ? total - 1 : ls.scannedFrame;
-    const lead = frontier - playFrame;
-
-    if (state.step === 3 && video.readyState >= 2) {
-      if (!ls.scanComplete && ls.buffering) {
-        if (lead >= 8) {
-          ls.buffering = false;
-          video.muted = true;
-          video.playbackRate = lead >= 45 ? 1.15 : (lead >= 18 ? 1.0 : 0.9);
-          video.play().then(() => scheduleLiveScanLoop()).catch(() => {});
-        }
-      } else if (!ls.scanComplete && lead <= 1) {
-        if (!video.paused) video.pause();
-        ls.buffering = true;
-        cancelLiveScanLoop();
-      } else {
-        const targetRate = ls.scanComplete
-          ? 1.0
-          : (lead >= 45 ? 1.15 : (lead >= 14 ? 1.0 : 0.88));
-        if (Math.abs((video.playbackRate || 1) - targetRate) > 0.04) {
-          video.playbackRate = targetRate;
-        }
-        if (video.paused && !video.ended) {
-          video.muted = true;
-          video.play().then(() => scheduleLiveScanLoop()).catch(() => {});
-        }
-      }
-    }
-
-    const drawFrame = Math.max(0, Math.min(playFrame, Math.max(0, frontier)));
-    ls.activeFrame = drawFrame;
-    setTextSafe('#live-scan-frame-badge', ls.overlay.total_frames > 0 ? `${drawFrame + 1} / ${total}` : `${drawFrame + 1}`);
-    redrawLiveScanOverlay(drawFrame);
-
-    if (!video.paused && !video.ended && state.step === 3) {
-      scheduleLiveScanLoop();
-    }
-  }
-
-  function applyLiveFrameBatch(batch) {
-    if (!batch || !Array.isArray(batch.frames) || !batch.frames.length) return;
-    const ls = state.liveScan;
-    if (!ls.overlay) {
-      ls.overlay = {
-        fps: batch.fps || 30,
-        frame_width: batch.frame_width || state.width || 1280,
-        frame_height: batch.frame_height || state.height || 720,
-        total_frames: batch.total_frames || 0,
-        wall_points: batch.wall_points || [],
-        wall_inverse_matrix: batch.wall_inverse_matrix || [],
-        pose_connections: batch.pose_connections || [],
-        ball_xy: {},
-        poses: {},
-      };
-    } else {
-      if (batch.fps) ls.overlay.fps = batch.fps;
-      if (batch.frame_width) ls.overlay.frame_width = batch.frame_width;
-      if (batch.frame_height) ls.overlay.frame_height = batch.frame_height;
-      if (batch.total_frames) ls.overlay.total_frames = Math.max(ls.overlay.total_frames || 0, batch.total_frames);
-      if (batch.wall_points?.length) ls.overlay.wall_points = batch.wall_points;
-      if (batch.wall_inverse_matrix?.length) ls.overlay.wall_inverse_matrix = batch.wall_inverse_matrix;
-      if (batch.pose_connections?.length) ls.overlay.pose_connections = batch.pose_connections;
-    }
-
-    let maxIdx = ls.scannedFrame;
-    let addedBall = false;
-    for (const sample of batch.frames) {
-      const idx = Number(sample.frame_index);
-      if (!Number.isFinite(idx) || idx < 0) continue;
-      if (idx > maxIdx) maxIdx = idx;
-      if (Array.isArray(sample.ball_xy) && sample.ball_xy.length === 2) {
-        const key = String(idx);
-        if (!ls.overlay.ball_xy[key]) addedBall = true;
-        ls.overlay.ball_xy[key] = sample.ball_xy;
-      }
-      if (Array.isArray(sample.pose)) {
-        ls.overlay.poses[String(idx)] = sample.pose;
-      }
-    }
-    ls.scannedFrame = maxIdx;
-    if (addedBall) {
-      ls.sortedBallFrames = Object.keys(ls.overlay.ball_xy).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
-    }
-    ensureLiveScanVisible();
-    renderLiveScanKpis(state.liveSummary);
-    syncLiveScanPlayback();
-  }
-
-  function applyLiveEvents(events) {
-    if (!Array.isArray(events) || !events.length) return;
-    const ls = state.liveScan;
-    for (const ev of events) {
-      if (ev.action === 'removed') {
-        ls.shotsByFrame.delete(ev.contact_frame);
-      } else if (ev.shot) {
-        ls.shotsByFrame.set(ev.contact_frame, ev.shot);
-      }
-    }
-    ensureLiveScanVisible();
-    renderLiveScanShotFeed();
-    redrawLiveScanOverlay(ls.activeFrame, true);
-  }
   function renderCoachInsights(result) {
     const L = t();
     const limitations = $('#result-limitations');
@@ -1401,25 +1045,6 @@ if (typeof document !== 'undefined') (() => {
     if (update.live_summary) {
       state.liveSummary = update.live_summary;
       renderLiveShotStatus(update.live_summary);
-      if (!$('#live-scan-stage')?.hidden) {
-        renderLiveScanKpis(update.live_summary);
-      }
-    }
-    if (update.live_events?.length) {
-      applyLiveEvents(update.live_events);
-    }
-    if (update.live_frames) {
-      applyLiveFrameBatch(update.live_frames);
-    }
-    if (['results_ready', 'rendering'].includes(update.stage) || update.status === 'completed') {
-      state.liveScan.scanComplete = true;
-      state.liveScan.buffering = false;
-      syncLiveScanPlayback();
-      const badge = $('.live-scan-badge');
-      if (badge && !badge.classList.contains('is-done')) {
-        badge.classList.add('is-done');
-        setTextSafe('#live-scan-badge-label', t().liveScanBadgeDone);
-      }
     }
     if (['results_ready', 'rendering'].includes(update.stage)) {
       state.resultExpected = true;
@@ -1723,36 +1348,6 @@ if (typeof document !== 'undefined') (() => {
     finally { updateActions(); }
   }
 
-  const liveScanVideoEl = $('#live-scan-video');
-  if (liveScanVideoEl) {
-    liveScanVideoEl.addEventListener('loadeddata', () => {
-      syncLiveScanPlayback();
-    });
-    liveScanVideoEl.addEventListener('canplay', () => {
-      syncLiveScanPlayback();
-    });
-    liveScanVideoEl.addEventListener('ended', () => {
-      cancelLiveScanLoop();
-      const ls = state.liveScan;
-      if (ls.overlay) {
-        const total = Math.max(Number(ls.overlay.total_frames) || 0, ls.scannedFrame + 1, 1);
-        const endIdx = total - 1;
-        ls.activeFrame = endIdx;
-        setTextSafe('#live-scan-frame-badge', ls.overlay.total_frames > 0 ? `${endIdx + 1} / ${total}` : `${endIdx + 1}`);
-        redrawLiveScanOverlay(endIdx, true);
-      }
-    });
-    liveScanVideoEl.addEventListener('error', () => {
-      cancelLiveScanLoop();
-      const ls = state.liveScan;
-      ls.seekFailed = true;
-      if (!$('#live-scan-stage')?.hidden) {
-        $('#live-scan-stage').classList.add('no-video');
-        if ($('#analysis-loader')) $('#analysis-loader').hidden = false;
-      }
-    });
-  }
-
   $('#session-form').addEventListener('submit', event => { event.preventDefault(); upload(); });
   $('#wizard-next').addEventListener('click', next);
   $('#wizard-back').addEventListener('click', back);
@@ -1979,8 +1574,6 @@ if (typeof document !== 'undefined') (() => {
     applyStaticTranslations();
     renderBackgroundUploadStatus();
     renderLiveShotStatus(state.liveSummary);
-    renderLiveScanKpis(state.liveSummary);
-    renderLiveScanShotFeed();
     const L = t();
     if (!state.jobBusy && !state.result) {
       setTextSafe('#analysis-message', L.analysisReadyTitle);

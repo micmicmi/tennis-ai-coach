@@ -30,9 +30,7 @@ from tennis_ai_coach.events.contact import ContactConfig, detect_contacts
 from tennis_ai_coach.events.wall_impact import WallImpulseConfig
 from tennis_ai_coach.pose import PoseFrame
 from tennis_ai_coach.reporting import (
-    POSE_CONNECTION_INDICES,
     build_overlay_payload,
-    encode_pose_joints,
     poses_from_overlay_payload,
     render_annotated_frame,
     render_dashboard_frame,
@@ -50,75 +48,6 @@ class AnalysisCancelled(RuntimeError):
 ProgressCallback = Callable[[str, int, int, str], None]
 CancellationCheck = Callable[[], bool]
 EventCallback = Callable[[dict[str, Any]], None]
-FrameCallback = Callable[[dict[str, Any]], None]
-
-
-class _LiveFrameEmitter:
-    """Batch per-frame ball and pose overlays into periodic live callbacks."""
-
-    def __init__(
-        self,
-        callback: FrameCallback | None,
-        *,
-        fps: float,
-        width: int,
-        height: int,
-        total_frames: int,
-        wall: WallHomography,
-        batch_size: int = 4,
-    ) -> None:
-        self._callback = callback
-        self._fps = float(fps)
-        self._width = int(width)
-        self._height = int(height)
-        self._total_frames = int(total_frames)
-        self._wall_points = [[round(float(x), 2), round(float(y), 2)] for x, y in wall.points]
-        self._wall_inverse_matrix = [
-            [round(float(v), 6) for v in row] for row in wall.inverse_matrix.tolist()
-        ]
-        self._pose_connections = [[a, b] for a, b in POSE_CONNECTION_INDICES]
-        self._batch_size = max(1, int(batch_size))
-        self._buffer: list[dict[str, Any]] = []
-
-    def push(
-        self,
-        frame_idx: int,
-        ball_xy: tuple[float, float] | None,
-        pose: PoseFrame | None,
-    ) -> None:
-        """Buffer one scanned frame and flush on frame 0 or full batch."""
-        if self._callback is None:
-            return
-        self._buffer.append(
-            {
-                "frame_index": int(frame_idx),
-                "ball_xy": (
-                    [round(float(ball_xy[0]), 1), round(float(ball_xy[1]), 1)]
-                    if ball_xy is not None
-                    else None
-                ),
-                "pose": encode_pose_joints(pose, self._width, self._height),
-            }
-        )
-        if frame_idx == 0 or len(self._buffer) >= self._batch_size:
-            self.flush()
-
-    def flush(self) -> None:
-        """Emit accumulated frame telemetry if any is buffered."""
-        if self._callback is None or not self._buffer:
-            return
-        payload = {
-            "fps": self._fps,
-            "frame_width": self._width,
-            "frame_height": self._height,
-            "total_frames": self._total_frames,
-            "wall_points": self._wall_points,
-            "wall_inverse_matrix": self._wall_inverse_matrix,
-            "pose_connections": self._pose_connections,
-            "frames": list(self._buffer),
-        }
-        self._buffer.clear()
-        self._callback(payload)
 
 
 def _file_sha256(path: str | Path) -> str | None:
@@ -302,7 +231,6 @@ def _run_cached_scan(
     measured_pose_frames: set[int],
     ball_xy_map: dict[int, tuple[float, float]],
     ball_min_conf: float,
-    frame_emitter: _LiveFrameEmitter | None = None,
 ) -> tuple[list[FrameDetections], int, float]:
     """Load cached detections and estimate pose on player frames."""
     cached = load_detection_cache(detection_cache)
@@ -357,12 +285,6 @@ def _run_cached_scan(
                 elif det.frame_index in player_indices and last_pose is not None:
                     poses[det.frame_index] = last_pose
                 _record_ball_xy(det, ball_min_conf, ball_xy_map)
-                if frame_emitter is not None:
-                    frame_emitter.push(
-                        det.frame_index,
-                        ball_xy_map.get(det.frame_index),
-                        poses.get(det.frame_index),
-                    )
                 analyzer.ingest(det, pose)
                 if (det.frame_index + 1) % event_poll_interval == 0:
                     _maybe_emit_update(analyzer, event_callback)
@@ -380,8 +302,6 @@ def _run_cached_scan(
         for det in frames_list:
             _check_cancelled(cancellation_check)
             _record_ball_xy(det, ball_min_conf, ball_xy_map)
-            if frame_emitter is not None:
-                frame_emitter.push(det.frame_index, ball_xy_map.get(det.frame_index), None)
             analyzer.ingest(det, None)
             if (det.frame_index + 1) % event_poll_interval == 0:
                 _maybe_emit_update(analyzer, event_callback)
@@ -393,8 +313,6 @@ def _run_cached_scan(
             "Loaded cached detections",
         )
 
-    if frame_emitter is not None:
-        frame_emitter.flush()
     return frames_list, player_frames_seen, pose_time_s
 
 
@@ -417,7 +335,6 @@ def _run_live_scan(
     ball_xy_map: dict[int, tuple[float, float]],
     ball_min_conf: float,
     video_reader: VideoReader | ProgressiveVideoReader | None = None,
-    frame_emitter: _LiveFrameEmitter | None = None,
 ) -> tuple[list[FrameDetections], int, int, float]:
     """סריקת וידאו עם גלאי ו־Pose והעברת התוצאות למנתח בסדר הפריימים.
 
@@ -461,8 +378,6 @@ def _run_live_scan(
                 poses[idx] = last_pose
         frames_list.append(det)
         _record_ball_xy(det, ball_min_conf, ball_xy_map)
-        if frame_emitter is not None:
-            frame_emitter.push(idx, ball_xy_map.get(idx), poses.get(idx))
         analyzer.ingest(det, pose)
         if (idx + 1) % event_poll_interval == 0:
             _maybe_emit_update(analyzer, event_callback)
@@ -540,8 +455,6 @@ def _run_live_scan(
         if owns_reader:
             reader.close()
 
-    if frame_emitter is not None:
-        frame_emitter.flush()
     return frames_list, worker_count, player_frames_seen, pose_time_s
 
 
@@ -867,7 +780,6 @@ def analyze_video(
     event_callback: EventCallback | None = None,
     event_poll_interval: int = 16,
     video_reader: VideoReader | ProgressiveVideoReader | None = None,
-    frame_callback: FrameCallback | None = None,
 ) -> dict[str, Any]:
     """ניתוח וידאו של סשן והפקת תוצאות JSON ותוצרים חזותיים לפי הצורך.
 
@@ -929,24 +841,6 @@ def analyze_video(
     ball_xy_map: dict[int, tuple[float, float]] = {}
     ball_min_conf = TrackerConfig(recovery_enabled=False).minimum_confidence
     pose_stride = max(1, int(getattr(settings, "pose_stride", 1)))
-    target_total_frames = (
-        min(frame_count, max_frames)
-        if max_frames and frame_count
-        else (max_frames or frame_count or 0)
-    )
-    frame_emitter = (
-        _LiveFrameEmitter(
-            frame_callback,
-            fps=fps,
-            width=width,
-            height=height,
-            total_frames=target_total_frames,
-            wall=wall,
-            batch_size=8 if reuse_detections else 3,
-        )
-        if frame_callback is not None
-        else None
-    )
 
     # שימוש חוזר בזיהויים חוסך קריאות גלאי, אך נבחר רק אם התבקש וקיים קובץ.
     cache_used = bool(
@@ -970,7 +864,6 @@ def analyze_video(
             measured_pose_frames=measured_pose_frames,
             ball_xy_map=ball_xy_map,
             ball_min_conf=ball_min_conf,
-            frame_emitter=frame_emitter,
         )
         det_workers = 1
     else:
@@ -992,7 +885,6 @@ def analyze_video(
             ball_xy_map=ball_xy_map,
             ball_min_conf=ball_min_conf,
             video_reader=video_reader,
-            frame_emitter=frame_emitter,
         )
 
     # אם לא זוהתה שחקנית כלל, מנסים מסלול גיבוי של Pose על פריימי הווידאו.

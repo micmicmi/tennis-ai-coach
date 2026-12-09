@@ -19,7 +19,6 @@ from tennis_ai_coach.api.schemas import (
     AnalyzeRequest,
     JobError,
     JobProgress,
-    LiveFrameBatch,
     LiveShotEvent,
     LiveSummary,
     SessionStatus,
@@ -208,8 +207,6 @@ class AnalysisWorker:
         revision: int | None = None,
         live_summary: LiveSummary | None = None,
         live_events: list[LiveShotEvent] | None = None,
-        live_frames: LiveFrameBatch | None = None,
-        persist: bool = True,
     ) -> JobProgress:
         """Persist progress and send the update to each current subscriber."""
         with self._lock:
@@ -235,17 +232,14 @@ class AnalysisWorker:
             revision=effective_revision,
             live_summary=effective_summary,
             live_events=live_events,
-            live_frames=live_frames,
         )
-        # Live deltas and frame previews are delivered to SSE subscribers, not retained on disk.
-        if persist:
-            strip_fields: dict[str, Any] = {}
-            if update.live_events is not None:
-                strip_fields["live_events"] = None
-            if update.live_frames is not None:
-                strip_fields["live_frames"] = None
-            persisted = update.model_copy(update=strip_fields) if strip_fields else update
-            self.store.set_progress(session_id, persisted)
+        # Live deltas are delivered to subscribers, not retained in session metadata.
+        persisted = (
+            update.model_copy(update={"live_events": None})
+            if update.live_events is not None
+            else update
+        )
+        self.store.set_progress(session_id, persisted)
         with self._lock:
             subscribers = list(self._subscribers.get(session_id, ()))
         for subscriber in subscribers:
@@ -464,24 +458,6 @@ class AnalysisWorker:
                     live_events=events,
                 )
 
-            def on_live_frame(payload: dict[str, Any]) -> None:
-                with self._lock:
-                    if not self._subscribers.get(session_id):
-                        return
-                    percent = max(5.0, min(65.0, self._latest_analysis_percent.get(session_id, 5.0)))
-                frames = payload.get("frames") or []
-                last_idx = frames[-1]["frame_index"] + 1 if frames else 0
-                batch = LiveFrameBatch.model_validate(payload)
-                self._publish(
-                    session_id,
-                    SessionStatus.RUNNING,
-                    "analysis",
-                    percent,
-                    f"Detecting frame {last_idx}",
-                    live_frames=batch,
-                    persist=False,
-                )
-
             cache_matches = options.reuse_detections and _cache_matches_detector(
                 paths["cache"], getattr(detector, "model_id", None), video_path
             )
@@ -503,9 +479,7 @@ class AnalysisWorker:
                 cancellation_check=cancel.is_set,
                 performance_metrics=timings,
                 event_callback=on_live_event,
-                event_poll_interval=6,
                 video_reader=reader,
-                frame_callback=on_live_frame,
             )
             self.store.update(
                 session_id,

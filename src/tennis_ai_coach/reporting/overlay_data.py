@@ -27,31 +27,6 @@ POSE_CONNECTION_INDICES: tuple[tuple[int, int], ...] = tuple(
 )
 
 
-def encode_pose_joints(
-    pose: PoseFrame | None,
-    width: int,
-    height: int,
-) -> list[list[float] | None] | None:
-    """Serialize visible body joints as `[x, y]` pixels matching `BODY_JOINT_NAMES`."""
-    if pose is None:
-        return None
-    joints: list[list[float] | None] = []
-    has_visible = False
-    for name in BODY_JOINT_NAMES:
-        landmark = pose.point(name)
-        if (
-            landmark is not None
-            and landmark.visibility >= MIN_VISIBILITY
-            and all(math.isfinite(v) for v in (landmark.x, landmark.y, landmark.visibility))
-        ):
-            px, py = landmark.pixel_xy(width, height)
-            joints.append([round(float(px), 1), round(float(py), 1)])
-            has_visible = True
-        else:
-            joints.append(None)
-    return joints if has_visible else None
-
-
 def build_overlay_payload(
     *,
     fps: float,
@@ -70,8 +45,21 @@ def build_overlay_payload(
 
     poses_out: dict[str, list[list[float] | None]] = {}
     for frame_idx, pose in sorted(poses.items()):
-        joints = encode_pose_joints(pose, width, height)
-        if joints is not None:
+        joints: list[list[float] | None] = []
+        has_visible = False
+        for name in BODY_JOINT_NAMES:
+            landmark = pose.point(name)
+            if (
+                landmark is not None
+                and landmark.visibility >= MIN_VISIBILITY
+                and all(math.isfinite(v) for v in (landmark.x, landmark.y, landmark.visibility))
+            ):
+                px, py = landmark.pixel_xy(width, height)
+                joints.append([round(float(px), 1), round(float(py), 1)])
+                has_visible = True
+            else:
+                joints.append(None)
+        if has_visible:
             poses_out[str(int(frame_idx))] = joints
 
     return {
