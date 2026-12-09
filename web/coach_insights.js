@@ -50,7 +50,7 @@
       } else {
         tips.push(median(knees) >= 155
           ? 'לפני החבטה, עמדו מעט לצד הכדור ורדו נמוך יותר עם הברכיים. בסיס יציב יעזור להתחיל את התנועה בשליטה.'
-          : 'יפה — יש כיפוף ברכיים במגע. נסו לשמור על אותו בסיס נמוך ויציב לאורך כל הרצף.');
+          : 'יפה - יש כיפוף ברכיים במגע. נסו לשמור על אותו בסיס נמוך ויציב לאורך כל הרצף.');
       }
     } else {
       tips.push(isEn
@@ -111,17 +111,17 @@
     return tips.slice(0, 4);
   }
 
-  insights.sections = (result, lang) => insights(result, lang).map(text => ({lines: [text]}));
+  insights.sections = (result, lang) => insights(result, lang).map(text => ({ lines: [text] }));
   insights.sequenceSummary = (result, lang) => {
     const seq = result?.summary?.sequence_coaching;
     if (!seq || typeof seq !== 'object') return null;
     const isEn = resolveLang(lang) === 'en';
     const list = Array.isArray(seq.insights)
       ? seq.insights.map(item => ({
-          code: item.code,
-          evidenceCount: item.evidence_count,
-          text: isEn ? (item.en || item.he || '') : (item.he || item.en || ''),
-        })).filter(item => item.text)
+        code: item.code,
+        evidenceCount: item.evidence_count,
+        text: isEn ? (item.en || item.he || '') : (item.he || item.en || ''),
+      })).filter(item => item.text)
       : [];
     return {
       rallyCount: Number.isInteger(seq.rally_count) ? seq.rally_count : 0,

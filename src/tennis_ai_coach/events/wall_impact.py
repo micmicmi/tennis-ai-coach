@@ -323,8 +323,9 @@ def detect_wall_impulses(
     if config.normalize_to_reference and frames:
         f_w = frames[0].frame_width or wall.frame_size[0]
         f_h = frames[0].frame_height or wall.frame_size[1]
-        if f_h > 0 and max(f_w, f_h) >= 640:
-            res_scale = config.reference_height_px / float(f_h)
+        long_side = max(f_w, f_h)
+        if f_h > 0 and long_side >= 640:
+            res_scale = config.reference_height_px / float(long_side)
         if fps > 0:
             vel_scale = (float(fps) / config.reference_fps) * res_scale
 

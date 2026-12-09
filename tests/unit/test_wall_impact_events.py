@@ -313,3 +313,28 @@ def test_wall_impulse_adaptive_60fps_720p_and_2d_rebound_fallback():
     ]
     assert not detect_wall_impulses(s_frames, s_tracks, h_wall, adaptive, fps=30.0)["events"]
 
+
+def test_wall_impulse_landscape_webcam_uses_long_side_res_scale():
+    # Landscape 640x360 webcam: ball box 12x12 and outgoing speed 9 px/frame.
+    # Previously res_scale=1920/360=5.33 rejected this as large_near_camera_ball (12*5.33>45)
+    # and racket_acceleration (9*5.33>40). With long_side=640, res_scale=3.0 -> passes cleanly.
+    pts_landscape = (
+        (320.0, 90.0, 12.0, 12.0),
+        (320.0, 108.0, 12.0, 12.0),
+        (320.0, 126.0, 12.0, 12.0),
+        (320.0, 134.0, 12.0, 12.0),
+        (320.0, 142.0, 12.0, 12.0),
+    )
+    frames = tuple(
+        FrameDetections(i, 640, 360, (Detection("tennis_ball", 0.9, x, y, w, h),))
+        for i, (x, y, w, h) in enumerate(pts_landscape)
+    )
+    tracks = [
+        {"frame_index": i, "x": x, "y": y, "confidence": 0.9, "segment_id": 1, "observed": True}
+        for i, (x, y, _, _) in enumerate(pts_landscape)
+    ]
+    wall = WallHomography([[80, 30], [560, 30], [560, 260], [80, 260]], (640, 360))
+    adaptive = WallImpulseConfig(normalize_to_reference=True, enable_2d_rebound_fallback=True)
+    res = detect_wall_impulses(frames, tracks, wall, adaptive, fps=30.0)
+    assert [e["frame_index"] for e in res["events"]] == [2]
+

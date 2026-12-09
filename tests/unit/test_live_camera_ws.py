@@ -87,12 +87,25 @@ def test_parse_live_config_validates_inputs() -> None:
             "fps": 30.0,
             "frame_width": 640,
             "frame_height": 480,
+            "source_mode": "video",
             "wall_points": [[40, 20], [600, 20], [600, 220], [40, 220]],
         },
         settings,
     )
     assert cfg.handedness == "left"
     assert cfg.wall_distance_m == 3.5
+    assert cfg.source_mode == "video"
+
+    with pytest.raises(ValueError, match="source_mode"):
+        parse_live_config(
+            {
+                "frame_width": 640,
+                "frame_height": 480,
+                "source_mode": "invalid",
+                "wall_points": [[40, 20], [600, 20], [600, 220], [40, 220]],
+            },
+            settings,
+        )
 
     with pytest.raises(ValueError, match="4"):
         parse_live_config(
@@ -120,7 +133,14 @@ def test_live_camera_websocket_stream_and_summary() -> None:
             assert "gpu_venv_present" in health
             root_html = client.get("/").text
             assert 'id="live-cam-dashboard-canvas"' in root_html
-            assert "drawLiveDashboard" in client.get("/live_camera.js").text
+            assert 'id="live-mode-camera-btn"' in root_html
+            assert 'id="live-mode-video-btn"' in root_html
+            assert 'id="live-video-file"' in root_html
+            assert 'id="live-cam-media-box"' in root_html
+            live_js = client.get("/live_camera.js").text
+            assert "drawLiveDashboard" in live_js
+            assert "validateWallPoints" in live_js
+            assert "syncMediaBoxSize" in live_js
             assert "drawDashboardCanvas" in client.get("/canvas_player.js").text
             assert client.get("/live_camera.js").status_code == 200
             with client.websocket_connect("/ws/live-session") as ws:
@@ -154,6 +174,7 @@ def test_live_camera_websocket_stream_and_summary() -> None:
                 assert [r["frame_index"] for r in results] == [0, 1, 2, 3, 4]
                 assert all(r["type"] == "frame_result" for r in results)
                 assert all(r["fps"] == 30.0 for r in results)
+                assert all("detected_wall_impacts" in r["summary"] for r in results)
                 # Pose stride = 3 -> frames 0 and 3 only
                 assert stub_pose.calls == [0, 3]
                 assert isinstance(results[0]["pose"], list) and len(results[0]["pose"]) == 33

@@ -92,6 +92,7 @@ def test_build_session_report_html_he_and_en() -> None:
     res = _sample_result()
     html_he = build_session_report_html(res, lang="he", handedness="right", wall_distance_m=3.5)
     assert 'dir="rtl"' in html_he
+    assert 'class="insights-grid"' in html_he
     assert "דוח אימון" in html_he
     assert "ניתוח רצפים (ראלים)" in html_he
     assert "כף יד (FH)" in html_he

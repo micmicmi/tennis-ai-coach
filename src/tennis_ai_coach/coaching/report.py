@@ -463,7 +463,7 @@ def build_session_report_html(
       line-height: 1.55;
     }}
     .wrap {{
-      max-width: 920px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -512,10 +512,22 @@ def build_session_report_html(
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 22px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }}
-    section.seq {{
-      border-inline-start: 4px solid var(--accent);
+    .insights-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }}
+    .insights-grid > section {{
+      height: 100%;
+    }}
+    @media (max-width: 720px) {{
+      .insights-grid {{
+        grid-template-columns: 1fr;
+      }}
     }}
     h2 {{ margin: 0 0 12px; font-size: 17px; }}
     ul {{ margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; }}
@@ -542,9 +554,14 @@ def build_session_report_html(
       display: block;
     }}
     .snap-cap {{ font-size: 12.5px; color: var(--muted); }}
+    .table-wrap {{
+      width: 100%;
+      overflow-x: auto;
+    }}
     table {{ width: 100%; border-collapse: collapse; font-size: 13.5px; }}
-    th, td {{ padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: start; }}
+    th, td {{ padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: start; }}
     th {{ background: #f1f5f9; font-weight: 650; }}
+    tbody tr:last-child td {{ border-bottom: none; }}
     @media print {{
       body {{ background: #fff; padding: 0; }}
       .print-btn {{ display: none; }}
@@ -566,23 +583,27 @@ def build_session_report_html(
 
     {snapshot_html}
 
-    <section>
-      <h2>{html.escape(tips_heading)}</h2>
-      <ul>{tips_html}</ul>
-    </section>
+    <div class="insights-grid">
+      <section>
+        <h2>{html.escape(tips_heading)}</h2>
+        <ul>{tips_html}</ul>
+      </section>
 
-    <section class="seq">
-      <h2>{html.escape(seq_heading)}</h2>
-      {seq_badges_html}
-      {seq_list_html}
-    </section>
+      <section class="seq">
+        <h2>{html.escape(seq_heading)}</h2>
+        {seq_badges_html}
+        {seq_list_html}
+      </section>
+    </div>
 
     <section>
       <h2>{html.escape(shots_heading)}</h2>
-      <table>
-        <thead><tr>{thead_html}</tr></thead>
-        <tbody>{rows_html}</tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>{thead_html}</tr></thead>
+          <tbody>{rows_html}</tbody>
+        </table>
+      </div>
     </section>
   </div>
 </body>

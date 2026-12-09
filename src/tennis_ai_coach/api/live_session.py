@@ -6,6 +6,7 @@ from __future__ import annotations
 import logging
 import threading
 import time
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -14,6 +15,7 @@ from typing import Any, Literal
 import cv2
 import numpy as np
 
+from tennis_ai_coach.analytics.pairing import PairingConfig
 from tennis_ai_coach.calibration import WallHomography, validate_player_wall_distance
 from tennis_ai_coach.config import AppSettings
 from tennis_ai_coach.detection.models import FrameDetections
@@ -40,6 +42,7 @@ class LiveSessionConfig:
     frame_width: int
     frame_height: int
     pose_stride: int = 3
+    source_mode: Literal["camera", "video"] = "camera"
 
 
 @dataclass
@@ -96,6 +99,9 @@ def parse_live_config(payload: dict[str, Any], settings: AppSettings) -> LiveSes
     wall = WallHomography(points, frame_size=(width, height))
     wall.validate_for_frame(width, height)
     stride = max(1, int(payload.get("pose_stride", settings.pose_stride)))
+    source_mode = str(payload.get("source_mode", "camera")).lower()
+    if source_mode not in {"camera", "video"}:
+        raise ValueError("source_mode must be 'camera' or 'video'")
     return LiveSessionConfig(
         wall=wall,
         wall_distance_m=distance,
@@ -104,6 +110,7 @@ def parse_live_config(payload: dict[str, Any], settings: AppSettings) -> LiveSes
         frame_width=width,
         frame_height=height,
         pose_stride=stride,
+        source_mode=source_mode,  # type: ignore[arg-type]
     )
 
 
@@ -157,6 +164,8 @@ class LiveCameraProcessor:
         self.frame_index = 0
         self.last_pose: PoseFrame | None = None
         self._last_cue: str | None = None
+        self._arrival_times: deque[float] = deque(maxlen=20)
+        self._effective_fps: float = float(config.fps)
 
         contact_cfg = ContactConfig(
             suppression=settings.contact_suppression,
@@ -168,6 +177,9 @@ class LiveCameraProcessor:
             normalize_to_reference=adaptive_wall,
             enable_2d_rebound_fallback=adaptive_wall,
         )
+        pairing_cfg = PairingConfig(
+            min_gap_frames=2 if config.source_mode == "camera" else 4,
+        )
         self.analyzer = StreamingSessionAnalyzer(
             wall=config.wall,
             fps=config.fps,
@@ -175,8 +187,25 @@ class LiveCameraProcessor:
             handedness=config.handedness,
             contact_config=contact_cfg,
             wall_config=wall_cfg,
+            pairing_config=pairing_cfg,
             max_window_frames=180,
         )
+
+    def _maybe_update_camera_fps(self, now: float) -> None:
+        """Adapt analyzer FPS to actual live camera throughput under backpressure."""
+        if self.config.source_mode != "camera":
+            return
+        self._arrival_times.append(now)
+        if len(self._arrival_times) < 8:
+            return
+        span = self._arrival_times[-1] - self._arrival_times[0]
+        if span < 0.25:
+            return
+        measured_fps = (len(self._arrival_times) - 1) / span
+        clamped_fps = max(4.0, min(60.0, measured_fps))
+        if abs(clamped_fps - self._effective_fps) / max(self._effective_fps, 1.0) >= 0.15:
+            self._effective_fps = clamped_fps
+            self.analyzer.update_fps(clamped_fps)
 
     def process_jpeg(self, jpeg_bytes: bytes) -> dict[str, Any]:
         """Decode one JPEG frame, run detector + strided Pose + analyzer, return live payload."""
@@ -188,6 +217,7 @@ class LiveCameraProcessor:
         idx = self.frame_index
         self.frame_index += 1
         t0 = time.perf_counter()
+        self._maybe_update_camera_fps(t0)
 
         if self.detector_lock is not None:
             with self.detector_lock:
@@ -231,7 +261,7 @@ class LiveCameraProcessor:
         return {
             "type": "frame_result",
             "frame_index": idx,
-            "fps": round(float(self.config.fps), 2),
+            "fps": round(float(self._effective_fps), 2),
             "inference_ms": round(elapsed_ms, 1),
             "fps_est": round(fps_est, 1),
             "detections": _serialize_detections(det),

@@ -212,12 +212,24 @@ class StreamingSessionAnalyzer:
             self._poses[frame_index] = pose_frame
             self._dirty = True
 
+    def update_fps(self, new_fps: float) -> None:
+        """עדכון דינמי של קצב הפריימים במצב שידור חי כדי שחלון המעוף ודחף הקיר יתאימו לקצב בפועל."""
+        rate = float(new_fps)
+        if not math.isfinite(rate) or rate <= 0:
+            return
+        lower, upper = flight_window_frames(rate, self.pairing_config)
+        self.fps = rate
+        self._lower_flight = lower
+        self._upper_flight = upper
+        self._dirty = True
+
     def _empty_summary(self) -> dict[str, Any]:
         """Create the initial summary before any shots are committed."""
         return {
             "analyzed_frames": self._next_frame_index,
             "total_strokes": 0,
             "paired_wall_impacts": 0,
+            "detected_wall_impacts": 0,
             "forehands": 0,
             "backhands": 0,
             "peak_ball_speed_kmh": None,
@@ -614,10 +626,14 @@ class StreamingSessionAnalyzer:
             if isinstance(s.get("ball_speed_kmh"), (int, float))
             and 0 < s["ball_speed_kmh"] < 250
         ]
+        total_detected_walls = len(self._committed_wall_impact_frames) + len(
+            eval_res["wall_events"]
+        )
         live_summary = {
             "analyzed_frames": self._next_frame_index,
             "total_strokes": len(all_shots),
             "paired_wall_impacts": total_paired,
+            "detected_wall_impacts": total_detected_walls,
             "forehands": sum(s["stroke_type"] == "forehand" for s in all_shots),
             "backhands": sum(s["stroke_type"] == "backhand" for s in all_shots),
             "peak_ball_speed_kmh": max(speeds) if speeds else None,
@@ -628,6 +644,7 @@ class StreamingSessionAnalyzer:
             for k in (
                 "total_strokes",
                 "paired_wall_impacts",
+                "detected_wall_impacts",
                 "forehands",
                 "backhands",
                 "peak_ball_speed_kmh",
