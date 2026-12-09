@@ -1,5 +1,13 @@
 # Decision Log
 
+## ADR-037 — שלב 30: האצת פייפליין מקצה לקצה (`Pipeline Overlap`, `POSE_STRIDE=3` והשלמת Pose מדויק ברגעי מגע)
+
+**תאריך:** 2026-12-09 · **סטטוס:** הוטמע ואומת (`pytest`, `ruff`, ובנצ'מרק GPU מקומי עם `0` רגרסיה).
+1. **הפעלת חפיפת `ThreadPoolExecutor` גם ב־`ProgressiveVideoReader` (`src/tennis_ai_coach/pipeline.py`):** הוסר התנאי `and video_reader is None` שמנע חפיפה בין הגלאי (GPU) ל־Pose (CPU) בהעלאות וידאו מהאפליקציה. קריאת הפריימים נותרת סדרתית ב־thread הראשי בעוד `detector.predict` רץ ב־worker thread יחיד.
+2. **דילוג חכם ב־Pose (`POSE_STRIDE=3`, `src/tennis_ai_coach/config.py`, `pipeline.py`):** ברירת המחדל `pose_stride = 3` (ניתן לעקיפה דרך `POSE_STRIDE=1`) מריצה `MediaPipe Pose` כל 3 פריימים (עם שימוש חוזר ב־Pose האחרון על ה־overlay לפריימי ביניים למניעת ריצוד, ללא הזנה של Pose משוכפל למנתח).
+3. **השלמת Pose מדויק ברגעי המגע (`_backfill_contact_poses` + `MediaPipePoseEstimator.predict_image` ב־`pose/mediapipe_estimator.py`):** לפני סיווג `FH/BH` וחישוב `sequence_coaching`, נשלפים רק פריימי המגע שדולגו (`5` פריימים בדמו) ומורץ עליהם `RunningMode.IMAGE` ללא מגבלת חותמות זמן מונוטוניות, ומצורפים למנתח דרך `analyzer.attach_pose`.
+4. **ראיות אימות (`demo/session/input/video.mp4`, `597` פריימים `1080×1920`, `GTX 1660 SUPER`):** מספר הרצות ה־Pose ירד מ־`597` ל־**`204`** (`5` backfills), זמן ה־Pose ירד ל־**`13.3s` (`22.3 ms/frame`)** וחופף מאחורי הגלאי; **0 רגרסיה** בכל `9/9` החבטות (`31, 84, 134, 239, 294, 397, 450, 502, 552`, `9/9 FH`, `9/9` פגיעות קיר מזווגות). בדיקת יחידה חדשה: `tests/unit/test_pipeline_pose_stride.py`.
+
 ## ADR-036 — שלב ג׳: תשתית `OnnxDetector` (Edge ML) ומאמן חכם מבוסס רצפים (`sequence_coaching`)
 
 **תאריך:** 2026-12-09 · **סטטוס:** הוטמע ואומת במלואו (`C1` יוצא ונמדד על `GTX 1660 SUPER` + `CPU`; `C2` פעיל בפייפליין ובממשק).

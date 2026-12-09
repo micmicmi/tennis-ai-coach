@@ -68,6 +68,7 @@ class AppSettings:
         "no",
     )
     detection_workers: int = max(1, min(8, int(os.getenv("DETECTION_WORKERS", "4"))))
+    pose_stride: int = max(1, int(os.getenv("POSE_STRIDE", "3")))
     dashboard_size: int = max(720, min(1280, int(os.getenv("DASHBOARD_SIZE", "720"))))
 
     def __post_init__(self) -> None:
@@ -81,3 +82,5 @@ class AppSettings:
             raise ValueError("WALL_CROP_MAX_COVERAGE must be between 0 and 1")
         if self.contact_suppression not in ("legacy", "nms"):
             raise ValueError("CONTACT_SUPPRESSION must be 'legacy' or 'nms'")
+        if self.pose_stride < 1:
+            raise ValueError("POSE_STRIDE must be >= 1")

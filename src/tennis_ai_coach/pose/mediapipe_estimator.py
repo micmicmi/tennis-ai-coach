@@ -120,7 +120,11 @@ class MediaPipePoseEstimator:
 
         self._cv2 = cv2
         self._mp = mp
+        self._model_path = model_path
+        self._min_pose_detection_confidence = min_pose_detection_confidence
+        self._min_pose_presence_confidence = min_pose_presence_confidence
         self._last_timestamp_ms: int | None = None
+        self._image_landmarker: Any = None
         # מגדירים את קובץ המשקולות, מצב הווידאו והספים למודל של שחקנית יחידה.
         options = mp.tasks.vision.PoseLandmarkerOptions(
             base_options=mp.tasks.BaseOptions(model_asset_path=str(model_path)),
@@ -152,9 +156,37 @@ class MediaPipePoseEstimator:
             frame_height=frame_height,
         )
 
+    def predict_image(self, frame_bgr: Any, *, frame_index: int, fps: float) -> PoseFrame:
+        """אומדן נקודות גוף לפריים בודד במצב IMAGE (ללא תלות בסדר חותמות זמן, למשל Backfill ברגעי מגע)."""
+        if self._image_landmarker is None:
+            options = self._mp.tasks.vision.PoseLandmarkerOptions(
+                base_options=self._mp.tasks.BaseOptions(model_asset_path=str(self._model_path)),
+                running_mode=self._mp.tasks.vision.RunningMode.IMAGE,
+                num_poses=1,
+                min_pose_detection_confidence=self._min_pose_detection_confidence,
+                min_pose_presence_confidence=self._min_pose_presence_confidence,
+            )
+            self._image_landmarker = self._mp.tasks.vision.PoseLandmarker.create_from_options(options)
+
+        timestamp_ms = video_timestamp_ms(frame_index, fps)
+        frame_height, frame_width = frame_bgr.shape[:2]
+        rgb = self._cv2.cvtColor(frame_bgr, self._cv2.COLOR_BGR2RGB)
+        image = self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=rgb)
+        result = self._image_landmarker.detect(image)
+        return pose_frame_from_result(
+            result,
+            frame_index=frame_index,
+            timestamp_ms=timestamp_ms,
+            frame_width=frame_width,
+            frame_height=frame_height,
+        )
+
     def close(self) -> None:
         """Release the pose model resources."""
         self._landmarker.close()
+        if self._image_landmarker is not None:
+            self._image_landmarker.close()
+            self._image_landmarker = None
 
     def __enter__(self) -> Self:
         return self

@@ -146,6 +146,7 @@ def _run_zero_player_pose_fallback(
     cancellation_check: CancellationCheck | None,
     analyzer: StreamingSessionAnalyzer,
     poses: dict[int, PoseFrame],
+    measured_pose_frames: set[int],
 ) -> float:
     """Revisit frames for pose estimation when no player was detected."""
     all_indices = {f.frame_index for f in frames}
@@ -159,10 +160,58 @@ def _run_zero_player_pose_fallback(
             pose = pose_estimator.predict(frame_bgr, frame_index=idx, fps=fps)
             if pose is not None and pose.landmarks:
                 poses[idx] = pose
+                measured_pose_frames.add(idx)
                 analyzer.attach_pose(idx, pose)
     finally:
         reader.close()
     return time.perf_counter() - t_start
+
+
+def _backfill_contact_poses(
+    video_path: str | Path,
+    pose_estimator: Any,
+    frames_list: list[FrameDetections],
+    fps: float,
+    *,
+    contact_cfg: ContactConfig,
+    max_frames: int | None,
+    cancellation_check: CancellationCheck | None,
+    analyzer: StreamingSessionAnalyzer,
+    poses: dict[int, PoseFrame],
+    measured_pose_frames: set[int],
+) -> tuple[int, float]:
+    """Run exact Pose estimation on detected contact frames skipped by pose_stride."""
+    if not frames_list or pose_estimator is None:
+        return 0, 0.0
+    full_tuple = tuple(frames_list)
+    raw_tracks, _, _ = _build_raw_tracks(full_tuple)
+    contact_events = detect_contacts(full_tuple, raw_tracks, contact_cfg)["events"]
+    missing_contacts = {
+        int(e["frame_index"])
+        for e in contact_events
+        if int(e["frame_index"]) not in measured_pose_frames
+    }
+    if not missing_contacts:
+        return 0, 0.0
+
+    predict_fn = getattr(pose_estimator, "predict_image", None) or pose_estimator.predict
+    backfilled = 0
+    reader = VideoReader(video_path)
+    t_start = time.perf_counter()
+    try:
+        for idx, frame_bgr in reader.sparse_frames(missing_contacts, max_frames=max_frames):
+            _check_cancelled(cancellation_check)
+            if frame_bgr is None:
+                continue
+            cand_pose = predict_fn(frame_bgr, frame_index=idx, fps=fps)
+            backfilled += 1
+            if cand_pose is not None and cand_pose.landmarks:
+                poses[idx] = cand_pose
+                measured_pose_frames.add(idx)
+                analyzer.attach_pose(idx, cand_pose)
+    finally:
+        reader.close()
+    return backfilled, time.perf_counter() - t_start
 
 
 def _run_cached_scan(
@@ -179,6 +228,7 @@ def _run_cached_scan(
     event_poll_interval: int,
     analyzer: StreamingSessionAnalyzer,
     poses: dict[int, PoseFrame],
+    measured_pose_frames: set[int],
     ball_xy_map: dict[int, tuple[float, float]],
     ball_min_conf: float,
 ) -> tuple[list[FrameDetections], int, float]:
@@ -191,19 +241,31 @@ def _run_cached_scan(
         f.frame_index for f in frames_list if f.has_class(settings.player_class)
     }
     player_frames_seen = len(player_indices)
+    pose_stride = max(1, int(getattr(settings, "pose_stride", 1)))
+    first_player_idx = min(player_indices) if player_indices else None
+    sampled_player_indices = (
+        player_indices
+        if pose_stride == 1
+        else {
+            idx
+            for idx in player_indices
+            if idx % pose_stride == 0 or idx == first_player_idx
+        }
+    )
     pose_time_s = 0.0
     total = len(frames_list)
+    last_pose: PoseFrame | None = None
 
     if player_indices:
         reader = VideoReader(video_path)
         try:
-            # Decode only player frames while feeding every cached detection in order.
-            sparse_iter = iter(reader.sparse_frames(player_indices, max_frames=max_frames))
+            # Decode only sampled player frames while feeding every cached detection in order.
+            sparse_iter = iter(reader.sparse_frames(sampled_player_indices, max_frames=max_frames))
             next_sparse = next(sparse_iter, None)
             for i, det in enumerate(frames_list):
                 _check_cancelled(cancellation_check)
                 pose: PoseFrame | None = None
-                if det.frame_index in player_indices:
+                if det.frame_index in sampled_player_indices:
                     while next_sparse is not None and next_sparse[0] < det.frame_index:
                         next_sparse = next(sparse_iter, None)
                     if next_sparse is not None and next_sparse[0] == det.frame_index:
@@ -217,7 +279,11 @@ def _run_cached_scan(
                             pose_time_s += time.perf_counter() - t_p0
                             if cand_pose is not None and cand_pose.landmarks:
                                 poses[det.frame_index] = cand_pose
+                                measured_pose_frames.add(det.frame_index)
+                                last_pose = cand_pose
                                 pose = cand_pose
+                elif det.frame_index in player_indices and last_pose is not None:
+                    poses[det.frame_index] = last_pose
                 _record_ball_xy(det, ball_min_conf, ball_xy_map)
                 analyzer.ingest(det, pose)
                 if (det.frame_index + 1) % event_poll_interval == 0:
@@ -265,6 +331,7 @@ def _run_live_scan(
     event_poll_interval: int,
     analyzer: StreamingSessionAnalyzer,
     poses: dict[int, PoseFrame],
+    measured_pose_frames: set[int],
     ball_xy_map: dict[int, tuple[float, float]],
     ball_min_conf: float,
     video_reader: VideoReader | ProgressiveVideoReader | None = None,
@@ -283,25 +350,32 @@ def _run_live_scan(
     )
     can_clone = callable(getattr(detector, "clone", None))
     worker_count = min(settings.detection_workers, 4) if can_clone else 1
+    pose_stride = max(1, int(getattr(settings, "pose_stride", 1)))
     frames_list: list[FrameDetections] = []
     player_frames_seen = 0
     pose_time_s = 0.0
     last_polled_frame = -1
+    last_pose: PoseFrame | None = None
 
     def _consume(idx: int, frame_bgr: Any, det: FrameDetections) -> None:
         """צריכת תוצאת זיהוי אחת, חישוב Pose לפי הצורך ושליחת עדכונים."""
-        nonlocal player_frames_seen, pose_time_s, last_polled_frame
+        nonlocal player_frames_seen, pose_time_s, last_polled_frame, last_pose
         pose: PoseFrame | None = None
-        # Pose מופעל כאן על פריים שבו הגלאי החזיר שחקנית.
+        # Pose מופעל כאן על פריים שבו הגלאי החזיר שחקנית, בהתאם ל־pose_stride.
         if det.has_class(settings.player_class):
             player_frames_seen += 1
-            _check_cancelled(cancellation_check)
-            t_p0 = time.perf_counter()
-            cand_pose = pose_estimator.predict(frame_bgr, frame_index=idx, fps=fps)
-            pose_time_s += time.perf_counter() - t_p0
-            if cand_pose is not None and cand_pose.landmarks:
-                poses[idx] = cand_pose
-                pose = cand_pose
+            if pose_stride == 1 or idx % pose_stride == 0 or last_pose is None:
+                _check_cancelled(cancellation_check)
+                t_p0 = time.perf_counter()
+                cand_pose = pose_estimator.predict(frame_bgr, frame_index=idx, fps=fps)
+                pose_time_s += time.perf_counter() - t_p0
+                if cand_pose is not None and cand_pose.landmarks:
+                    poses[idx] = cand_pose
+                    measured_pose_frames.add(idx)
+                    last_pose = cand_pose
+                    pose = cand_pose
+            elif last_pose is not None:
+                poses[idx] = last_pose
         frames_list.append(det)
         _record_ball_xy(det, ball_min_conf, ball_xy_map)
         analyzer.ingest(det, pose)
@@ -320,8 +394,9 @@ def _run_live_scan(
     try:
         if worker_count == 1:
             _notify(progress_callback, "analysis", 0, total_target, "Preparing first frame")
-            if getattr(detector, "supports_pipeline_overlap", False) and video_reader is None:
-                # One detector request at a time; consume the preceding frame in order.
+            if getattr(detector, "supports_pipeline_overlap", False):
+                # One detector request at a time; frames are read sequentially on the main thread
+                # while detector.predict runs in the single worker thread (safe for ProgressiveVideoReader).
                 with ThreadPoolExecutor(max_workers=1) as pool:
                     pending = None
                     for idx, frame in reader.frames(max_frames):
@@ -543,6 +618,7 @@ def _enrich_post_contact_wall_windows(
     distance: float,
     handedness: str,
     poses: dict[int, PoseFrame],
+    measured_pose_frames: set[int] | None = None,
     ball_xy_map: dict[int, tuple[float, float]],
     max_frames: int | None,
     cancellation_check: CancellationCheck | None,
@@ -674,7 +750,12 @@ def _enrich_post_contact_wall_windows(
             else:
                 non_ball = tuple(d for d in ff.detections if d.label != settings.ball_class)
                 wall_ff = FrameDetections(idx, width, height, non_ball)
-        rebuilt.ingest(ff, poses.get(idx), wall_frame_detections=wall_ff)
+        measured_pose = (
+            poses.get(idx)
+            if (measured_pose_frames is None or idx in measured_pose_frames)
+            else None
+        )
+        rebuilt.ingest(ff, measured_pose, wall_frame_detections=wall_ff)
     return rebuilt, len(wanted_indices)
 
 
@@ -756,8 +837,10 @@ def analyze_video(
     t_analysis = time.perf_counter()
 
     poses: dict[int, PoseFrame] = {}
+    measured_pose_frames: set[int] = set()
     ball_xy_map: dict[int, tuple[float, float]] = {}
     ball_min_conf = TrackerConfig(recovery_enabled=False).minimum_confidence
+    pose_stride = max(1, int(getattr(settings, "pose_stride", 1)))
 
     # שימוש חוזר בזיהויים חוסך קריאות גלאי, אך נבחר רק אם התבקש וקיים קובץ.
     cache_used = bool(
@@ -778,6 +861,7 @@ def analyze_video(
             event_poll_interval=event_poll_interval,
             analyzer=analyzer,
             poses=poses,
+            measured_pose_frames=measured_pose_frames,
             ball_xy_map=ball_xy_map,
             ball_min_conf=ball_min_conf,
         )
@@ -797,6 +881,7 @@ def analyze_video(
             event_poll_interval=event_poll_interval,
             analyzer=analyzer,
             poses=poses,
+            measured_pose_frames=measured_pose_frames,
             ball_xy_map=ball_xy_map,
             ball_min_conf=ball_min_conf,
             video_reader=video_reader,
@@ -813,7 +898,25 @@ def analyze_video(
             cancellation_check=cancellation_check,
             analyzer=analyzer,
             poses=poses,
+            measured_pose_frames=measured_pose_frames,
         )
+
+    # כש־pose_stride > 1 משלימים Pose מדויק לכל פריימי המגע לפני סיווג החבטות ו־sequence coaching.
+    pose_backfill_frames = 0
+    if pose_stride > 1 and len(frames_list) > 0:
+        pose_backfill_frames, backfill_s = _backfill_contact_poses(
+            video_path,
+            pose_estimator,
+            frames_list,
+            fps,
+            contact_cfg=contact_cfg,
+            max_frames=max_frames,
+            cancellation_check=cancellation_check,
+            analyzer=analyzer,
+            poses=poses,
+            measured_pose_frames=measured_pose_frames,
+        )
+        pose_time_s += backfill_s
 
     wall_crop_frames = 0
     if (
@@ -836,6 +939,7 @@ def analyze_video(
             distance=distance,
             handedness=handedness,
             poses=poses,
+            measured_pose_frames=measured_pose_frames,
             ball_xy_map=ball_xy_map,
             max_frames=max_frames,
             cancellation_check=cancellation_check,
@@ -861,8 +965,9 @@ def analyze_video(
     timings["analysis_ms"] = round(total_analysis_s * 1000, 1)
     timings["_analyzed_frames"] = len(frames)
     timings["_detection_cache_used"] = cache_used
-    timings["_pose_inferences"] = len(poses)
-    timings["_pose_stride"] = 1
+    timings["_pose_inferences"] = len(measured_pose_frames)
+    timings["_pose_stride"] = pose_stride
+    timings["_pose_backfill_frames"] = pose_backfill_frames
     timings["_detection_workers"] = det_workers
     timings["_wall_crop_frames"] = wall_crop_frames
 
