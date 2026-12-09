@@ -15,6 +15,7 @@ from typing import Any
 
 import httpx
 
+from tennis_ai_coach.api.live_session import get_shared_live_detector
 from tennis_ai_coach.api.schemas import (
     AnalyzeRequest,
     JobError,
@@ -375,7 +376,14 @@ class AnalysisWorker:
             pose_path = Path(settings.pose_model_path)
             if not pose_path.is_absolute():
                 pose_path = PROJECT_ROOT / pose_path
-            detector = self._create_detector(settings)
+            use_shared_onnx = (
+                str(getattr(settings, "detector_mode", "")).lower() == "onnx"
+                and "_create_detector" not in self.__dict__
+            )
+            if use_shared_onnx:
+                detector, _ = get_shared_live_detector(settings, self._create_detector)
+            else:
+                detector = self._create_detector(settings)
             if hasattr(detector, "cancellation_check"):
                 detector.cancellation_check = cancel.is_set
             pose = MediaPipePoseEstimator(pose_path)
@@ -524,9 +532,12 @@ class AnalysisWorker:
                 logger.warning("Failed persisting job metrics for session %s: %s", session_id, exc)
             if reader is not None:
                 reader.close()
-            if hasattr(detector, "close"):
-                detector.close()
-            if hasattr(pose, "close"):
+            if detector is not None:
+                if hasattr(detector, "cancellation_check"):
+                    detector.cancellation_check = lambda: False
+                if not locals().get("use_shared_onnx", False) and hasattr(detector, "close"):
+                    detector.close()
+            if pose is not None and hasattr(pose, "close"):
                 pose.close()
 
     def _run_render(self, session_id: str, cancel: threading.Event) -> None:

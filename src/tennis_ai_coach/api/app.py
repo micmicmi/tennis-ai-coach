@@ -32,6 +32,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from tennis_ai_coach.api.live_session import (
+    _SHARED_DETECTOR,
     LiveCameraProcessor,
     build_default_pose_estimator,
     get_shared_live_detector,
@@ -68,9 +69,41 @@ store = SessionStore(os.getenv("SESSION_ROOT") or (PROJECT_ROOT / "outputs" / "s
 worker = AnalysisWorker(store)
 
 
+def _warmup_gpu_detector_bg() -> None:
+    """Pre-load and warm up the shared ONNX/TensorRT GPU detector at server startup."""
+    try:
+        settings = AppSettings()
+        if settings.detector_mode.lower() != "onnx":
+            return
+        import numpy as np
+
+        print(
+            f"[Tennis AI Coach] Warming up ONNX detector (device={settings.local_detector_device})...",
+            flush=True,
+        )
+        t0 = time.perf_counter()
+        detector, det_lock = get_shared_live_detector(settings, worker._create_detector)
+        dummy = np.zeros((360, 640, 3), dtype=np.uint8)
+        with det_lock:
+            detector.predict(dummy, 0)
+        ep = getattr(detector, "active_provider", "unknown")
+        dt = time.perf_counter() - t0
+        print(
+            f"[Tennis AI Coach] GPU READY: RF-DETR active on {ep} (loaded in {dt:.1f}s). "
+            "(Note: MediaPipe Pose logs 'XNNPACK CPU' — that is normal for skeleton landmarks.)",
+            flush=True,
+        )
+    except (ImportError, OSError, RuntimeError, ValueError) as exc:
+        print(f"[Tennis AI Coach] Background detector warmup skipped: {exc}", flush=True)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Shut down the analysis worker when the application stops."""
+    """Pre-warm local ONNX/TensorRT GPU engine on startup and shut down worker on exit."""
+    if not os.getenv("PYTEST_CURRENT_ENV") and os.getenv("DISABLE_STARTUP_WARMUP") != "1":
+        import threading
+
+        threading.Thread(target=_warmup_gpu_detector_bg, name="gpu-warmup", daemon=True).start()
     yield
     worker.shutdown()
 
@@ -145,11 +178,17 @@ def health():
     else:
         active_provider = f"LocalWorker({settings.local_detector_device})"
 
+    loaded_det = _SHARED_DETECTOR.detector
+    loaded_ep = getattr(loaded_det, "active_provider", None) if loaded_det is not None else None
+    if loaded_ep:
+        active_provider = loaded_ep
+
     return {
         "status": "ok",
         "detector_mode": settings.detector_mode,
         "local_detector_device": settings.local_detector_device,
         "active_provider": active_provider,
+        "detector_warmed": loaded_det is not None,
         "tensorrt_ready": tensorrt_ready,
         "trt_cache_present": trt_cache.is_dir() and any(trt_cache.iterdir()),
         "cuda_ready": cuda_ready,

@@ -246,7 +246,7 @@
   }
 
   function configureCanvasForVideo(vw, vh) {
-    const maxSide = 960;
+    const maxSide = 640;
     const longSide = Math.max(vw, vh);
     const scale = longSide > maxSide ? maxSide / longSide : 1;
     const canvas = $('#live-cam-canvas');
@@ -526,7 +526,7 @@
       }).catch(() => {
         state.inFlight = false;
       });
-    }, 'image/jpeg', 0.84);
+    }, 'image/jpeg', 0.80);
   }
 
   function sendNextFrame() {
@@ -541,27 +541,12 @@
 
     if (state.sourceMode === 'video') {
       const dur = Number(video.duration) || 0;
-      if (!dur || state.videoStepTime > dur + 0.001) {
+      if (video.ended || (dur > 0 && video.currentTime >= dur - 0.02)) {
         setStatus(L().videoDone);
         stopLiveSession(true);
         return;
       }
-      const targetTime = Math.min(state.videoStepTime, Math.max(0, dur - 0.001));
-      state.videoStepTime += 1.0 / state.fps;
-      setStatus(L().streamingVideo(formatSec(targetTime), formatSec(dur)));
-      state.inFlight = true;
-
-      if (Math.abs(video.currentTime - targetTime) < 0.002) {
-        captureAndSendCurrentVideoFrame();
-      } else {
-        const onSeeked = () => {
-          video.removeEventListener('seeked', onSeeked);
-          captureAndSendCurrentVideoFrame();
-        };
-        video.addEventListener('seeked', onSeeked, { once: true });
-        video.currentTime = targetTime;
-      }
-      return;
+      setStatus(L().streamingVideo(formatSec(video.currentTime), formatSec(dur)));
     }
 
     state.inFlight = true;
@@ -589,6 +574,13 @@
   function stopLiveSession(sendStop = true) {
     state.running = false;
     state.inFlight = false;
+    if (state.sourceMode === 'video') {
+      const video = $('#live-cam-video');
+      if (video) {
+        video.pause();
+        try { video.playbackRate = 1.0; } catch { /* noop */ }
+      }
+    }
     if (state.ws) {
       if (sendStop && state.ws.readyState === WebSocket.OPEN) {
         try {
@@ -776,14 +768,34 @@
       if (msg.type === 'configured') {
         if (state.sourceMode === 'camera') {
           setStatus(L().streamingCam);
+          sendNextFrame();
+        } else {
+          const video = $('#live-cam-video');
+          if (video) {
+            if (video.ended || (video.duration && video.currentTime >= video.duration - 0.05)) {
+              video.currentTime = 0;
+            }
+            try { video.playbackRate = 0.5; } catch { /* noop */ }
+            video.play().then(() => sendNextFrame()).catch(() => sendNextFrame());
+          } else {
+            sendNextFrame();
+          }
         }
-        sendNextFrame();
       } else if (msg.type === 'frame_result') {
         state.inFlight = false;
         state.lastResult = msg;
         if (typeof msg.frame_index === 'number') state.frameIndex = msg.frame_index;
         if (typeof msg.fps === 'number' && msg.fps > 0) state.fps = msg.fps;
-        if (typeof msg.fps_est === 'number') state.fpsEst = msg.fps_est;
+        if (typeof msg.fps_est === 'number') {
+          state.fpsEst = msg.fps_est;
+          if (state.sourceMode === 'video' && msg.fps_est > 0) {
+            const video = $('#live-cam-video');
+            if (video) {
+              const targetRate = Math.max(0.10, Math.min(1.0, msg.fps_est / 30.0));
+              try { video.playbackRate = Number(targetRate.toFixed(2)); } catch { /* noop */ }
+            }
+          }
+        }
         applyLiveEventsToDashboard(msg.live_events);
         drawOverlay();
         drawLiveDashboard();
@@ -884,6 +896,12 @@
     $('#live-mode-video-btn')?.addEventListener('click', () => setSourceMode('video'));
     $('#live-open-cam-btn')?.addEventListener('click', toggleCamera);
     $('#live-video-file')?.addEventListener('change', onVideoFileSelected);
+    $('#live-cam-video')?.addEventListener('ended', () => {
+      if (state.running && state.sourceMode === 'video') {
+        setStatus(L().videoDone);
+        stopLiveSession(true);
+      }
+    });
     $('#live-video-scrub')?.addEventListener('input', (ev) => {
       const video = $('#live-cam-video');
       const sec = Number(ev.target.value) || 0;
