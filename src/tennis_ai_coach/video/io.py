@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import io
+import logging
 import threading
 import time
 from collections.abc import Callable, Iterable, Iterator
@@ -15,6 +16,8 @@ from typing import Any
 import av
 import cv2
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 
 class VideoReader:
@@ -68,9 +71,17 @@ class VideoReader:
 
 
 class VideoWriter:
-    """כותב MP4 עם H.264 ו־faststart כדי לאפשר תחילת ניגון מהירה בדפדפן."""
+    """כותב MP4 עם H.264 ו־faststart כדי לאפשר תחילת ניגון מהירה בדפדפן, עם אפשרות לשילוב פס קול מקורי."""
 
-    def __init__(self, path: str | Path, fps: float, width: int, height: int) -> None:
+    def __init__(
+        self,
+        path: str | Path,
+        fps: float,
+        width: int,
+        height: int,
+        *,
+        audio_source: str | Path | None = None,
+    ) -> None:
         # פורמט הפיקסלים המשמש לקידוד מצריך מידות זוגיות; מעגלים כלפי מטה.
         width = int(width) - (int(width) % 2)
         height = int(height) - (int(height) % 2)
@@ -79,6 +90,11 @@ class VideoWriter:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.width = width
         self.height = height
+        self._fps = float(fps) if float(fps) > 0 else 30.0
+        self._frames_written = 0
+        self._audio_input: Any = None
+        self._in_audio_stream: Any = None
+        self._audio_stream: Any = None
         self.container = av.open(str(path), mode="w", options={"movflags": "+faststart"})
         try:
             self.stream = self.container.add_stream(
@@ -88,9 +104,75 @@ class VideoWriter:
             self.stream.height = height
             self.stream.pix_fmt = "yuv420p"
             self.stream.options = {"preset": "ultrafast", "crf": "23"}
+            if audio_source is not None:
+                self._setup_audio_stream(Path(audio_source))
         except Exception:
+            self._close_audio_input()
             self.container.close()
             raise
+
+    def _close_audio_input(self) -> None:
+        if self._audio_input is None:
+            return
+        try:
+            self._audio_input.close()
+        except (av.FFmpegError, OSError, RuntimeError) as exc:
+            logger.debug("Failed closing audio source container: %s", exc)
+        finally:
+            self._audio_input = None
+
+    def _setup_audio_stream(self, source_path: Path) -> None:
+        """פתיחת פס הקול המקורי והגדרת זרם AAC בפלט (נפילה רכה אם אין אודיו)."""
+        if not source_path.is_file():
+            return
+        try:
+            audio_in = av.open(str(source_path), mode="r")
+        except (av.FFmpegError, OSError, ValueError, RuntimeError) as exc:
+            logger.debug("Could not open audio source %s: %s", source_path, exc)
+            return
+        if not audio_in.streams.audio:
+            audio_in.close()
+            return
+        in_audio = audio_in.streams.audio[0]
+        try:
+            sample_rate = int(in_audio.rate or 44100)
+            out_audio = self.container.add_stream("aac", rate=sample_rate)
+            layout_name = getattr(getattr(in_audio, "layout", None), "name", None)
+            if layout_name in ("mono", "stereo"):
+                out_audio.layout = layout_name
+            self._audio_input = audio_in
+            self._in_audio_stream = in_audio
+            self._audio_stream = out_audio
+        except (av.FFmpegError, OSError, ValueError, RuntimeError) as exc:
+            logger.warning("Skipping audio mux from %s: %s", source_path, exc)
+            audio_in.close()
+
+    def _mux_audio(self) -> None:
+        """קידוד ושילוב פס הקול המקורי לקובץ הפלט עד אורך הווידאו שנכתב."""
+        if self._audio_input is None or self._audio_stream is None or self._in_audio_stream is None:
+            return
+        max_duration = (self._frames_written / self._fps) if self._frames_written > 0 else None
+        try:
+            resampler = av.AudioResampler(
+                format=self._audio_stream.format,
+                layout=self._audio_stream.layout,
+                rate=self._audio_stream.rate,
+            )
+            for frame in self._audio_input.decode(self._in_audio_stream):
+                if (
+                    max_duration is not None
+                    and frame.time is not None
+                    and float(frame.time) > max_duration + 0.05
+                ):
+                    break
+                for resampled in resampler.resample(frame):
+                    resampled.pts = None
+                    for packet in self._audio_stream.encode(resampled):
+                        self.container.mux(packet)
+            for packet in self._audio_stream.encode(None):
+                self.container.mux(packet)
+        except (av.FFmpegError, OSError, ValueError, RuntimeError) as exc:
+            logger.warning("Audio muxing failed; continuing with video-only output: %s", exc)
 
     def write(self, frame_bgr: Any) -> None:
         """התאמת גודל הפריים בעת הצורך, קידודו והוספת החבילות לקובץ."""
@@ -100,13 +182,16 @@ class VideoWriter:
         image = av.VideoFrame.from_ndarray(frame_bgr, format="bgr24")
         for packet in self.stream.encode(image):
             self.container.mux(packet)
+        self._frames_written += 1
 
     def close(self) -> None:
-        """ריקון הפריימים שנותרו במקודד וסגירת קובץ הפלט גם במקרה שגיאה."""
+        """ריקון הפריימים שנותרו במקודד, שילוב אודיו וסגירת קובץ הפלט גם במקרה שגיאה."""
         try:
             for packet in self.stream.encode():
                 self.container.mux(packet)
+            self._mux_audio()
         finally:
+            self._close_audio_input()
             self.container.close()
 
 

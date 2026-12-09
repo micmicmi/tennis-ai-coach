@@ -401,7 +401,7 @@ def _render_output_video(
 ) -> None:
     """Render a dashboard video from the collected events and overlays."""
     dashboard_size = int(settings.dashboard_size)
-    writer = VideoWriter(output_video, fps, dashboard_size, dashboard_size)
+    writer = VideoWriter(output_video, fps, dashboard_size, dashboard_size, audio_source=video_path)
     render_reader = VideoReader(video_path)
     trail: list[tuple[int, tuple[float, float]]] = []
     contact_map = {s["contact_frame"]: s for s in shots}
