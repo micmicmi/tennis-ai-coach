@@ -4,12 +4,17 @@ from __future__ import annotations
 
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 import pytest
 
 from tennis_ai_coach.detection.local import DetectorCancelled
-from tennis_ai_coach.detection.onnx_detector import OnnxDetector, select_ort_providers
+from tennis_ai_coach.detection.onnx_detector import (
+    OnnxDetector,
+    build_trt_provider_options,
+    select_ort_providers,
+)
 
 
 class _FakeSession:
@@ -69,3 +74,57 @@ def test_onnx_detector_cancellation(tmp_path: Path) -> None:
     det.cancellation_check = lambda: True
     with pytest.raises(DetectorCancelled):
         det.predict(np.zeros((100, 100, 3), dtype=np.uint8), 0)
+
+
+def test_build_trt_provider_options_enables_fp16_and_cache(tmp_path: Path) -> None:
+    opts = build_trt_provider_options(tmp_path / "trt_cache", fp16=True)
+    assert opts["trt_fp16_enable"] is True
+    assert opts["trt_engine_cache_enable"] is True
+    assert opts["trt_engine_cache_path"] == str(tmp_path / "trt_cache")
+
+
+def test_onnx_detector_configures_trt_fp16_and_falls_back_on_error(tmp_path: Path) -> None:
+    weights = tmp_path / "rfdetr_small_v2.onnx"
+    weights.write_bytes(b"fake-onnx-model")
+    calls: list[list[object]] = []
+
+    class _FakeOrtSess(_FakeSession):
+        def get_providers(self) -> list[str]:
+            return ["CUDAExecutionProvider", "CPUExecutionProvider"]
+
+    def _fake_inference_session(_path: str, *, sess_options: object, providers: list[object]) -> _FakeOrtSess:
+        calls.append(providers)
+        first = providers[0]
+        if isinstance(first, tuple) and first[0] == "TensorrtExecutionProvider":
+            raise RuntimeError("TensorRT DLL missing")
+        return _FakeOrtSess(
+            np.zeros((1, 1, 4), dtype=np.float32),
+            np.zeros((1, 1, 4), dtype=np.float32),
+        )
+
+    fake_ort = SimpleNamespace(
+        GraphOptimizationLevel=SimpleNamespace(ORT_ENABLE_ALL=99),
+        SessionOptions=lambda: SimpleNamespace(),
+        get_available_providers=lambda: [
+            "TensorrtExecutionProvider",
+            "CUDAExecutionProvider",
+            "CPUExecutionProvider",
+        ],
+        InferenceSession=_fake_inference_session,
+    )
+
+    with patch.dict("sys.modules", {"onnxruntime": fake_ort}):
+        det = OnnxDetector(
+            weights,
+            device="tensorrt",
+            trt_fp16=True,
+            trt_cache_dir=tmp_path / "trt_cache",
+        )
+
+    assert len(calls) == 2
+    assert isinstance(calls[0][0], tuple)
+    assert calls[0][0][0] == "TensorrtExecutionProvider"
+    assert calls[0][0][1]["trt_fp16_enable"] is True
+    assert calls[0][0][1]["trt_engine_cache_enable"] is True
+    assert calls[1] == ["CUDAExecutionProvider", "CPUExecutionProvider"]
+    assert det.active_provider == "CUDAExecutionProvider"

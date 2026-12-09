@@ -49,6 +49,14 @@ class AppSettings:
         "ONNX_DETECTOR_WEIGHTS", "models/rfdetr_small_hard_frames_v2/rfdetr_small_v2.onnx"
     )
     local_detector_device: str = os.getenv("LOCAL_DETECTOR_DEVICE", "auto")
+    trt_fp16_enable: bool = os.getenv("TRT_FP16_ENABLE", "1").lower() not in (
+        "0",
+        "false",
+        "no",
+    )
+    trt_cache_dir: str = os.getenv(
+        "TRT_CACHE_DIR", "models/rfdetr_small_hard_frames_v2/trt_cache"
+    )
     contact_suppression: str = os.getenv("CONTACT_SUPPRESSION", "nms")
     adaptive_wall_impulse: bool = os.getenv("ADAPTIVE_WALL_IMPULSE", "1").lower() not in (
         "0",

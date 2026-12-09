@@ -299,10 +299,16 @@ class AnalysisWorker:
             if not onnx_path.is_absolute():
                 onnx_path = PROJECT_ROOT / onnx_path
             self._ensure_onnx_weights(onnx_path)
+            trt_cache_raw = str(getattr(settings, "trt_cache_dir", "") or "").strip()
+            trt_cache_path = Path(trt_cache_raw) if trt_cache_raw else (onnx_path.parent / "trt_cache")
+            if not trt_cache_path.is_absolute():
+                trt_cache_path = PROJECT_ROOT / trt_cache_path
             return OnnxDetector(
                 onnx_path,
                 device=settings.local_detector_device,
                 confidence=settings.detector_confidence,
+                trt_fp16=bool(getattr(settings, "trt_fp16_enable", True)),
+                trt_cache_dir=trt_cache_path,
             )
         if mode == "cloud":
             api_key = str(getattr(settings, "roboflow_api_key", "") or "").strip()

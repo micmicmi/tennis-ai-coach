@@ -4,6 +4,14 @@
 
 ## השלבים הבאים שסוכמו
 
+- **שלב 31 — חלק א׳ הוטמע ואומת (`09.12.2026`); חלק ב׳ (מצלמה חיה) מוכן לביצוע:**
+  - **חלק א׳ (`TensorRT FP16` + `trt_cache` + קדם־עיבוד LUT + `/health` חומרה — הוטמע ואומת, `ADR-038`):**
+    - הותקנו `tensorrt-cu12-libs==10.6.0.post2` וחבילות ה־Web + Pose בתוך `.venv-rfdetr-train` כך ש־`scripts/run_local_gpu.bat` מריץ ישירות **`DETECTOR_MODE=onnx` + `LOCAL_DETECTOR_DEVICE=tensorrt` (`TRT_FP16_ENABLE=1`)** עם מטמון מנוע חד־פעמי (`trt_cache`, מוחרג ב־`.gitignore`) ונפילה רכה אוטומטית (`TensorRT → CUDA → CPU`) ב־`OnnxDetector`.
+    - קדם־עיבוד LUT (`_RGB_NORM_LUTS`) קיצץ פי 2 את הכנת הפריים ב־CPU (`14.6 ms → 6.86 ms`, הפרש נומרי `0.0`).
+    - **בנצ'מרק מדוד (`scripts/benchmark_tensorrt_fp16.py`, `60` פריימים מ־`home-session.mp4`, `GTX 1660 SUPER 6GB`):** `ONNX CUDA FP32` הגיע ל־`44.1 ms` (`22.4 FPS`), ו־**`TensorRT FP16`** הגיע ל־**`36.3 ms` (`27.1 FPS`, `p95: 42.8 ms`, `9/9` כדורים, `delta = 0.000`, פי **`1.86×`** מ־`LocalDetector` המקורי)** — התקרה הפיזית של כרטיס `GTX 1660 SUPER` (ללא Tensor Cores), שמספיקה להפעלת המצלמה החיה בקצב ~25 FPS עם Backpressure (וב־`RTX` תגיע ל־45–60 FPS).
+    - `GET /health` מדווח כעת את `active_provider`, `tensorrt_ready`, `trt_cache_present`, `cuda_ready` ו־`live_ready`.
+  - **חלק ב׳ (הבא בתור לאישור — מצב "מצלמת אימון חיה (Beta)" באפליקציה):** ערוץ `WebSocket` (`/ws/live-session`) עם בקרת עומס (Backpressure), כיול קיר חי, Overlay בזמן אמת וחיווי אוטומטי למשתמשי CPU/ענן (`live_ready: false`), ללא פגיעה בהעלאות סרטונים קיימות.
+
 - **שלב 30 (הוטמע ואומת — `09.12.2026`): האצת פייפליין מקצה לקצה (`Pipeline Overlap` + `POSE_STRIDE=3` עם השלמת Pose מדויק ברגעי מגע):**
   - **אבחון מהירות מקומית (`09.12.2026`, סשן `52ca08d6`, `GTX 1660 SUPER`):** 1,035 פריימים ארכו `219s` (`211 ms/frame`, `4.7 FPS`) כאשר ה־GPU ב־`37%` ניצולת בלבד עקב `MediaPipe Pose` בכל פריים (`~145 ms/frame`) וכיבוי חפיפת `ThreadPoolExecutor` ב־`ProgressiveVideoReader`.
   - **מימוש (`config.py`, `pose/mediapipe_estimator.py`, `pipeline.py`, `ADR-037`):** (1) הופעלה חפיפה בין הגלאי ל־Pose גם ב־`ProgressiveVideoReader`; (2) נוסף `POSE_STRIDE=3` כברירת מחדל (עם החלקת overlay לפריימי ביניים ו־`timings["_pose_stride"]`); (3) נוסף `_backfill_contact_poses` + `MediaPipePoseEstimator.predict_image` (`RunningMode.IMAGE`) להשלמת Pose מדויק בכל רגע מגע לפני סיווג `FH/BH` ו־`sequence_coaching`.

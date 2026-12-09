@@ -11,6 +11,7 @@ import shutil
 import time
 import zipfile
 from contextlib import asynccontextmanager
+from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
@@ -71,9 +72,23 @@ async def session_not_found(_request, _error):
     return JSONResponse(status_code=404, content={"detail": "Session not found"})
 
 
+@lru_cache(maxsize=1)
+def _probe_ort_providers() -> tuple[str, ...]:
+    """Return available ONNX Runtime providers in this process without raising if absent."""
+    try:
+        from tennis_ai_coach.detection.onnx_detector import _register_bundled_cuda_dlls
+
+        _register_bundled_cuda_dlls()
+        import onnxruntime as ort
+
+        return tuple(ort.get_available_providers())
+    except (ImportError, OSError, RuntimeError):
+        return ()
+
+
 @app.get("/health")
 def health():
-    """Report service health, detector readiness, pose model presence, and demo availability."""
+    """Report service health, detector readiness, hardware provider, pose model, and demo availability."""
     settings = AppSettings()
     pose_path = Path(settings.pose_model_path)
     if not pose_path.is_absolute():
@@ -81,10 +96,49 @@ def health():
     weights_path = Path(settings.local_detector_weights)
     if not weights_path.is_absolute():
         weights_path = PROJECT_ROOT / weights_path
+    onnx_path = Path(settings.onnx_detector_weights)
+    if not onnx_path.is_absolute():
+        onnx_path = PROJECT_ROOT / onnx_path
+
+    ort_providers = _probe_ort_providers()
+    trt_cache = Path(settings.trt_cache_dir)
+    if not trt_cache.is_absolute():
+        trt_cache = PROJECT_ROOT / trt_cache
+    tensorrt_ready = (
+        settings.detector_mode == "onnx"
+        and "TensorrtExecutionProvider" in ort_providers
+        and any(
+            (PROJECT_ROOT / env_name / "Lib" / "site-packages" / "tensorrt_libs").is_dir()
+            for env_name in (".venv-rfdetr-train", ".venv")
+        )
+    )
+    cuda_ready = (
+        "CUDAExecutionProvider" in ort_providers
+        or (settings.detector_mode == "local" and settings.local_detector_device.lower() in ("cuda", "tensorrt", "auto"))
+    )
+    if settings.detector_mode == "onnx":
+        if settings.local_detector_device.lower() == "tensorrt" and tensorrt_ready:
+            active_provider = "TensorrtExecutionProvider"
+        elif settings.local_detector_device.lower() in ("auto", "cuda", "tensorrt") and "CUDAExecutionProvider" in ort_providers:
+            active_provider = "CUDAExecutionProvider"
+        else:
+            active_provider = "CPUExecutionProvider"
+    elif settings.detector_mode == "cloud":
+        active_provider = "RoboflowCloud"
+    else:
+        active_provider = f"LocalWorker({settings.local_detector_device})"
+
     return {
         "status": "ok",
         "detector_mode": settings.detector_mode,
+        "local_detector_device": settings.local_detector_device,
+        "active_provider": active_provider,
+        "tensorrt_ready": tensorrt_ready,
+        "trt_cache_present": trt_cache.is_dir() and any(trt_cache.iterdir()),
+        "cuda_ready": cuda_ready,
+        "live_ready": bool(tensorrt_ready or ("CUDAExecutionProvider" in ort_providers and settings.detector_mode == "onnx")),
         "weights_present": weights_path.is_file(),
+        "onnx_weights_present": onnx_path.is_file(),
         "pose_model_present": pose_path.is_file(),
         "demo_available": (DEMO_ROOT / "session.json").is_file(),
     }

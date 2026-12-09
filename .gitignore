@@ -30,6 +30,9 @@ models/**
 !models/pose/pose_landmarker_full.task
 !models/rfdetr_small_hard_frames_v2/
 !models/rfdetr_small_hard_frames_v2/model_metadata.json
+models/**/trt_cache/
+*.engine
+*.profile
 artifacts/**
 !artifacts/README.md
 reports/process/index.html

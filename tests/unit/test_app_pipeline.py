@@ -161,7 +161,7 @@ def test_app_pipeline_produces_nms_pairing_pose_and_browser_mp4(tmp_path: Path) 
         FakeDetector(),
         FakePose(),
         wall,
-        AppSettings(detection_workers=1, dashboard_size=720),
+        AppSettings(detection_workers=1, dashboard_size=720, pose_stride=1),
         wall_distance_m=3.0,
         handedness="right",
         output_json=out_json,
@@ -228,7 +228,7 @@ def test_local_overlap_runs_next_detection_during_pose_in_frame_order(tmp_path: 
     result = analyze_video(
         video_path, OverlapDetector(), OrderedPose(),
         WallHomography([[20, 20], [300, 20], [300, 150], [20, 150]], (width, height)),
-        AppSettings(detection_workers=1), 3.0, "right", tmp_path / "result.json", None,
+        AppSettings(detection_workers=1, pose_stride=1), 3.0, "right", tmp_path / "result.json", None,
     )
     assert observed_pose_frames == list(range(25))
     assert result["summary"]["total_strokes"] == 1
@@ -321,7 +321,7 @@ def test_analyze_video_emits_live_events_during_analysis_single_pass(tmp_path: P
         detector,
         pose,
         wall,
-        AppSettings(detection_workers=1, dashboard_size=720),
+        AppSettings(detection_workers=1, dashboard_size=720, pose_stride=1),
         wall_distance_m=3.0,
         handedness="right",
         output_json=tmp_path / "result.json",
@@ -474,7 +474,7 @@ def test_analyze_video_multi_worker_batching_order_clones_and_live_events(tmp_pa
         detector,
         pose,
         wall,
-        AppSettings(detection_workers=4, dashboard_size=720),
+        AppSettings(detection_workers=4, dashboard_size=720, pose_stride=1),
         wall_distance_m=3.0,
         handedness="right",
         output_json=tmp_path / "result.json",
@@ -584,7 +584,7 @@ def test_analyze_video_writes_compact_overlay_payload_before_events_complete_and
         detector,
         pose,
         wall,
-        AppSettings(detection_workers=1, dashboard_size=720),
+        AppSettings(detection_workers=1, dashboard_size=720, pose_stride=1),
         wall_distance_m=3.0,
         handedness="right",
         output_json=result_path,

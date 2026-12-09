@@ -1,5 +1,18 @@
 # Decision Log
 
+## ADR-038 — שלב 31א׳: אופטימיזציה ב־`TensorRT FP16` עם מטמון מנוע וקדם־עיבוד LUT מהיר
+
+**תאריך:** 2026-12-09 · **סטטוס:** שלב א׳ הוטמע ואומת (`pytest`, `ruff`, בנצ'מרק אמת על `GTX 1660 SUPER`); שלב ב׳ (מצלמה חיה) ממתין להמשך.
+1. **תמיכת `TensorrtExecutionProvider` + `trt_cache` ונפילה רכה ב־`OnnxDetector` (`src/tennis_ai_coach/detection/onnx_detector.py`, `config.py`, `api/worker.py`):**
+   - נוספה התקנת ספריות `tensorrt-cu12-libs==10.6.0.post2` לסביבת ה־GPU המקומית (`.venv-rfdetr-train`), לצד חבילות ה־Web וה־Pose (`fastapi`, `uvicorn`, `mediapipe`, `httpx`) כך ש־`scripts/run_local_gpu.bat` מריץ כעת את השרת המקומי **בתוך התהליך עם `TensorRT FP16`**.
+   - `_register_bundled_cuda_dlls()` רושם אוטומטית את `tensorrt_libs`, `torch/lib` ו־`nvidia/cuda_runtime/bin` ב־Windows; `OnnxDetector` מפעיל `trt_fp16_enable=True` ו־`trt_engine_cache_enable=True` תחת `models/rfdetr_small_hard_frames_v2/trt_cache` (מוחרג ב־`.gitignore`), עם נפילה רכה אוטומטית (`TensorRT → CUDA → CPU`) בכל שגיאת טעינה.
+2. **קדם־עיבוד מהיר מבוסס LUT (`_RGB_NORM_LUTS` ב־`onnx_detector.py`):** החלפת המרת הצבע והנרמול ב־CPU לטבלת חיפוש `float32` מוכנה מראש הורידה את זמן ה־preprocess מ־`14.6 ms` ל־**`6.86 ms`** בהפרש נומרי של **`0.0`** (זהה ביט־לביט), לטובת `TensorRT`, `CUDA` ו־`CPU` כאחד.
+3. **מדדי אמת מדודים (`scripts/benchmark_tensorrt_fp16.py`, `60` פריימים מ־`demo/gallery/home-session.mp4`, `GTX 1660 SUPER 6GB`):**
+   - `ONNX CUDA FP32`: `p50 = 44.1 ms` (`mean = 44.7 ms`, `22.4 FPS`, `p95 = 53.9 ms`, `ball_frames = 9`).
+   - `TensorRT FP16` (`sm75`, מנוע יחיד ב־`trt_cache`): **`p50 = 36.3 ms`** (`mean = 36.9 ms`, **`27.1 FPS`**, `p95 = 42.8 ms`, `ball_frames = 9`, `Mean detection count delta = 0.000`, האצה של **`1.21×` מול CUDA FP32** ו־**`1.86×` מול `LocalDetector` IPC**).
+   - **מסקנה חומרתית:** כרטיס `GTX 1660 SUPER` (ארכיטקטורת Turing `TU116` ללא ליבות Tensor) מגיע בגלאי `RF-DETR Small` (`512×512`) לקצב יציב של **`~27 FPS`** (לעומת `45–60 FPS` בכרטיסי `RTX` בעלי ליבות Tensor) — מהירות מספקת לחיבור מצלמה חיה עם Backpressure.
+4. **דיווח חומרה ב־`GET /health` (`src/tennis_ai_coach/api/app.py`):** נוסף דיווח מהיר (ללא טעינת מודל) על `active_provider`, `tensorrt_ready`, `trt_cache_present`, `cuda_ready` ו־`live_ready`. בדיקות: `tests/unit/test_onnx_detector.py` + הסוויטה ו־`ruff`.
+
 ## ADR-037 — שלב 30: האצת פייפליין מקצה לקצה (`Pipeline Overlap`, `POSE_STRIDE=3` והשלמת Pose מדויק ברגעי מגע)
 
 **תאריך:** 2026-12-09 · **סטטוס:** הוטמע ואומת (`pytest`, `ruff`, ובנצ'מרק GPU מקומי עם `0` רגרסיה).

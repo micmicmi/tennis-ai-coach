@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 from collections.abc import Callable
 from pathlib import Path
@@ -15,19 +16,28 @@ import numpy as np
 from .local import DetectorCancelled
 from .models import Detection, FrameDetections
 
+logger = logging.getLogger(__name__)
+
 CLASSES = ("player", "tennis_ball", "tennis_racket")
-_IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 3, 1, 1)
-_IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(1, 3, 1, 1)
+# Precomputed (256, 3) float32 lookup tables for ImageNet-normalized RGB output from BGR uint8.
+_RGB_NORM_LUTS = tuple(
+    ((np.arange(256, dtype=np.float32) / 255.0) - mean) / std
+    for mean, std in zip((0.485, 0.456, 0.406), (0.229, 0.224, 0.225), strict=True)
+)
 
 
 def _register_bundled_cuda_dlls() -> None:
-    """Expose bundled CUDA 12 / cuDNN 9 DLLs from .venv-rfdetr-train on Windows when present."""
+    """Expose bundled CUDA 12, cuDNN 9, and TensorRT 10 DLLs on Windows when present."""
     if os.name != "nt":
         return
     project_root = Path(__file__).resolve().parents[3]
     candidates = [
+        project_root / ".venv-rfdetr-train" / "Lib" / "site-packages" / "tensorrt_libs",
         project_root / ".venv-rfdetr-train" / "Lib" / "site-packages" / "torch" / "lib",
+        project_root / ".venv-rfdetr-train" / "Lib" / "site-packages" / "nvidia" / "cuda_runtime" / "bin",
+        project_root / ".venv" / "Lib" / "site-packages" / "tensorrt_libs",
         project_root / ".venv" / "Lib" / "site-packages" / "torch" / "lib",
+        project_root / ".venv" / "Lib" / "site-packages" / "nvidia" / "cuda_runtime" / "bin",
     ]
     current_path = os.environ.get("PATH", "")
     for dll_dir in candidates:
@@ -38,6 +48,23 @@ def _register_bundled_cuda_dlls() -> None:
             if dir_str.lower() not in current_path.lower():
                 current_path = f"{dir_str};{current_path}"
     os.environ["PATH"] = current_path
+
+
+def build_trt_provider_options(cache_dir: Path, *, fp16: bool = True) -> dict[str, Any]:
+    """Return TensorrtExecutionProvider options enabling FP16 and persistent engine caching."""
+    return {
+        "trt_fp16_enable": bool(fp16),
+        "trt_engine_cache_enable": True,
+        "trt_engine_cache_path": str(cache_dir),
+    }
+
+
+def _strip_tensorrt(providers: list[str | tuple[str, dict[str, Any]]]) -> list[str | tuple[str, dict[str, Any]]]:
+    return [
+        p
+        for p in providers
+        if (p[0] if isinstance(p, tuple) else p) != "TensorrtExecutionProvider"
+    ]
 
 
 def select_ort_providers(device: str, available: list[str] | tuple[str, ...]) -> list[str]:
@@ -87,6 +114,8 @@ class OnnxDetector:
         input_size: int = 512,
         class_id_offset: int | None = None,
         session: Any = None,
+        trt_fp16: bool = True,
+        trt_cache_dir: Path | None = None,
     ) -> None:
         self.weights = Path(weights)
         if not self.weights.is_file():
@@ -95,6 +124,10 @@ class OnnxDetector:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         self.confidence = float(confidence)
         self.input_size = int(input_size)
+        self.trt_fp16 = bool(trt_fp16)
+        self.trt_cache_dir = (
+            Path(trt_cache_dir) if trt_cache_dir is not None else (self.weights.parent / "trt_cache")
+        )
         self.class_id_offset = (
             int(class_id_offset) if class_id_offset is not None else _load_class_offset(self.weights)
         )
@@ -103,7 +136,7 @@ class OnnxDetector:
 
         if session is not None:
             self.session = session
-            self.providers = ["mock"]
+            self.providers = list(session.get_providers()) if hasattr(session, "get_providers") else ["mock"]
         else:
             _register_bundled_cuda_dlls()
             try:
@@ -113,23 +146,54 @@ class OnnxDetector:
                     "onnxruntime is not installed. Run `pip install onnxruntime-gpu` (or `onnxruntime`) in .venv."
                 ) from exc
             requested = select_ort_providers(device, ort.get_available_providers())
+            provider_entries: list[str | tuple[str, dict[str, Any]]] = []
+            for ep in requested:
+                if ep == "TensorrtExecutionProvider":
+                    self.trt_cache_dir.mkdir(parents=True, exist_ok=True)
+                    provider_entries.append(
+                        (
+                            "TensorrtExecutionProvider",
+                            build_trt_provider_options(self.trt_cache_dir, fp16=self.trt_fp16),
+                        )
+                    )
+                else:
+                    provider_entries.append(ep)
+
             sess_options = ort.SessionOptions()
             sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-            self.session = ort.InferenceSession(
-                str(self.weights),
-                sess_options=sess_options,
-                providers=requested,
-            )
+            try:
+                self.session = ort.InferenceSession(
+                    str(self.weights),
+                    sess_options=sess_options,
+                    providers=provider_entries,
+                )
+            except Exception as exc:
+                fallback_entries = _strip_tensorrt(provider_entries)
+                if not fallback_entries or len(fallback_entries) == len(provider_entries):
+                    raise
+                logger.warning(
+                    "TensorRT session initialization failed (%s); falling back to %s",
+                    exc,
+                    fallback_entries,
+                )
+                self.session = ort.InferenceSession(
+                    str(self.weights),
+                    sess_options=sess_options,
+                    providers=fallback_entries,
+                )
             self.providers = list(self.session.get_providers())
 
+        self.active_provider = self.providers[0] if self.providers else "unknown"
         self._input_name = self.session.get_inputs()[0].name
 
     def _preprocess(self, frame_bgr: np.ndarray) -> np.ndarray:
-        rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
-        resized = cv2.resize(rgb, (self.input_size, self.input_size), interpolation=cv2.INTER_LINEAR)
-        tensor = resized.astype(np.float32) / 255.0
-        tensor = np.transpose(tensor, (2, 0, 1))[None, ...]
-        return (tensor - _IMAGENET_MEAN) / _IMAGENET_STD
+        size = self.input_size
+        resized = cv2.resize(frame_bgr, (size, size), interpolation=cv2.INTER_LINEAR)
+        out = np.empty((1, 3, size, size), dtype=np.float32)
+        out[0, 0] = _RGB_NORM_LUTS[0][resized[:, :, 2]]
+        out[0, 1] = _RGB_NORM_LUTS[1][resized[:, :, 1]]
+        out[0, 2] = _RGB_NORM_LUTS[2][resized[:, :, 0]]
+        return out
 
     def predict(
         self,
