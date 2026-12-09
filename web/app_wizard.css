@@ -5100,8 +5100,9 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 #live-camera-dialog {
-  width: min(920px, 94vw);
-  max-height: 92dvh;
+  width: min(800px, 94vw);
+  max-width: 800px;
+  max-height: min(800px, 92dvh);
   padding: 0;
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
@@ -5113,7 +5114,7 @@ dialog#gallery-preview-dialog::backdrop {
   padding: 0;
   display: flex;
   flex-direction: column;
-  max-height: 92dvh;
+  max-height: min(800px, 92dvh);
 }
 
 .live-cam-header {
