@@ -113,7 +113,13 @@ class OnnxDetector:
                     "onnxruntime is not installed. Run `pip install onnxruntime-gpu` (or `onnxruntime`) in .venv."
                 ) from exc
             requested = select_ort_providers(device, ort.get_available_providers())
-            self.session = ort.InferenceSession(str(self.weights), providers=requested)
+            sess_options = ort.SessionOptions()
+            sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+            self.session = ort.InferenceSession(
+                str(self.weights),
+                sess_options=sess_options,
+                providers=requested,
+            )
             self.providers = list(self.session.get_providers())
 
         self._input_name = self.session.get_inputs()[0].name
