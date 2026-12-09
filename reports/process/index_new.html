@@ -5301,7 +5301,7 @@
       <a href="#youtube-training" class="subnav-link"><span class="subnav-idx">08</span> סבב נוסף</a>
       <a href="#product-ux" class="subnav-link"><span class="subnav-idx">09</span> זיהוי בסביבות</a>
       <a href="#roadmap" class="subnav-link"><span class="subnav-idx">10</span> המשך עבודה</a>
-      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 29 שלבים</a>
+      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 31 שלבים</a>
     </div>
   </nav>
 
@@ -9719,12 +9719,10 @@
         </article>
 
         <article class="phase-card phase-card--violet">
-          <span class="phase-pill">Phase B · ✓ הוטמע בשלב 29</span>
-          <h4>תשתית <code>ONNX Runtime</code> ועיבוד קצה (Edge ML)</h4>
-          <p>הגלאי יוצא ל־<code>rfdetr_small_v2.onnx</code> (<span class="mono">124.1 MB</span>) ורץ ישירות ללא IPC:
-            האצה של <span class="mono">1.59×</span> ב־GPU (<span class="mono">41.2 ms</span> · <span class="mono">24.3
-              FPS</span>) ו־<span class="mono">1.14×</span> ב־CPU, ופעיל בענן ב־HF Spaces. <strong>המשך:</strong>
-            אופטימיזציה ב־<code>TensorRT</code> (חצי־דיוק <code>FP16</code>) למצלמת אימון חיה ב־<span class="mono">30–60 FPS</span>.</p>
+          <span class="phase-pill">Phase B · ✓ הוטמע בשלבים 29–31</span>
+          <h4>תשתית <code>ONNX / TensorRT FP16</code> ומצלמה חיה</h4>
+          <p>הגלאי יוצא ל־<code>ONNX</code> ו־<code>TensorRT FP16</code> עם קדם־עיבוד <span class="mono">LUT</span> וחפיפת פייפליין + <span class="mono">POSE_STRIDE=3</span>: עד <span class="mono">36.3 ms</span> (<span class="mono">27.1 FPS</span>, פי <span class="mono">1.86×</span> מ־<code>LocalDetector</code>), לצד מצב <strong>מצלמת אימון חיה (Beta)</strong> מעל <bdi dir="ltr">WebSocket</bdi>.
+            <strong>המשך:</strong> שילוב מצב <bdi dir="ltr">RTX Tensor Cores</bdi> והקלטת סשן חי לניתוח עומק.</p>
         </article>
 
         <article class="phase-card phase-card--rose">
@@ -9758,13 +9756,13 @@
       <div class="section-header">
         <div>
           <span class="section-step-num">נספח · יומן המחקר</span>
-          <h2 id="journey-title">יומן 29 השלבים, למי שרוצה את הפירוט המלא</h2>
+          <h2 id="journey-title">יומן 31 השלבים, למי שרוצה את הפירוט המלא</h2>
           <p>כל שלב הוא ניסוי עם תוצאה, החלטה וגבול. הפרקים מסוכמים כאן; המשך הפירוט נפתח בלחיצה.</p>
         </div>
       </div>
 
       <details class="accordion test-review-details" id="journey-log-details">
-        <summary>פתיחת היומן המלא · שלבים 01–29</summary>
+        <summary>פתיחת היומן המלא · שלבים 01–31</summary>
         <div class="accordion" id="journeyAccordion" style="padding-right: 0;">
           <div class="acc-item">
             <button class="acc-trigger">
@@ -10219,6 +10217,36 @@
                   דורשת <code>Python 3.11</code> (<code>onnxruntime-gpu 1.20.2</code>), ולכן מקומית נשמר גיבוי
                   <code>local</code> זמין.
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger">
+              <span class="acc-left"><span class="acc-stage">שלב 30</span><span class="acc-title">האצת פייפליין מקצה לקצה: חפיפת <bdi dir="ltr">GPU/CPU</bdi>, <span class="mono">POSE_STRIDE=3</span> והשלמת מגע מדויקת</span></span>
+              <span class="acc-chevron">▾</span>
+            </button>
+            <div class="acc-content">
+              <p><strong>אבחון צוואר הבקבוק המקומי:</strong> במדידת הרצה מלאה על <code>GTX 1660 SUPER</code> (<span class="mono">1,035</span> פריימים ב־<span class="mono">219</span> שניות, <span class="mono">211 ms/frame</span>), כרטיס המסך היה בניצולת של <span class="mono">37%</span> בלבד. פירוק הזמנים חשף שתי סיבות: (א) <code>MediaPipe Pose</code> רץ על ה־CPU בכל פריים (<span class="mono">~145 ms</span>); (ב) התנאי <code>video_reader is None</code> ב־<code>pipeline.py</code> השבית את חפיפת ה־<code>ThreadPoolExecutor</code> בהעלאות וידאו מהאפליקציה (<code>ProgressiveVideoReader</code>), כך ש־GPU ו־CPU רצו בטור.</p>
+              <p><strong>הפתרון ההנדסי:</strong> (1) הופעלה חפיפה בטוחה בין קריאת הפריימים ב־thread הראשי להרצת הגלאי ב־worker thread יחיד גם בהעלאות וידאו; (2) הוגדרה דגימת שלד <span class="mono">POSE_STRIDE=3</span> (כל 3 פריימים, עם שמירת שלד רציף על ה־overlay למניעת ריצוד); (3) נוספה השלמה נקודתית (<code>_backfill_contact_poses</code> + <code>predict_image</code> במצב <code>IMAGE</code>) אך ורק בפריימי המגע שדולגו לפני סיווג <bdi dir="ltr">FH/BH</bdi> ו־<code>sequence_coaching</code>.</p>
+              <div class="acc-meta-grid">
+                <div class="acc-pill-box"><strong>התוצאה (597 פריימי 1080×1920):</strong> הרצות ה־Pose ירדו מ־<span class="mono">597</span> ל־<strong class="mono">204</strong> (<span class="mono">13.3s</span> בלבד שחופפות מאחורי הגלאי), עם <strong>אפס רגרסיה</strong> בכל <span class="mono">9/9</span> החבטות, סיווג ה־<bdi dir="ltr">FH/BH</bdi> ופגיעות הקיר (<code>test_pipeline_pose_stride.py</code>).</div>
+                <div class="acc-pill-box"><strong>הגבול:</strong> בהשוואה ל־<code>POSE_STRIDE=1</code>, שלד התצוגה החזותי בפריימי ביניים שאינם רגע מגע ממוחזר מ־<span class="mono">1–2</span> פריימים קודמים (~<span class="mono">66 ms</span>), אך מדידות הביומכניקה ברגעי החבטה מדויקות לחלוטין.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger">
+              <span class="acc-left"><span class="acc-stage">שלב 31</span><span class="acc-title">אופטימיזציית <span class="mono">TensorRT FP16</span>, קדם־עיבוד <span class="mono">LUT</span> ומצלמת אימון חיה (<bdi dir="ltr">WebSocket Beta</bdi>)</span></span>
+              <span class="acc-chevron">▾</span>
+            </button>
+            <div class="acc-content">
+              <p><strong>חלק א׳ — <code>TensorRT FP16</code> וטבלת חיפוש מהירה (<span class="mono">LUT</span>):</strong> הותקנו ספריות <code>tensorrt-cu12-libs</code> ב־<code>.venv-rfdetr-train</code>, ו־<code>OnnxDetector</code> שודרג להפעלת <code>TensorrtExecutionProvider</code> בחצי־דיוק <code>FP16</code> עם מטמון מנוע חד־פעמי (<code>trt_cache</code>, מנוע <code>sm75</code> יחיד) ונפילה רכה אוטומטית (<code>TensorRT → CUDA → CPU</code>). במקביל, החלפת המרת הצבע והנרמול ב־CPU ל־<span class="mono">LUT</span> מוכן מראש (<code>_RGB_NORM_LUTS</code>) חתכה את זמן הקדם־עיבוד מ־<span class="mono">14.6 ms</span> ל־<strong class="mono">6.86 ms</strong> בהפרש נומרי <span class="mono">0.0</span>.</p>
+              <p><strong>חלק ב׳ — מצלמת אימון חיה (<code>Live Camera Beta</code>):</strong> נבנה מנוע סטרימינג מעל <code>WebSocket</code> (<code>/ws/live-session</code> ב־<code>live_session.py</code>) עם כיול 4 פינות ישירות על וידאו המצלמה, בקרת עומס קשיחה (<strong>Backpressure</strong> — שליחת פריים רק אחרי קבלת תשובת הפריים הקודם), תצוגת שלד/כדור/קיר ומונה חבטות חי, והתרעת חומרה אוטומטית דרך <code>GET /health</code> (<code>live_ready</code>) לסביבות CPU וענן.</p>
+              <div class="acc-meta-grid">
+                <div class="acc-pill-box"><strong>התוצאה (60 פריימים מ־<code>home-session.mp4</code>):</strong> <code>TensorRT FP16</code> הגיע ל־<strong class="mono">36.3 ms</strong> (<strong class="mono">27.1 FPS</strong>, <code>p95: 42.8 ms</code>, <span class="mono">9/9</span> כדורים, <code>delta = 0.000</code>) — פי <strong class="mono">1.21×</strong> מ־CUDA FP32 (<span class="mono">44.1 ms</span>) ופי <strong class="mono">1.86×</strong> מ־<code>LocalDetector</code> IPC (<span class="mono">67.7 ms</span>).</div>
+                <div class="acc-pill-box"><strong>הגבול החומרתי:</strong> כרטיס <code>GTX 1660 SUPER</code> (ארכיטקטורת Turing ללא ליבות Tensor) נעצר בתקרת <span class="mono">~27 FPS</span> (לעומת <span class="mono">45–60 FPS</span> בכרטיסי <code>RTX</code>), והפעלה חי של <code>RF-DETR + Pose</code> על CPU בענן נותרת למצב הדגמה איטי (~<span class="mono">2–4 FPS</span>).</div>
               </div>
             </div>
           </div>

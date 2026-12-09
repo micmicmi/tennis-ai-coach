@@ -13,13 +13,30 @@ import zipfile
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import cv2
-from fastapi import FastAPI, File, Header, HTTPException, Query, Request, UploadFile, status
+from fastapi import (
+    FastAPI,
+    File,
+    Header,
+    HTTPException,
+    Query,
+    Request,
+    UploadFile,
+    WebSocket,
+    WebSocketDisconnect,
+    status,
+)
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from tennis_ai_coach.api.live_session import (
+    LiveCameraProcessor,
+    build_default_pose_estimator,
+    get_shared_live_detector,
+    parse_live_config,
+)
 from tennis_ai_coach.api.schemas import (
     AnalysisResult,
     AnalyzeRequest,
@@ -193,6 +210,12 @@ def canvas_player_script():
 def insights_script():
     """Serve the coaching insights script."""
     return FileResponse(WEB_ROOT / "coach_insights.js", media_type="text/javascript")
+
+
+@app.get("/live_camera.js", include_in_schema=False)
+def live_camera_script():
+    """Serve the live camera coaching script."""
+    return FileResponse(WEB_ROOT / "live_camera.js", media_type="text/javascript")
 
 
 @app.get("/app.css", include_in_schema=False)
@@ -726,3 +749,87 @@ def analysis_bundle(session_id: str, lang: str = "he"):
         filename="tennis-ai-coach-session.zip",
         content_disposition_type="attachment",
     )
+
+
+@app.websocket("/ws/live-session")
+async def live_camera_session(websocket: WebSocket):
+    """Real-time WebSocket stream for Live Camera Coaching (config JSON -> binary JPEG frames)."""
+    await websocket.accept()
+    settings = AppSettings()
+    processor: LiveCameraProcessor | None = None
+    pose_est: Any = None
+    try:
+        while True:
+            packet = await websocket.receive()
+            if packet.get("type") == "websocket.disconnect":
+                break
+            text_data = packet.get("text")
+            if text_data is not None:
+                try:
+                    msg = json.loads(text_data)
+                except ValueError as exc:
+                    await websocket.send_json({"type": "error", "detail": f"Invalid JSON: {exc}"})
+                    continue
+                msg_type = str(msg.get("type", "")).lower()
+                if msg_type == "config":
+                    try:
+                        cfg = parse_live_config(msg, settings)
+                    except (TypeError, ValueError) as exc:
+                        await websocket.send_json({"type": "error", "detail": str(exc)})
+                        continue
+                    det_factory = getattr(app.state, "live_detector_factory", None) or worker._create_detector
+                    pose_factory = getattr(app.state, "live_pose_factory", None) or build_default_pose_estimator
+                    try:
+                        detector, det_lock = await asyncio.to_thread(
+                            get_shared_live_detector, settings, det_factory
+                        )
+                        if pose_est is None:
+                            pose_est = await asyncio.to_thread(pose_factory, settings)
+                    except (OSError, RuntimeError, ValueError) as exc:
+                        await websocket.send_json({"type": "error", "detail": str(exc)})
+                        continue
+                    processor = LiveCameraProcessor(
+                        cfg,
+                        detector,
+                        pose_est,
+                        settings,
+                        detector_lock=det_lock,
+                    )
+                    active_ep = getattr(detector, "active_provider", settings.detector_mode)
+                    await websocket.send_json(
+                        {
+                            "type": "configured",
+                            "active_provider": active_ep,
+                            "pose_stride": cfg.pose_stride,
+                        }
+                    )
+                elif msg_type == "stop":
+                    if processor is not None:
+                        final_result = await asyncio.to_thread(processor.finalize)
+                        await websocket.send_json({"type": "session_summary", "result": final_result})
+                    else:
+                        await websocket.send_json({"type": "session_summary", "result": None})
+                else:
+                    await websocket.send_json({"type": "error", "detail": f"Unknown message type: {msg_type}"})
+                continue
+
+            raw_bytes = packet.get("bytes")
+            if raw_bytes is not None:
+                if processor is None:
+                    await websocket.send_json({"type": "error", "detail": "Send config before streaming frames"})
+                    continue
+                try:
+                    frame_payload = await asyncio.to_thread(processor.process_jpeg, raw_bytes)
+                except (OSError, RuntimeError, ValueError) as exc:
+                    await websocket.send_json({"type": "error", "detail": str(exc)})
+                    continue
+                await websocket.send_json(frame_payload)
+    except WebSocketDisconnect:
+        pass
+    finally:
+        if pose_est is not None and hasattr(pose_est, "close"):
+            try:
+                pose_est.close()
+            except (OSError, RuntimeError):
+                pass
+

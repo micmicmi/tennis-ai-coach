@@ -5077,3 +5077,183 @@ dialog#gallery-preview-dialog::backdrop {
     width: 100%;
   }
 }
+
+/* Live Camera Coaching (Stage 31B) */
+.hero-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-live-btn {
+  border-color: rgba(16, 185, 129, 0.38);
+}
+
+.live-dot-badge {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  display: inline-block;
+}
+
+#live-camera-dialog {
+  width: min(860px, 94vw);
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: auto;
+}
+
+.live-cam-shell {
+  padding: 18px 20px 20px;
+}
+
+.live-cam-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.live-cam-banner {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.live-cam-banner.is-ready {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.live-cam-banner.is-warn {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.live-cam-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.live-cam-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.live-cam-field select,
+.live-cam-field input {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.live-cam-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.live-cam-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 54dvh;
+  background: #0f172a;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-cam-stage video,
+.live-cam-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.live-cam-stage canvas {
+  cursor: crosshair;
+  z-index: 2;
+}
+
+.live-cam-hud {
+  position: absolute;
+  top: 10px;
+  inset-inline: 10px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hud-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hud-chip.hud-cue {
+  background: rgba(0, 122, 78, 0.9);
+}
+
+.live-cam-placeholder {
+  position: relative;
+  z-index: 1;
+  color: #e2e8f0;
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+}
+
+.live-cam-status {
+  margin: 0;
+  font-size: 13px;
+}
+
+.live-cam-status.error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.live-cam-summary {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.live-cam-summary h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+}
+
+.live-cam-summary ul {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+  font-size: 13px;
+}

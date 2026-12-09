@@ -7,10 +7,11 @@
   <meta name="color-scheme" content="light dark">
   <title>Tennis AI Coach - האימון שלי</title>
   <link rel="stylesheet" href="/design_system.css">
-  <link rel="stylesheet" href="/app_wizard.css?v=20261205-cal">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261209-live">
   <script src="/coach_insights.js" defer></script>
   <script src="/canvas_player.js?v=20261120" defer></script>
   <script src="/app_wizard.js?v=20261205-cal" defer></script>
+  <script src="/live_camera.js?v=20261209" defer></script>
 </head>
 
 <body>
@@ -42,6 +43,10 @@
         <button id="demo-launch-btn" class="hero-demo-btn" type="button">
           <span class="hero-demo-play" aria-hidden="true">▶</span>
           <span class="hero-demo-label">צפו בוידאו מנותח</span>
+        </button>
+        <button id="live-camera-launch-btn" class="hero-demo-btn hero-live-btn" type="button">
+          <span class="live-dot-badge" aria-hidden="true"></span>
+          <span class="hero-live-label">מצלמת אימון חיה (Beta)</span>
         </button>
       </div>
     </section>
@@ -280,6 +285,52 @@
         <div class="dialog-cta-box">
           <button id="preview-try-own-btn" class="primary dialog-cta-btn" type="button">אהבתם? העלו סרטון שלכם לניתוח ←</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="live-camera-dialog" aria-labelledby="live-cam-title">
+    <div class="dialog-shell live-cam-shell">
+      <div class="dialog-header">
+        <div class="dialog-title-group">
+          <span class="gallery-tag live-tag" id="live-cam-badge">מצלמת אימון חיה · Beta</span>
+          <h2 id="live-cam-title">אימון מול קיר בזמן אמת</h2>
+        </div>
+        <button id="close-live-cam-dialog" class="secondary dialog-close" type="button" aria-label="סגירת מצלמת אימון חיה">✕</button>
+      </div>
+      <div class="live-cam-body">
+        <div id="live-cam-hw-banner" class="live-cam-banner" role="status">בודק תמיכת חומרה…</div>
+        <div class="live-cam-controls">
+          <label class="live-cam-field">
+            <span id="live-hand-label">יד חובטת</span>
+            <select id="live-handedness">
+              <option value="right">יד ימין (Right)</option>
+              <option value="left">יד שמאל (Left)</option>
+            </select>
+          </label>
+          <label class="live-cam-field">
+            <span id="live-dist-label">מרחק מהקיר (מ׳)</span>
+            <input id="live-wall-distance" type="number" min="2.0" max="6.0" step="0.1" value="3.0">
+          </label>
+          <div class="live-cam-btns">
+            <button id="live-open-cam-btn" class="secondary" type="button">פתיחת מצלמה</button>
+            <button id="live-reset-cal-btn" class="secondary" type="button" disabled>איפוס קיר</button>
+            <button id="live-start-stop-btn" class="primary" type="button" disabled>התחל אימון חי</button>
+          </div>
+        </div>
+        <div class="live-cam-stage" id="live-cam-stage">
+          <video id="live-cam-video" autoplay muted playsinline></video>
+          <canvas id="live-cam-canvas" width="640" height="480" aria-label="תצוגת מצלמה חיה וכיול קיר"></canvas>
+          <div class="live-cam-hud" id="live-cam-hud" hidden>
+            <span class="hud-chip" id="live-hud-fps">0 FPS</span>
+            <span class="hud-chip" id="live-hud-shots">חבטות: 0 (FH 0 / BH 0)</span>
+            <span class="hud-chip" id="live-hud-walls">קיר: 0</span>
+            <span class="hud-chip" id="live-hud-speed">שיא: —</span>
+            <span class="hud-chip hud-cue" id="live-hud-cue" hidden></span>
+          </div>
+          <p class="live-cam-placeholder" id="live-cam-placeholder">לחצו על "פתיחת מצלמה" וסמנו 4 פינות של אזור הקיר.</p>
+        </div>
+        <p class="muted live-cam-status" id="live-cam-status" role="status" aria-live="polite">ממתין לפתיחת מצלמה.</p>
+        <div id="live-cam-summary" class="live-cam-summary" hidden></div>
       </div>
     </div>
   </dialog>
