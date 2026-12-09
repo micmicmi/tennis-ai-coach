@@ -5367,15 +5367,22 @@ dialog#gallery-preview-dialog::backdrop {
   z-index: 2;
 }
 
+.live-cam-stage.is-running .live-cam-media-box canvas {
+  cursor: default;
+}
+
 .live-cam-hud {
-  position: absolute;
-  top: 10px;
-  inset-inline: 10px;
-  z-index: 3;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
-  pointer-events: none;
+  padding: 8px 12px;
+  background: #0f172a;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.live-cam-hud[hidden] {
+  display: none;
 }
 
 .hud-chip {

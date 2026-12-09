@@ -345,6 +345,8 @@
       ph.hidden = active;
       ph.textContent = state.sourceMode === 'video' ? t.placeholderVideo : t.placeholderCam;
     }
+    const stage = $('#live-cam-stage');
+    if (stage) stage.classList.toggle('is-running', state.running);
     if (hud) hud.hidden = !state.running;
   }
 
@@ -362,8 +364,8 @@
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Draw wall calibration polygon/points
-    if (state.points.length > 0) {
+    // Draw wall calibration polygon/points only during calibration (before live session starts)
+    if (!state.running && state.points.length > 0) {
       ctx.save();
       const strokeColor =
         state.points.length < 4 ? '#f59e0b' : (state.calValid ? '#10b981' : '#ef4444');
