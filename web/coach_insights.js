@@ -112,6 +112,24 @@
   }
 
   insights.sections = (result, lang) => insights(result, lang).map(text => ({lines: [text]}));
+  insights.sequenceSummary = (result, lang) => {
+    const seq = result?.summary?.sequence_coaching;
+    if (!seq || typeof seq !== 'object') return null;
+    const isEn = resolveLang(lang) === 'en';
+    const list = Array.isArray(seq.insights)
+      ? seq.insights.map(item => ({
+          code: item.code,
+          evidenceCount: item.evidence_count,
+          text: isEn ? (item.en || item.he || '') : (item.he || item.en || ''),
+        })).filter(item => item.text)
+      : [];
+    return {
+      rallyCount: Number.isInteger(seq.rally_count) ? seq.rally_count : 0,
+      longestRally: Number.isInteger(seq.longest_rally_shots) ? seq.longest_rally_shots : 0,
+      avgRally: Number.isFinite(seq.avg_rally_shots) ? seq.avg_rally_shots : 0,
+      insights: list,
+    };
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = insights;
   else root.tennisCoachInsights = insights;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

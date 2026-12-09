@@ -43,4 +43,19 @@ for (const mutate of [
 const duplicates={summary:{fps:25},shots:Array(5).fill(shot(0))};
 assert.equal(insights(duplicates).length,3,'Repeated frames do not create extra evidence');
 assert.deepEqual(insights.sections(result).flatMap(section=>section.lines),tips);
+assert.equal(insights.sequenceSummary(result), null, 'Returns null when sequence_coaching is absent');
+const withSeq = {
+  ...result,
+  summary: {
+    ...result.summary,
+    sequence_coaching: {
+      rally_count: 2,
+      longest_rally_shots: 5,
+      avg_rally_shots: 4.0,
+      insights: [{ code: 'rally_streak', evidence_count: 5, he: 'רצף שיא 5', en: 'Longest rally 5' }],
+    },
+  },
+};
+assert.equal(insights.sequenceSummary(withSeq, 'he').longestRally, 5);
+assert.equal(insights.sequenceSummary(withSeq, 'en').insights[0].text, 'Longest rally 5');
 console.log('Coaching insights passed: concise, encouraging, body/timing only, and evidence-gated.');

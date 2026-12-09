@@ -31,6 +31,7 @@ import numpy as np
 from tennis_ai_coach.analytics.pairing import PairingConfig, estimated_speed_kmh
 from tennis_ai_coach.calibration import WallHomography
 from tennis_ai_coach.coaching.rules import summarize_coaching_context
+from tennis_ai_coach.coaching.sequence import analyze_sequence_coaching
 
 
 @dataclass(frozen=True)
@@ -436,6 +437,7 @@ def recover_wall_impacts_from_audio(
             round(sum(speeds) / len(speeds), 2) if speeds else None
         )
         summary["coaching_context"] = summarize_coaching_context(shots)
+        summary["sequence_coaching"] = analyze_sequence_coaching(shots, fps)
 
     wall_frames_debug = list(debug.get("wall_impact_frames", []))
     wall_frames_debug.extend(r["wall_frame"] for r in recoveries)

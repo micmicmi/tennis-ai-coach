@@ -1,5 +1,15 @@
 # Decision Log
 
+## ADR-036 — שלב ג׳: תשתית `OnnxDetector` (Edge ML) ומאמן חכם מבוסס רצפים (`sequence_coaching`)
+
+**תאריך:** 2026-12-09 · **סטטוס:** הוטמע ואומת במלואו (`C1` יוצא ונמדד על `GTX 1660 SUPER` + `CPU`; `C2` פעיל בפייפליין ובממשק).
+1. **ציר C1 — ייצוא `rfdetr_small_v2.onnx` (`124.1 MB`), `OnnxDetector` ובנצ'מרק מדוד (`src/tennis_ai_coach/detection/onnx_detector.py`, `DETECTOR_MODE=onnx`):** גלאי `RF-DETR Small` מבוסס `onnxruntime` עם בחירת Execution Provider אוטומטית (`TensorRT → CUDA → CPU`), רישום אוטומטי של `CUDA 12 / cuDNN 9` DLLs מתוך `.venv-rfdetr-train\Lib\site-packages\torch\lib` ב־Windows, ותמיכה ב־`threshold` override ל־`Wall-Crop` וב־`cancellation_check`.
+   - **תוצאות בנצ'מרק מדודות (`demo/gallery/home-session.mp4`, `GTX 1660 SUPER 6GB`):**
+     - **GPU (`CUDAExecutionProvider`, `onnxruntime-gpu 1.20.2` ב־Python 3.11, 30 פריימים):** **`41.2 ms/frame`** (`24.3 FPS`, p95 `52.3 ms`) לעומת `43.0 ms` ב־PyTorch ישיר ולעומת **`65.4–67.7 ms`** ב־`LocalDetector` דרך IPC pipe (**האצה של `1.59×` מקצה לקצה**), עם `mean count delta = 0.067`.
+     - **CPU (`CPUExecutionProvider`, 20 פריימים):** **`327.7 ms/frame`** לעומת `373.0 ms` ב־PyTorch (**`1.14×`** מהיר יותר, `mean count delta = 0.100`).
+     - **הערת סביבה:** `.venv` רצה על Python 3.14 (`onnxruntime-gpu 1.32.0` דורש CUDA 13); הרצת GPU ב־ONNX על מערכת CUDA 12 נתמכת דרך Python 3.11 (`.venv-rfdetr-train`, `onnxruntime-gpu==1.20.2`). `DETECTOR_MODE=local` נשאר ברירת המחדל בסביבת Python 3.14 עד זמינות CUDA 13 או איחוד סביבת Python 3.11.
+2. **ציר C2 — מאמן מבוסס רצפים (`src/tennis_ai_coach/coaching/sequence.py`, `streaming.py`, `events/audio_wall.py`, `web/coach_insights.js`):** פילוח אוטומטי לראלים (`rally_gap_sec=2.5s`), ניתוח יציבות ומגמת קצב (`tempo_cv`, `tempo_drift_pct`), עקביות מיקום פגיעות על הקיר (מחושבת אך ורק על פגיעות חזותיות אמיתיות, ללא `None` מ־`audio_peak`), מגמות יציבה (`knee`/`elbow` תחילת סשן מול סוף סשן תחת שער `measured` + `min_visibility >= 0.65`), ותובנות דו־לשוניות מובנות (`insights[]`) תחת `summary.sequence_coaching` + `insights.sequenceSummary()` בממשק.
+
 ## ADR-035 — היתוך אודיו לשחזור פגיעות קיר (`v3-E7`), גיבוי Pose סמוך (`v3-E4`) וגלריית דוגמאות מנותחות
 
 **תאריך:** 2026-12-06–07 · **סטטוס:** הוטמע בקוד הייצור, אומת על כל `11` סרטוני ה־GT ותועד כשלב 28 בדוח התהליך. לאחר שסדרת ניסויי Ablation מבודדים (`v3-E1`, `E2`, `E3`, `E6` — כולם **NO-GO**) הוכיחה כי `66.7%` מהחמצות הקיר ב־YouTube הן פערי זיהוי כדור מוחלטים שתיקונים היוריסטיים ו־TrackNet אינם פותרים תחת שער אי־הרגרסיה הביתי:

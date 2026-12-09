@@ -29,6 +29,7 @@ from tennis_ai_coach.config import AppSettings
 from tennis_ai_coach.detection import RoboflowCloudDetector
 from tennis_ai_coach.detection.cloud import _video_hash
 from tennis_ai_coach.detection.local import DetectorCancelled, LocalDetector
+from tennis_ai_coach.detection.onnx_detector import OnnxDetector
 from tennis_ai_coach.pipeline import (
     AnalysisCancelled,
     analyze_video,
@@ -267,9 +268,42 @@ class AnalysisWorker:
                     out.write(chunk)
         tmp_path.replace(weights_path)
 
+    def _ensure_onnx_weights(self, onnx_path: Path) -> None:
+        """Download rfdetr_small_v2.onnx on demand when configured via ONNX_DETECTOR_WEIGHTS_URL."""
+        if onnx_path.is_file() and onnx_path.stat().st_size > 1_000_000:
+            return
+        url = os.getenv("ONNX_DETECTOR_WEIGHTS_URL", "").strip()
+        if not url:
+            return
+        onnx_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = onnx_path.with_suffix(".onnx.tmp")
+        logger.info("Downloading ONNX detector weights from %s to %s", url, onnx_path)
+        with httpx.stream("GET", url, follow_redirects=True, timeout=120.0) as resp:
+            resp.raise_for_status()
+            with tmp_path.open("wb") as out:
+                for chunk in resp.iter_bytes(1024 * 1024):
+                    out.write(chunk)
+        tmp_path.replace(onnx_path)
+
     def _create_detector(self, settings: Any) -> Any:
-        """Instantiate local RF-DETR or cloud Roboflow detector based on configuration."""
+        """Instantiate local RF-DETR, ONNX Runtime, or cloud Roboflow detector based on configuration."""
         mode = str(getattr(settings, "detector_mode", "local")).lower()
+        if mode == "onnx":
+            onnx_path = Path(
+                getattr(
+                    settings,
+                    "onnx_detector_weights",
+                    "models/rfdetr_small_hard_frames_v2/rfdetr_small_v2.onnx",
+                )
+            )
+            if not onnx_path.is_absolute():
+                onnx_path = PROJECT_ROOT / onnx_path
+            self._ensure_onnx_weights(onnx_path)
+            return OnnxDetector(
+                onnx_path,
+                device=settings.local_detector_device,
+                confidence=settings.detector_confidence,
+            )
         if mode == "cloud":
             api_key = str(getattr(settings, "roboflow_api_key", "") or "").strip()
             if not api_key:

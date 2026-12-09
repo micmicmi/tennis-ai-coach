@@ -2,7 +2,7 @@
 
 פרויקט גמר לבניית מערכת שמנתחת אימון טניס מול קיר מתוך וידאו יחיד מסמארטפון (ללא חיישנים). הפרויקט נבנה בגישה מחקרית: קודם מגדירים חוזה נתונים, תיוג בלתי־תלוי ומדדי הצלחה, מקפיאים את הפייפליין לפני המבחנים החיצוניים, ורק אז מחברים אותו לאפליקציית Web מלאה.
 
-## מצב נוכחי (07.12.2026)
+## מצב נוכחי (09.12.2026)
 
 * **מנוע זיהוי, פיזיקה ואודיו פעיל (`v2 + Fix #1 + Fix #2 + v3-E4 + v3-E7`):** ברירת המחדל באפליקציה ובשירות המארח היא גלאי מקומי/אוטומטי [`LocalDetector`](src/tennis_ai_coach/detection/local.py) עם משקלי `models/rfdetr_small_hard_frames_v2/weights.pt` (`174/60`, `37` פריימים קשים מאושרים, עצירה באפוק `17/20`, `98.07% Val mAP@50`, שיא EMA `0.7729 mAP@50:95`). על גבי הגלאי פועלים נרמול קצב ורזולוציה + גיבוי 2D (`Fix #1` ב־`wall_impact.py`), מיקוד קיר מותנה `Wall-Crop` בחלונות פוסט־מגע כאשר `wall_coverage_ratio < 0.42` (`Fix #2`), **גיבוי Pose סמוך `c_frame ± 3` לסיווג חבטה (`v3-E4`)**, ו**שחזור פגיעות קיר מאותות אודיו (`v3-E7` Audio Peaks ב־`audio_wall.py`)** תחת שער `wall_coverage_ratio < 0.42` עם 3 שערי הקשחה נגד זיהויי שווא (`dy > 0`, `z_contact >= 1.2`, `v <= 0.85`). [אימון v2](docs/HARD_FRAMES_V2_RETRAIN_2026-11-30.md) · [תיקוני קיר](docs/WALL_PAIRING_FIX1_FIX2_2026-12-01.md) · [ניסויי v3](docs/superpowers/plans/2026-12-06-v3-experiments-plan.md).
 * **פריסה חיה ברשת וגלריית וידאו מנותח (`02–07.12.2026`):** האפליקציה ודוח המחקר מפורסמים עצמאית ב־**GitHub** וב־**Hugging Face Spaces** (`Gradio SDK + ZeroGPU`, `DETECTOR_MODE=local`, `LOCAL_DETECTOR_DEVICE=auto`, טעינת משקלי `v2` לפי דרישה דרך `_ensure_local_weights`, `GET /health`, `POST /demo/session` ו־`GET /demo/gallery/{filename}`). בממשק המשתמש נוספה רצועת גלריה של 6 סרטונים מנותחים עם פס קול AAC ומודאל צפייה מתחת לשלב 1, לצד מסך ההעלאה הנקי בלשון רבים נייטרלית (`מקמו`, `בחרו`, `סמנו`). [דוח הפריסה](docs/ONLINE_DEPLOYMENT_2026-12-02.md).
@@ -25,7 +25,7 @@
 * **דוח המחקר וההנדסה הרשמי:** [reports/process/index_new.html](reports/process/index_new.html) זמין מתוך האפליקציה בנתיב `/research/index_new.html` (ובאנגלית ב־`?lang=en` דרך [`index_new_en.js`](reports/process/index_new_en.js)), כולל נכסי מדיה פנימיים תחת `reports/process/assets/media/` וקישור דו־כיווני אל `/` (עותק ההדפסה המקומי `TENNIS_AI_COACH_PROCESS_REPORT.pdf` נשמר מקומית בלבד).
 * **צפייה ותיקוני שימושיות:** נגן canvas מציג תוצאות לצד סרטון המקור לפני ייצוא MP4; צפייה מוגדלת נפתחת בחלון לייטבוקס השומר על יחס הממדים הטבעי של המדיה. מסלול הכדור נקטע בפערי זיהוי, קפיצות והיפוכים חדים (`Kalman` נשאר כבוי).
 
-## ציוני דרך (שלבים 0–28)
+## ציוני דרך (שלבים 0–29)
 
 * **שלבים 0–8:** חוזה נתונים, פיצול סשנים (`Train` `01, 02, 06` / `Validation` `03, 04` / `Test` `05`), דאטהסט `187` תמונות ואימון `RF-DETR Small` (`97.7% mAP@50`).
 * **שלבים 9–10:** שילוב `MediaPipe Pose` במצב `VIDEO` ו־ablation למעקב `Kalman + Recovery` על 292 תיוגי מרכז כדור ידניים — נעילת `RF-DETR (Raw)` עקב החלקת `Δvy` ופגיעה בפגיעות קיר ב־Kalman.
@@ -35,6 +35,7 @@
 * **שלבים 22–26 (`ADR-033`):** אימון `v2` על `37` פריימים קשים (`174/60`, `98.07% mAP@50`), הטמעת נרמול `Wall Impulse` (`Fix #1`) וחיתוך `Wall-Crop` מותנה (`Fix #2`), שהעלו את הזיווג ל־`60.6% F1` על `11` סרטוני ה־GT (`7,516` פריימים) ואת YouTube פי `7.5`.
 * **שלב 27 (`ADR-034`):** אריזה נקייה ל־GitHub (`micmicmi/tennis-ai-coach`), פריסה חיה ב־Hugging Face Spaces (`Gradio SDK + ZeroGPU`), נקודת קצה `POST /demo/session`, והתאמת הדוחות והממשק.
 * **שלב 28 (`ADR-035`):** סדרת ניסויי `v3` (`v3-E1` עד `v3-E7`), הטמעת `v3-E4` (חלון Pose סמוך `±3` לסיווג חבטה) ו־`v3-E7` (שחזור פגיעות קיר מאותות אודיו עם 3 שערי הקשחה נגד FP שהקפיץ את YouTube ל־`84.4% F1` בקיר ו־`79.3% F1` בזיווג עם `0` רגרסיה בבית), וגלריית 6 סרטונים מנותחים עם אודיו AAC מתחת לשלב 1 באפליקציה.
+* **שלב 29 (`ADR-036`):** ייצוא `rfdetr_small_v2.onnx` (`124.1 MB`) ומימוש `OnnxDetector` (האצת **`1.59×`** ב־GPU מקומי ל־`41.2 ms` / `24.3 FPS` ו־**`1.14×`** ב־CPU + הפעלת `DETECTOR_MODE=onnx` ב־Hugging Face Spaces), לצד מאמן מבוסס רצפים (`coaching/sequence.py`) לפילוח ראלים, מגמות קצב, עקביות קיר ומגמות יציבה.
 
 ## גרסה חיה ברשת (Hugging Face Spaces + GitHub)
 
@@ -84,7 +85,7 @@ node tests/coach_insights_checks.cjs
 * [docs/ONLINE_DEPLOYMENT_2026-12-02.md](docs/ONLINE_DEPLOYMENT_2026-12-02.md) — דוח הפריסה ל־GitHub ו־Hugging Face Spaces, הורדת משקלי `v2` וסשן הדמו.
 * [docs/HARD_FRAMES_V2_RETRAIN_2026-11-30.md](docs/HARD_FRAMES_V2_RETRAIN_2026-11-30.md) ו־[docs/WALL_PAIRING_FIX1_FIX2_2026-12-01.md](docs/WALL_PAIRING_FIX1_FIX2_2026-12-01.md) — אימון `v2` (`174/60`), תיקוני הקיר `#1+#2` ומבחן 11 סרטוני GT.
 * [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) — תמונת מצב עדכנית לפי שלבים.
-* [docs/DECISIONS.md](docs/DECISIONS.md) — יומן החלטות הנדסיות (`ADR-001` עד `ADR-035`).
+* [docs/DECISIONS.md](docs/DECISIONS.md) — יומן החלטות הנדסיות (`ADR-001` עד `ADR-036`).
 * [tennis_defense_audit/](tennis_defense_audit/) — דוחות ההגנה והפלייבוק (`CLEAR_EDITION`, `ENGINEERING_PLAYBOOK`, וסיכום עמוד אחד של `8_COMPONENTS`, מעודכנים ל־`02.12.2026`; מוחרגים מהייצוא הציבורי via `prepare_release_repo.py`).
 * [docs/CODE_MAP.md](docs/CODE_MAP.md) — מפת הקוד והמודולים במערכת.
 * [docs/FILE_INVENTORY.md](docs/FILE_INVENTORY.md) — מפת תיקיות, מעמד מסמכים והבחנה בין קוד פעיל לראיות היסטוריות.

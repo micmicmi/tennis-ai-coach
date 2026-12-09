@@ -45,6 +45,9 @@ class AppSettings:
     local_detector_weights: str = os.getenv(
         "LOCAL_DETECTOR_WEIGHTS", "models/rfdetr_small_hard_frames_v2/weights.pt"
     )
+    onnx_detector_weights: str = os.getenv(
+        "ONNX_DETECTOR_WEIGHTS", "models/rfdetr_small_hard_frames_v2/rfdetr_small_v2.onnx"
+    )
     local_detector_device: str = os.getenv("LOCAL_DETECTOR_DEVICE", "auto")
     contact_suppression: str = os.getenv("CONTACT_SUPPRESSION", "nms")
     adaptive_wall_impulse: bool = os.getenv("ADAPTIVE_WALL_IMPULSE", "1").lower() not in (
@@ -68,8 +71,8 @@ class AppSettings:
     dashboard_size: int = max(720, min(1280, int(os.getenv("DASHBOARD_SIZE", "720"))))
 
     def __post_init__(self) -> None:
-        if self.detector_mode not in ("auto", "local", "cloud"):
-            raise ValueError("DETECTOR_MODE must be 'auto', 'local', or 'cloud'")
+        if self.detector_mode not in ("auto", "local", "onnx", "cloud"):
+            raise ValueError("DETECTOR_MODE must be 'auto', 'local', 'onnx', or 'cloud'")
         if not 0.0 <= self.detector_confidence <= 1.0:
             raise ValueError("DETECTOR_CONFIDENCE must be between 0 and 1")
         if not 0.0 < self.wall_crop_confidence <= 1.0:

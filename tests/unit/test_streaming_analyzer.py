@@ -15,6 +15,7 @@ from tennis_ai_coach.analytics.pairing import (
 )
 from tennis_ai_coach.calibration import WallHomography
 from tennis_ai_coach.coaching.rules import summarize_coaching_context, technique_flags
+from tennis_ai_coach.coaching.sequence import analyze_sequence_coaching
 from tennis_ai_coach.detection import Detection, FrameDetections
 from tennis_ai_coach.events.contact import ContactConfig, detect_contacts
 from tennis_ai_coach.events.wall_impact import WallImpulseConfig, detect_wall_impulses
@@ -150,6 +151,7 @@ def _batch_reference(
             "handedness": handedness,
             "contact_suppression": ContactConfig().suppression,
             "coaching_context": summarize_coaching_context(shots),
+            "sequence_coaching": analyze_sequence_coaching(shots, fps),
         },
         "shots": shots,
         "debug": {

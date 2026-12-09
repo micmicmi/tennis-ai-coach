@@ -54,9 +54,9 @@ def should_include(rel: pathlib.Path, *, include_weights: bool = False) -> bool:
         if parts[:2] == ("models", "pose") and name == "pose_landmarker_full.task":
             return True
         if parts[:2] == ("models", "rfdetr_small_hard_frames_v2"):
-            if name == "model_metadata.json":
+            if name in ("model_metadata.json", "onnx_metadata.json"):
                 return True
-            if include_weights and name == "weights.pt":
+            if include_weights and name in ("weights.pt", "rfdetr_small_v2.onnx"):
                 return True
         return False
     return True

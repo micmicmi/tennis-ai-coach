@@ -16,6 +16,7 @@ from tennis_ai_coach.analytics.pairing import (
 )
 from tennis_ai_coach.calibration import WallHomography, validate_player_wall_distance
 from tennis_ai_coach.coaching.rules import summarize_coaching_context, technique_flags
+from tennis_ai_coach.coaching.sequence import analyze_sequence_coaching
 from tennis_ai_coach.detection import FrameDetections
 from tennis_ai_coach.events.contact import ContactConfig, detect_contacts
 from tennis_ai_coach.events.wall_impact import WallImpulseConfig, detect_wall_impulses
@@ -705,6 +706,7 @@ class StreamingSessionAnalyzer:
                 "handedness": self.handedness,
                 "contact_suppression": self.contact_config.suppression,
                 "coaching_context": summarize_coaching_context(shots),
+                "sequence_coaching": analyze_sequence_coaching(shots, self.fps),
             },
             "shots": shots,
             "debug": {
