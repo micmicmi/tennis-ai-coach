@@ -5004,7 +5004,34 @@ dialog#gallery-preview-dialog::backdrop {
 
 #result-panel .result-media .download-video {
   width: auto;
-  min-width: 220px;
+  min-width: 240px;
+}
+
+/* Keep Step 4 video + dashboard + download button + footer cleanly above the fold on desktop */
+@media (min-width: 901px) {
+  #result-panel .result-video-home {
+    height: clamp(320px, 52dvh, 500px);
+    max-height: clamp(320px, 52dvh, 500px);
+  }
+
+  #result-panel .live-player-stage {
+    height: 100%;
+    max-height: 100%;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  #result-panel .live-video-viewport video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  #result-panel .coach-insights {
+    max-height: clamp(320px, 58dvh, 560px);
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 620px) {

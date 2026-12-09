@@ -9,13 +9,14 @@ import os
 import queue
 import shutil
 import time
+import zipfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
 import cv2
 from fastapi import FastAPI, File, Header, HTTPException, Query, Request, UploadFile, status
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from tennis_ai_coach.api.schemas import (
@@ -30,6 +31,7 @@ from tennis_ai_coach.api.schemas import (
 from tennis_ai_coach.api.store import SessionNotFound, SessionStore
 from tennis_ai_coach.api.worker import AnalysisWorker
 from tennis_ai_coach.calibration import WallHomography
+from tennis_ai_coach.coaching.report import build_session_report_html
 from tennis_ai_coach.config import AppSettings
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -586,4 +588,68 @@ def analysis_video(session_id: str, download: bool = False):
         media_type="video/mp4",
         filename="tennis-analysis.mp4",
         content_disposition_type="attachment" if download else "inline",
+    )
+
+
+@app.get("/sessions/{session_id}/report")
+def analysis_report(session_id: str, lang: str = "he"):
+    """Serve a standalone printable HTML training report for the session."""
+    session = store.get(session_id)
+    result_path = store.paths(session_id)["result"]
+    if session.result_url is None or not result_path.exists():
+        raise HTTPException(409, "Analysis result is not ready")
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    report_lang = "en" if str(lang).lower().startswith("en") else "he"
+    html_doc = build_session_report_html(
+        result,
+        lang=report_lang,
+        handedness=session.handedness,
+        wall_distance_m=session.wall_distance_m,
+    )
+    return HTMLResponse(content=html_doc)
+
+
+@app.get("/sessions/{session_id}/bundle")
+def analysis_bundle(session_id: str, lang: str = "he"):
+    """Download a ZIP bundle containing the annotated video (with audio), HTML report, and JSON data."""
+    session = store.get(session_id)
+    paths = store.paths(session_id)
+    video_path = paths["video"]
+    result_path = paths["result"]
+    if session.status != SessionStatus.COMPLETED or not video_path.exists():
+        raise HTTPException(409, "Annotated video is not ready")
+    if not result_path.exists():
+        raise HTTPException(409, "Analysis result is not ready")
+
+    result_raw = result_path.read_text(encoding="utf-8")
+    result = json.loads(result_raw)
+    report_lang = "en" if str(lang).lower().startswith("en") else "he"
+    report_html = build_session_report_html(
+        result,
+        lang=report_lang,
+        handedness=session.handedness,
+        wall_distance_m=session.wall_distance_m,
+    )
+
+    bundle_path = video_path.parent / f"tennis-session-{report_lang}.zip"
+    tmp_bundle = video_path.parent / f".tennis-session-{report_lang}.zip.tmp"
+    with zipfile.ZipFile(tmp_bundle, mode="w") as zf:
+        zf.write(video_path, arcname="tennis-analysis.mp4", compress_type=zipfile.ZIP_STORED)
+        zf.writestr(
+            "training-report.html",
+            report_html.encode("utf-8"),
+            compress_type=zipfile.ZIP_DEFLATED,
+        )
+        zf.writestr(
+            "session-result.json",
+            result_raw.encode("utf-8"),
+            compress_type=zipfile.ZIP_DEFLATED,
+        )
+    tmp_bundle.replace(bundle_path)
+
+    return FileResponse(
+        bundle_path,
+        media_type="application/zip",
+        filename="tennis-ai-coach-session.zip",
+        content_disposition_type="attachment",
     )

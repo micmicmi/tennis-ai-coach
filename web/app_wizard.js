@@ -107,7 +107,7 @@ if (typeof document !== 'undefined') (() => {
       progressAria: 'התקדמות הניתוח',
       dashAria: 'דשבורד ניתוח מסונכרן',
       videoPlaceholderInit: 'הסרטון המסומן עדיין בהכנה',
-      downloadVideo: 'הורדת הסרטון',
+      downloadVideo: 'הורדת סרטון + דוח אימון',
       coachTitle: 'דגשים מהאימון',
       sequenceTitle: 'ניתוח רצפים (ראלים)',
       sequenceRallies: n => (n === 1 ? 'ראלי אחד' : n + ' ראלים'),
@@ -270,7 +270,7 @@ if (typeof document !== 'undefined') (() => {
       progressAria: 'Analysis progress',
       dashAria: 'Synchronized analysis dashboard',
       videoPlaceholderInit: 'Annotated video is still being prepared',
-      downloadVideo: 'Download video',
+      downloadVideo: 'Download Video + Report',
       coachTitle: 'Coaching Insights',
       sequenceTitle: 'Rally & Sequence Analysis',
       sequenceRallies: n => (n === 1 ? '1 rally' : n + ' rallies'),
@@ -1063,7 +1063,7 @@ if (typeof document !== 'undefined') (() => {
       stopEvents(); updateActions(); await loadResult(); updateVideoState();
       if (wasExporting) {
         setDownloadUiState('ready', 100, L.mp4Ready);
-        triggerVideoDownload('/sessions/' + state.sessionId + '/video?download=true');
+        triggerVideoDownload('/sessions/' + state.sessionId + '/bundle?lang=' + encodeURIComponent(currentLang));
         setTimeout(() => { if (!state.exportingMp4) setDownloadUiState('idle'); }, 3500);
       }
     } else if (['failed', 'cancelled'].includes(update.status)) {
@@ -1134,8 +1134,8 @@ if (typeof document !== 'undefined') (() => {
       state.livePlayerActive = true;
       download.hidden = false;
       if (state.videoReady) {
-        download.href = '/sessions/' + state.sessionId + '/video?download=true';
-        download.setAttribute('download', 'tennis-analysis.mp4');
+        download.href = '/sessions/' + state.sessionId + '/bundle?lang=' + encodeURIComponent(currentLang);
+        download.setAttribute('download', 'tennis-ai-coach-session.zip');
       } else {
         download.href = '#';
         download.removeAttribute('download');
@@ -1147,8 +1147,8 @@ if (typeof document !== 'undefined') (() => {
     destroyCanvasPlayer();
     download.hidden = !state.videoReady;
     if (state.videoReady) {
-      download.href = '/sessions/' + state.sessionId + '/video?download=true';
-      download.setAttribute('download', 'tennis-analysis.mp4');
+      download.href = '/sessions/' + state.sessionId + '/bundle?lang=' + encodeURIComponent(currentLang);
+      download.setAttribute('download', 'tennis-ai-coach-session.zip');
       stage.hidden = false;
       overlayCanvas.hidden = true;
       dashCanvas.hidden = true;
