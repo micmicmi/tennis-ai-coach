@@ -16,6 +16,108 @@
       "total_contacts": 9,
       "measured_pose_contacts": 9,
       "abstained_stroke_contacts": 0
+    },
+    "sequence_coaching": {
+      "rally_gap_sec": 2.5,
+      "rally_count": 3,
+      "longest_rally_shots": 4,
+      "avg_rally_shots": 3.0,
+      "rallies": [
+        {
+          "rally_index": 1,
+          "start_frame": 31,
+          "end_frame": 134,
+          "shot_count": 3,
+          "duration_sec": 3.44,
+          "forehand_count": 3,
+          "backhand_count": 0,
+          "avg_speed_kmh": null,
+          "avg_gap_sec": 1.72
+        },
+        {
+          "rally_index": 2,
+          "start_frame": 239,
+          "end_frame": 294,
+          "shot_count": 2,
+          "duration_sec": 1.84,
+          "forehand_count": 2,
+          "backhand_count": 0,
+          "avg_speed_kmh": null,
+          "avg_gap_sec": 1.84
+        },
+        {
+          "rally_index": 3,
+          "start_frame": 397,
+          "end_frame": 552,
+          "shot_count": 4,
+          "duration_sec": 5.18,
+          "forehand_count": 4,
+          "backhand_count": 0,
+          "avg_speed_kmh": null,
+          "avg_gap_sec": 1.73
+        }
+      ],
+      "tempo": {
+        "in_rally_gaps_count": 6,
+        "median_gap_sec": 1.75,
+        "tempo_cv": 0.034,
+        "tempo_drift_pct": -1.9,
+        "status": "measured"
+      },
+      "placement": {
+        "visual_wall_hits": 4,
+        "mean_u": 0.798,
+        "mean_v": 0.698,
+        "spread_u": 0.052,
+        "spread_v": 0.036,
+        "radius_std": 0.063,
+        "status": "measured"
+      },
+      "speed": {
+        "paired_speed_count": 0,
+        "avg_kmh": null,
+        "std_kmh": null,
+        "forehand_avg_kmh": null,
+        "backhand_avg_kmh": null
+      },
+      "pose_trends": {
+        "knee": {
+          "side": "left",
+          "samples": 9,
+          "status": "measured",
+          "early_median_deg": 173.1,
+          "late_median_deg": 177.7,
+          "delta_deg": 4.6
+        },
+        "elbow": {
+          "side": "right",
+          "samples": 9,
+          "status": "measured",
+          "early_median_deg": 112.5,
+          "late_median_deg": 94.9,
+          "delta_deg": -17.6
+        }
+      },
+      "insights": [
+        {
+          "code": "rally_streak",
+          "evidence_count": 4,
+          "he": "רצף השיא באימון הגיע ל־4 חבטות בראלי אחד (מתוך 3 ראלים).",
+          "en": "Your longest rally reached 4 consecutive shots (3 rallies total)."
+        },
+        {
+          "code": "steady_rally_tempo",
+          "evidence_count": 6,
+          "he": "קצב הראלי יציב מאוד (חציון 1.75 שנ׳ בין חבטות). בסיס מעולה להארכת הרצף.",
+          "en": "Very steady rally tempo (1.75s median gap). Great foundation for longer streaks."
+        },
+        {
+          "code": "tight_wall_grouping",
+          "evidence_count": 4,
+          "he": "קיבוץ הפגיעות על הקיר הדוק ועקבי (4 פגיעות חזותיות מדודות).",
+          "en": "Tight, consistent wall placement grouping (4 measured visual impacts)."
+        }
+      ]
     }
   },
   "shots": [

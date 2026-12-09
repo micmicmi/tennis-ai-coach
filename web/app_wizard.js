@@ -109,6 +109,10 @@ if (typeof document !== 'undefined') (() => {
       videoPlaceholderInit: 'הסרטון המסומן עדיין בהכנה',
       downloadVideo: 'הורדת הסרטון',
       coachTitle: 'דגשים מהאימון',
+      sequenceTitle: 'ניתוח רצפים (ראלים)',
+      sequenceRallies: n => (n === 1 ? 'ראלי אחד' : n + ' ראלים'),
+      sequenceLongest: n => 'שיא רצף: ' + n + ' חבטות',
+      sequenceAvg: n => 'ממוצע: ' + Number(n).toFixed(1),
       widePlayerTitle: 'סרטון האימון המסומן',
       helpTitle: 'עזרה בשלב הנוכחי',
       researchNavText: 'דוח המחקר ↗',
@@ -268,6 +272,10 @@ if (typeof document !== 'undefined') (() => {
       videoPlaceholderInit: 'Annotated video is still being prepared',
       downloadVideo: 'Download video',
       coachTitle: 'Coaching Insights',
+      sequenceTitle: 'Rally & Sequence Analysis',
+      sequenceRallies: n => (n === 1 ? '1 rally' : n + ' rallies'),
+      sequenceLongest: n => 'Longest: ' + n + ' shots',
+      sequenceAvg: n => 'Avg: ' + Number(n).toFixed(1),
       widePlayerTitle: 'Annotated Practice Video',
       helpTitle: 'Current Step Help',
       researchNavText: 'Research Report ↗',
@@ -947,7 +955,47 @@ if (typeof document !== 'undefined') (() => {
       const copy = document.createElement('span'); copy.textContent = text;
       item.append(copy); tips.append(item);
     });
-    $('#coach-copy').replaceChildren(tips);
+    const nodes = [tips];
+    const seq = typeof window.tennisCoachInsights?.sequenceSummary === 'function'
+      ? window.tennisCoachInsights.sequenceSummary(result, currentLang)
+      : null;
+    if (seq && (seq.rallyCount > 0 || seq.insights.length > 0)) {
+      const box = document.createElement('div');
+      box.className = 'coach-sequence';
+      const head = document.createElement('div');
+      head.className = 'coach-sequence-head';
+      const title = document.createElement('h3');
+      title.className = 'coach-sequence-title';
+      title.textContent = L.sequenceTitle;
+      head.append(title);
+      if (seq.rallyCount > 0) {
+        const badges = document.createElement('div');
+        badges.className = 'coach-sequence-badges';
+        const pillTexts = [L.sequenceRallies(seq.rallyCount)];
+        if (seq.longestRally > 0) pillTexts.push(L.sequenceLongest(seq.longestRally));
+        if (seq.rallyCount >= 2 && seq.avgRally > 0) pillTexts.push(L.sequenceAvg(seq.avgRally));
+        pillTexts.forEach(text => {
+          const pill = document.createElement('span');
+          pill.className = 'coach-sequence-pill';
+          pill.textContent = text;
+          badges.append(pill);
+        });
+        head.append(badges);
+      }
+      box.append(head);
+      if (seq.insights.length > 0) {
+        const list = document.createElement('ul');
+        list.className = 'coach-sequence-list';
+        seq.insights.forEach(entry => {
+          const li = document.createElement('li');
+          li.textContent = entry.text;
+          list.append(li);
+        });
+        box.append(list);
+      }
+      nodes.push(box);
+    }
+    $('#coach-copy').replaceChildren(...nodes);
   }
   async function startAnalysis() {
     if (state.jobBusy || state.busy || !state.calibrated) return;
