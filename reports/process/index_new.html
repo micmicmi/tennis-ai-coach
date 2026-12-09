@@ -6202,7 +6202,7 @@
               <strong>במילים פשוטות:</strong> בכל חבטה הכדור נמצא קרוב למחבט למשך כמה פריימים רצופים, ולכן המערכת צריכה
               לבחור פריים אחד שמייצג את המכה ולא לספור אותה כמה פעמים. בשיטה הישנה המחיקה התגלגלה ממועמד לשכן הבא כמו
               דומינו ובטעות מחקה גם את החבטה הבאה; בשיטה החדשה (<code>Contact NMS</code>) בוחרים את רגע המגע המדויק
-              ביותר ומנקים סביבו רק חלון קבוע של <span class="mono">±25</span> פריימים — בלי לפגוע בחבטות הבאות.
+              ביותר ומנקים סביבו רק חלון קבוע של <span class="mono">±25</span> פריימים -בלי לפגוע בחבטות הבאות.
             </p>
 
             <div class="card-grid-2" style="margin-top:0;">
@@ -9700,7 +9700,7 @@
       <div class="section-header">
         <div>
           <span class="section-step-num">10 · סיכום ביצוע וחזון המשך</span>
-          <h2>החזון שהפך למימוש — והשלב הבא</h2>
+          <h2>החזון שהפך למימוש- והשלב הבא</h2>
           <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–29</span>
             (היתוך אודיו, תשתית <code>ONNX Runtime</code> ומאמן מבוסס רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
             לצד צעד ההמשך הטבעי הבא.</p>
@@ -9714,7 +9714,8 @@
           <h4>היתוך אודיו (<code>Audio Peaks</code>) ופריצת תקרת הקיר</h4>
           <p>שחזור פגיעות קיר מאותות קול (<code>v3-E7</code>) הוטמע עם 3 שערי הקשחה והקפיץ את YouTube ל־<span
               class="mono">84.4% F1</span> בקיר ו־<span class="mono">79.3% F1</span> בזיווג (<span class="mono">0</span>
-            רגרסיה בבית). <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים, כדורים קטנים ואוגמנטציות.</p>
+            רגרסיה בבית). <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים, כדורים קטנים ואוגמנטציות.
+          </p>
         </article>
 
         <article class="phase-card phase-card--violet">
@@ -9949,7 +9950,7 @@
               <p><strong>איך הניסוי עבד:</strong> לאחר שסדרת ניסויי Ablation (<code>v3-E1</code>, <code>E2</code>,
                 <code>E3</code>, <code>E6</code>) הראתה ש־<span class="mono">66.7%</span> מהחמצות הקיר ב־YouTube הן
                 פערי זיהוי כדור מוחלטים שתיקונים היוריסטיים ו־TrackNet אינם פותרים, נבחן מקור אות שני בלתי־תלוי
-                בפיקסלים — <strong>פיקים חדים בפס הקול (Audio Peaks)</strong>. באמצעות <code>ffmpeg</code> +
+                בפיקסלים -<strong>פיקים חדים בפס הקול (Audio Peaks)</strong>. באמצעות <code>ffmpeg</code> +
                 <code>numpy</code> בלבד (פחות מ־<span class="mono">0.2</span> שניות לסרטון, ללא GPU וללא ספריות
                 נוספות) חולצה עקומת התקף־אודיו (<bdi dir="ltr">Positive Spectral Flux</bdi>) בתדרי פגיעת כדור
                 (<span class="mono">300–4500 Hz</span>) עם חיסור רקע מתגלגל (<span class="mono">160 ms</span>) לדיכוי
@@ -10107,7 +10108,7 @@
               </div>
 
               <p><strong>שקיפות ומגבלות:</strong> אות האודיו מספק את <strong>התזמון המדויק של הפגיעה בקיר</strong> ואת
-                <strong>חישוב מהירות הכדור (<span class="mono">km/h</span>)</strong> — המאפשרים זיווג מלא של החבטה
+                <strong>חישוב מהירות הכדור (<span class="mono">km/h</span>)</strong> -המאפשרים זיווג מלא של החבטה
                 (<code>wall_impact_source = "audio_peak"</code>). לגבי מיקום הפגיעה על מפת החום
                 (<code>wall_x, wall_y</code>): המערכת משתמשת במיקום כדור חזותי אמיתי רק אם קיימת תצפית כדור בתוך הקיר
                 המכויל בטווח <code>±3</code> פריימים ומעל גבול הפרדת הרצפה (<code>v &lt;= 0.85</code>); אם הכדור נעלם
@@ -10118,7 +10119,7 @@
 
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>השורה התחתונה (ההישג):</strong> <span class="mono">v3-E7</span> הוא
-                  הניסוי היחיד בסדרת v3 שעבר את כל קריטריוני ה־Go/No-Go בהפרש גדול — קפיצה של <span class="mono">+14.0%
+                  הניסוי היחיד בסדרת v3 שעבר את כל קריטריוני ה־Go/No-Go בהפרש גדול -קפיצה של <span class="mono">+14.0%
                     F1</span> בפגיעות קיר ב־YouTube ו־<span class="mono">+30.0% F1</span> במבחן
                   השמור <code>youtube_04</code> עם <span class="mono">0 FP</span> ו־<span class="mono">0</span> רגרסיה
                   בסשן הביתי.</div>
@@ -10137,10 +10138,11 @@
             </button>
             <div class="acc-content">
               <p><strong>למה עברנו לתשתית ONNX Runtime:</strong> במבנה הקודם (<code>LocalDetector</code>), כל פריים
-                ווידאו נשלח כבייט־מערך BGR גולמי על גבי IPC pipe לתהליך PyTorch משנה נפרד — תקורה שגזלה כ־<span
+                ווידאו נשלח כבייט־מערך BGR גולמי על גבי IPC pipe לתהליך PyTorch משנה נפרד -תקורה שגזלה כ־<span
                   class="mono">24 ms</span> בכל פריים (מעל שליש מזמן ההסקה ב־GPU) ודרשה טעינת PyTorch מלאה גם בענן.
                 כדי לקרב את המערכת לעיבוד מהיר וקל יותר הן בחומרת קצה מקומית והן בענן, יוצא המודל המאומן
-                <code>rfdetr_small_hard_frames_v2</code> לקובץ <code>rfdetr_small_v2.onnx</code> (<span class="mono">124.1
+                <code>rfdetr_small_hard_frames_v2</code> לקובץ <code>rfdetr_small_v2.onnx</code> (<span
+                  class="mono">124.1
                   MB</span>, opset 17) ונבנה <code>OnnxDetector</code>
                 (<code>src/tennis_ai_coach/detection/onnx_detector.py</code>) שרץ ישירות בתוך תהליך השרת עם בחירת
                 Provider אוטומטית (<code>TensorRT → CUDA → CPU</code>), תמיכה ב־<code>threshold</code> override
@@ -10164,7 +10166,8 @@
                     <tr>
                       <td>
                         <strong>PyTorch GPU · <code>LocalDetector</code> (IPC)</strong>
-                        <span style="display:block; font-size:0.78rem; color:var(--text-muted);">קו בסיס מקומי · GTX 1660 SUPER</span>
+                        <span style="display:block; font-size:0.78rem; color:var(--text-muted);">קו בסיס מקומי · GTX
+                          1660 SUPER</span>
                       </td>
                       <td><span class="mono" style="font-size:0.95rem;">65.4–67.7 ms</span></td>
                       <td><span class="mono">~15.0 FPS</span></td>
@@ -10173,28 +10176,33 @@
                     <tr class="row-highlight">
                       <td>
                         <strong>ONNX Runtime GPU · <code>CUDAExecutionProvider</code></strong>
-                        <span style="display:block; font-size:0.78rem; color:var(--text-secondary);">הרצה ישירה ללא IPC · 30 פריימים</span>
+                        <span style="display:block; font-size:0.78rem; color:var(--text-secondary);">הרצה ישירה ללא IPC
+                          · 30 פריימים</span>
                       </td>
                       <td>
                         <strong class="mono" style="font-size:1rem;">41.2 ms</strong>
-                        <span style="display:block; font-size:0.76rem; color:var(--text-secondary);"><bdi dir="ltr">p95: 52.3 ms</bdi></span>
+                        <span style="display:block; font-size:0.76rem; color:var(--text-secondary);"><bdi dir="ltr">p95:
+                            52.3 ms</bdi></span>
                       </td>
                       <td><strong class="mono" style="font-size:1rem;">24.3 FPS</strong></td>
                       <td>
                         <span class="badge badge-ok" dir="ltr">1.59× מהיר יותר</span>
-                        <span style="display:block; margin-top:0.25rem; font-size:0.78rem;">הפרש ממוצע: <bdi dir="ltr" class="mono">0.067</bdi></span>
+                        <span style="display:block; margin-top:0.25rem; font-size:0.78rem;">הפרש ממוצע: <bdi dir="ltr"
+                            class="mono">0.067</bdi></span>
                       </td>
                     </tr>
                     <tr>
                       <td>
                         <strong>ONNX Runtime CPU · <code>CPUExecutionProvider</code></strong>
-                        <span style="display:block; font-size:0.78rem; color:var(--text-muted);">מול <bdi dir="ltr">373.0 ms</bdi> ב־PyTorch CPU · 20 פריימים</span>
+                        <span style="display:block; font-size:0.78rem; color:var(--text-muted);">מול <bdi
+                            dir="ltr">373.0 ms</bdi> ב־PyTorch CPU · 20 פריימים</span>
                       </td>
                       <td><strong class="mono" style="font-size:0.95rem;">327.7 ms</strong></td>
                       <td><span class="mono">3.1 FPS</span></td>
                       <td>
                         <span class="badge badge-ok" dir="ltr">1.14× מהיר יותר</span>
-                        <span style="display:block; margin-top:0.25rem; font-size:0.78rem;">הפרש ממוצע: <bdi dir="ltr" class="mono">0.100</bdi></span>
+                        <span style="display:block; margin-top:0.25rem; font-size:0.78rem;">הפרש ממוצע: <bdi dir="ltr"
+                            class="mono">0.100</bdi></span>
                       </td>
                     </tr>
                   </tbody>
@@ -10209,7 +10217,8 @@
                 <div class="acc-pill-box"><strong>הגבול:</strong> ב־<code>Python 3.14</code> המקומי
                   <code>onnxruntime-gpu 1.32</code> דורש <code>CUDA 13</code>; הרצת ה־GPU המואצת ב־<code>CUDA 12</code>
                   דורשת <code>Python 3.11</code> (<code>onnxruntime-gpu 1.20.2</code>), ולכן מקומית נשמר גיבוי
-                  <code>local</code> זמין.</div>
+                  <code>local</code> זמין.
+                </div>
               </div>
             </div>
           </div>
