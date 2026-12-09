@@ -58,6 +58,7 @@
       },
       hudSpeed: (s) => s.peak_ball_speed_kmh ? `שיא: ${Math.round(s.peak_ball_speed_kmh)} קמ״ש` : 'שיא: —',
       summaryTitle: 'סיכום האימון החי',
+      summaryToggleHint: 'פירוט דגשים',
     },
     en: {
       launchBtn: 'Live Camera Coach (Beta)',
@@ -107,6 +108,7 @@
       },
       hudSpeed: (s) => s.peak_ball_speed_kmh ? `Peak: ${Math.round(s.peak_ball_speed_kmh)} km/h` : 'Peak: —',
       summaryTitle: 'Live Session Summary',
+      summaryToggleHint: 'Insights',
     },
   };
 
@@ -331,8 +333,10 @@
     const pickVidLbl = $('#live-pick-video-label');
     if (pickVidLbl) pickVidLbl.textContent = state.videoReady ? t.changeVideo : t.pickVideo;
 
+    const summaryBox = $('#live-cam-summary');
+    const summaryShown = !!(summaryBox && !summaryBox.hidden);
     if (scrubRow) {
-      scrubRow.hidden = !(state.sourceMode === 'video' && state.videoReady && !state.running);
+      scrubRow.hidden = !(state.sourceMode === 'video' && state.videoReady && !state.running && !summaryShown);
     }
     if (resetBtn) resetBtn.disabled = !active || state.running || state.points.length === 0;
     if (startBtn) {
@@ -564,11 +568,19 @@
       const txt = getLang() === 'en' ? (item.en || item.he) : (item.he || item.en);
       return txt ? `<li>${txt}</li>` : '';
     }).filter(Boolean).join('');
+    const statsLine = `${t.hudShots(s)} · ${t.hudWalls(s)} · ${t.hudSpeed(s)}`;
     box.innerHTML =
-      `<h4>${t.summaryTitle}</h4>` +
-      `<p class="muted">${t.hudShots(s)} · ${t.hudWalls(s)} · ${t.hudSpeed(s)}</p>` +
-      (bullets ? `<ul>${bullets}</ul>` : '');
+      `<details class="live-summary-details">` +
+      `<summary class="live-summary-toggle">` +
+      `<span class="live-summary-title">${t.summaryTitle}</span>` +
+      `<span class="live-summary-meta">${statsLine}</span>` +
+      `<span class="live-summary-chevron" aria-hidden="true">${t.summaryToggleHint} ▾</span>` +
+      `</summary>` +
+      (bullets ? `<div class="live-summary-content"><ul>${bullets}</ul></div>` : '') +
+      `</details>`;
     box.hidden = false;
+    updateButtons();
+    requestAnimationFrame(() => syncMediaBoxSize());
   }
 
   function stopLiveSession(sendStop = true) {
@@ -914,9 +926,12 @@
     $('#live-reset-cal-btn')?.addEventListener('click', () => {
       state.points = [];
       state.calValid = false;
+      const summaryBox = $('#live-cam-summary');
+      if (summaryBox) summaryBox.hidden = true;
       drawOverlay();
       setStatus(L().markPoints(0));
       updateButtons();
+      requestAnimationFrame(() => syncMediaBoxSize());
     });
     $('#live-start-stop-btn')?.addEventListener('click', startLiveSession);
     $('#live-cam-canvas')?.addEventListener('click', onCanvasClick);

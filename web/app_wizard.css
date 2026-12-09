@@ -5102,10 +5102,10 @@ dialog#gallery-preview-dialog::backdrop {
 #live-camera-dialog {
   width: min(800px, 94vw);
   max-width: 800px;
-  max-height: min(800px, 92dvh);
+  max-height: 92dvh;
   padding: 0;
   border: 1px solid var(--border-subtle);
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
 }
@@ -5114,16 +5114,17 @@ dialog#gallery-preview-dialog::backdrop {
   padding: 0;
   display: flex;
   flex-direction: column;
-  max-height: min(800px, 92dvh);
+  max-height: 92dvh;
 }
 
 .live-cam-header {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 20px;
+  gap: 10px;
+  padding: 10px 18px;
   background: #ffffff;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -5131,21 +5132,21 @@ dialog#gallery-preview-dialog::backdrop {
 .live-cam-title-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .live-cam-title-group h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .live-cam-body {
-  padding: 16px 20px 18px;
+  padding: 12px 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   overflow-y: auto;
 }
 
@@ -5205,15 +5206,16 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-cam-controls {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 8px 12px;
   background: #f8fafc;
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: 11px;
 }
 
 .live-cam-settings-group {
@@ -5283,10 +5285,11 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-video-scrub-row {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  padding: 6px 10px;
-  border-radius: 10px;
+  padding: 5px 10px;
+  border-radius: 9px;
   background: #f8fafc;
   border: 1px solid var(--border-subtle);
 }
@@ -5310,6 +5313,7 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-cam-player-stack {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -5320,9 +5324,11 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-cam-stage {
+  flex-shrink: 0;
   position: relative;
   width: 100%;
-  height: clamp(240px, 42dvh, 420px);
+  height: clamp(230px, 34dvh, 290px);
+  min-height: clamp(230px, 34dvh, 290px);
   background: #0f172a;
   overflow: hidden;
   display: flex;
@@ -5344,10 +5350,11 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 #live-cam-dashboard-canvas {
+  flex-shrink: 0;
   display: block;
   width: 100%;
   aspect-ratio: 3 / 1;
-  max-height: 24dvh;
+  max-height: 22dvh;
   background: #0f141a;
   border-top: 1px solid rgba(148, 163, 184, 0.18);
 }
@@ -5372,11 +5379,12 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-cam-hud {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   background: #0f172a;
   border-top: 1px solid rgba(148, 163, 184, 0.16);
 }
@@ -5435,11 +5443,12 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-cam-footer {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 12px;
-  border-radius: 10px;
+  padding: 7px 11px;
+  border-radius: 9px;
   background: #f8fafc;
   border: 1px solid var(--border-subtle);
 }
@@ -5483,20 +5492,72 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-cam-summary {
-  padding: 12px 14px;
+  flex-shrink: 0;
   border-radius: 10px;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
+  overflow: hidden;
 }
 
-.live-cam-summary h4 {
-  margin: 0 0 4px;
-  font-size: 14.5px;
+.live-cam-summary[hidden] {
+  display: none;
+}
+
+.live-summary-details {
+  margin: 0;
+}
+
+.live-summary-toggle {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.live-summary-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.live-summary-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #065f46;
+}
+
+.live-summary-meta {
+  font-size: 12.5px;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.live-summary-chevron {
+  font-size: 12px;
+  font-weight: 700;
+  color: #059669;
+  background: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.live-summary-details[open] .live-summary-chevron {
+  background: #bbf7d0;
+}
+
+.live-summary-content {
+  padding: 0 14px 10px;
+  border-top: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .live-cam-summary ul {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding-inline-start: 18px;
   font-size: 13px;
+  display: grid;
+  gap: 4px;
 }
 
