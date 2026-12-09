@@ -503,6 +503,7 @@ class AnalysisWorker:
                 cancellation_check=cancel.is_set,
                 performance_metrics=timings,
                 event_callback=on_live_event,
+                event_poll_interval=6,
                 video_reader=reader,
                 frame_callback=on_live_frame,
             )

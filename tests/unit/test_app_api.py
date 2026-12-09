@@ -1364,6 +1364,7 @@ def test_wizard_exposes_live_scan_stage_and_canvas_helpers() -> None:
         wizard_js = client.get("/app_wizard.js").text
         assert "applyLiveFrameBatch" in wizard_js
         assert "applyLiveEvents" in wizard_js
-        assert "seekLiveScanToFrame" in wizard_js
+        assert "syncLiveScanPlayback" in wizard_js
+        assert "scheduleLiveScanLoop" in wizard_js
 
 

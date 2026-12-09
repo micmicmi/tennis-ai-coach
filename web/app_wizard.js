@@ -417,10 +417,13 @@ if (typeof document !== 'undefined') (() => {
       overlay: null,
       sortedBallFrames: [],
       shotsByFrame: new Map(),
-      activeFrame: -1,
-      seeking: false,
-      pendingFrame: null,
-      activeSeekFrame: null,
+      scannedFrame: -1,
+      activeFrame: 0,
+      lastDrawnFrame: -1,
+      scanComplete: false,
+      buffering: true,
+      rvfcHandle: null,
+      rafHandle: null,
       seekFailed: false,
       resizeObserver: null,
     },
@@ -549,7 +552,10 @@ if (typeof document !== 'undefined') (() => {
   function go(step, force = false) {
     if (!force && !canVisit(step)) return;
     if (state.step === 2 && step !== 2) $('#source-video').pause();
-    if (state.step === 3 && step !== 3) $('#live-scan-video')?.pause();
+    if (state.step === 3 && step !== 3) {
+      cancelLiveScanLoop();
+      $('#live-scan-video')?.pause();
+    }
     if (state.step === 4 && step !== 4) $('#result-video').pause();
     state.step = step;
     panels.forEach((id, i) => { $('#' + id).hidden = i + 1 !== step; });
@@ -562,6 +568,7 @@ if (typeof document !== 'undefined') (() => {
     if (expandCalibration) expandCalibration.hidden = step !== 2;
     if (stepTitle) stepTitle.focus({ preventScroll: true });
     if (step === 2) { fitCalibration(); drawPoints(); }
+    if (step === 3 && state.liveScan?.overlay) syncLiveScanPlayback();
     if (step === 4) updateVideoState();
     message(step === 2 ? t().step2Msg : '');
     updateActions();
@@ -982,8 +989,22 @@ if (typeof document !== 'undefined') (() => {
     el.hidden = !text;
   }
 
+  function cancelLiveScanLoop() {
+    const ls = state.liveScan;
+    const video = $('#live-scan-video');
+    if (ls.rvfcHandle !== null && video && typeof video.cancelVideoFrameCallback === 'function') {
+      video.cancelVideoFrameCallback(ls.rvfcHandle);
+    }
+    if (ls.rafHandle !== null) {
+      cancelAnimationFrame(ls.rafHandle);
+    }
+    ls.rvfcHandle = null;
+    ls.rafHandle = null;
+  }
+
   function resetLiveScan() {
     const ls = state.liveScan;
+    cancelLiveScanLoop();
     if (ls.resizeObserver) {
       ls.resizeObserver.disconnect();
       ls.resizeObserver = null;
@@ -991,6 +1012,7 @@ if (typeof document !== 'undefined') (() => {
     const video = $('#live-scan-video');
     if (video) {
       video.pause();
+      video.playbackRate = 1.0;
       video.removeAttribute('src');
       video.load();
     }
@@ -1002,10 +1024,11 @@ if (typeof document !== 'undefined') (() => {
     ls.overlay = null;
     ls.sortedBallFrames = [];
     ls.shotsByFrame = new Map();
-    ls.activeFrame = -1;
-    ls.seeking = false;
-    ls.pendingFrame = null;
-    ls.activeSeekFrame = null;
+    ls.scannedFrame = -1;
+    ls.activeFrame = 0;
+    ls.lastDrawnFrame = -1;
+    ls.scanComplete = false;
+    ls.buffering = true;
     ls.seekFailed = false;
 
     const stage = $('#live-scan-stage');
@@ -1047,7 +1070,7 @@ if (typeof document !== 'undefined') (() => {
     if (!ls.resizeObserver && typeof ResizeObserver !== 'undefined') {
       const canvas = $('#live-scan-overlay');
       if (canvas?.parentElement) {
-        ls.resizeObserver = new ResizeObserver(() => redrawLiveScanOverlay());
+        ls.resizeObserver = new ResizeObserver(() => redrawLiveScanOverlay(null, true));
         ls.resizeObserver.observe(canvas.parentElement);
       }
     }
@@ -1121,13 +1144,15 @@ if (typeof document !== 'undefined') (() => {
     list.replaceChildren(...items);
   }
 
-  function redrawLiveScanOverlay(frameOverride = null) {
+  function redrawLiveScanOverlay(frameOverride = null, force = false) {
     const ls = state.liveScan;
     const canvas = $('#live-scan-overlay');
     const video = $('#live-scan-video');
     if (!canvas || !ls.overlay || !window.TennisCanvasPlayer?.drawOverlayCanvas) return;
-    window.TennisCanvasPlayer.syncCanvasBacking(canvas);
     const frameIdx = frameOverride !== null ? frameOverride : Math.max(0, ls.activeFrame);
+    if (!force && frameIdx === ls.lastDrawnFrame) return;
+    ls.lastDrawnFrame = frameIdx;
+    window.TennisCanvasPlayer.syncCanvasBacking(canvas);
     const shots = Array.from(ls.shotsByFrame.values()).sort((a, b) => (a.contact_frame || 0) - (b.contact_frame || 0));
     const dashState = window.TennisCanvasPlayer.computeFrameDashboardState(shots, [], frameIdx);
     window.TennisCanvasPlayer.drawOverlayCanvas({
@@ -1141,32 +1166,74 @@ if (typeof document !== 'undefined') (() => {
     });
   }
 
-  function seekLiveScanToFrame(frameIdx) {
+  function scheduleLiveScanLoop() {
+    const ls = state.liveScan;
+    const video = $('#live-scan-video');
+    if (!video || ls.seekFailed || !ls.overlay || state.step !== 3) return;
+    if (ls.rvfcHandle !== null || ls.rafHandle !== null) return;
+    if (video.paused || video.ended) return;
+    if (typeof video.requestVideoFrameCallback === 'function') {
+      ls.rvfcHandle = video.requestVideoFrameCallback((_now, metadata) => {
+        ls.rvfcHandle = null;
+        syncLiveScanPlayback(metadata?.mediaTime ?? video.currentTime);
+      });
+    } else {
+      ls.rafHandle = requestAnimationFrame(() => {
+        ls.rafHandle = null;
+        syncLiveScanPlayback(video.currentTime);
+      });
+    }
+  }
+
+  function syncLiveScanPlayback(mediaTimeOverride = null) {
     const ls = state.liveScan;
     const video = $('#live-scan-video');
     if (!video || ls.seekFailed || !ls.overlay) return;
+    const cp = window.TennisCanvasPlayer;
     const fps = Number(ls.overlay.fps) || 30;
-    const total = Number(ls.overlay.total_frames) || 0;
-    setTextSafe('#live-scan-frame-badge', total > 0 ? `${frameIdx + 1} / ${total}` : `${frameIdx + 1}`);
-    if (video.readyState < 1) {
-      ls.pendingFrame = frameIdx;
-      return;
+    const total = Math.max(Number(ls.overlay.total_frames) || 0, ls.scannedFrame + 1, 1);
+    const mediaTime = mediaTimeOverride !== null ? mediaTimeOverride : video.currentTime;
+    const playFrame = cp?.frameIndexFromMediaTime
+      ? cp.frameIndexFromMediaTime(mediaTime, fps, total)
+      : Math.max(0, Math.min(total - 1, Math.round((Number(mediaTime) || 0) * fps)));
+
+    const frontier = ls.scanComplete ? total - 1 : ls.scannedFrame;
+    const lead = frontier - playFrame;
+
+    if (state.step === 3 && video.readyState >= 2) {
+      if (!ls.scanComplete && ls.buffering) {
+        if (lead >= 8) {
+          ls.buffering = false;
+          video.muted = true;
+          video.playbackRate = lead >= 45 ? 1.15 : (lead >= 18 ? 1.0 : 0.9);
+          video.play().then(() => scheduleLiveScanLoop()).catch(() => {});
+        }
+      } else if (!ls.scanComplete && lead <= 1) {
+        if (!video.paused) video.pause();
+        ls.buffering = true;
+        cancelLiveScanLoop();
+      } else {
+        const targetRate = ls.scanComplete
+          ? 1.0
+          : (lead >= 45 ? 1.15 : (lead >= 14 ? 1.0 : 0.88));
+        if (Math.abs((video.playbackRate || 1) - targetRate) > 0.04) {
+          video.playbackRate = targetRate;
+        }
+        if (video.paused && !video.ended) {
+          video.muted = true;
+          video.play().then(() => scheduleLiveScanLoop()).catch(() => {});
+        }
+      }
     }
-    if (ls.seeking) {
-      ls.pendingFrame = frameIdx;
-      return;
+
+    const drawFrame = Math.max(0, Math.min(playFrame, Math.max(0, frontier)));
+    ls.activeFrame = drawFrame;
+    setTextSafe('#live-scan-frame-badge', ls.overlay.total_frames > 0 ? `${drawFrame + 1} / ${total}` : `${drawFrame + 1}`);
+    redrawLiveScanOverlay(drawFrame);
+
+    if (!video.paused && !video.ended && state.step === 3) {
+      scheduleLiveScanLoop();
     }
-    const targetSec = (frameIdx + 0.15) / fps;
-    const maxSec = Number.isFinite(video.duration) && video.duration > 0 ? Math.max(0, video.duration - 0.002) : targetSec;
-    const clampedSec = Math.max(0, Math.min(maxSec, targetSec));
-    if (Math.abs(video.currentTime - clampedSec) < 0.002) {
-      ls.activeFrame = frameIdx;
-      redrawLiveScanOverlay(frameIdx);
-      return;
-    }
-    ls.seeking = true;
-    ls.activeSeekFrame = frameIdx;
-    video.currentTime = clampedSec;
   }
 
   function applyLiveFrameBatch(batch) {
@@ -1194,12 +1261,12 @@ if (typeof document !== 'undefined') (() => {
       if (batch.pose_connections?.length) ls.overlay.pose_connections = batch.pose_connections;
     }
 
-    let lastIdx = ls.activeFrame;
+    let maxIdx = ls.scannedFrame;
     let addedBall = false;
     for (const sample of batch.frames) {
       const idx = Number(sample.frame_index);
       if (!Number.isFinite(idx) || idx < 0) continue;
-      if (idx > lastIdx) lastIdx = idx;
+      if (idx > maxIdx) maxIdx = idx;
       if (Array.isArray(sample.ball_xy) && sample.ball_xy.length === 2) {
         const key = String(idx);
         if (!ls.overlay.ball_xy[key]) addedBall = true;
@@ -1209,14 +1276,13 @@ if (typeof document !== 'undefined') (() => {
         ls.overlay.poses[String(idx)] = sample.pose;
       }
     }
+    ls.scannedFrame = maxIdx;
     if (addedBall) {
       ls.sortedBallFrames = Object.keys(ls.overlay.ball_xy).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
     }
     ensureLiveScanVisible();
     renderLiveScanKpis(state.liveSummary);
-    if (lastIdx >= 0) {
-      seekLiveScanToFrame(lastIdx);
-    }
+    syncLiveScanPlayback();
   }
 
   function applyLiveEvents(events) {
@@ -1231,7 +1297,7 @@ if (typeof document !== 'undefined') (() => {
     }
     ensureLiveScanVisible();
     renderLiveScanShotFeed();
-    redrawLiveScanOverlay();
+    redrawLiveScanOverlay(ls.activeFrame, true);
   }
   function renderCoachInsights(result) {
     const L = t();
@@ -1346,6 +1412,9 @@ if (typeof document !== 'undefined') (() => {
       applyLiveFrameBatch(update.live_frames);
     }
     if (['results_ready', 'rendering'].includes(update.stage) || update.status === 'completed') {
+      state.liveScan.scanComplete = true;
+      state.liveScan.buffering = false;
+      syncLiveScanPlayback();
       const badge = $('.live-scan-badge');
       if (badge && !badge.classList.contains('is-done')) {
         badge.classList.add('is-done');
@@ -1656,32 +1725,26 @@ if (typeof document !== 'undefined') (() => {
 
   const liveScanVideoEl = $('#live-scan-video');
   if (liveScanVideoEl) {
-    liveScanVideoEl.addEventListener('loadedmetadata', () => {
-      const ls = state.liveScan;
-      if (ls.pendingFrame !== null) {
-        const nextFrame = ls.pendingFrame;
-        ls.pendingFrame = null;
-        seekLiveScanToFrame(nextFrame);
-      }
-    });
     liveScanVideoEl.addEventListener('loadeddata', () => {
-      redrawLiveScanOverlay();
+      syncLiveScanPlayback();
     });
-    liveScanVideoEl.addEventListener('seeked', () => {
+    liveScanVideoEl.addEventListener('canplay', () => {
+      syncLiveScanPlayback();
+    });
+    liveScanVideoEl.addEventListener('ended', () => {
+      cancelLiveScanLoop();
       const ls = state.liveScan;
-      ls.seeking = false;
-      const doneFrame = ls.activeSeekFrame !== null ? ls.activeSeekFrame : ls.activeFrame;
-      if (doneFrame >= 0) ls.activeFrame = doneFrame;
-      redrawLiveScanOverlay(ls.activeFrame);
-      if (ls.pendingFrame !== null && ls.pendingFrame !== ls.activeFrame) {
-        const nextFrame = ls.pendingFrame;
-        ls.pendingFrame = null;
-        seekLiveScanToFrame(nextFrame);
+      if (ls.overlay) {
+        const total = Math.max(Number(ls.overlay.total_frames) || 0, ls.scannedFrame + 1, 1);
+        const endIdx = total - 1;
+        ls.activeFrame = endIdx;
+        setTextSafe('#live-scan-frame-badge', ls.overlay.total_frames > 0 ? `${endIdx + 1} / ${total}` : `${endIdx + 1}`);
+        redrawLiveScanOverlay(endIdx, true);
       }
     });
     liveScanVideoEl.addEventListener('error', () => {
+      cancelLiveScanLoop();
       const ls = state.liveScan;
-      ls.seeking = false;
       ls.seekFailed = true;
       if (!$('#live-scan-stage')?.hidden) {
         $('#live-scan-stage').classList.add('no-video');

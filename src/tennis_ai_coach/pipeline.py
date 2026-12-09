@@ -942,7 +942,7 @@ def analyze_video(
             height=height,
             total_frames=target_total_frames,
             wall=wall,
-            batch_size=8 if reuse_detections else 4,
+            batch_size=8 if reuse_detections else 3,
         )
         if frame_callback is not None
         else None
