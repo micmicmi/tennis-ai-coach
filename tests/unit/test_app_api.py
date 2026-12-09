@@ -1297,3 +1297,73 @@ def test_ensure_local_weights_downloads_when_missing_and_url_set(
         worker.shutdown()
 
 
+def test_worker_streams_live_frames_without_disk_persistence(tmp_path: Path) -> None:
+    from tennis_ai_coach.api.schemas import LiveFrameBatch, LiveFrameSample
+
+    store = SessionStore(tmp_path / "sessions")
+    worker = AnalysisWorker(store)
+    session = store.create(SessionCreate(handedness="right", wall_distance_m=3.0))
+    subscriber = worker.subscribe(session.session_id)
+    try:
+        batch = LiveFrameBatch(
+            fps=30.0,
+            frame_width=640,
+            frame_height=480,
+            total_frames=20,
+            wall_points=[[10.0, 10.0], [200.0, 10.0], [200.0, 120.0], [10.0, 120.0]],
+            wall_inverse_matrix=[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+            pose_connections=[[0, 1]],
+            frames=[LiveFrameSample(frame_index=0, ball_xy=[120.0, 80.0], pose=[[300.0, 200.0]])],
+        )
+        worker._publish(
+            session.session_id,
+            SessionStatus.RUNNING,
+            "analysis",
+            12.0,
+            "Detecting frame 1",
+            live_frames=batch,
+            persist=False,
+        )
+        emitted = subscriber.get_nowait()
+        assert emitted.live_frames is not None
+        assert emitted.live_frames.frames[0].ball_xy == [120.0, 80.0]
+        # Ephemeral frame stream must not rewrite session.json progress
+        assert store.get(session.session_id).progress is None
+
+        worker._publish(
+            session.session_id,
+            SessionStatus.RUNNING,
+            "analysis",
+            20.0,
+            "Detecting frame 10",
+            live_frames=batch,
+            persist=True,
+        )
+        persisted = store.get(session.session_id).progress
+        assert persisted is not None
+        assert persisted.progress == 20.0
+        assert persisted.live_frames is None
+    finally:
+        worker.unsubscribe(session.session_id, subscriber)
+        worker.shutdown()
+
+
+def test_wizard_exposes_live_scan_stage_and_canvas_helpers() -> None:
+    with TestClient(app_module.app) as client:
+        html = client.get("/").text
+        assert 'id="live-scan-stage"' in html
+        assert 'id="live-scan-video"' in html
+        assert 'id="live-scan-overlay"' in html
+        assert 'id="live-scan-shots"' in html
+        assert 'id="live-kpi-strokes"' in html
+
+        canvas_js = client.get("/canvas_player.js").text
+        assert "drawOverlayCanvas" in canvas_js
+        assert "syncCanvasBacking" in canvas_js
+
+        wizard_js = client.get("/app_wizard.js").text
+        assert "applyLiveFrameBatch" in wizard_js
+        assert "applyLiveEvents" in wizard_js
+        assert "seekLiveScanToFrame" in wizard_js
+
+

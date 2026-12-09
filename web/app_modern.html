@@ -123,10 +123,18 @@
             <div id="calibration-guide" class="calibration-guide" aria-hidden="true">
               <svg viewBox="0 0 180 120" fill="none">
                 <rect class="cal-guide-wall" x="26" y="20" width="128" height="78" rx="4" />
-                <g class="cal-guide-step pt1"><circle cx="26" cy="20" r="10" /><text x="26" y="20.5">1</text></g>
-                <g class="cal-guide-step pt2"><circle cx="154" cy="20" r="10" /><text x="154" y="20.5">2</text></g>
-                <g class="cal-guide-step pt3"><circle cx="154" cy="98" r="10" /><text x="154" y="98.5">3</text></g>
-                <g class="cal-guide-step pt4"><circle cx="26" cy="98" r="10" /><text x="26" y="98.5">4</text></g>
+                <g class="cal-guide-step pt1">
+                  <circle cx="26" cy="20" r="10" /><text x="26" y="20.5">1</text>
+                </g>
+                <g class="cal-guide-step pt2">
+                  <circle cx="154" cy="20" r="10" /><text x="154" y="20.5">2</text>
+                </g>
+                <g class="cal-guide-step pt3">
+                  <circle cx="154" cy="98" r="10" /><text x="154" y="98.5">3</text>
+                </g>
+                <g class="cal-guide-step pt4">
+                  <circle cx="26" cy="98" r="10" /><text x="26" y="98.5">4</text>
+                </g>
               </svg>
               <span class="cal-guide-caption">לחצו על 4 פינות הקיר לפי הסדר</span>
             </div>
@@ -146,7 +154,7 @@
           </div>
         </section>
         <section id="analysis-panel" class="stage analysis-stage" hidden aria-labelledby="step-title">
-          <div class="tennis-loader" aria-hidden="true">
+          <div id="analysis-loader" class="tennis-loader" aria-hidden="true">
             <svg viewBox="0 0 320 180" fill="none" focusable="false">
               <defs>
                 <clipPath id="loader-string-bed">
@@ -178,13 +186,55 @@
               </g>
             </svg>
           </div>
-          <h2 id="analysis-message">הכול מוכן לניתוח</h2>
-          <p id="analysis-details" class="muted">הסרטון ינותח ברקע. התוצאות יופיעו בסיום זיהוי האירועים.</p>
+          <div class="analysis-header-strip">
+            <h2 id="analysis-message">הכול מוכן לניתוח</h2>
+            <p id="analysis-details" class="muted">הסרטון ינותח ברקע. התוצאות יופיעו בסיום זיהוי האירועים.</p>
+          </div>
           <div id="progress-wrap" hidden>
             <div class="progress-meta"><span id="progress-stage">ממתין</span><strong id="progress-value">0%</strong>
             </div>
             <progress id="progress" max="100" value="0" aria-label="התקדמות הניתוח">0%</progress>
             <p id="live-shot-status" class="live-shot-status muted" role="status" aria-live="polite" hidden></p>
+          </div>
+          <div id="live-scan-stage" class="live-scan-stage" hidden>
+            <div class="live-scan-media">
+              <div class="live-scan-viewport">
+                <video id="live-scan-video" muted playsinline preload="auto"></video>
+                <canvas id="live-scan-overlay" aria-hidden="true"></canvas>
+                <div class="live-scan-badge" aria-live="polite">
+                  <span class="live-scan-dot" aria-hidden="true"></span>
+                  <span id="live-scan-badge-label">ניתוח חי</span>
+                  <span id="live-scan-frame-badge" class="mono" dir="ltr">0</span>
+                </div>
+              </div>
+            </div>
+            <aside class="live-scan-sidebar" aria-label="מדדים בזמן אמת">
+              <div class="live-scan-kpis">
+                <div class="live-kpi-card">
+                  <span id="live-kpi-strokes-label">חבטות</span>
+                  <strong id="live-kpi-strokes">0</strong>
+                </div>
+                <div class="live-kpi-card">
+                  <span id="live-kpi-fhbh-label">כף יד / גב יד</span>
+                  <strong id="live-kpi-fhbh" dir="ltr">0 / 0</strong>
+                </div>
+                <div class="live-kpi-card">
+                  <span id="live-kpi-walls-label">פגיעות קיר</span>
+                  <strong id="live-kpi-walls">0</strong>
+                </div>
+                <div class="live-kpi-card">
+                  <span id="live-kpi-speed-label">שיא מהירות</span>
+                  <strong id="live-kpi-speed">—</strong>
+                </div>
+              </div>
+              <div class="live-scan-feed-wrap">
+                <div class="live-scan-feed-head">
+                  <span id="live-scan-feed-title">אירועים שזוהו בלייב</span>
+                </div>
+                <p id="live-scan-feed-empty" class="muted">מחפש כדור, שחקן וחבטות…</p>
+                <ul id="live-scan-shots" class="live-scan-shots" aria-live="polite"></ul>
+              </div>
+            </aside>
           </div>
           <p id="bg-upload-status" class="live-status" hidden></p>
         </section>
@@ -239,7 +289,8 @@
       <div class="gallery-strip-header">
         <div class="gallery-strip-title-wrap">
           <h3 id="gallery-heading">גלריית דוגמאות מהמערכת</h3>
-          <p id="gallery-subheading">צפו בתוצאות זיהוי אמיתיות ממגרשי חוץ, אולמות סגורים ואימון ביתי לפני שמעלים סרטון משלכם.</p>
+          <p id="gallery-subheading">צפו בתוצאות זיהוי אמיתיות ממגרשי חוץ, אולמות סגורים ואימון ביתי לפני שמעלים סרטון
+            משלכם.</p>
         </div>
         <div class="gallery-filters" role="group" aria-label="סינון דוגמאות">
           <button class="gallery-filter-btn" type="button" data-filter="all" aria-pressed="true">הכל (6)</button>
@@ -276,14 +327,16 @@
           <span class="gallery-tag" id="preview-dialog-tag">דוגמה מנותחת</span>
           <h2 id="preview-dialog-title">כותרת דוגמה</h2>
         </div>
-        <button id="close-preview-dialog" class="secondary dialog-close" type="button" aria-label="סגירת תצוגה מקדימה">✕</button>
+        <button id="close-preview-dialog" class="secondary dialog-close" type="button"
+          aria-label="סגירת תצוגה מקדימה">✕</button>
       </div>
       <div class="dialog-body">
         <div class="dialog-video-wrap">
           <video id="preview-dialog-video" controls playsinline preload="metadata"></video>
         </div>
         <div class="dialog-cta-box">
-          <button id="preview-try-own-btn" class="primary dialog-cta-btn" type="button">אהבתם? העלו סרטון שלכם לניתוח ←</button>
+          <button id="preview-try-own-btn" class="primary dialog-cta-btn" type="button">אהבתם? העלו סרטון שלכם לניתוח
+            ←</button>
         </div>
       </div>
     </div>
@@ -295,7 +348,8 @@
           <span class="gallery-tag live-tag" id="live-cam-badge">מצלמת אימון חיה · Beta</span>
           <h2 id="live-cam-title">אימון מול קיר בזמן אמת</h2>
         </div>
-        <button id="close-live-cam-dialog" class="secondary dialog-close" type="button" aria-label="סגירת מצלמת אימון חיה">✕</button>
+        <button id="close-live-cam-dialog" class="secondary dialog-close" type="button"
+          aria-label="סגירת מצלמת אימון חיה">✕</button>
       </div>
       <div class="live-cam-body">
         <div id="live-cam-hw-banner" class="live-cam-banner" role="status">בודק תמיכת חומרה…</div>
@@ -327,7 +381,8 @@
             <span class="hud-chip" id="live-hud-speed">שיא: —</span>
             <span class="hud-chip hud-cue" id="live-hud-cue" hidden></span>
           </div>
-          <p class="live-cam-placeholder" id="live-cam-placeholder">לחצו על "פתיחת מצלמה" וסמנו 4 פינות של אזור הקיר.</p>
+          <p class="live-cam-placeholder" id="live-cam-placeholder">לחצו על "פתיחת מצלמה" וסמנו 4 פינות של אזור הקיר.
+          </p>
         </div>
         <p class="muted live-cam-status" id="live-cam-status" role="status" aria-live="polite">ממתין לפתיחת מצלמה.</p>
         <div id="live-cam-summary" class="live-cam-summary" hidden></div>

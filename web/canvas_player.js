@@ -268,6 +268,188 @@
     ctx.restore();
   }
 
+  function syncCanvasBacking(canvas) {
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+
+  function drawOverlayCanvas({
+    canvas,
+    overlay,
+    dashState,
+    frameIndex,
+    sortedBallFrames,
+    fallbackWidth,
+    fallbackHeight,
+  }) {
+    if (!canvas || !overlay) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const boxW = canvas.width / dpr;
+    const boxH = canvas.height / dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, boxW, boxH);
+    if (boxW <= 2 || boxH <= 2) return;
+
+    const srcW = Number(overlay.frame_width) || fallbackWidth || boxW;
+    const srcH = Number(overlay.frame_height) || fallbackHeight || boxH;
+    const rect = computeVideoContentRect(srcW, srcH, boxW, boxH);
+    const mapX = x => rect.x + x * rect.scale;
+    const mapY = y => rect.y + y * rect.scale;
+
+    // 1. Calibrated wall polygon
+    const wallPts = overlay.wall_points;
+    if (Array.isArray(wallPts) && wallPts.length >= 3) {
+      ctx.save();
+      ctx.strokeStyle = '#add8f4';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      wallPts.forEach(([wx, wy], i) => {
+        if (i === 0) ctx.moveTo(mapX(wx), mapY(wy));
+        else ctx.lineTo(mapX(wx), mapY(wy));
+      });
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 2. Unpaired + paired wall impacts
+    const inv = overlay.wall_inverse_matrix;
+    if (inv && dashState) {
+      for (const u of dashState.visibleUnpaired || []) {
+        const imgPt = wallToImage(inv, u.wall_uv[0], u.wall_uv[1]);
+        if (!imgPt) continue;
+        const cx = mapX(imgPt[0]);
+        const cy = mapY(imgPt[1]);
+        const age = frameIndex - u.wall_frame;
+        drawPulseRing(ctx, cx, cy, 6, 10, age, IMPACT_PULSE_FRAMES, MUTED);
+        ctx.save();
+        ctx.fillStyle = INK;
+        ctx.strokeStyle = MUTED;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = MUTED;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = 0; i < (dashState.impacted || []).length; i++) {
+        const s = dashState.impacted[i];
+        if (!validWallXY(s.wall_x, s.wall_y)) continue;
+        const imgPt = wallToImage(inv, s.wall_x, s.wall_y);
+        if (!imgPt) continue;
+        const cx = mapX(imgPt[0]);
+        const cy = mapY(imgPt[1]);
+        const sid = Number(s.stroke_id || i + 1);
+        const color = strokeColor(sid - 1);
+        const age = frameIndex - s.wall_impact_frame;
+        drawPulseRing(ctx, cx, cy, 8, 12, age, IMPACT_PULSE_FRAMES, color);
+        ctx.save();
+        ctx.fillStyle = INK;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = TEXT;
+        ctx.font = '700 9.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(sid), cx, cy);
+        ctx.restore();
+      }
+    }
+
+    // 3. Pose skeleton
+    const poseCoords = overlay.poses?.[String(frameIndex)];
+    const conns = overlay.pose_connections || [];
+    if (Array.isArray(poseCoords)) {
+      ctx.save();
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.5;
+      for (const [a, b] of conns) {
+        const pa = poseCoords[a];
+        const pb = poseCoords[b];
+        if (pa && pb) {
+          ctx.beginPath();
+          ctx.moveTo(mapX(pa[0]), mapY(pa[1]));
+          ctx.lineTo(mapX(pb[0]), mapY(pb[1]));
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#ffffff';
+      for (const pt of poseCoords) {
+        if (!pt) continue;
+        ctx.beginPath();
+        ctx.arc(mapX(pt[0]), mapY(pt[1]), 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 4. Ball trail
+    const trail = ballTrailAtFrame(sortedBallFrames || [], overlay.ball_xy, frameIndex, 15, Math.hypot(srcW, srcH) * 0.08);
+    if (trail.length) {
+      ctx.save();
+      ctx.strokeStyle = EMERALD;
+      ctx.lineWidth = 2;
+      if (trail.length > 1) {
+        ctx.beginPath();
+        trail.forEach(([bx, by], i) => {
+          if (i === 0) ctx.moveTo(mapX(bx), mapY(by));
+          else ctx.lineTo(mapX(bx), mapY(by));
+        });
+        ctx.stroke();
+      }
+      const [lx, ly] = trail[trail.length - 1];
+      ctx.beginPath();
+      ctx.arc(mapX(lx), mapY(ly), 5.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Event badges (LTR badges inside video content rect)
+    if (!dashState) return;
+    let wallBadgeActive = false;
+    const pairedFrame = dashState.activeWall?.shot.wall_impact_frame;
+    const unpairedFrame = dashState.wallUnpairedOnly?.wall_frame;
+    if (dashState.activeWall && (unpairedFrame === undefined || pairedFrame >= unpairedFrame)) {
+      const s = dashState.activeWall.shot;
+      const spd = typeof s.ball_speed_kmh === 'number' ? `  ${Math.round(s.ball_speed_kmh)} KM/H` : '';
+      drawBadge(ctx, rect.x, rect.y, rect.width, `WALL #${s.stroke_id}${spd}`, SKY, 0);
+      wallBadgeActive = true;
+    } else if (dashState.wallUnpairedOnly) {
+      drawBadge(ctx, rect.x, rect.y, rect.width, 'WALL HIT (UNPAIRED)', MUTED, 0);
+      wallBadgeActive = true;
+    }
+    if (dashState.activeContact) {
+      const s = dashState.activeContact.shot;
+      drawBadge(
+        ctx,
+        rect.x,
+        rect.y,
+        rect.width,
+        `CONTACT #${s.stroke_id} ${String(s.stroke_type || '').toUpperCase()}`,
+        EMERALD,
+        wallBadgeActive ? 1 : 0
+      );
+    }
+  }
+
   class TennisCanvasPlayer {
     constructor({ video, overlayCanvas, dashboardCanvas, result, overlay }) {
       this.video = video;
@@ -332,15 +514,7 @@
     }
 
     _syncCanvasBacking(canvas) {
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.max(1, window.devicePixelRatio || 1);
-      const w = Math.max(1, Math.round(rect.width * dpr));
-      const h = Math.max(1, Math.round(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
+      syncCanvasBacking(canvas);
     }
 
     _scheduleLoop() {
@@ -385,164 +559,15 @@
     }
 
     _drawOverlay(frameIndex, dashState) {
-      const canvas = this.overlayCanvas;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      const dpr = Math.max(1, window.devicePixelRatio || 1);
-      const boxW = canvas.width / dpr;
-      const boxH = canvas.height / dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, boxW, boxH);
-      if (boxW <= 2 || boxH <= 2) return;
-
-      const srcW = Number(this.overlay.frame_width) || this.video.videoWidth || boxW;
-      const srcH = Number(this.overlay.frame_height) || this.video.videoHeight || boxH;
-      const rect = computeVideoContentRect(srcW, srcH, boxW, boxH);
-      const mapX = x => rect.x + x * rect.scale;
-      const mapY = y => rect.y + y * rect.scale;
-
-      // 1. Calibrated wall polygon
-      const wallPts = this.overlay.wall_points;
-      if (Array.isArray(wallPts) && wallPts.length >= 3) {
-        ctx.save();
-        ctx.strokeStyle = '#add8f4';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        wallPts.forEach(([wx, wy], i) => {
-          if (i === 0) ctx.moveTo(mapX(wx), mapY(wy));
-          else ctx.lineTo(mapX(wx), mapY(wy));
-        });
-        ctx.closePath();
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // 2. Unpaired + paired wall impacts
-      const inv = this.overlay.wall_inverse_matrix;
-      if (inv) {
-        for (const u of dashState.visibleUnpaired) {
-          const imgPt = wallToImage(inv, u.wall_uv[0], u.wall_uv[1]);
-          if (!imgPt) continue;
-          const cx = mapX(imgPt[0]);
-          const cy = mapY(imgPt[1]);
-          const age = frameIndex - u.wall_frame;
-          drawPulseRing(ctx, cx, cy, 6, 10, age, IMPACT_PULSE_FRAMES, MUTED);
-          ctx.save();
-          ctx.fillStyle = INK;
-          ctx.strokeStyle = MUTED;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = MUTED;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        for (let i = 0; i < dashState.impacted.length; i++) {
-          const s = dashState.impacted[i];
-          if (!validWallXY(s.wall_x, s.wall_y)) continue;
-          const imgPt = wallToImage(inv, s.wall_x, s.wall_y);
-          if (!imgPt) continue;
-          const cx = mapX(imgPt[0]);
-          const cy = mapY(imgPt[1]);
-          const sid = Number(s.stroke_id || i + 1);
-          const color = strokeColor(sid - 1);
-          const age = frameIndex - s.wall_impact_frame;
-          drawPulseRing(ctx, cx, cy, 8, 12, age, IMPACT_PULSE_FRAMES, color);
-          ctx.save();
-          ctx.fillStyle = INK;
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = TEXT;
-          ctx.font = '700 9.5px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(String(sid), cx, cy);
-          ctx.restore();
-        }
-      }
-
-      // 3. Pose skeleton
-      const poseCoords = this.overlay.poses?.[String(frameIndex)];
-      const conns = this.overlay.pose_connections || [];
-      if (Array.isArray(poseCoords)) {
-        ctx.save();
-        ctx.strokeStyle = '#34d399';
-        ctx.lineWidth = 2.5;
-        for (const [a, b] of conns) {
-          const pa = poseCoords[a];
-          const pb = poseCoords[b];
-          if (pa && pb) {
-            ctx.beginPath();
-            ctx.moveTo(mapX(pa[0]), mapY(pa[1]));
-            ctx.lineTo(mapX(pb[0]), mapY(pb[1]));
-            ctx.stroke();
-          }
-        }
-        ctx.fillStyle = '#ffffff';
-        for (const pt of poseCoords) {
-          if (!pt) continue;
-          ctx.beginPath();
-          ctx.arc(mapX(pt[0]), mapY(pt[1]), 3.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      // 4. Ball trail
-      const trail = ballTrailAtFrame(this._sortedBallFrames, this.overlay.ball_xy, frameIndex, 15, Math.hypot(srcW, srcH) * 0.08);
-      if (trail.length) {
-        ctx.save();
-        ctx.strokeStyle = EMERALD;
-        ctx.lineWidth = 2;
-        if (trail.length > 1) {
-          ctx.beginPath();
-          trail.forEach(([bx, by], i) => {
-            if (i === 0) ctx.moveTo(mapX(bx), mapY(by));
-            else ctx.lineTo(mapX(bx), mapY(by));
-          });
-          ctx.stroke();
-        }
-        const [lx, ly] = trail[trail.length - 1];
-        ctx.beginPath();
-        ctx.arc(mapX(lx), mapY(ly), 5.5, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // 5. Event badges (LTR badges inside video content rect)
-      let wallBadgeActive = false;
-      const pairedFrame = dashState.activeWall?.shot.wall_impact_frame;
-      const unpairedFrame = dashState.wallUnpairedOnly?.wall_frame;
-      if (dashState.activeWall && (unpairedFrame === undefined || pairedFrame >= unpairedFrame)) {
-        const s = dashState.activeWall.shot;
-        const spd = typeof s.ball_speed_kmh === 'number' ? `  ${Math.round(s.ball_speed_kmh)} KM/H` : '';
-        drawBadge(ctx, rect.x, rect.y, rect.width, `WALL #${s.stroke_id}${spd}`, SKY, 0);
-        wallBadgeActive = true;
-      } else if (dashState.wallUnpairedOnly) {
-        drawBadge(ctx, rect.x, rect.y, rect.width, 'WALL HIT (UNPAIRED)', MUTED, 0);
-        wallBadgeActive = true;
-      }
-      if (dashState.activeContact) {
-        const s = dashState.activeContact.shot;
-        drawBadge(
-          ctx,
-          rect.x,
-          rect.y,
-          rect.width,
-          `CONTACT #${s.stroke_id} ${String(s.stroke_type || '').toUpperCase()}`,
-          EMERALD,
-          wallBadgeActive ? 1 : 0
-        );
-      }
+      drawOverlayCanvas({
+        canvas: this.overlayCanvas,
+        overlay: this.overlay,
+        dashState,
+        frameIndex,
+        sortedBallFrames: this._sortedBallFrames,
+        fallbackWidth: this.video.videoWidth,
+        fallbackHeight: this.video.videoHeight,
+      });
     }
 
     _drawDashboard(frameIndex, dashState) {
@@ -770,6 +795,8 @@
     frameIndexFromMediaTime,
     ballTrailAtFrame,
     computeFrameDashboardState,
+    syncCanvasBacking,
+    drawOverlayCanvas,
     TennisCanvasPlayer,
   };
 });

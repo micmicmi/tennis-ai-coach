@@ -699,3 +699,45 @@ def test_app_pipeline_windowed_wall_crop_recovers_distant_wall_impact(tmp_path: 
     assert res["summary"]["paired_wall_impacts"] == 1
     assert res["shots"][0]["wall_impact_frame"] == 14
 
+
+def test_analyze_video_streams_live_frame_batches(tmp_path: Path) -> None:
+    video_path = tmp_path / "live_preview.avi"
+    total_frames = 10
+    width, height, _ = _create_synthetic_rally_video(video_path, total_frames=total_frames)
+    detector, pose = _make_rally_fakes(width, height, include_player=True)
+    wall = WallHomography([[20, 20], [300, 20], [300, 150], [20, 150]], (width, height))
+
+    batches: list[dict[str, object]] = []
+    analyze_video(
+        video_path,
+        detector,
+        pose,
+        wall,
+        AppSettings(detection_workers=1, dashboard_size=720, pose_stride=3),
+        wall_distance_m=3.0,
+        handedness="right",
+        output_json=tmp_path / "result.json",
+        output_video=None,
+        frame_callback=batches.append,
+    )
+
+    assert len(batches) >= 2
+    first = batches[0]
+    assert first["frame_width"] == width
+    assert first["frame_height"] == height
+    assert first["total_frames"] == total_frames
+    assert len(first["wall_points"]) == 4  # type: ignore[arg-type]
+    assert len(first["wall_inverse_matrix"]) == 3  # type: ignore[arg-type]
+    assert len(first["pose_connections"]) >= 1  # type: ignore[arg-type]
+    seen_indices = [
+        int(sample["frame_index"])
+        for batch in batches
+        for sample in batch["frames"]  # type: ignore[attr-defined]
+    ]
+    assert seen_indices == list(range(total_frames))
+    assert any(
+        sample["ball_xy"] is not None and sample["pose"] is not None
+        for batch in batches
+        for sample in batch["frames"]  # type: ignore[attr-defined]
+    )
+

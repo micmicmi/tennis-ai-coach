@@ -79,6 +79,25 @@ class LiveShotEvent(BaseModel):
     shot: dict[str, Any] | None = None
 
 
+class LiveFrameSample(BaseModel):
+    """Compact ball and body-pose telemetry for a single scanned video frame."""
+    frame_index: int = Field(ge=0)
+    ball_xy: list[float] | None = None
+    pose: list[list[float] | None] | None = None
+
+
+class LiveFrameBatch(BaseModel):
+    """Batched per-frame preview data streamed over SSE during live upload scan."""
+    fps: float = Field(gt=0)
+    frame_width: int = Field(gt=0)
+    frame_height: int = Field(gt=0)
+    total_frames: int = Field(ge=0)
+    wall_points: list[list[float]] = Field(default_factory=list)
+    wall_inverse_matrix: list[list[float]] = Field(default_factory=list)
+    pose_connections: list[list[int]] = Field(default_factory=list)
+    frames: list[LiveFrameSample] = Field(default_factory=list)
+
+
 class JobProgress(BaseModel):
     """Current job state, percentage and optional live analysis update."""
     session_id: str
@@ -91,6 +110,7 @@ class JobProgress(BaseModel):
     revision: int | None = None
     live_summary: LiveSummary | None = None
     live_events: list[LiveShotEvent] | None = None
+    live_frames: LiveFrameBatch | None = None
 
 
 class SessionResponse(BaseModel):
