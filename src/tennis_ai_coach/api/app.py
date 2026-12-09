@@ -154,6 +154,7 @@ def health():
         "trt_cache_present": trt_cache.is_dir() and any(trt_cache.iterdir()),
         "cuda_ready": cuda_ready,
         "live_ready": bool(tensorrt_ready or ("CUDAExecutionProvider" in ort_providers and settings.detector_mode == "onnx")),
+        "gpu_venv_present": (PROJECT_ROOT / ".venv-rfdetr-train" / "Lib" / "site-packages" / "tensorrt_libs").is_dir(),
         "weights_present": weights_path.is_file(),
         "onnx_weights_present": onnx_path.is_file(),
         "pose_model_present": pose_path.is_file(),

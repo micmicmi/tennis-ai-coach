@@ -116,6 +116,12 @@ def test_live_camera_websocket_stream_and_summary() -> None:
     try:
         jpeg = _encode_dummy_jpeg(320, 240)
         with TestClient(app) as client:
+            health = client.get("/health").json()
+            assert "gpu_venv_present" in health
+            root_html = client.get("/").text
+            assert 'id="live-cam-dashboard-canvas"' in root_html
+            assert "drawLiveDashboard" in client.get("/live_camera.js").text
+            assert "drawDashboardCanvas" in client.get("/canvas_player.js").text
             assert client.get("/live_camera.js").status_code == 200
             with client.websocket_connect("/ws/live-session") as ws:
                 # Sending bytes before config must cleanly yield an error JSON
@@ -147,6 +153,7 @@ def test_live_camera_websocket_stream_and_summary() -> None:
 
                 assert [r["frame_index"] for r in results] == [0, 1, 2, 3, 4]
                 assert all(r["type"] == "frame_result" for r in results)
+                assert all(r["fps"] == 30.0 for r in results)
                 # Pose stride = 3 -> frames 0 and 3 only
                 assert stub_pose.calls == [0, 3]
                 assert isinstance(results[0]["pose"], list) and len(results[0]["pose"]) == 33

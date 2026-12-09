@@ -7,11 +7,11 @@
   <meta name="color-scheme" content="light dark">
   <title>Tennis AI Coach - האימון שלי</title>
   <link rel="stylesheet" href="/design_system.css">
-  <link rel="stylesheet" href="/app_wizard.css?v=20261209-live">
+  <link rel="stylesheet" href="/app_wizard.css?v=20261209-dash">
   <script src="/coach_insights.js" defer></script>
   <script src="/canvas_player.js?v=20261120" defer></script>
-  <script src="/app_wizard.js?v=20261205-cal" defer></script>
-  <script src="/live_camera.js?v=20261209" defer></script>
+  <script src="/app_wizard.js?v=20261209-live" defer></script>
+  <script src="/live_camera.js?v=20261209-dash" defer></script>
 </head>
 
 <body>
@@ -371,18 +371,21 @@
             <button id="live-start-stop-btn" class="primary" type="button" disabled>התחל אימון חי</button>
           </div>
         </div>
-        <div class="live-cam-stage" id="live-cam-stage">
-          <video id="live-cam-video" autoplay muted playsinline></video>
-          <canvas id="live-cam-canvas" width="640" height="480" aria-label="תצוגת מצלמה חיה וכיול קיר"></canvas>
-          <div class="live-cam-hud" id="live-cam-hud" hidden>
-            <span class="hud-chip" id="live-hud-fps">0 FPS</span>
-            <span class="hud-chip" id="live-hud-shots">חבטות: 0 (FH 0 / BH 0)</span>
-            <span class="hud-chip" id="live-hud-walls">קיר: 0</span>
-            <span class="hud-chip" id="live-hud-speed">שיא: —</span>
-            <span class="hud-chip hud-cue" id="live-hud-cue" hidden></span>
+        <div class="live-cam-player-stack">
+          <div class="live-cam-stage" id="live-cam-stage">
+            <video id="live-cam-video" autoplay muted playsinline></video>
+            <canvas id="live-cam-canvas" width="640" height="480" aria-label="תצוגת מצלמה חיה וכיול קיר"></canvas>
+            <div class="live-cam-hud" id="live-cam-hud" hidden>
+              <span class="hud-chip" id="live-hud-fps">0 FPS</span>
+              <span class="hud-chip" id="live-hud-shots">חבטות: 0 (FH 0 / BH 0)</span>
+              <span class="hud-chip" id="live-hud-walls">קיר: 0</span>
+              <span class="hud-chip" id="live-hud-speed">שיא: —</span>
+              <span class="hud-chip hud-cue" id="live-hud-cue" hidden></span>
+            </div>
+            <p class="live-cam-placeholder" id="live-cam-placeholder">לחצו על "פתיחת מצלמה" וסמנו 4 פינות של אזור הקיר.
+            </p>
           </div>
-          <p class="live-cam-placeholder" id="live-cam-placeholder">לחצו על "פתיחת מצלמה" וסמנו 4 פינות של אזור הקיר.
-          </p>
+          <canvas id="live-cam-dashboard-canvas" aria-label="דשבורד אימון חי בזמן אמת"></canvas>
         </div>
         <p class="muted live-cam-status" id="live-cam-status" role="status" aria-live="polite">ממתין לפתיחת מצלמה.</p>
         <div id="live-cam-summary" class="live-cam-summary" hidden></div>

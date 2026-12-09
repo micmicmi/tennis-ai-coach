@@ -450,6 +450,200 @@
     }
   }
 
+  function drawKpiTile(ctx, x, y, w, h, label, value, sub) {
+    ctx.fillStyle = PANEL_RAISED;
+    roundRectPath(ctx, x, y, w, h, 8);
+    ctx.fill();
+    ctx.fillStyle = MUTED;
+    ctx.font = '700 9.5px system-ui, sans-serif';
+    ctx.fillText(label, x + 10, y + 15, w - 18);
+    ctx.fillStyle = TEXT;
+    ctx.font = '800 20px system-ui, sans-serif';
+    ctx.fillText(value, x + 10, y + 43, w - 18);
+    if (sub) {
+      ctx.fillStyle = MUTED;
+      ctx.font = '600 9.5px system-ui, sans-serif';
+      ctx.fillText(sub, x + 10, y + h - 9, w - 18);
+    }
+  }
+
+  function drawSpeedHistoryChart(ctx, x, y, w, h, validImpacts) {
+    ctx.fillStyle = PANEL;
+    roundRectPath(ctx, x, y, w, h, 8);
+    ctx.fill();
+    ctx.fillStyle = MUTED;
+    ctx.font = '700 9.5px system-ui, sans-serif';
+    ctx.fillText('ESTIMATED SPEED HISTORY', x + 10, y + 15, w - 95);
+    const items = (validImpacts || [])
+      .filter(s => typeof s.ball_speed_kmh === 'number' && s.ball_speed_kmh > 0 && s.ball_speed_kmh < 250)
+      .map((s, idx) => ({ id: s.stroke_id || idx + 1, speed: s.ball_speed_kmh }));
+    if (!items.length) {
+      ctx.fillStyle = MUTED;
+      ctx.font = '500 10.5px system-ui, sans-serif';
+      ctx.fillText('No paired wall estimates yet', x + 10, y + 40, w - 20);
+      return;
+    }
+    const maxVal = Math.max(...items.map(it => it.speed));
+    ctx.fillStyle = EMERALD;
+    ctx.font = '700 9.5px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`MAX ${Math.round(maxVal)} KM/H`, x + w - 10, y + 15);
+    ctx.textAlign = 'left';
+
+    const scaleMax = Math.max(40, maxVal * 1.25);
+    const gTop = y + 32;
+    const gBot = y + h - 18;
+    const gH = Math.max(10, gBot - gTop);
+    const avail = Math.max(10, w - 24);
+    const barW = Math.max(8, Math.min(26, Math.floor(avail / Math.max(items.length * 1.8, 1))));
+    const gap = Math.max(6, Math.floor((avail - barW * items.length) / Math.max(items.length, 1)));
+    items.forEach((it, idx) => {
+      const bx = x + 12 + idx * (barW + gap);
+      if (bx + barW > x + w - 8) return;
+      const bh = Math.max(4, Math.min(gH, (it.speed / scaleMax) * gH));
+      const by = gBot - bh;
+      ctx.fillStyle = strokeColor(Number(it.id) - 1);
+      roundRectPath(ctx, bx, by, barW, bh, 3);
+      ctx.fill();
+      ctx.fillStyle = TEXT;
+      ctx.font = '700 8.5px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(Math.round(it.speed)), bx + barW / 2, by - 3);
+      ctx.fillStyle = MUTED;
+      ctx.font = '600 9px system-ui, sans-serif';
+      ctx.fillText(String(it.id), bx + barW / 2, gBot + 11);
+    });
+    ctx.textAlign = 'left';
+  }
+
+  function drawWallPlacementMap(ctx, x, y, w, h, dashState, frameIndex) {
+    ctx.fillStyle = PANEL;
+    roundRectPath(ctx, x, y, w, h, 10);
+    ctx.fill();
+    ctx.fillStyle = MUTED;
+    ctx.font = '700 10px system-ui, sans-serif';
+    ctx.fillText('WALL PLACEMENT', x + 10, y + 16, w - 20);
+
+    const wx = x + 12;
+    const wy = y + 24;
+    const ww = Math.max(20, w - 24);
+    const wh = Math.max(20, h - 34);
+    ctx.fillStyle = '#3d4831';
+    roundRectPath(ctx, wx, wy, ww, wh, 6);
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(wx, wy, ww, wh);
+    ctx.clip();
+
+    for (const u of dashState.visibleUnpaired || []) {
+      const px = wx + u.wall_uv[0] * ww;
+      const py = wy + u.wall_uv[1] * wh;
+      const age = frameIndex - u.wall_frame;
+      drawPulseRing(ctx, px, py, 8, 12, age, IMPACT_PULSE_FRAMES, MUTED);
+      ctx.fillStyle = INK;
+      ctx.strokeStyle = MUTED;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(px, py, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    (dashState.validImpacts || []).forEach((s, idx) => {
+      const px = wx + s.wall_x * ww;
+      const py = wy + s.wall_y * wh;
+      const sid = Number(s.stroke_id || idx + 1);
+      const color = strokeColor(sid - 1);
+      const age = frameIndex - s.wall_impact_frame;
+      drawPulseRing(ctx, px, py, 11, 15, age, IMPACT_PULSE_FRAMES, color);
+      ctx.fillStyle = INK;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(px, py, 10.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = TEXT;
+      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(sid), px, py);
+    });
+    ctx.restore();
+  }
+
+  function drawDashboardCanvas({ canvas, dashState, frameIndex, fps, totalFrames, footerText }) {
+    if (!canvas || !dashState) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const w = canvas.width / dpr;
+    const h = canvas.height / dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = INK;
+    ctx.fillRect(0, 0, w, h);
+    if (w <= 20 || h <= 20) return;
+
+    const vw = 720;
+    const vh = 240;
+    const pad = 10;
+    const gap = 8;
+    const safeFps = Number(fps) > 0 ? Number(fps) : 30;
+    const elapsed = Math.max(0, Number(frameIndex) || 0) / safeFps;
+
+    ctx.save();
+    ctx.scale(w / vw, h / vh);
+    ctx.direction = 'ltr';
+    ctx.fillStyle = TEXT;
+    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.fillText('TENNIS AI COACH', pad, 22);
+    ctx.fillStyle = EMERALD;
+    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${elapsed.toFixed(1)}s`, vw - pad, 22);
+    ctx.textAlign = 'left';
+
+    const kpiTop = 34;
+    const kpiH = 74;
+    const tileW = (vw - pad * 2 - gap * 2) / 3;
+    const wallSub = (dashState.visibleUnpaired || []).length
+      ? `walls: ${dashState.impacted.length} paired (+${dashState.visibleUnpaired.length})`
+      : `paired wall impacts: ${dashState.impacted.length}`;
+
+    drawKpiTile(ctx, pad, kpiTop, tileW, kpiH, 'DETECTED CONTACTS', String(dashState.contacted.length), wallSub);
+    drawKpiTile(ctx, pad + tileW + gap, kpiTop, tileW, kpiH, 'FOREHAND / BACKHAND', `${dashState.forehands} / ${dashState.backhands}`, '');
+    drawKpiTile(
+      ctx,
+      pad + (tileW + gap) * 2,
+      kpiTop,
+      tileW,
+      kpiH,
+      'ESTIMATED SPEED',
+      dashState.currentSpeed !== null ? `${Math.round(dashState.currentSpeed)} km/h` : '--',
+      dashState.peakSpeed !== null ? `peak: ${Math.round(dashState.peakSpeed)} km/h` : 'peak: -- km/h'
+    );
+
+    const botTop = kpiTop + kpiH + 8;
+    const botH = vh - botTop - 16;
+    const leftW = Math.round((vw - pad * 2 - gap) * 0.56);
+    const rightW = vw - pad * 2 - gap - leftW;
+    drawSpeedHistoryChart(ctx, pad, botTop, leftW, botH, dashState.validImpacts);
+    drawWallPlacementMap(ctx, pad + leftW + gap, botTop, rightW, botH, dashState, frameIndex);
+
+    ctx.fillStyle = MUTED;
+    ctx.font = '500 9px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    const foot = footerText != null ? String(footerText) : `frame ${frameIndex} / ${Math.max((Number(totalFrames) || 1) - 1, 0)}`;
+    ctx.fillText(foot, vw - pad, vh - 4);
+    ctx.textAlign = 'left';
+    ctx.restore();
+  }
+
   class TennisCanvasPlayer {
     constructor({ video, overlayCanvas, dashboardCanvas, result, overlay }) {
       this.video = video;
@@ -571,197 +765,13 @@
     }
 
     _drawDashboard(frameIndex, dashState) {
-      const canvas = this.dashboardCanvas;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      const dpr = Math.max(1, window.devicePixelRatio || 1);
-      const w = canvas.width / dpr;
-      const h = canvas.height / dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = INK;
-      ctx.fillRect(0, 0, w, h);
-      if (w <= 20 || h <= 20) return;
-
-      const vw = 720;
-      const vh = 240;
-      const pad = 10;
-      const gap = 8;
-      const elapsed = frameIndex / Math.max(this._fps(), 1);
-
-      ctx.save();
-      ctx.scale(w / vw, h / vh);
-      ctx.direction = 'ltr';
-      ctx.fillStyle = TEXT;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.fillText('TENNIS AI COACH', pad, 22);
-      ctx.fillStyle = EMERALD;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${elapsed.toFixed(1)}s`, vw - pad, 22);
-      ctx.textAlign = 'left';
-
-      // KPI row
-      const kpiTop = 34;
-      const kpiH = 74;
-      const tileW = (vw - pad * 2 - gap * 2) / 3;
-      const wallSub = dashState.visibleUnpaired.length
-        ? `walls: ${dashState.impacted.length} paired (+${dashState.visibleUnpaired.length})`
-        : `paired wall impacts: ${dashState.impacted.length}`;
-
-      this._drawKpi(ctx, pad, kpiTop, tileW, kpiH, 'DETECTED CONTACTS', String(dashState.contacted.length), wallSub);
-      this._drawKpi(ctx, pad + tileW + gap, kpiTop, tileW, kpiH, 'FOREHAND / BACKHAND', `${dashState.forehands} / ${dashState.backhands}`, '');
-      this._drawKpi(
-        ctx,
-        pad + (tileW + gap) * 2,
-        kpiTop,
-        tileW,
-        kpiH,
-        'ESTIMATED SPEED',
-        dashState.currentSpeed !== null ? `${Math.round(dashState.currentSpeed)} km/h` : '--',
-        dashState.peakSpeed !== null ? `peak: ${Math.round(dashState.peakSpeed)} km/h` : 'peak: -- km/h'
-      );
-
-      // Bottom panels: Speed history + Wall placement
-      const botTop = kpiTop + kpiH + 8;
-      const botH = vh - botTop - 16;
-      const leftW = Math.round((vw - pad * 2 - gap) * 0.56);
-      const rightW = vw - pad * 2 - gap - leftW;
-      this._drawSpeedChart(ctx, pad, botTop, leftW, botH, dashState.validImpacts);
-      this._drawWallPlacement(ctx, pad + leftW + gap, botTop, rightW, botH, dashState, frameIndex);
-
-      ctx.fillStyle = MUTED;
-      ctx.font = '500 9px system-ui, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(`frame ${frameIndex} / ${Math.max(this._totalFrames() - 1, 0)}`, vw - pad, vh - 4);
-      ctx.textAlign = 'left';
-      ctx.restore();
-    }
-
-    _drawKpi(ctx, x, y, w, h, label, value, sub) {
-      ctx.fillStyle = PANEL_RAISED;
-      roundRectPath(ctx, x, y, w, h, 8);
-      ctx.fill();
-      ctx.fillStyle = MUTED;
-      ctx.font = '700 9.5px system-ui, sans-serif';
-      ctx.fillText(label, x + 10, y + 15, w - 18);
-      ctx.fillStyle = TEXT;
-      ctx.font = '800 20px system-ui, sans-serif';
-      ctx.fillText(value, x + 10, y + 43, w - 18);
-      if (sub) {
-        ctx.fillStyle = MUTED;
-        ctx.font = '600 9.5px system-ui, sans-serif';
-        ctx.fillText(sub, x + 10, y + h - 9, w - 18);
-      }
-    }
-
-    _drawSpeedChart(ctx, x, y, w, h, validImpacts) {
-      ctx.fillStyle = PANEL;
-      roundRectPath(ctx, x, y, w, h, 8);
-      ctx.fill();
-      ctx.fillStyle = MUTED;
-      ctx.font = '700 9.5px system-ui, sans-serif';
-      ctx.fillText('ESTIMATED SPEED HISTORY', x + 10, y + 15, w - 95);
-      const items = validImpacts
-        .filter(s => typeof s.ball_speed_kmh === 'number' && s.ball_speed_kmh > 0 && s.ball_speed_kmh < 250)
-        .map((s, idx) => ({ id: s.stroke_id || idx + 1, speed: s.ball_speed_kmh }));
-      if (!items.length) {
-        ctx.fillStyle = MUTED;
-        ctx.font = '500 10.5px system-ui, sans-serif';
-        ctx.fillText('No paired wall estimates yet', x + 10, y + 40, w - 20);
-        return;
-      }
-      const maxVal = Math.max(...items.map(it => it.speed));
-      ctx.fillStyle = EMERALD;
-      ctx.font = '700 9.5px system-ui, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(`MAX ${Math.round(maxVal)} KM/H`, x + w - 10, y + 15);
-      ctx.textAlign = 'left';
-
-      const scaleMax = Math.max(40, maxVal * 1.25);
-      const gTop = y + 32;
-      const gBot = y + h - 18;
-      const gH = Math.max(10, gBot - gTop);
-      const avail = Math.max(10, w - 24);
-      const barW = Math.max(8, Math.min(26, Math.floor(avail / Math.max(items.length * 1.8, 1))));
-      const gap = Math.max(6, Math.floor((avail - barW * items.length) / Math.max(items.length, 1)));
-      items.forEach((it, idx) => {
-        const bx = x + 12 + idx * (barW + gap);
-        if (bx + barW > x + w - 8) return;
-        const bh = Math.max(4, Math.min(gH, (it.speed / scaleMax) * gH));
-        const by = gBot - bh;
-        ctx.fillStyle = strokeColor(Number(it.id) - 1);
-        roundRectPath(ctx, bx, by, barW, bh, 3);
-        ctx.fill();
-        ctx.fillStyle = TEXT;
-        ctx.font = '700 8.5px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(String(Math.round(it.speed)), bx + barW / 2, by - 3);
-        ctx.fillStyle = MUTED;
-        ctx.font = '600 9px system-ui, sans-serif';
-        ctx.fillText(String(it.id), bx + barW / 2, gBot + 11);
+      drawDashboardCanvas({
+        canvas: this.dashboardCanvas,
+        dashState,
+        frameIndex,
+        fps: this._fps(),
+        totalFrames: this._totalFrames(),
       });
-      ctx.textAlign = 'left';
-    }
-
-    _drawWallPlacement(ctx, x, y, w, h, dashState, frameIndex) {
-      ctx.fillStyle = PANEL;
-      roundRectPath(ctx, x, y, w, h, 10);
-      ctx.fill();
-      ctx.fillStyle = MUTED;
-      ctx.font = '700 10px system-ui, sans-serif';
-      ctx.fillText('WALL PLACEMENT', x + 10, y + 16, w - 20);
-
-      const wx = x + 12;
-      const wy = y + 24;
-      const ww = Math.max(20, w - 24);
-      const wh = Math.max(20, h - 34);
-      ctx.fillStyle = '#3d4831';
-      roundRectPath(ctx, wx, wy, ww, wh, 6);
-      ctx.fill();
-      ctx.strokeStyle = LINE;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(wx, wy, ww, wh);
-      ctx.clip();
-
-      for (const u of dashState.visibleUnpaired) {
-        const px = wx + u.wall_uv[0] * ww;
-        const py = wy + u.wall_uv[1] * wh;
-        const age = frameIndex - u.wall_frame;
-        drawPulseRing(ctx, px, py, 8, 12, age, IMPACT_PULSE_FRAMES, MUTED);
-        ctx.fillStyle = INK;
-        ctx.strokeStyle = MUTED;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(px, py, 7.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      dashState.validImpacts.forEach((s, idx) => {
-        const px = wx + s.wall_x * ww;
-        const py = wy + s.wall_y * wh;
-        const sid = Number(s.stroke_id || idx + 1);
-        const color = strokeColor(sid - 1);
-        const age = frameIndex - s.wall_impact_frame;
-        drawPulseRing(ctx, px, py, 11, 15, age, IMPACT_PULSE_FRAMES, color);
-        ctx.fillStyle = INK;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(px, py, 10.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = TEXT;
-        ctx.font = '700 11px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(String(sid), px, py);
-      });
-      ctx.restore();
     }
 
     destroy() {
@@ -797,6 +807,7 @@
     computeFrameDashboardState,
     syncCanvasBacking,
     drawOverlayCanvas,
+    drawDashboardCanvas,
     TennisCanvasPlayer,
   };
 });

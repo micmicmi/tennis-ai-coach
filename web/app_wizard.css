@@ -5170,17 +5170,35 @@ dialog#gallery-preview-dialog::backdrop {
   gap: 8px;
 }
 
+.live-cam-player-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #0f141a;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+}
+
 .live-cam-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 54dvh;
+  aspect-ratio: 16 / 9;
+  max-height: 36dvh;
   background: #0f172a;
-  border-radius: 12px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+#live-cam-dashboard-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  max-height: 24dvh;
+  background: #0f141a;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 .live-cam-stage video,

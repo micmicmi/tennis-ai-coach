@@ -231,6 +231,7 @@ class LiveCameraProcessor:
         return {
             "type": "frame_result",
             "frame_index": idx,
+            "fps": round(float(self.config.fps), 2),
             "inference_ms": round(elapsed_ms, 1),
             "fps_est": round(fps_est, 1),
             "detections": _serialize_detections(det),

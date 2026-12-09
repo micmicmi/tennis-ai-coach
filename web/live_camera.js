@@ -28,6 +28,8 @@
       waitingCam: 'ממתין לפתיחת מצלמה.',
       checkingHw: 'בודק תמיכת חומרה…',
       hwReady: (provider) => `השרת מוכן לעיבוד חי ב־GPU (${provider}). ניתן להתחיל אימון בזמן אמת.`,
+      hwCloudWarn: 'אתם פתוחים כעת בגרסת הענן (Hugging Face CPU ללא GPU) — קצב האימון החי יהיה איטי (~2–4 FPS). כדי להפעיל את כרטיס ה־NVIDIA המקומי, הפעילו את run_app.bat ופתחו http://127.0.0.1:8000.',
+      hwLocalWarn: (mode, provider) => `השרת המקומי רץ כעת במצב ${mode || 'cpu'} (${provider || 'CPU'}) ולא על TensorRT GPU. סגרו והפעילו את run_app.bat כדי להפעיל את כרטיס המסך ב־25–60 FPS.`,
       hwCpuWarn: 'האפליקציה רצה כעת ללא GPU (ענן/CPU) — קצב האימון החי יהיה איטי (~2–4 FPS). לעיבוד חלק ב־25–60 FPS הריצו מקומית עם כרטיס NVIDIA.',
       camDenied: 'לא התקבלה הרשאת מצלמה בדפדפן או שלא נמצאה מצלמה פעילה.',
       markPoints: (n) => n < 4 ? `לחצו על פינת קיר ${n + 1} מתוך 4 על התמונה החיה.` : 'אזור הקיר סומן (4/4). לחצו על "התחל אימון חי".',
@@ -57,6 +59,8 @@
       waitingCam: 'Waiting for camera stream.',
       checkingHw: 'Checking hardware acceleration…',
       hwReady: (provider) => `Server ready for real-time GPU coaching (${provider}).`,
+      hwCloudWarn: 'You are currently on the Hugging Face cloud server (CPU only, no GPU) — live speed is ~2–4 FPS. To use your local NVIDIA GPU, run run_app.bat and open http://127.0.0.1:8000.',
+      hwLocalWarn: (mode, provider) => `Local server is running in ${mode || 'cpu'} mode (${provider || 'CPU'}) rather than TensorRT GPU. Restart via run_app.bat for 25–60 FPS.`,
       hwCpuWarn: 'Server is currently running on CPU/Cloud — live stream will run at ~2–4 FPS. For smooth 25–60 FPS, run locally with an NVIDIA GPU.',
       camDenied: 'Camera permission was denied or no camera device was found.',
       markPoints: (n) => n < 4 ? `Click wall corner ${n + 1} of 4 on the live feed.` : 'Wall calibrated (4/4). Click "Start Live Coaching".',
@@ -83,9 +87,14 @@
     running: false,
     inFlight: false,
     points: [],
+    shotsByFrame: new Map(),
+    frameIndex: 0,
+    fps: 30,
+    fpsEst: 0,
     lastResult: null,
     capCanvas: null,
     capCtx: null,
+    dashObserver: null,
   };
 
   function applyLabels() {
@@ -124,12 +133,16 @@
     banner.textContent = t.checkingHw;
     banner.className = 'live-cam-banner';
     try {
-      const data = await (await fetch('/health')).json();
+      const data = await (await fetch('/health', { cache: 'no-store' })).json();
       if (data.live_ready) {
         banner.textContent = t.hwReady(data.active_provider || 'GPU');
         banner.classList.add('is-ready');
       } else {
-        banner.textContent = t.hwCpuWarn;
+        const host = window.location.hostname || '';
+        const isLocal = host === '127.0.0.1' || host === 'localhost';
+        banner.textContent = isLocal
+          ? t.hwLocalWarn(data.detector_mode, data.active_provider)
+          : (host.includes('hf.space') ? t.hwCloudWarn : t.hwCpuWarn);
         banner.classList.add('is-warn');
       }
     } catch {
@@ -238,6 +251,39 @@
         ctx.fill();
       });
       ctx.restore();
+    }
+  }
+
+  function drawLiveDashboard() {
+    const canvas = $('#live-cam-dashboard-canvas');
+    const cp = window.TennisCanvasPlayer;
+    if (!canvas || !cp?.drawDashboardCanvas || !cp?.computeFrameDashboardState) return;
+    if (typeof cp.syncCanvasBacking === 'function') cp.syncCanvasBacking(canvas);
+    const shots = Array.from(state.shotsByFrame.values()).sort(
+      (a, b) => (a.contact_frame || 0) - (b.contact_frame || 0)
+    );
+    const dashState = cp.computeFrameDashboardState(shots, [], state.frameIndex);
+    const footer = state.running
+      ? `live frame ${state.frameIndex} · ${state.fpsEst || 0} FPS`
+      : `live frame ${state.frameIndex}`;
+    cp.drawDashboardCanvas({
+      canvas,
+      dashState,
+      frameIndex: state.frameIndex,
+      fps: state.fps,
+      totalFrames: Math.max(state.frameIndex + 1, 1),
+      footerText: footer,
+    });
+  }
+
+  function applyLiveEventsToDashboard(events) {
+    if (!Array.isArray(events) || !events.length) return;
+    for (const ev of events) {
+      if (ev.action === 'removed') {
+        state.shotsByFrame.delete(ev.contact_frame);
+      } else if (ev.shot) {
+        state.shotsByFrame.set(ev.contact_frame, ev.shot);
+      }
     }
   }
 
@@ -389,6 +435,11 @@
     const t = L();
     const summaryBox = $('#live-cam-summary');
     if (summaryBox) summaryBox.hidden = true;
+    state.shotsByFrame = new Map();
+    state.frameIndex = 0;
+    state.fps = 30;
+    state.fpsEst = 0;
+    drawLiveDashboard();
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const ws = new WebSocket(`${proto}//${window.location.host}/ws/live-session`);
     state.ws = ws;
@@ -425,7 +476,12 @@
       } else if (msg.type === 'frame_result') {
         state.inFlight = false;
         state.lastResult = msg;
+        if (typeof msg.frame_index === 'number') state.frameIndex = msg.frame_index;
+        if (typeof msg.fps === 'number' && msg.fps > 0) state.fps = msg.fps;
+        if (typeof msg.fps_est === 'number') state.fpsEst = msg.fps_est;
+        applyLiveEventsToDashboard(msg.live_events);
         drawOverlay();
+        drawLiveDashboard();
         updateHud(msg);
         if (state.running) {
           requestAnimationFrame(sendNextFrame);
@@ -479,6 +535,7 @@
     updateButtons();
     refreshHardwareBanner();
     dialog.showModal();
+    requestAnimationFrame(() => drawLiveDashboard());
   }
 
   function closeDialog() {
@@ -489,6 +546,12 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     applyLabels();
+    const dashCanvas = $('#live-cam-dashboard-canvas');
+    if (dashCanvas && typeof ResizeObserver !== 'undefined') {
+      state.dashObserver = new ResizeObserver(() => drawLiveDashboard());
+      state.dashObserver.observe(dashCanvas);
+    }
+    drawLiveDashboard();
     $('#live-camera-launch-btn')?.addEventListener('click', openDialog);
     $('#close-live-cam-dialog')?.addEventListener('click', closeDialog);
     $('#live-camera-dialog')?.addEventListener('click', (e) => {
