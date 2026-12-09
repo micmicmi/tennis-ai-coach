@@ -9699,37 +9699,39 @@
     <section class="section-card" id="roadmap">
       <div class="section-header">
         <div>
-          <span class="section-step-num">10 · המשך עבודה</span>
-          <h2>הפער שנשאר, המשך העבודה והחזון למימוש</h2>
-          <p>אחרי שהזיווג ב־YouTube קפץ פי 7.5 והמערכת נפרסה אונליין ב־Hugging Face Spaces (עם סשן דמו מוכן), שלושת צעדי
-            ההמשך נגזרים ישירות ממה שעדיין מגביל
-            אותנו כיום - תקרת הכדור הקטן בקיר (<span class="mono">58.1% Recall</span>) ועיבוד בזמן אמת.</p>
+          <span class="section-step-num">10 · סיכום ביצוע וחזון המשך</span>
+          <h2>החזון שהפך למימוש — והשלב הבא</h2>
+          <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–29</span>
+            (היתוך אודיו, תשתית <code>ONNX Runtime</code> ומאמן מבוסס רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
+            לצד צעד ההמשך הטבעי הבא.</p>
         </div>
       </div>
 
 
       <div class="phase-grid">
         <article class="phase-card phase-card--amber">
-          <span class="phase-pill">Phase A · פריצת תקרת הקיר (58%)</span>
-          <h4>איחוד שמע ואימות TrackNet</h4>
-          <p>כדי לפרוץ את תקרת ה־<span class="mono">58.1%</span> בפגיעות קיר מהירות, נשלב אותות קול
-            (<code>Audio Peaks</code>) לאימות המגע ונאמן רשת רצף (<code>TrackNet</code>, שהראתה <span
-              class="mono">63.0%</span> בקיר <a href="#tracknet-experiment">בניסוי ההשוואה</a>) כגלאי משלים
-            ל־<code>RF-DETR</code>.</p>
+          <span class="phase-pill">Phase A · ✓ הוטמע בשלב 28</span>
+          <h4>היתוך אודיו (<code>Audio Peaks</code>) ופריצת תקרת הקיר</h4>
+          <p>שחזור פגיעות קיר מאותות קול (<code>v3-E7</code>) הוטמע עם 3 שערי הקשחה והקפיץ את YouTube ל־<span
+              class="mono">84.4% F1</span> בקיר ו־<span class="mono">79.3% F1</span> בזיווג (<span class="mono">0</span>
+            רגרסיה בבית). <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים, כדורים קטנים ואוגמנטציות.</p>
         </article>
 
         <article class="phase-card phase-card--violet">
-          <span class="phase-pill">Phase B · יעד מרכזי בחזון</span>
-          <h4>עיבוד קצה ומצלמת אימון חיה (Edge ML)</h4>
-          <p>המרת הגלאי המקומי ל־<code>TensorRT / ONNX Runtime</code> על חומרת הקצה (<code>GPU/NPU</code>) ב־<span
-              class="mono">30–60 FPS</span>, לעיבוד חלונות זמן תוך כדי צילום חי ומשוב מיידי בין ראלים.</p>
+          <span class="phase-pill">Phase B · ✓ הוטמע בשלב 29</span>
+          <h4>תשתית <code>ONNX Runtime</code> ועיבוד קצה (Edge ML)</h4>
+          <p>הגלאי יוצא ל־<code>rfdetr_small_v2.onnx</code> (<span class="mono">124.1 MB</span>) ורץ ישירות ללא IPC:
+            האצה של <span class="mono">1.59×</span> ב־GPU (<span class="mono">41.2 ms</span> · <span class="mono">24.3
+              FPS</span>) ו־<span class="mono">1.14×</span> ב־CPU, ופעיל בענן ב־HF Spaces. <strong>המשך:</strong>
+            הידור <code>TensorRT FP16</code> למצלמת אימון חיה ב־<span class="mono">30–60 FPS</span>.</p>
         </article>
 
         <article class="phase-card phase-card--rose">
-          <span class="phase-pill">Phase C · חזון מוצר</span>
-          <h4>מאמן טניס אישי חכם מבוסס רצפים (AI Coaching)</h4>
-          <p>תיוג מקצועי של מאמני טניס ומודל משוב טמפורלי על רצף התנועה לשיפור טכניקת החבטה, יציבות הרגליים, עקביות
-            אזורי הפגיעה בקיר וקצב הראלי.</p>
+          <span class="phase-pill">Phase C · ✓ הוטמע בשלב 29</span>
+          <h4>מאמן טניס חכם מבוסס רצפים (AI Coaching)</h4>
+          <p>הוטמע מנוע ניתוח רצפים (<code>coaching/sequence.py</code>) המפלח אוטומטית לראלים ומודד יציבות קצב, עקביות
+            פגיעות בקיר (חזותיות בלבד) ומגמות יציבה מבוססות Pose. <strong>המשך:</strong> תיוג מאמני טניס ומעקב
+            התקדמות לאורך אימונים.</p>
         </article>
       </div>
 
