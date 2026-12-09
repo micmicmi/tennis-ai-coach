@@ -8,6 +8,7 @@ import threading
 import time
 from collections import deque
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -18,7 +19,7 @@ import numpy as np
 from tennis_ai_coach.analytics.pairing import PairingConfig
 from tennis_ai_coach.calibration import WallHomography, validate_player_wall_distance
 from tennis_ai_coach.config import AppSettings
-from tennis_ai_coach.detection.models import FrameDetections
+from tennis_ai_coach.detection.models import Detection, FrameDetections
 from tennis_ai_coach.events.contact import ContactConfig
 from tennis_ai_coach.events.wall_impact import WallImpulseConfig
 from tennis_ai_coach.pose import MediaPipePoseEstimator, PoseFrame
@@ -98,7 +99,7 @@ def parse_live_config(payload: dict[str, Any], settings: AppSettings) -> LiveSes
         raise ValueError("wall_points must contain exactly 4 [x, y] corners")
     wall = WallHomography(points, frame_size=(width, height))
     wall.validate_for_frame(width, height)
-    stride = max(1, int(payload.get("pose_stride", settings.pose_stride)))
+    stride = max(1, int(payload.get("pose_stride", 1)))
     source_mode = str(payload.get("source_mode", "camera")).lower()
     if source_mode not in {"camera", "video"}:
         raise ValueError("source_mode must be 'camera' or 'video'")
@@ -166,6 +167,30 @@ class LiveCameraProcessor:
         self._last_cue: str | None = None
         self._arrival_times: deque[float] = deque(maxlen=20)
         self._effective_fps: float = float(config.fps)
+        self._pose_executor = (
+            ThreadPoolExecutor(max_workers=1, thread_name_prefix="live-pose")
+            if pose_estimator is not None
+            else None
+        )
+
+        wall_quality = WallHomography.assess_points(
+            config.wall.points, config.frame_width, config.frame_height
+        )
+        self._wall_coverage_ratio = float(wall_quality["coverage_ratio"])
+        self._wall_crop_box: tuple[int, int, int, int] | None = None
+        if (
+            bool(getattr(settings, "windowed_wall_crop", True))
+            and self._wall_coverage_ratio < float(getattr(settings, "wall_crop_max_coverage", 0.42))
+            and getattr(detector, "supports_threshold_override", False)
+        ):
+            xs = [float(p[0]) for p in config.wall.points]
+            ys = [float(p[1]) for p in config.wall.points]
+            side = min(config.frame_width, config.frame_height)
+            cx = int((min(xs) + max(xs)) / 2.0)
+            cy = int((min(ys) + max(ys)) / 2.0)
+            x1 = max(0, min(config.frame_width - side, cx - side // 2))
+            y1 = max(0, min(config.frame_height - side, cy - side // 2))
+            self._wall_crop_box = (x1, y1, x1 + side, y1 + side)
 
         contact_cfg = ContactConfig(
             suppression=settings.contact_suppression,
@@ -188,7 +213,7 @@ class LiveCameraProcessor:
             contact_config=contact_cfg,
             wall_config=wall_cfg,
             pairing_config=pairing_cfg,
-            max_window_frames=180,
+            max_window_frames=360,
         )
 
     def _maybe_update_camera_fps(self, now: float) -> None:
@@ -219,28 +244,67 @@ class LiveCameraProcessor:
         t0 = time.perf_counter()
         self._maybe_update_camera_fps(t0)
 
+        run_pose = (
+            self._pose_executor is not None
+            and self.pose_estimator is not None
+            and (self.config.pose_stride == 1 or idx % self.config.pose_stride == 0 or self.last_pose is None)
+        )
+        pose_future = (
+            self._pose_executor.submit(
+                self.pose_estimator.predict,
+                frame_bgr,
+                frame_index=idx,
+                fps=self.config.fps,
+            )
+            if run_pose and self._pose_executor is not None
+            else None
+        )
+
         if self.detector_lock is not None:
             with self.detector_lock:
                 det = self.detector.predict(frame_bgr, idx)
         else:
             det = self.detector.predict(frame_bgr, idx)
 
+        wall_det: FrameDetections | None = None
+        if self._wall_crop_box is not None and not det.has_class(self.settings.ball_class):
+            x1c, y1c, x2c, y2c = self._wall_crop_box
+            crop = frame_bgr[y1c:y2c, x1c:x2c]
+            if crop.size > 0:
+                if self.detector_lock is not None:
+                    with self.detector_lock:
+                        cdet = self.detector.predict(
+                            crop, idx, threshold=self.settings.wall_crop_confidence
+                        )
+                else:
+                    cdet = self.detector.predict(
+                        crop, idx, threshold=self.settings.wall_crop_confidence
+                    )
+                mapped = tuple(
+                    Detection(
+                        label=d.label,
+                        confidence=d.confidence,
+                        x=d.x + x1c,
+                        y=d.y + y1c,
+                        width=d.width,
+                        height=d.height,
+                    )
+                    for d in cdet.detections
+                    if d.label == self.settings.ball_class
+                )
+                if mapped:
+                    wall_det = FrameDetections(
+                        idx, det.frame_width, det.frame_height, det.detections + mapped
+                    )
+
         pose_for_analyzer: PoseFrame | None = None
-        if (
-            det.has_class(self.settings.player_class)
-            and self.pose_estimator is not None
-            and (self.config.pose_stride == 1 or idx % self.config.pose_stride == 0 or self.last_pose is None)
-        ):
-            cand = self.pose_estimator.predict(
-                frame_bgr,
-                frame_index=idx,
-                fps=self.config.fps,
-            )
-            if cand is not None and cand.landmarks:
+        if pose_future is not None:
+            cand = pose_future.result()
+            if det.has_class(self.settings.player_class) and cand is not None and cand.landmarks:
                 self.last_pose = cand
                 pose_for_analyzer = cand
 
-        self.analyzer.ingest(det, pose_for_analyzer)
+        self.analyzer.ingest(det, pose_for_analyzer, wall_frame_detections=wall_det)
         poll = self.analyzer.poll_updates()
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         fps_est = (1000.0 / elapsed_ms) if elapsed_ms > 0.5 else 0.0
@@ -268,11 +332,14 @@ class LiveCameraProcessor:
             "pose": _compact_pose_landmarks(self.last_pose),
             "summary": summary,
             "live_events": live_events,
+            "unpaired_walls": poll.get("unpaired_walls") or [],
             "sequence_cue": self._last_cue,
         }
 
     def finalize(self) -> dict[str, Any]:
         """Finalize streaming analysis and return session summary with sequence coaching."""
+        if self._pose_executor is not None:
+            self._pose_executor.shutdown(wait=False)
         return self.analyzer.finalize()
 
 

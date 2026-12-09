@@ -594,6 +594,7 @@ class StreamingSessionAnalyzer:
                 "analyzed_frames": self._next_frame_index,
                 "live_summary": summary,
                 "live_events": [],
+                "unpaired_walls": list(self._committed_unpaired_walls),
                 "changed": False,
             }
 
@@ -659,11 +660,17 @@ class StreamingSessionAnalyzer:
         self._published_shots = current_by_frame
         self._last_summary = live_summary
 
+        unpaired_walls = sorted(
+            self._committed_unpaired_walls + eval_res["pairing"]["unpaired_walls"],
+            key=lambda w: w["wall_frame"],
+        )
+
         return {
             "revision": self._revision,
             "analyzed_frames": self._next_frame_index,
             "live_summary": dict(live_summary),
             "live_events": live_events,
+            "unpaired_walls": unpaired_walls,
             "changed": changed,
         }
 

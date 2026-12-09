@@ -138,12 +138,17 @@
     points: [],
     calValid: false,
     shotsByFrame: new Map(),
+    unpairedWalls: [],
     frameIndex: 0,
     fps: 30,
     fpsEst: 0,
+    rttEmaMs: 70,
+    lastSendAt: 0,
     lastResult: null,
     capCanvas: null,
     capCtx: null,
+    dispCanvas: null,
+    dispCtx: null,
     dashObserver: null,
     stageObserver: null,
   };
@@ -368,6 +373,11 @@
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // During active streaming, draw the exact captured frame synced to the returned detections/pose (0-frame lag)
+    if (state.running && state.dispCanvas && state.dispCanvas.width === canvas.width) {
+      ctx.drawImage(state.dispCanvas, 0, 0, canvas.width, canvas.height);
+    }
+
     // Draw wall calibration polygon/points only during calibration (before live session starts)
     if (!state.running && state.points.length > 0) {
       ctx.save();
@@ -453,7 +463,7 @@
     const shots = Array.from(state.shotsByFrame.values()).sort(
       (a, b) => (a.contact_frame || 0) - (b.contact_frame || 0)
     );
-    const dashState = cp.computeFrameDashboardState(shots, [], state.frameIndex);
+    const dashState = cp.computeFrameDashboardState(shots, state.unpairedWalls, state.frameIndex);
     const footer = state.running
       ? `live frame ${state.frameIndex} · ${state.fpsEst || 0} FPS`
       : `live frame ${state.frameIndex}`;
@@ -515,6 +525,14 @@
     state.capCanvas.width = canvas.width;
     state.capCanvas.height = canvas.height;
     state.capCtx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    if (!state.dispCanvas) {
+      state.dispCanvas = document.createElement('canvas');
+      state.dispCtx = state.dispCanvas.getContext('2d');
+    }
+    state.dispCanvas.width = canvas.width;
+    state.dispCanvas.height = canvas.height;
+    state.dispCtx.drawImage(state.capCanvas, 0, 0);
+    state.lastSendAt = performance.now();
 
     state.capCanvas.toBlob((blob) => {
       if (!blob || !state.running || !state.ws || state.ws.readyState !== WebSocket.OPEN) {
@@ -737,13 +755,18 @@
     const summaryBox = $('#live-cam-summary');
     if (summaryBox) summaryBox.hidden = true;
     state.shotsByFrame = new Map();
+    state.unpairedWalls = [];
     state.frameIndex = 0;
     state.fps = 30;
     state.fpsEst = 0;
+    state.rttEmaMs = 70;
     state.videoStepTime = 0;
     if (state.sourceMode === 'video') {
       const video = $('#live-cam-video');
-      if (video) video.pause();
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
     }
     drawLiveDashboard();
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -796,18 +819,24 @@
       } else if (msg.type === 'frame_result') {
         state.inFlight = false;
         state.lastResult = msg;
+        if (state.lastSendAt > 0) {
+          const rtt = Math.max(10, performance.now() - state.lastSendAt);
+          state.rttEmaMs = state.rttEmaMs * 0.75 + rtt * 0.25;
+        }
         if (typeof msg.frame_index === 'number') state.frameIndex = msg.frame_index;
         if (typeof msg.fps === 'number' && msg.fps > 0) state.fps = msg.fps;
         if (typeof msg.fps_est === 'number') {
           state.fpsEst = msg.fps_est;
-          if (state.sourceMode === 'video' && msg.fps_est > 0) {
-            const video = $('#live-cam-video');
-            if (video) {
-              const targetRate = Math.max(0.10, Math.min(1.0, msg.fps_est / 30.0));
-              try { video.playbackRate = Number(targetRate.toFixed(2)); } catch { /* noop */ }
-            }
+        }
+        if (state.sourceMode === 'video') {
+          const video = $('#live-cam-video');
+          if (video) {
+            const effectiveClientFps = 1000.0 / Math.max(16.0, state.rttEmaMs);
+            const targetRate = Math.max(0.10, Math.min(1.0, effectiveClientFps / 30.0));
+            try { video.playbackRate = Number(targetRate.toFixed(2)); } catch { /* noop */ }
           }
         }
+        if (Array.isArray(msg.unpaired_walls)) state.unpairedWalls = msg.unpaired_walls;
         applyLiveEventsToDashboard(msg.live_events);
         drawOverlay();
         drawLiveDashboard();
