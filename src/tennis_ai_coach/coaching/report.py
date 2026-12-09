@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
+import base64
 import html
+import logging
 import math
 import statistics
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
+import cv2
+
 from tennis_ai_coach.coaching.sequence import analyze_sequence_coaching
+
+logger = logging.getLogger(__name__)
 
 
 def _is_measured_pose(shot: dict[str, Any]) -> bool:
@@ -138,9 +145,100 @@ def _body_timing_tips(result: dict[str, Any], is_en: bool) -> list[str]:
 
 
 def _fmt_num(val: Any, suffix: str = "", digits: int = 1) -> str:
-    if isinstance(val, (int, float)) and math.isfinite(float(val)):
+    if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val)):
         return f"{float(val):.{digits}f}{suffix}"
     return "—"
+
+
+def _finite_float(val: Any) -> float | None:
+    if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val)):
+        return float(val)
+    return None
+
+
+def _shot_speed_kmh(shot: dict[str, Any]) -> float | None:
+    for key in ("ball_speed_kmh", "estimated_speed_kmh", "speed_kmh"):
+        val = _finite_float(shot.get(key))
+        if val is not None:
+            return val
+    return None
+
+
+def _pick_snapshot_frame(result: dict[str, Any], total_frames: int) -> tuple[int, int | None]:
+    """Choose a representative frame index (preferring the last detected shot so the HUD is populated)."""
+    shots = [s for s in (result.get("shots") or []) if isinstance(s, dict)]
+    for shot_idx in range(len(shots) - 1, -1, -1):
+        shot = shots[shot_idx]
+        for key in ("wall_impact_frame", "contact_frame"):
+            frame_val = shot.get(key)
+            if isinstance(frame_val, int) and not isinstance(frame_val, bool) and frame_val >= 0:
+                clamped = min(frame_val, max(0, total_frames - 1)) if total_frames > 0 else frame_val
+                return clamped, shot_idx + 1
+    if total_frames > 0:
+        return total_frames // 2, None
+    return 0, None
+
+
+def extract_session_snapshot_data_uri(
+    video_path: Path | None,
+    result: dict[str, Any],
+    *,
+    is_en: bool = False,
+    max_width: int = 960,
+) -> tuple[str | None, str | None]:
+    """Extract a representative JPEG frame from the session video as a base64 data URI."""
+    if video_path is None or not video_path.exists():
+        return None, None
+
+    capture = cv2.VideoCapture(str(video_path))
+    try:
+        if not capture.isOpened():
+            return None, None
+        total_frames = int(capture.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        fps = float(capture.get(cv2.CAP_PROP_FPS) or (result.get("summary") or {}).get("fps") or 30.0)
+        if fps <= 0:
+            fps = 30.0
+
+        target_frame, shot_num = _pick_snapshot_frame(result, total_frames)
+        if target_frame > 0:
+            capture.set(cv2.CAP_PROP_POS_FRAMES, target_frame)
+        ok, frame = capture.read()
+        if not ok or frame is None:
+            capture.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            ok, frame = capture.read()
+            target_frame = 0
+            shot_num = None
+        if not ok or frame is None:
+            return None, None
+
+        h, w = frame.shape[:2]
+        if w > max_width > 0:
+            new_h = max(1, round(h * max_width / w))
+            frame = cv2.resize(frame, (max_width, new_h), interpolation=cv2.INTER_AREA)
+
+        encoded, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 82])
+        if not encoded:
+            return None, None
+        b64 = base64.b64encode(buf.tobytes()).decode("ascii")
+        t_sec = target_frame / fps
+        if shot_num is not None:
+            caption = (
+                f"Frame #{target_frame} ({t_sec:.2f}s) — Shot #{shot_num}"
+                if is_en
+                else f"פריים #{target_frame} ({t_sec:.2f} שנ׳) — חבטה #{shot_num}"
+            )
+        else:
+            caption = (
+                f"Session frame #{target_frame} ({t_sec:.2f}s)"
+                if is_en
+                else f"פריים מהאימון #{target_frame} ({t_sec:.2f} שנ׳)"
+            )
+        return f"data:image/jpeg;base64,{b64}", caption
+    except (cv2.error, OSError, ValueError) as exc:
+        logger.warning("Could not extract session snapshot from %s: %s", video_path, exc)
+        return None, None
+    finally:
+        capture.release()
 
 
 def build_session_report_html(
@@ -149,6 +247,8 @@ def build_session_report_html(
     lang: str = "he",
     handedness: str | None = None,
     wall_distance_m: float | None = None,
+    snapshot_data_uri: str | None = None,
+    snapshot_caption: str | None = None,
 ) -> str:
     """Build a self-contained, printable HTML training report with all session insights."""
     is_en = str(lang).lower().startswith("en")
@@ -173,17 +273,41 @@ def build_session_report_html(
     ]
     seq_insights = [t for t in seq_insights if t]
 
-    total_shots = int(summary.get("total_shots") or len(shots))
-    fh_count = int(summary.get("forehand_count") or sum(1 for s in shots if s.get("stroke_type") == "forehand"))
-    bh_count = int(summary.get("backhand_count") or sum(1 for s in shots if s.get("stroke_type") == "backhand"))
-    paired_walls = int(summary.get("valid_wall_impacts") or 0)
-    avg_speed = summary.get("avg_speed_kmh")
-    speeds = [
-        float(s["speed_kmh"])
-        for s in shots
-        if isinstance(s.get("speed_kmh"), (int, float)) and math.isfinite(float(s["speed_kmh"]))
-    ]
-    peak_speed = max(speeds) if speeds else None
+    total_shots = int(
+        summary.get("total_strokes")
+        if summary.get("total_strokes") is not None
+        else (summary.get("total_shots") if summary.get("total_shots") is not None else len(shots))
+    )
+    fh_count = int(
+        summary.get("forehands")
+        if summary.get("forehands") is not None
+        else (
+            summary.get("forehand_count")
+            if summary.get("forehand_count") is not None
+            else sum(1 for s in shots if s.get("stroke_type") == "forehand")
+        )
+    )
+    bh_count = int(
+        summary.get("backhands")
+        if summary.get("backhands") is not None
+        else (
+            summary.get("backhand_count")
+            if summary.get("backhand_count") is not None
+            else sum(1 for s in shots if s.get("stroke_type") == "backhand")
+        )
+    )
+    paired_walls = int(
+        summary.get("valid_wall_impacts")
+        if summary.get("valid_wall_impacts") is not None
+        else (summary.get("paired_wall_impacts") or 0)
+    )
+    speeds = [spd for s in shots if (spd := _shot_speed_kmh(s)) is not None]
+    avg_speed = (
+        _finite_float(summary.get("average_ball_speed_kmh"))
+        or _finite_float(summary.get("avg_speed_kmh"))
+        or (sum(speeds) / len(speeds) if speeds else None)
+    )
+    peak_speed = _finite_float(summary.get("peak_ball_speed_kmh")) or (max(speeds) if speeds else None)
     rally_count = int(seq.get("rally_count") or 0)
     longest_rally = int(seq.get("longest_rally_shots") or 0)
     avg_rally = seq.get("avg_rally_shots")
@@ -243,12 +367,20 @@ def build_session_report_html(
             st_disp = {"forehand": "Forehand", "backhand": "Backhand"}.get(st, "Unknown")
         wall_st = str(shot.get("wall_impact_status") or "—")
         if not is_en:
-            wall_disp = {"paired": "מזווג", "audio_paired": "מזווג (אודיו)", "unpaired": "ללא זיווג"}.get(
-                wall_st, wall_st
-            )
+            wall_disp = {
+                "paired": "מזווג",
+                "audio_paired": "מזווג (אודיו)",
+                "unpaired": "ללא זיווג",
+                "not_detected": "לא זוהתה",
+            }.get(wall_st, wall_st)
         else:
-            wall_disp = wall_st
-        spd = _fmt_num(shot.get("speed_kmh"), " km/h" if is_en else " קמ״ש", digits=0)
+            wall_disp = {
+                "paired": "Paired",
+                "audio_paired": "Paired (audio)",
+                "unpaired": "Unpaired",
+                "not_detected": "Not detected",
+            }.get(wall_st, wall_st)
+        spd = _fmt_num(_shot_speed_kmh(shot), " km/h" if is_en else " קמ״ש", digits=0)
         pm = shot.get("pose_metrics") or {}
         if _is_measured_pose(shot):
             knee = pm.get("right_knee_angle_deg") or pm.get("left_knee_angle_deg")
@@ -289,6 +421,20 @@ def build_session_report_html(
         f'<strong class="kpi-val">{html.escape(v)}</strong></div>'
         for k, v in kpis
     )
+
+    snapshot_heading = "Session Snapshot" if is_en else "פריים מהאימון"
+    snapshot_html = ""
+    if snapshot_data_uri:
+        cap_html = f'<figcaption class="snap-cap">{html.escape(snapshot_caption)}</figcaption>' if snapshot_caption else ""
+        snapshot_html = (
+            f'<section class="snapshot">'
+            f"<h2>{html.escape(snapshot_heading)}</h2>"
+            f'<figure class="snap-fig">'
+            f'<img src="{snapshot_data_uri}" alt="{html.escape(snapshot_heading)}" />'
+            f"{cap_html}"
+            f"</figure>"
+            f"</section>"
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}" dir="{direction}">
@@ -385,6 +531,17 @@ def build_session_report_html(
       font-weight: 600;
     }}
     .muted {{ color: var(--muted); font-size: 13.5px; margin: 0; }}
+    .snap-fig {{ margin: 0; display: flex; flex-direction: column; gap: 8px; }}
+    .snap-fig img {{
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      background: #0f172a;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }}
+    .snap-cap {{ font-size: 12.5px; color: var(--muted); }}
     table {{ width: 100%; border-collapse: collapse; font-size: 13.5px; }}
     th, td {{ padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: start; }}
     th {{ background: #f1f5f9; font-weight: 650; }}
@@ -406,6 +563,8 @@ def build_session_report_html(
     </header>
 
     <div class="kpi-grid">{kpis_html}</div>
+
+    {snapshot_html}
 
     <section>
       <h2>{html.escape(tips_heading)}</h2>

@@ -86,3 +86,16 @@ def test_empty_and_missing_fps_graceful() -> None:
     assert out["tempo"]["status"] == "abstain"
     assert out["placement"]["status"] == "abstain"
     assert out["insights"] == []
+
+
+def test_ball_speed_kmh_field_populates_speed_stats() -> None:
+    shots = [
+        {"contact_frame": 0, "stroke_type": "forehand", "ball_speed_kmh": 28.0},
+        {"contact_frame": 30, "stroke_type": "forehand", "ball_speed_kmh": 32.0},
+        {"contact_frame": 60, "stroke_type": "backhand", "ball_speed_kmh": 24.0},
+    ]
+    out = analyze_sequence_coaching(shots, fps=30.0)
+    assert out["speed"]["paired_speed_count"] == 3
+    assert out["speed"]["avg_kmh"] == 28.0
+    assert out["speed"]["forehand_avg_kmh"] == 30.0
+    assert out["rallies"][0]["avg_speed_kmh"] == 28.0

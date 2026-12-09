@@ -31,7 +31,10 @@ from tennis_ai_coach.api.schemas import (
 from tennis_ai_coach.api.store import SessionNotFound, SessionStore
 from tennis_ai_coach.api.worker import AnalysisWorker
 from tennis_ai_coach.calibration import WallHomography
-from tennis_ai_coach.coaching.report import build_session_report_html
+from tennis_ai_coach.coaching.report import (
+    build_session_report_html,
+    extract_session_snapshot_data_uri,
+)
 from tennis_ai_coach.config import AppSettings
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -595,16 +598,25 @@ def analysis_video(session_id: str, download: bool = False):
 def analysis_report(session_id: str, lang: str = "he"):
     """Serve a standalone printable HTML training report for the session."""
     session = store.get(session_id)
-    result_path = store.paths(session_id)["result"]
+    paths = store.paths(session_id)
+    result_path = paths["result"]
     if session.result_url is None or not result_path.exists():
         raise HTTPException(409, "Analysis result is not ready")
     result = json.loads(result_path.read_text(encoding="utf-8"))
     report_lang = "en" if str(lang).lower().startswith("en") else "he"
+    snap_video = paths["video"] if paths["video"].exists() else store.video_path(session_id)
+    snap_uri, snap_cap = extract_session_snapshot_data_uri(
+        snap_video,
+        result,
+        is_en=(report_lang == "en"),
+    )
     html_doc = build_session_report_html(
         result,
         lang=report_lang,
         handedness=session.handedness,
         wall_distance_m=session.wall_distance_m,
+        snapshot_data_uri=snap_uri,
+        snapshot_caption=snap_cap,
     )
     return HTMLResponse(content=html_doc)
 
@@ -624,11 +636,18 @@ def analysis_bundle(session_id: str, lang: str = "he"):
     result_raw = result_path.read_text(encoding="utf-8")
     result = json.loads(result_raw)
     report_lang = "en" if str(lang).lower().startswith("en") else "he"
+    snap_uri, snap_cap = extract_session_snapshot_data_uri(
+        video_path,
+        result,
+        is_en=(report_lang == "en"),
+    )
     report_html = build_session_report_html(
         result,
         lang=report_lang,
         handedness=session.handedness,
         wall_distance_m=session.wall_distance_m,
+        snapshot_data_uri=snap_uri,
+        snapshot_caption=snap_cap,
     )
 
     bundle_path = video_path.parent / f"tennis-session-{report_lang}.zip"

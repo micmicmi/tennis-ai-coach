@@ -15,6 +15,14 @@ def _finite(value: Any) -> float | None:
     return f if math.isfinite(f) else None
 
 
+def _shot_speed(shot: Mapping[str, Any]) -> float | None:
+    for key in ("ball_speed_kmh", "estimated_speed_kmh", "speed_kmh"):
+        val = _finite(shot.get(key))
+        if val is not None:
+            return val
+    return None
+
+
 def _std(values: Sequence[float]) -> float:
     if len(values) < 2:
         return 0.0
@@ -81,7 +89,7 @@ def _segment_rallies(
         start_f = int(group[0]["contact_frame"])
         end_f = int(group[-1]["contact_frame"])
         speeds = [
-            s for s in (_finite(item.get("estimated_speed_kmh")) for item in group) if s is not None
+            s for s in (_shot_speed(item) for item in group) if s is not None
         ]
         gaps = [
             (int(group[i]["contact_frame"]) - int(group[i - 1]["contact_frame"])) / fps
@@ -187,19 +195,19 @@ def analyze_sequence_coaching(
         )
 
     # Speed consistency & FH/BH split
-    all_speeds = [s for s in (_finite(sh.get("estimated_speed_kmh")) for sh in ordered) if s is not None]
+    all_speeds = [s for s in (_shot_speed(sh) for sh in ordered) if s is not None]
     fh_speeds = [
         s
         for sh in ordered
         if sh.get("stroke_type") == "forehand"
-        for s in (_finite(sh.get("estimated_speed_kmh")),)
+        for s in (_shot_speed(sh),)
         if s is not None
     ]
     bh_speeds = [
         s
         for sh in ordered
         if sh.get("stroke_type") == "backhand"
-        for s in (_finite(sh.get("estimated_speed_kmh")),)
+        for s in (_shot_speed(sh),)
         if s is not None
     ]
     speed_summary: dict[str, Any] = {
