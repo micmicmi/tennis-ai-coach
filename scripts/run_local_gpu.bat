@@ -3,6 +3,7 @@ setlocal
 cd /d "%~dp0.."
 
 set "LOCAL_DETECTOR_DEVICE=cuda"
+set "POSE_STRIDE=1"
 set "PYTHONPATH=%CD%\src"
 
 REM If .venv-rfdetr-train has uvicorn + mediapipe, run in-process ONNX GPU (CUDA or TensorRT FP16).
