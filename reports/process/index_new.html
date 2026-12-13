@@ -9700,8 +9700,8 @@
         <div>
           <span class="section-step-num">10 · סיכום ביצוע וחזון המשך</span>
           <h2>החזון שהפך למימוש- והשלב הבא</h2>
-          <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–29</span>
-            (היתוך אודיו, תשתית <code>ONNX Runtime</code> ומאמן מבוסס רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
+          <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–32</span>
+            (היתוך אודיו, מעקב <code>ByteTrack</code> לקיר קרוב, תשתית <code>ONNX / TensorRT FP16</code> ומאמן מבוסס רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
             לצד צעד ההמשך הטבעי הבא.</p>
         </div>
       </div>
@@ -9709,11 +9709,10 @@
 
       <div class="phase-grid">
         <article class="phase-card phase-card--amber">
-          <span class="phase-pill">Phase A · ✓ הוטמע בשלב 28</span>
-          <h4>היתוך אודיו (<code>Audio Peaks</code>) ופריצת תקרת הקיר</h4>
-          <p>שחזור פגיעות קיר מאותות קול (<code>v3-E7</code>) הוטמע עם 3 שערי הקשחה והקפיץ את YouTube ל־<span
-              class="mono">84.4% F1</span> בקיר ו־<span class="mono">79.3% F1</span> בזיווג (<span class="mono">0</span>
-            רגרסיה בבית). <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים, כדורים קטנים ואוגמנטציות.
+          <span class="phase-pill">Phase A · ✓ הוטמע בשלבים 28 ו־32</span>
+          <h4>היתוך אודיו (<code>Audio Peaks</code>) ו־<code>ByteTrack</code> לקיר קרוב</h4>
+          <p>שחזור פגיעות קיר מאותות קול (<code>v3-E7</code>) הקפיץ את YouTube ל־<span
+              class="mono">84.4% F1</span> בקיר ו־<span class="mono">79.3% F1</span> בזיווג, ושכבת <code>ByteTrack-2Stage (Raw)</code> לקירות קרובים (<code>coverage &gt;= 0.42</code>) העלתה את הבית ל־<span class="mono">63.1%</span> זיווג ו־<span class="mono">93.3%</span> ב־<code>session07</code> (<span class="mono">0</span> רגרסיה). <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים וכדורים קטנים.
           </p>
         </article>
 
@@ -10212,7 +10211,7 @@
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>השורה התחתונה (ההישג):</strong> מעבר ל־<code>ONNX Runtime</code>
                   קיצץ <span class="mono">~37%</span> מזמן ההסקה ב־GPU מקומי (<span class="mono">1.59×</span>, עד <span
-                    class="mono">24.3 FPS</span>) ו־<span class="mono">1.14×</span> ב־CPU ללא פגיעה בזיהוי, והופעל
+                    class="mono">24.3 FPS</span>) ו־<span class="mono">1.14×</span> ב־CPU (עם קוונטיזציית <code>INT8</code> בענן ל־<span class="mono">43.0 MB</span>, פי <span class="mono">2.75×</span> קטן יותר ו־<span class="mono">+10%</span> מהיר יותר ב־CPU) ללא פגיעה בזיהוי, והופעל
                   כברירת המחדל בענן ב־Hugging Face Spaces לצד שכבת האימון מבוססת הרצפים.</div>
                 <div class="acc-pill-box"><strong>הגבול:</strong> ב־<code>Python 3.14</code> המקומי
                   <code>onnxruntime-gpu 1.32</code> דורש <code>CUDA 13</code>; הרצת ה־GPU המואצת ב־<code>CUDA 12</code>
