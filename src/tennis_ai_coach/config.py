@@ -75,6 +75,12 @@ class AppSettings:
         "false",
         "no",
     )
+    near_wall_bytetrack: bool = os.getenv("NEAR_WALL_BYTETRACK", "1").lower() not in (
+        "0",
+        "false",
+        "no",
+    )
+    bytetrack_low_confidence: float = float(os.getenv("BYTETRACK_LOW_CONFIDENCE", "0.15"))
     detection_workers: int = max(1, min(8, int(os.getenv("DETECTION_WORKERS", "4"))))
     pose_stride: int = max(1, int(os.getenv("POSE_STRIDE", "3")))
     dashboard_size: int = max(720, min(1280, int(os.getenv("DASHBOARD_SIZE", "720"))))
@@ -88,6 +94,8 @@ class AppSettings:
             raise ValueError("WALL_CROP_CONFIDENCE must be in (0, 1]")
         if not 0.0 <= self.wall_crop_max_coverage <= 1.0:
             raise ValueError("WALL_CROP_MAX_COVERAGE must be between 0 and 1")
+        if not 0.0 < self.bytetrack_low_confidence <= self.detector_confidence:
+            raise ValueError("BYTETRACK_LOW_CONFIDENCE must be in (0, DETECTOR_CONFIDENCE]")
         if self.contact_suppression not in ("legacy", "nms"):
             raise ValueError("CONTACT_SUPPRESSION must be 'legacy' or 'nms'")
         if self.pose_stride < 1:

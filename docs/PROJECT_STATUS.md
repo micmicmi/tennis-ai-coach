@@ -1,8 +1,17 @@
-# תמונת מצב — מעודכן ל־09.12.2026
+# תמונת מצב — מעודכן ל־13.12.2026
 
 סרטוני המקור בתיקיית `data/incoming` מוספרו YouTube 01–12, כולל שתי גרסאות לסרטון 06. [מיפוי שמות ומזהי מקור](YOUTUBE_VIDEO_INDEX.md).
 
 ## השלבים הבאים שסוכמו
+
+- **שלב 33 (הוטמע ואומת במלואו — `13.12.2026`, `ADR-039`): ניסוי והטמעת `ByteTrack-2Stage (Raw)` המותנה לקירות קרובים (`coverage >= 0.42`):**
+  - **ניסוי Ablation מבודד (`scripts/eval_bytetrack_ablation.py`, [results.json](../outputs/bytetrack_ablation_20261213/results.json)):** כל 11 סרטוני ה־GT (`7,516` פריימים) הורצו ב־`TensorRT FP16` בסף `conf >= 0.15` ונבדקו 5 זרועות (`baseline_050`, `bytetrack_iou`, `bytetrack_dist`, `bytetrack_dist_wall_only`, `bytetrack_dist_no_decoy`).
+  - **תגלית אמפירית:** בקירות מרוחקים (`YouTube`, `coverage < 0.42`) זיהויי `0.15–0.49` רוויים ברעש רקע ולכן `ByteTrack` הוריד את `Walls F1` מ־`70.4%` ל־`61.8%` (`NO-GO` ל־YouTube). לעומת זאת, בקירות קרובים (`Indoor`, `coverage >= 0.42`) כדורים מטושטשים (`motion blur`) שנופלים לטווח `0.15–0.49` משוחזרים בדיוק גבוה עם קואורדינטות **Raw** (ללא החלקת `Δvy` של Kalman).
+  - **הטמעה בקוד הייצור (`src/tennis_ai_coach/tracking/bytetrack_ball.py`, `config.py`, `pipeline.py`, `tests/unit/test_bytetrack_ball.py`):** `ByteTrackBallFilter` מופעל אוטומטית ב־`pipeline.py` רק כאשר `wall_coverage_ratio >= 0.42` (`NEAR_WALL_BYTETRACK=1`, `BYTETRACK_LOW_CONFIDENCE=0.15`) באותו מעבר `RF-DETR` יחיד (`0 ms` תקורת GPU), כמשלים סימטרי ל־`Wall-Crop` + `Audio Peaks` שפועלים רק כאשר `< 0.42`.
+  - **אימות מלא על כל 11 סרטוני ה־GT (`tol=5`, ויזואלי):** `indoor_all_7` עלה ב־`Contacts 68.5% → 71.2%` (`+3 TP, 0 FP`), `Walls 74.6% → 78.0%` (`+4 TP`), `Pairs 59.3% → 63.1%` (`+3 TP, 0 FP`); במבחן השמור **`session07_holdout`** פגיעות קיר קפצו מ־`85.7%` (`6/0/2`) ל־**`93.3% F1` (`7/0/1`, `100% Precision`)**; `youtube_all_4` ו־`youtube_04_test` שמרו על **`0` שינוי** (`0` רגרסיה); ובסך הכול `all_11` (ויזואלי) עלה ל־`C 74.6%`, `W 75.7%`, `P 64.1%`. כל בדיקות היחידה (`20/20`) ו־`ruff` עברו בהצלחה.
+  - **דוח המחקר (`reports/process/index_new.html` + `index_new_en.js`):** יומן השלבים עודכן ל־**33 שלבים** עם טבלת ההשוואה וסיכום הממצאים.
+
+- **שלב 32 (הושלם — `13.12.2026`): ייצוב מוצרי, אימות ריצת GPU מקומית ושקיפות לוגים (`worker.py`):** אומת כי השרת המקומי רץ על `TensorrtExecutionProvider (GPU)` (בעוד הודעות `CpuAccelerator` בטרמינל שייכות ל־`MediaPipe Pose XNNPACK` על CPU); נוספה שורת לוג ברורה בתחילת כל סשן ב־`src/tennis_ai_coach/api/worker.py`, אומתו קובצי ה־Web (`node --check`) ונשמרה [תוכנית ההמשך](superpowers/plans/2026-12-13-next-steps-plan.md).
 
 - **שלב 31 (הוטמע ואומת במלואו — `09.12.2026`): `TensorRT FP16` + קדם־עיבוד LUT + מצלמת אימון חיה (`Live Camera Beta`):**
   - **חלק א׳ (`TensorRT FP16` + `trt_cache` + קדם־עיבוד LUT + `/health` חומרה, `ADR-038`):** הותקנו `tensorrt-cu12-libs==10.6.0.post2` וחבילות ה־Web + Pose ב־`.venv-rfdetr-train`; הגלאי (`OnnxDetector`) שודרג להרצה עם מנוע `TensorRT` בחצי־דיוק (`FP16`) לחישובים קצרים ומהירים יותר על כרטיס המסך, עם מטמון מנוע חד־פעמי (`trt_cache` לדגם `sm75`) ו־soft fallback אוטומטי (`TensorRT → CUDA → CPU`). במקביל, טבלת חיפוש מוכנה מראש ב־CPU (`_RGB_NORM_LUTS`) קיצרה פי 2 את הכנת התמונה (`14.6 ms → 6.86 ms`, הפרש נומרי `0.0`). במדידת אמת (`60` פריימים מ־`home-session.mp4`, `GTX 1660 SUPER`): **`36.3 ms/frame`** (**`27.1 FPS`**, `p95: 42.8 ms`, `9/9` כדורים, `delta = 0.000`, פי `1.86×` מ־`LocalDetector` המקורי).

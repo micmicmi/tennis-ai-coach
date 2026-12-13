@@ -1740,7 +1740,7 @@ if (typeof document !== 'undefined') (() => {
     dialogVideo.src = item.videoSrc;
     dialogVideo.poster = item.poster;
     dialog.showModal();
-    dialogVideo.play().catch(() => {});
+    dialogVideo.play().catch(() => { });
   }
 
   function closeGalleryPreview() {

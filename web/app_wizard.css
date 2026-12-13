@@ -4321,7 +4321,7 @@ html[dir="ltr"] .expand-calibration {
 }
 
 html[dir="ltr"] .coach-tips {
-  padding: 0 0 0 20px;
+  padding: 0 0 0 0px;
 }
 
 html[dir="ltr"] .coach-tips li::before {
@@ -5257,7 +5257,7 @@ dialog#gallery-preview-dialog::backdrop {
   align-items: center;
 }
 
-.live-cam-btns > button,
+.live-cam-btns>button,
 .live-pick-video-btn {
   height: 38px;
   padding: 0 14px;
@@ -5476,16 +5476,20 @@ dialog#gallery-preview-dialog::backdrop {
   .live-cam-header {
     padding: 12px 14px;
   }
+
   .live-cam-body {
     padding: 12px 14px 14px;
   }
+
   .live-cam-controls {
     align-items: stretch;
   }
+
   .live-cam-btns {
     width: 100%;
   }
-  .live-cam-btns > button,
+
+  .live-cam-btns>button,
   .live-pick-video-btn {
     flex: 1;
   }
@@ -5560,4 +5564,3 @@ dialog#gallery-preview-dialog::backdrop {
   display: grid;
   gap: 4px;
 }
-

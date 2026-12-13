@@ -386,6 +386,21 @@ class AnalysisWorker:
                 detector = self._create_detector(settings)
             if hasattr(detector, "cancellation_check"):
                 detector.cancellation_check = cancel.is_set
+            provider = getattr(detector, "active_provider", None) or str(
+                getattr(settings, "detector_mode", "local")
+            )
+            device_label = (
+                "GPU"
+                if any(k in str(provider).lower() for k in ("tensorrt", "cuda"))
+                else "CPU"
+            )
+            logger.info(
+                "[Tennis AI Coach] Session %s | Detector: %s (%s) | Pose: MediaPipe XNNPACK (CPU, stride=%s)",
+                session_id[:8],
+                provider,
+                device_label,
+                getattr(settings, "pose_stride", 3),
+            )
             pose = MediaPipePoseEstimator(pose_path)
             wall = WallHomography.from_json(paths["calibration"])
             upload_state: UploadState | None = None

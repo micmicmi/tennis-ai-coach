@@ -1,5 +1,16 @@
 # Decision Log
 
+## ADR-039 — שלבים 32–33: ניסוי והטמעת `ByteTrack-2Stage (Raw)` המותנה לקירות קרובים (`coverage >= 0.42`) ודיווח חומרה בלוג
+
+**תאריך:** 2026-12-13 · **סטטוס:** הוטמע בקוד הייצור ואומת (`pytest`, `ruff`, ואימות מלא על כל 11 סרטוני ה־GT).
+1. **שלב 32 — ייצוב מוצרי ודיווח חומרה שקוף ב־`worker.py`:** אומתו השינויים הפתוחים ב־`web/app_wizard.{css,js}`, ונוספה שורת לוג ברורה בתחילת כל סשן (`Detector: TensorrtExecutionProvider (GPU) | Pose: MediaPipe XNNPACK (CPU, stride=3)`) למניעת בלבול מול הודעות `CpuAccelerator` של `LiteRT/MediaPipe`.
+2. **שלב 33 — ניסוי Ablation מבודד (`scripts/eval_bytetrack_ablation.py`, `outputs/bytetrack_ablation_20261213/results.json`) של `ByteTrack + RF-DETR` (`conf >= 0.15`, `TensorRT FP16`, 11 סרטוני GT, `tol=5`):**
+   - **תגלית אמפירית הפוכה להשערת הפתיחה:** בקירות מרוחקים (`YouTube`, `wall_coverage_ratio < 0.42`), טווח הביטחון הנמוך (`0.15–0.49`) מכיל רעש רקע רב (נעליים, קווים, מטרות קיר) ולכן `ByteTrack` הפיל את `Walls F1` מ־`70.4%` ל־`61.8%` (`NO-GO` ל־YouTube). לעומת זאת, ב**סשנים הביתיים (`wall_coverage_ratio >= 0.42`)**, הרקע נקי וכדורים מטושטשים (`motion blur`) נופלים לטווח `0.15–0.49` — ושיוך דו־שלבי עם שמירת קואורדינטות **Raw** הקפיץ את כל המדדים (`indoor_all_7`: קיר `74.6% → 78.7%`, זיווג `59.3% → 63.1%`, מגעים `68.5% → 71.2%`; `session07_holdout`: קיר `85.7% → 93.3%`, `0 FP`).
+3. **הטמעה בקוד הייצור (`src/tennis_ai_coach/tracking/bytetrack_ball.py`, `config.py`, `pipeline.py`):**
+   - מומש `ByteTrackBallFilter` (שיוך דו־שלבי `0.50 / 0.15` מבוסס מרחק מרכזים וחזויי מהירות קבועה, עם שמירת קואורדינטות **Raw** מדויקות למניעת החלקת `Δvy` בקיר, וסינון קשיח של `player`/`tennis_racket` ב־`>= 0.50`).
+   - הופעל ב־`pipeline.py` **אך ורק כאשר `wall_coverage_ratio >= 0.42`** (`NEAR_WALL_BYTETRACK=1`, `BYTETRACK_LOW_CONFIDENCE=0.15`) ותוך ניצול `threshold` override באותו מעבר `RF-DETR` יחיד (`0 ms` תקורת GPU) — משלים סימטרי ל־`Wall-Crop` + `Audio Peaks` הפועלים רק כאשר `< 0.42`.
+   - **אימות מחלקת הייצור על כל 11 סרטוני ה־GT (`tol=5`, ויזואלי):** `indoor_all_7` `C 68.5% → 71.2%` (`+3 TP, 0 FP`), `W 74.6% → 78.0%` (`+4 TP`), `P 59.3% → 63.1%` (`+3 TP, 0 FP`); `session07_holdout` `W 85.7% → 93.3%` (`7/0/1`, `100% P`); `youtube_all_4` ו־`youtube_04_test` **`0` שינוי** (`0` רגרסיה); `all_11` עלה ל־`C 74.6%`, `W 75.7%`, `P 64.1%`. בדיקות: `tests/unit/test_bytetrack_ball.py` (`20/20` עברו, `ruff` נקי).
+
 ## ADR-038 — שלב 31: אופטימיזציה ב־`TensorRT FP16`, קדם־עיבוד `LUT` ומצלמת אימון חיה (`WebSocket Beta`)
 
 **תאריך:** 2026-12-09 · **סטטוס:** הוטמע ואומת במלואו (חלק א׳ + חלק ב׳).

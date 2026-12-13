@@ -37,6 +37,7 @@ from tennis_ai_coach.reporting import (
 )
 from tennis_ai_coach.reporting.overlay import advance_ball_trail
 from tennis_ai_coach.streaming import StreamingSessionAnalyzer
+from tennis_ai_coach.tracking.bytetrack_ball import ByteTrackBallConfig, ByteTrackBallFilter
 from tennis_ai_coach.tracking.kalman import BallTracker, TrackerConfig
 from tennis_ai_coach.video import ProgressiveVideoReader, VideoReader, VideoWriter
 
@@ -335,6 +336,8 @@ def _run_live_scan(
     ball_xy_map: dict[int, tuple[float, float]],
     ball_min_conf: float,
     video_reader: VideoReader | ProgressiveVideoReader | None = None,
+    detect_threshold: float | None = None,
+    frame_filter: Callable[[FrameDetections], FrameDetections] | None = None,
 ) -> tuple[list[FrameDetections], int, int, float]:
     """סריקת וידאו עם גלאי ו־Pose והעברת התוצאות למנתח בסדר הפריימים.
 
@@ -360,6 +363,8 @@ def _run_live_scan(
     def _consume(idx: int, frame_bgr: Any, det: FrameDetections) -> None:
         """צריכת תוצאת זיהוי אחת, חישוב Pose לפי הצורך ושליחת עדכונים."""
         nonlocal player_frames_seen, pose_time_s, last_polled_frame, last_pose
+        if frame_filter is not None:
+            det = frame_filter(det)
         pose: PoseFrame | None = None
         # Pose מופעל כאן על פריים שבו הגלאי החזיר שחקנית, בהתאם ל־pose_stride.
         if det.has_class(settings.player_class):
@@ -391,6 +396,11 @@ def _run_live_scan(
                 f"Detecting frame {idx + 1}",
             )
 
+    def _predict_one(det_obj: Any, frame_bgr: Any, idx: int) -> FrameDetections:
+        if detect_threshold is not None:
+            return det_obj.predict(frame_bgr, idx, threshold=detect_threshold)
+        return det_obj.predict(frame_bgr, idx)
+
     try:
         if worker_count == 1:
             _notify(progress_callback, "analysis", 0, total_target, "Preparing first frame")
@@ -404,10 +414,10 @@ def _run_live_scan(
                         if pending is not None:
                             previous_idx, previous_frame, future = pending
                             det = future.result()
-                            pending = (idx, frame, pool.submit(detector.predict, frame, idx))
+                            pending = (idx, frame, pool.submit(_predict_one, detector, frame, idx))
                             _consume(previous_idx, previous_frame, det)
                         else:
-                            pending = (idx, frame, pool.submit(detector.predict, frame, idx))
+                            pending = (idx, frame, pool.submit(_predict_one, detector, frame, idx))
                     if pending is not None:
                         _check_cancelled(cancellation_check)
                         idx, frame, future = pending
@@ -415,7 +425,7 @@ def _run_live_scan(
             else:
                 for idx, frame in reader.frames(max_frames):
                     _check_cancelled(cancellation_check)
-                    det = detector.predict(frame, idx)
+                    det = _predict_one(detector, frame, idx)
                     _consume(idx, frame, det)
         else:
             clones = [detector.clone() for _ in range(worker_count)]
@@ -442,7 +452,7 @@ def _run_live_scan(
                     for idx, frame in reader.frames(max_frames):
                         _check_cancelled(cancellation_check)
                         worker = clones[idx % worker_count]
-                        batch_futures.append((idx, frame, pool.submit(worker.predict, frame, idx)))
+                        batch_futures.append((idx, frame, pool.submit(_predict_one, worker, frame, idx)))
                         if len(batch_futures) >= batch_limit:
                             _drain_batch()
                     if batch_futures:
@@ -846,6 +856,28 @@ def analyze_video(
     cache_used = bool(
         reuse_detections and detection_cache and Path(detection_cache).is_file()
     )
+    wall_max_cov = float(getattr(settings, "wall_crop_max_coverage", 0.42))
+    near_wall_bt_filter: ByteTrackBallFilter | None = None
+    live_detect_threshold: float | None = None
+    if (
+        not cache_used
+        and bool(getattr(settings, "near_wall_bytetrack", True))
+        and wall_coverage_ratio >= wall_max_cov
+        and detector is not None
+        and getattr(detector, "supports_threshold_override", False)
+    ):
+        bt_low_conf = float(getattr(settings, "bytetrack_low_confidence", 0.15))
+        near_wall_bt_filter = ByteTrackBallFilter(
+            fps=fps,
+            height_px=height,
+            config=ByteTrackBallConfig(
+                high_threshold=settings.detector_confidence,
+                low_threshold=bt_low_conf,
+                ball_label=settings.ball_class,
+            ),
+        )
+        live_detect_threshold = bt_low_conf
+
     if cache_used:
         assert detection_cache is not None
         frames_list, player_frames_seen, pose_time_s = _run_cached_scan(
@@ -885,7 +917,11 @@ def analyze_video(
             ball_xy_map=ball_xy_map,
             ball_min_conf=ball_min_conf,
             video_reader=video_reader,
+            detect_threshold=live_detect_threshold,
+            frame_filter=near_wall_bt_filter.filter_frame if near_wall_bt_filter is not None else None,
         )
+        if near_wall_bt_filter is not None:
+            timings["_bytetrack_low_recovered"] = near_wall_bt_filter.stats["low_recovered"]
 
     # אם לא זוהתה שחקנית כלל, מנסים מסלול גיבוי של Pose על פריימי הווידאו.
     if player_frames_seen == 0 and len(frames_list) > 0:

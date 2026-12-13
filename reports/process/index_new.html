@@ -9560,8 +9560,7 @@
           כעת הן בשרת המקומי והן באפליקציה הציבורית ב־<strong>Hugging Face Spaces</strong> (כולל סשן דמו מובנה, הורדת
           משקלים על פי דרישה ומאגר GitHub עצמאי).
           <strong>השיעור המרכזי:</strong> פירוק לשלבים הוכיח שאלגוריתם הזיווג כבר עבד ב־<span class="mono">100%</span>,
-          והכשל נבע מכדור של <span class="mono">4×6px</span> ומסף של חדר אחר -<em>מודל טוב רואה פיקסלים; מערכת הנדסית
-            טובה מבינה את המגרש.</em>
+          והכשל נבע מכדור של <span class="mono">4×6px</span> ומסף של חדר אחר.
         </p>
       </div>
     </section>
@@ -9756,13 +9755,13 @@
       <div class="section-header">
         <div>
           <span class="section-step-num">נספח · יומן המחקר</span>
-          <h2 id="journey-title">יומן 31 השלבים, למי שרוצה את הפירוט המלא</h2>
+          <h2 id="journey-title">יומן 32 השלבים, למי שרוצה את הפירוט המלא</h2>
           <p>כל שלב הוא ניסוי עם תוצאה, החלטה וגבול. הפרקים מסוכמים כאן; המשך הפירוט נפתח בלחיצה.</p>
         </div>
       </div>
 
       <details class="accordion test-review-details" id="journey-log-details">
-        <summary>פתיחת היומן המלא · שלבים 01–31</summary>
+        <summary>פתיחת היומן המלא · שלבים 01–32</summary>
         <div class="accordion" id="journeyAccordion" style="padding-right: 0;">
           <div class="acc-item">
             <button class="acc-trigger">
@@ -10247,6 +10246,61 @@
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>התוצאה (60 פריימים מ־<code>home-session.mp4</code>):</strong> <code>TensorRT FP16</code> הגיע ל־<strong class="mono">36.3 ms</strong> (<strong class="mono">27.1 FPS</strong>, <code>p95: 42.8 ms</code>, <span class="mono">9/9</span> כדורים, <code>delta = 0.000</code>) — פי <strong class="mono">1.21×</strong> מ־CUDA FP32 (<span class="mono">44.1 ms</span>) ופי <strong class="mono">1.86×</strong> מ־<code>LocalDetector</code> IPC (<span class="mono">67.7 ms</span>).</div>
                 <div class="acc-pill-box"><strong>הגבול החומרתי:</strong> כרטיס <code>GTX 1660 SUPER</code> (ארכיטקטורת Turing ללא ליבות Tensor) נעצר בתקרת <span class="mono">~27 FPS</span> (לעומת <span class="mono">45–60 FPS</span> בכרטיסי <code>RTX</code>), והפעלה חי של <code>RF-DETR + Pose</code> על CPU בענן נותרת למצב הדגמה איטי (~<span class="mono">2–4 FPS</span>).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger">
+              <span class="acc-left"><span class="acc-stage">שלב 32</span><span class="acc-title">ניסוי והטמעת <span class="mono">ByteTrack-2Stage (Raw)</span> המותנה לקירות קרובים (<span class="mono">coverage &gt;= 0.42</span>)</span></span>
+              <span class="acc-chevron">▾</span>
+            </button>
+            <div class="acc-content">
+              <p><strong>המטרה והממצאים (<code>ADR-039</code>):</strong> בניסוי מבודד על כל 11 סרטוני ה־GT (<span class="mono">7,516</span> פריימים ב־<code>TensorRT FP16</code>, סף <span class="mono">0.15</span>) התגלתה הפרדה חדה בין שני סוגי המגרשים: <strong>בקירות רחוקים (<code>YouTube</code>)</strong> טווח הביטחון הנמוך רווי ברעש רקע (<strong>NO-GO</strong>), ואילו <strong>בקירות קרובים (<code>Indoor</code>)</strong> כדורים מטושטשים נופלים ל־<span class="mono">0.15–0.49</span> ומשוחזרים בדיוק גבוה עם קואורדינטות <strong>Raw</strong> (ללא החלקת <code>Δvy</code>).</p>
+              <div class="table-wrap" style="margin:0.75rem 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>קבוצת מבחן (<code>tol=5</code>, ויזואלי)</th>
+                      <th>קו בסיס <code>v2</code></th>
+                      <th>ייצור מותנה (<code>coverage &gt;= 0.42</code>)</th>
+                      <th>שינוי</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <strong>סשנים ביתיים · <code>indoor_all_7</code></strong>
+                        <span style="display:block; font-size:0.78rem; color:var(--text-muted);">מגעים · פגיעות קיר · זיווג</span>
+                      </td>
+                      <td class="mono">C 68.5% · W 74.6% · P 59.3%</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">C 71.2% · W 78.0% · P 63.1%</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">+3.8% Pairs F1</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong>מבחן שמור ביתי · <code>session07_holdout</code></strong>
+                        <span style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר (TP/FP/FN)</span>
+                      </td>
+                      <td class="mono">85.7% (6/0/2)</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">93.3% (7/0/1)</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">+7.6% F1 · 100% P</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong>קירות רחוקים · <code>youtube_all_4</code></strong>
+                        <span style="display:block; font-size:0.78rem; color:var(--text-muted);">שער הגנה מונע רגרסיה</span>
+                      </td>
+                      <td class="mono">C 82.5% · W 70.4% · P 66.7%</td>
+                      <td class="mono">C 82.5% · W 70.4% · P 66.7%</td>
+                      <td><span class="badge badge-info" dir="ltr">0 שינוי (מוגן)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="acc-meta-grid">
+                <div class="acc-pill-box"><strong>הטמעה בייצור (<code>bytetrack_ball.py</code> + <code>pipeline.py</code>):</strong> <code>ByteTrackBallFilter</code> מופעל רק כאשר <code>wall_coverage_ratio &gt;= 0.42</code> באותו מעבר גלאי יחיד (<span class="mono">0 ms</span> תקורת GPU) — משלים סימטרי ל־<code>Wall-Crop</code> ו־<code>Audio Peaks</code> (<code>&lt; 0.42</code>).</div>
+                <div class="acc-pill-box"><strong>אימות מלא:</strong> <span class="mono">20/20</span> בדיקות יחידה (<code>test_bytetrack_ball.py</code>) ו־<code>ruff</code> עברו; סך ה־GT (<code>all_11</code>) עלה ל־<span class="mono">C 74.6% · W 75.7% · P 64.1%</span>.</div>
               </div>
             </div>
           </div>

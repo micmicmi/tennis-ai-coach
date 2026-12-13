@@ -1,0 +1,52 @@
+{
+  "session_id": "ee4f2970-df9c-471d-8978-4a0447abbd30",
+  "status": "completed",
+  "handedness": "right",
+  "wall_distance_m": 3.5,
+  "video_uploaded": true,
+  "upload_complete": true,
+  "uploaded_bytes": 5106965,
+  "upload_total_bytes": 5106965,
+  "calibration_complete": true,
+  "created_at": "2026-12-01T13:42:42.796839Z",
+  "updated_at": "2026-12-01T13:44:22.628898Z",
+  "progress": {
+    "session_id": "ee4f2970-df9c-471d-8978-4a0447abbd30",
+    "status": "completed",
+    "stage": "complete",
+    "progress": 100.0,
+    "message": "Analysis complete",
+    "updated_at": "2026-12-01T13:44:22.548418Z",
+    "error": null,
+    "revision": 1,
+    "live_summary": {
+      "analyzed_frames": 597,
+      "total_strokes": 9,
+      "paired_wall_impacts": 4,
+      "forehands": 9,
+      "backhands": 0,
+      "peak_ball_speed_kmh": 31.45
+    },
+    "live_events": null
+  },
+  "result_url": "/sessions/ee4f2970-df9c-471d-8978-4a0447abbd30/result",
+  "overlay_url": "/sessions/ee4f2970-df9c-471d-8978-4a0447abbd30/overlay",
+  "source_video_url": "/sessions/ee4f2970-df9c-471d-8978-4a0447abbd30/source-video",
+  "video_url": null,
+  "video_size_bytes": 5106965,
+  "analyzed_frames": 597,
+  "detection_cache_used": false,
+  "pose_inferences": 597,
+  "pose_stride": 1,
+  "detection_workers": 1,
+  "performance_ms": {
+    "calibration_save_ms": 67.1,
+    "queue_ms": 0.1,
+    "setup_ms": 493.6,
+    "detection_ms": 49853.6,
+    "pose_ms": 33559.3,
+    "analysis_ms": 83412.9,
+    "events_ms": 100.5,
+    "job_ms": 84166.6
+  }
+}
