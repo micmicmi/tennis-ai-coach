@@ -10237,12 +10237,11 @@
 
           <div class="acc-item">
             <button class="acc-trigger">
-              <span class="acc-left"><span class="acc-stage">שלב 31</span><span class="acc-title">אופטימיזציית <span class="mono">TensorRT FP16</span>, קדם־עיבוד <span class="mono">LUT</span> ומצלמת אימון חיה (<bdi dir="ltr">WebSocket Beta</bdi>)</span></span>
+              <span class="acc-left"><span class="acc-stage">שלב 31</span><span class="acc-title">אופטימיזציית <span class="mono">TensorRT FP16</span> וקדם־עיבוד <span class="mono">LUT</span></span></span>
               <span class="acc-chevron">▾</span>
             </button>
             <div class="acc-content">
-              <p><strong>חלק א׳ — האצת <bdi dir="ltr">GPU</bdi> ב־<code>TensorRT FP16</code> וטבלת חיפוש מהירה (<span class="mono">LUT</span>):</strong> הותקנו ספריות <code>tensorrt-cu12-libs</code> ב־<code>.venv-rfdetr-train</code>, והגלאי (<code>OnnxDetector</code>) שודרג לעבודה עם מנוע <code>TensorRT</code> בחצי־דיוק (<code>FP16</code>) שמבצע חישובים קצרים ומהירים יותר על כרטיס המסך. בהפעלה הראשונה נבנה ונשמר מטמון מנוע חד־פעמי המותאם לכרטיס (<code>trt_cache</code> לדגם <code>sm75</code>), ובסביבות ללא תמיכה מתאימה קיים <bdi dir="ltr">soft fallback</bdi> אוטומטי (<code>TensorRT → CUDA → CPU</code>). במקביל, במקום לחשב מחדש את המרת הצבע והנרמול ב־CPU בכל פריים, שילבנו טבלת חיפוש מוכנה מראש (<code>_RGB_NORM_LUTS</code>) שקיצרה את הכנת התמונה מ־<span class="mono">14.6 ms</span> ל־<strong class="mono">6.86 ms</strong> — בדיוק זהה (הפרש נומרי <span class="mono">0.0</span>).</p>
-              <p><strong>חלק ב׳ — מצלמת אימון חיה (<code>Live Camera Beta</code>):</strong> נבנה מנוע סטרימינג מעל <code>WebSocket</code> (<code>/ws/live-session</code> ב־<code>live_session.py</code>) עם כיול 4 פינות ישירות על וידאו המצלמה, בקרת עומס קשיחה (<strong>Backpressure</strong> — שליחת פריים רק אחרי קבלת תשובת הפריים הקודם), תצוגת שלד/כדור/קיר ומונה חבטות חי, והתרעת חומרה אוטומטית דרך <code>GET /health</code> (<code>live_ready</code>) לסביבות CPU וענן.</p>
+              <p><strong>האצת <bdi dir="ltr">GPU</bdi> ב־<code>TensorRT FP16</code> וטבלת חיפוש מהירה (<span class="mono">LUT</span>):</strong> הותקנו ספריות <code>tensorrt-cu12-libs</code> ב־<code>.venv-rfdetr-train</code>, והגלאי (<code>OnnxDetector</code>) שודרג לעבודה עם מנוע <code>TensorRT</code> בחצי־דיוק (<code>FP16</code>) שמבצע חישובים קצרים ומהירים יותר על כרטיס המסך. בהפעלה הראשונה נבנה ונשמר מטמון מנוע חד־פעמי המותאם לכרטיס (<code>trt_cache</code> לדגם <code>sm75</code>), ובסביבות ללא תמיכה מתאימה קיים <bdi dir="ltr">soft fallback</bdi> אוטומטי (<code>TensorRT → CUDA → CPU</code>). במקביל, במקום לחשב מחדש את המרת הצבע והנרמול ב־CPU בכל פריים, שילבנו טבלת חיפוש מוכנה מראש (<code>_RGB_NORM_LUTS</code>) שקיצרה את הכנת התמונה מ־<span class="mono">14.6 ms</span> ל־<strong class="mono">6.86 ms</strong> — בדיוק זהה (הפרש נומרי <span class="mono">0.0</span>).</p>
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>התוצאה (60 פריימים מ־<code>home-session.mp4</code>):</strong> <code>TensorRT FP16</code> הגיע ל־<strong class="mono">36.3 ms</strong> (<strong class="mono">27.1 FPS</strong>, <code>p95: 42.8 ms</code>, <span class="mono">9/9</span> כדורים, <code>delta = 0.000</code>) — פי <strong class="mono">1.21×</strong> מ־CUDA FP32 (<span class="mono">44.1 ms</span>) ופי <strong class="mono">1.86×</strong> מ־<code>LocalDetector</code> IPC (<span class="mono">67.7 ms</span>).</div>
                 <div class="acc-pill-box"><strong>הגבול החומרתי:</strong> כרטיס <code>GTX 1660 SUPER</code> (ארכיטקטורת Turing ללא ליבות Tensor) נעצר בתקרת <span class="mono">~27 FPS</span> (לעומת <span class="mono">45–60 FPS</span> בכרטיסי <code>RTX</code>), והפעלה חי של <code>RF-DETR + Pose</code> על CPU בענן נותרת למצב הדגמה איטי (~<span class="mono">2–4 FPS</span>).</div>
@@ -10256,14 +10255,14 @@
               <span class="acc-chevron">▾</span>
             </button>
             <div class="acc-content">
-              <p><strong>המטרה והממצאים (<code>ADR-039</code>):</strong> בניסוי מבודד על כל 11 סרטוני ה־GT (<span class="mono">7,516</span> פריימים ב־<code>TensorRT FP16</code>, סף <span class="mono">0.15</span>) התגלתה הפרדה חדה בין שני סוגי המגרשים: <strong>בקירות רחוקים (<code>YouTube</code>)</strong> טווח הביטחון הנמוך רווי ברעש רקע (<strong>NO-GO</strong>), ואילו <strong>בקירות קרובים (<code>Indoor</code>)</strong> כדורים מטושטשים נופלים ל־<span class="mono">0.15–0.49</span> ומשוחזרים בדיוק גבוה עם קואורדינטות <strong>Raw</strong> (ללא החלקת <code>Δvy</code>).</p>
+              <p><strong>למה הוספנו שכבת מעקב מעל <code>RF-DETR</code> ואיזו בעיה היא פתרה?</strong> גלאי <code>RF-DETR</code> לבדו בודק כל פריים בנפרד ונעול על סף ביטחון <span class="mono">0.50</span> — ולכן כשכדור מהיר נמרח בתנועה (<code>motion blur</code>) וביטחון הזיהוי שלו יורד ל־<span class="mono">0.15–0.49</span>, הגלאי זורק אותו ונוצרים "חורים" במסלול שגורמים להחמצת מגעים ופגיעות קיר. המטרה של <code>ByteTrack</code> מעל <code>RF-DETR</code> היא לחבר פריימים עוקבים ולאסוף את הזיהויים החלשים האלה <em>רק</em> כשהם ממשיכים מסלול כדור קיים, תוך שמירה על קואורדינטות <strong>Raw</strong> (ללא החלקת <code>Δvy</code>). בניסוי על 11 סרטוני ה־GT התגלה שב<strong>קירות רחוקים (<code>YouTube</code>)</strong> טווח הביטחון הנמוך רווי ברעש רקע (<strong>NO-GO</strong>), ולכן השכבה הופעלה רק ב<strong>קירות קרובים (<code>Indoor</code>, <code>coverage &gt;= 0.42</code>)</strong> — ופתרה את פערי הטשטוש בבית עם <strong>0 רגרסיה בחוץ</strong>.</p>
               <div class="table-wrap" style="margin:0.75rem 0;">
                 <table class="data-table">
                   <thead>
                     <tr>
                       <th>קבוצת מבחן (<code>tol=5</code>, ויזואלי)</th>
-                      <th>קו בסיס <code>v2</code></th>
-                      <th>ייצור מותנה (<code>coverage &gt;= 0.42</code>)</th>
+                      <th><code>Baseline</code> (<code>RF-DETR</code> בלבד)</th>
+                      <th><code>ByteTrack + RF-DETR</code> (קיר קרוב)</th>
                       <th>שינוי</th>
                     </tr>
                   </thead>
