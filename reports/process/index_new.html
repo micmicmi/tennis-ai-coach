@@ -768,7 +768,7 @@
     }
 
     .section-header h2 {
-      font-size: 1.42rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--text-primary);
       letter-spacing: -0.01em;
@@ -2281,7 +2281,12 @@
       gap: 0.6rem;
     }
 
-    .accordion > * {
+    .accordion>* {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .accordion>* {
       min-width: 0;
       max-width: 100%;
     }
@@ -5308,7 +5313,7 @@
         display: none;
       }
 
-      .header-brand-group > div:not(.brand-logo-badge) {
+      .header-brand-group>div:not(.brand-logo-badge) {
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
@@ -5482,6 +5487,7 @@
     }
 
     @media (max-width: 680px) {
+
       html,
       body {
         max-width: 100%;
@@ -5489,11 +5495,11 @@
       }
 
       .container {
-        padding: 0 0.45rem;
+        padding: 0 0.75rem;
       }
 
       .section-card,
-      .section-card > *,
+      .section-card>*,
       .test-review-details,
       .test-review,
       .test-review .event-timeline,
@@ -5695,8 +5701,8 @@
         text-align: left !important;
       }
 
-      table.mobile-cards tbody tr:not(.is-expanded) > td:not(:first-child),
-      table.mobile-cards tbody tr:not(.is-expanded) > th:not(:first-child) {
+      table.mobile-cards tbody tr:not(.is-expanded)>td:not(:first-child),
+      table.mobile-cards tbody tr:not(.is-expanded)>th:not(:first-child) {
         display: none !important;
       }
 
@@ -5712,8 +5718,8 @@
         user-select: none;
       }
 
-      table.mobile-cards tbody tr.is-expanded > td:first-child,
-      table.mobile-cards tbody tr.is-expanded > th:first-child {
+      table.mobile-cards tbody tr.is-expanded>td:first-child,
+      table.mobile-cards tbody tr.is-expanded>th:first-child {
         border-bottom: 1px solid var(--border-light);
       }
 
@@ -5734,8 +5740,8 @@
         transform: translateY(-50%) rotate(-90deg);
       }
 
-      table.mobile-cards tbody tr.is-expanded > td:first-child::after,
-      table.mobile-cards tbody tr.is-expanded > th:first-child::after {
+      table.mobile-cards tbody tr.is-expanded>td:first-child::after,
+      table.mobile-cards tbody tr.is-expanded>th:first-child::after {
         transform: translateY(-50%) rotate(0deg);
         color: var(--court-emerald-dark);
       }
@@ -10766,7 +10772,8 @@
                     class="mono">24.3 FPS</span>) ו־<span class="mono">1.14×</span> ב־CPU (עם קוונטיזציית
                   <code>INT8</code> בענן ל־<span class="mono">43.0 MB</span>, פי <span class="mono">2.75×</span> קטן
                   יותר ו־<span class="mono">+10%</span> מהיר יותר ב־CPU) ללא פגיעה בזיהוי, והופעל
-                  כברירת המחדל בענן ב־Hugging Face Spaces לצד שכבת האימון מבוססת הרצפים.</div>
+                  כברירת המחדל בענן ב־Hugging Face Spaces לצד שכבת האימון מבוססת הרצפים.
+                </div>
                 <div class="acc-pill-box"><strong>הגבול:</strong> ב־<code>Python 3.14</code> המקומי
                   <code>onnxruntime-gpu 1.32</code> דורש <code>CUDA 13</code>; הרצת ה־GPU המואצת ב־<code>CUDA 12</code>
                   דורשת <code>Python 3.11</code> (<code>onnxruntime-gpu 1.20.2</code>), ולכן מקומית נשמר גיבוי
@@ -10934,7 +10941,8 @@
                 <code>session05</code>, <code>session07</code>, <code>youtube_04_test</code> ו־<code>youtube_07</code>
                 נעולים לחלוטין. האימון ממשקלי Roboflow המקוריים (<code>v0</code>) עצר מוקדם באפוק <span
                   class="mono">13/20</span> (<span class="mono">96.47% EMA mAP@50</span>), אך נמדד מול <code>v2</code>
-                על כל 11 סרטוני ה־GT ועל 4 סרטוני עומס מסיחים.</p>
+                על כל 11 סרטוני ה־GT ועל 4 סרטוני עומס מסיחים.
+              </p>
               <p style="margin:0.75rem 0 0.25rem; font-size:0.88rem; color:var(--text-muted);"><strong>מקרא מדדי <bdi
                     dir="ltr">F1</bdi> בטבלה (טווח <bdi dir="ltr" class="mono">±5</bdi> פריימים):</strong> <strong
                   class="mono">C</strong> = מגעי מחבט · <strong class="mono">W</strong> = פגיעות קיר · <strong
@@ -10997,7 +11005,8 @@
                   (ללא GT, סף <bdi dir="ltr" class="mono">conf &gt;= 0.50</bdi>, פחות = טוב יותר):</strong>
                 <strong>נעליים</strong> = נעל שחקן שזוהתה ככדור · <strong>כדורים כפולים</strong> = פריימים שבהם זוהו
                 <bdi dir="ltr">2+</bdi> כדורים יחד · <strong>נקודות קבועות</strong> = זיהויים חוזרים על אותה נקודה סטטית
-                בקיר/ברקע.</p>
+                בקיר/ברקע.
+              </p>
               <div class="table-wrap" style="margin:0.35rem 0 0.75rem;">
                 <table class="data-table">
                   <thead>
@@ -11096,7 +11105,8 @@
                 ב־<code>session07_holdout</code>. עם זאת, אימון מחדש מנקודת האפס (<code>v0</code>) כשחלק ניכר מהפריימים
                 החדשים הם צילום רוחב <bdi dir="ltr" class="mono">1920×1080</bdi> הטה את העצירה המוקדמת לטובת ניקוי מסיחי
                 רוחב, והוסיף <bdi dir="ltr" class="mono">+4 FP</bdi> מגעים בסרטוני האורך של YouTube (בעיקר
-                <code>youtube_01b</code>), שגררו ירידת זיווג ב־<code>youtube_all_4</code>.</p>
+                <code>youtube_01b</code>), שגררו ירידת זיווג ב־<code>youtube_all_4</code>.
+              </p>
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>השורה התחתונה (<code>REVIEW / NO-GO</code>):</strong> שער אפס־הרגרסיה
                   עצר קידום מיידי - <strong><code>v2</code> נשאר מודל הייצור הפעיל</strong> עד לשחזור דיוק סרטוני האורך
@@ -11105,7 +11115,8 @@
                     dir="ltr">GPU</bdi> של <code>youtube_01b</code> (<span class="mono">+3 FP</span>) ובדיקת סף ביטחון
                   (<span class="mono">0.55/0.60</span>) על מטמון <code>v3</code>, ולאחר מכן אימון המשך עדין
                   <code>v3b</code> ישירות ממשקלי <strong><code>v2</code></strong> (<code>lr=2e-5</code>) לשילוב שני
-                  היתרונות.</div>
+                  היתרונות.
+                </div>
               </div>
             </div>
           </div>
