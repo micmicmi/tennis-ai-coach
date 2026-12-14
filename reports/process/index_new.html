@@ -5332,6 +5332,56 @@
     }
 
     @media (max-width: 680px) {
+      .container {
+        padding: 0 0.45rem;
+      }
+
+      .section-card {
+        padding: 0.9rem 0.65rem;
+        border-radius: var(--radius-lg);
+        margin-bottom: 1rem;
+      }
+
+      .sub-card,
+      .sub-card-white,
+      .test-review-details,
+      .accordion .acc-content {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        padding-inline: 0;
+      }
+
+      .sub-card,
+      .sub-card-white {
+        padding: 0.5rem 0;
+      }
+
+      .acc-trigger {
+        padding: 0.7rem 0.6rem;
+      }
+
+      .badge {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.35;
+        max-width: 100%;
+      }
+
+      .split-bar {
+        flex-direction: column;
+        height: auto;
+        gap: 2px;
+      }
+
+      .split-seg {
+        width: 100% !important;
+        min-height: 1.95rem;
+        white-space: normal;
+        padding: 0.25rem 0.5rem;
+      }
+
+      .tracking-detail .table-wrap:has(> table.mobile-cards),
       .table-wrap:has(> table.mobile-cards) {
         border: none;
         background: transparent;
@@ -5344,18 +5394,19 @@
 
       table.mobile-cards,
       table.mobile-cards tbody,
-      table.mobile-cards tr {
-        display: block;
-        width: 100%;
+      table.mobile-cards tbody tr {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
       }
 
       table.mobile-cards tbody tr {
         background: #fff;
         border: 1px solid var(--border-light);
         border-radius: var(--radius-md);
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.65rem;
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       }
 
       table.mobile-cards tbody tr.row-highlight {
@@ -5367,15 +5418,20 @@
         color: #fff;
       }
 
+      table.mobile-cards tbody td,
+      table.mobile-cards tbody th {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        text-align: start !important;
+      }
+
       table.mobile-cards tbody td:first-child,
       table.mobile-cards tbody th:first-child {
-        display: block;
-        width: 100%;
         background: var(--bg-subtle);
         border-bottom: 1px solid var(--border-light);
-        padding: 0.65rem 0.85rem;
+        padding: 0.6rem 0.7rem;
         font-weight: 700;
-        text-align: start;
       }
 
       table.mobile-cards tbody tr.row-total td:first-child,
@@ -5385,22 +5441,19 @@
       }
 
       table.mobile-cards tbody td:not(:first-child) {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 0.75rem;
-        padding: 0.55rem 0.85rem;
+        padding: 0.5rem 0.7rem;
         border-bottom: 1px solid var(--border-light);
-        text-align: end;
+        white-space: normal !important;
+        word-break: break-word;
       }
 
       table.mobile-cards tbody td:not(:first-child)::before {
         content: attr(data-label);
-        font-weight: 600;
+        display: block;
+        font-weight: 700;
         color: var(--text-muted);
-        font-size: 0.78rem;
-        text-align: start;
-        flex: 0 1 42%;
+        font-size: 0.74rem;
+        margin-bottom: 0.22rem;
       }
 
       table.mobile-cards tbody tr.row-total td:not(:first-child)::before {
@@ -5411,9 +5464,11 @@
         border-bottom: none;
       }
 
-      table.mobile-cards .mono {
+      table.mobile-cards .mono,
+      table.mobile-cards code {
         white-space: normal;
         word-break: break-word;
+        max-width: 100%;
       }
 
       .table-wrap table:not(.mobile-cards) {
@@ -5422,7 +5477,7 @@
 
       .table-wrap table:not(.mobile-cards) th,
       .table-wrap table:not(.mobile-cards) td {
-        padding: 0.5rem 0.6rem;
+        padding: 0.45rem 0.55rem;
       }
     }
   </style>
@@ -11605,6 +11660,7 @@
 
       const initResponsiveTables = () => {
         document.querySelectorAll('.table-wrap > table').forEach(table => {
+          if (table.classList.contains('visually-hidden')) return;
           const theadRow = table.querySelector('thead tr');
           const tbody = table.querySelector('tbody');
           if (!theadRow || !tbody) return;
@@ -11614,7 +11670,7 @@
           table.classList.add('mobile-cards');
           tbody.querySelectorAll('tr').forEach(tr => {
             Array.from(tr.children).forEach((cell, idx) => {
-              if (idx > 0 && idx < headers.length && cell.tagName === 'TD') {
+              if (idx > 0 && idx < headers.length && (cell.tagName === 'TD' || cell.tagName === 'TH')) {
                 cell.setAttribute('data-label', headers[idx]);
               }
             });
