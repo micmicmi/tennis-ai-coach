@@ -5262,20 +5262,24 @@
       width: 36px;
       height: 36px;
       padding: 0;
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      color: var(--text-primary);
-      font-size: 1.15rem;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--court-emerald);
+      color: #fff;
+      font-size: 1.2rem;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .mobile-nav-toggle:hover {
-      background: var(--bg-subtle);
-      border-color: var(--court-emerald);
+      background: var(--court-emerald-dark);
+    }
+
+    .mobile-sticky-cta {
+      display: none;
     }
 
     @media (max-width: 768px) {
@@ -5283,8 +5287,61 @@
         --subnav-h: 0px;
       }
 
+      .header-inner {
+        position: relative;
+        padding: 0 1rem;
+      }
+
+      .header-brand-group {
+        display: contents;
+      }
+
+      .brand-logo-badge,
+      .header-subtitle-text {
+        display: none;
+      }
+
+      .header-brand-group > div:not(.brand-logo-badge) {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .header-title-text {
+        font-size: 1rem;
+        justify-content: center;
+      }
+
       .mobile-nav-toggle {
         display: inline-flex;
+      }
+
+      .mobile-sticky-cta {
+        display: inline-flex;
+        position: fixed;
+        left: 50%;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        transform: translate(-50%, 16px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 1950;
+        padding: 0.65rem 1.45rem;
+        font-size: 0.9rem;
+        border-radius: var(--radius-full);
+        box-shadow: 0 10px 26px rgba(5, 150, 105, 0.35);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .mobile-sticky-cta.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(-50%, 0);
+      }
+
+      #langToggle {
+        border-radius: var(--radius-full);
+        padding-inline: 0.9rem;
       }
 
       .desktop-subnav {
@@ -10796,6 +10853,9 @@
     </section>
   </main>
 
+  <a href="/" data-app-launch target="_blank" rel="noopener noreferrer" id="mobileStickyCta"
+    class="mobile-sticky-cta btn btn-primary">מעבר לאפליקציה</a>
+
   <footer class="report-footer">
     <div><strong>Tennis AI Coach</strong> · דוח מחקר והנדסה AI Engineering 2026</div> · <a href="#top">חזרה למעלה ↑</a>
     </div>
@@ -11707,11 +11767,23 @@
     (() => {
       const navToggle = document.getElementById('mobileNavToggle');
       const subnav = document.getElementById('desktopSubnav');
+      const stickyCta = document.getElementById('mobileStickyCta');
+      const updateStickyCta = () => {
+        if (!stickyCta) return;
+        const menuOpen = subnav && subnav.classList.contains('is-open');
+        const show = !menuOpen && window.scrollY > 360;
+        stickyCta.classList.toggle('is-visible', show);
+      };
+      if (stickyCta) {
+        window.addEventListener('scroll', updateStickyCta, { passive: true });
+        updateStickyCta();
+      }
       if (navToggle && subnav) {
         const setMenuOpen = open => {
           subnav.classList.toggle('is-open', open);
           navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
           navToggle.textContent = open ? '✕' : '☰';
+          updateStickyCta();
         };
         navToggle.addEventListener('click', e => {
           e.stopPropagation();
