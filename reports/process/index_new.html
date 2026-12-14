@@ -5393,6 +5393,54 @@
         padding: 0 0.45rem;
       }
 
+      html[dir="rtl"] body,
+      html[dir="rtl"] .section-card,
+      html[dir="rtl"] .section-header,
+      html[dir="rtl"] .hero-content,
+      html[dir="rtl"] .hero-subtitle,
+      html[dir="rtl"] .sub-card,
+      html[dir="rtl"] .sub-card-white,
+      html[dir="rtl"] .info-card,
+      html[dir="rtl"] .certainty-card,
+      html[dir="rtl"] .detail-card,
+      html[dir="rtl"] .evidence-card,
+      html[dir="rtl"] .exec-card,
+      html[dir="rtl"] .acc-pill-box,
+      html[dir="rtl"] .acc-content {
+        text-align: right;
+      }
+
+      html[dir="ltr"] body,
+      html[dir="ltr"] .section-card,
+      html[dir="ltr"] .section-header,
+      html[dir="ltr"] .hero-content,
+      html[dir="ltr"] .hero-subtitle,
+      html[dir="ltr"] .sub-card,
+      html[dir="ltr"] .sub-card-white,
+      html[dir="ltr"] .info-card,
+      html[dir="ltr"] .certainty-card,
+      html[dir="ltr"] .detail-card,
+      html[dir="ltr"] .evidence-card,
+      html[dir="ltr"] .exec-card,
+      html[dir="ltr"] .acc-pill-box,
+      html[dir="ltr"] .acc-content {
+        text-align: left;
+      }
+
+      .hero-kicker,
+      .kicker {
+        margin-inline: 0;
+        text-align: right;
+      }
+
+      html[dir="ltr"] .kicker {
+        text-align: left;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
       .section-card {
         padding: 0.9rem 0.65rem;
         border-radius: var(--radius-lg);
@@ -5461,7 +5509,7 @@
         background: #fff;
         border: 1px solid var(--border-light);
         border-radius: var(--radius-md);
-        margin-bottom: 0.65rem;
+        margin-bottom: 0.45rem;
         overflow: hidden;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       }
@@ -5480,15 +5528,61 @@
         display: block !important;
         width: 100% !important;
         min-width: 0 !important;
-        text-align: start !important;
+      }
+
+      html[dir="rtl"] table.mobile-cards tbody td,
+      html[dir="rtl"] table.mobile-cards tbody th {
+        text-align: right !important;
+      }
+
+      html[dir="ltr"] table.mobile-cards tbody td,
+      html[dir="ltr"] table.mobile-cards tbody th {
+        text-align: left !important;
+      }
+
+      table.mobile-cards tbody tr:not(.is-expanded) > td:not(:first-child),
+      table.mobile-cards tbody tr:not(.is-expanded) > th:not(:first-child) {
+        display: none !important;
       }
 
       table.mobile-cards tbody td:first-child,
       table.mobile-cards tbody th:first-child {
+        position: relative;
         background: var(--bg-subtle);
-        border-bottom: 1px solid var(--border-light);
-        padding: 0.6rem 0.7rem;
+        border-bottom: none;
+        padding: 0.6rem 0.75rem;
+        padding-inline-end: 2.15rem;
         font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      table.mobile-cards tbody tr.is-expanded > td:first-child,
+      table.mobile-cards tbody tr.is-expanded > th:first-child {
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      table.mobile-cards tbody td:first-child::after,
+      table.mobile-cards tbody th:first-child::after {
+        content: '▾';
+        position: absolute;
+        inset-inline-end: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%) rotate(90deg);
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        transition: transform 0.15s ease;
+      }
+
+      html[dir="ltr"] table.mobile-cards tbody td:first-child::after,
+      html[dir="ltr"] table.mobile-cards tbody th:first-child::after {
+        transform: translateY(-50%) rotate(-90deg);
+      }
+
+      table.mobile-cards tbody tr.is-expanded > td:first-child::after,
+      table.mobile-cards tbody tr.is-expanded > th:first-child::after {
+        transform: translateY(-50%) rotate(0deg);
+        color: var(--court-emerald-dark);
       }
 
       table.mobile-cards tbody tr.row-total td:first-child,
@@ -5498,7 +5592,7 @@
       }
 
       table.mobile-cards tbody td:not(:first-child) {
-        padding: 0.5rem 0.7rem;
+        padding: 0.5rem 0.75rem;
         border-bottom: 1px solid var(--border-light);
         white-space: normal !important;
         word-break: break-word;
@@ -5510,7 +5604,19 @@
         font-weight: 700;
         color: var(--text-muted);
         font-size: 0.74rem;
-        margin-bottom: 0.22rem;
+        margin-bottom: 0.2rem;
+      }
+
+      html[dir="rtl"] table.mobile-cards tbody td:not(:first-child)::before {
+        direction: rtl;
+        unicode-bidi: isolate;
+        text-align: right !important;
+      }
+
+      html[dir="ltr"] table.mobile-cards tbody td:not(:first-child)::before {
+        direction: ltr;
+        unicode-bidi: isolate;
+        text-align: left !important;
       }
 
       table.mobile-cards tbody tr.row-total td:not(:first-child)::before {
@@ -11815,6 +11921,17 @@
           if (!headers.length) return;
           table.classList.add('mobile-cards');
           tbody.querySelectorAll('tr').forEach(tr => {
+            const firstCell = tr.children[0];
+            if (firstCell && !firstCell.dataset.mobileBound) {
+              firstCell.dataset.mobileBound = '1';
+              firstCell.setAttribute('role', 'button');
+              firstCell.setAttribute('aria-expanded', tr.classList.contains('is-expanded') ? 'true' : 'false');
+              firstCell.addEventListener('click', e => {
+                if (window.innerWidth > 680 || e.target.closest('a, button')) return;
+                const open = tr.classList.toggle('is-expanded');
+                firstCell.setAttribute('aria-expanded', open ? 'true' : 'false');
+              });
+            }
             Array.from(tr.children).forEach((cell, idx) => {
               if (idx > 0 && idx < headers.length && (cell.tagName === 'TD' || cell.tagName === 'TH')) {
                 cell.setAttribute('data-label', headers[idx]);
@@ -11829,6 +11946,9 @@
       if (langToggleBtn) {
         langToggleBtn.addEventListener('click', () => setTimeout(initResponsiveTables, 0));
       }
+      document.querySelectorAll('#sessionMapBtns .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(initResponsiveTables, 0));
+      });
     })();
   </script>
 </body>
