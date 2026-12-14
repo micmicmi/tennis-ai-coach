@@ -5318,14 +5318,15 @@
       .header-actions {
         gap: 0.35rem;
       }
+
+      .header-actions a[data-app-launch],
+      .header-actions .btn[data-video-modal] {
+        display: none;
+      }
     }
 
     @media (max-width: 480px) {
       .header-subtitle-text {
-        display: none;
-      }
-
-      .header-actions .btn[data-video-modal] {
         display: none;
       }
     }
@@ -5434,6 +5435,8 @@
   <header class="fixed-header">
     <div class="header-inner">
       <div class="header-brand-group">
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="תפריט פרקים"
+          aria-expanded="false" aria-controls="desktopSubnav">☰</button>
         <div class="brand-logo-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9"></circle>
@@ -5455,8 +5458,6 @@
           לאפליקציה</a>
         <button type="button" id="langToggle" class="btn btn-secondary btn-sm"
           aria-label="Switch language to English">EN</button>
-        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="תפריט פרקים"
-          aria-expanded="false" aria-controls="desktopSubnav">☰</button>
       </div>
     </div>
   </header>
@@ -11031,80 +11032,6 @@
           { id: 'זוג 3', type: 'Forehand', frames: '99 ← 127', dt: '0.934 s', speed: '7.71 km/h', u: 0.620, v: 0.997 },
           { id: 'זוג 4', type: 'Forehand', frames: '139 ← 166', dt: '0.901 s', speed: '7.99 km/h', u: 0.643, v: 0.992 },
           { id: 'זוג 5', type: 'Forehand', frames: '179 ← 192', dt: '0.434 s', speed: '16.60 km/h', u: 0.589, v: 0.537 },
-          { id: 'זוג 6', type: 'Forehand', frames: '215 ← 226', dt: '0.367 s', speed: '19.62 km/h ★', u: 0.544, v: 0.311 },
-          { id: 'זוג 7', type: 'Forehand', frames: '253 ← 265', dt: '0.400 s', speed: '17.99 km/h', u: 0.601, v: 0.335 },
-          { id: 'זוג 8', type: 'Forehand', frames: '403 ← 420', dt: '0.567 s', speed: '12.70 km/h', u: 0.521, v: 0.480 },
-          { id: 'זוג 9', type: 'Backhand', frames: '440 ← 465', dt: '0.834 s', speed: '8.63 km/h', u: 0.048, v: 0.528 }
-        ]
-      },
-      s06: {
-        meta: 'session06 · Train · 2.0m · 23 ממופים',
-        shots: [
-          { id: 'זוג 1', type: 'Forehand', frames: '12 ← 27', dt: '0.500 s', speed: '14.40 km/h', u: 0.619, v: 0.527 },
-          { id: 'זוג 2', type: 'Forehand', frames: '46 ← 65', dt: '0.633 s', speed: '11.37 km/h', u: 0.680, v: 0.207 },
-          { id: 'זוג 4', type: 'Forehand', frames: '130 ← 144', dt: '0.467 s', speed: '15.43 km/h', u: 0.635, v: 0.049 },
-          { id: 'זוג 5', type: 'Forehand', frames: '180 ← 190', dt: '0.333 s', speed: '21.60 km/h', u: 0.553, v: 0.224 },
-          { id: 'זוג 6', type: 'Forehand', frames: '213 ← 225', dt: '0.400 s', speed: '18.00 km/h', u: 0.717, v: 0.203 },
-          { id: 'זוג 9', type: 'Forehand', frames: '325 ← 336', dt: '0.367 s', speed: '19.64 km/h', u: 0.374, v: 0.210 },
-          { id: 'זוג 11', type: 'Forehand', frames: '401 ← 429', dt: '0.933 s', speed: '7.72 km/h', u: 0.807, v: 0.990 },
-          { id: 'זוג 12', type: 'Backhand', frames: '441 ← 452', dt: '0.367 s', speed: '19.64 km/h', u: 0.554, v: 0.271 },
-          { id: 'זוג 17', type: 'Backhand', frames: '664 ← 678', dt: '0.467 s', speed: '15.43 km/h', u: 0.584, v: 0.644 },
-          { id: 'זוג 18', type: 'Forehand', frames: '693 ← 712', dt: '0.633 s', speed: '11.37 km/h', u: 0.935, v: 0.398 },
-          { id: 'זוג 19', type: 'Backhand', frames: '730 ← 738', dt: '0.267 s', speed: '27.01 km/h ★', u: 0.834, v: 0.398 },
-          { id: 'זוג 23', type: 'Backhand', frames: '872 ← 887', dt: '0.500 s', speed: '14.40 km/h', u: 0.331, v: 0.245 },
-          { id: 'זוג 24', type: 'Forehand', frames: '910 ← 923', dt: '0.433 s', speed: '16.62 km/h', u: 0.680, v: 0.325 }
-        ]
-      }
-    };
-
-    function renderWallSession(key) {
-      currentWallSessionKey = key;
-      const en = reportIsEn();
-      const data = wallSessions[key];
-      document.getElementById('wallSessionMeta').textContent = en
-        ? data.meta.replace('ממופים', 'mapped')
-        : data.meta;
-      const dotsGroup = document.getElementById('wallDotsGroup');
-      const tbody = document.getElementById('wallTableBody');
-      dotsGroup.innerHTML = '';
-      tbody.innerHTML = '';
-
-      data.shots.forEach((s, idx) => {
-        const shotId = en ? s.id.replace(/^זוג\s+/, 'Pair ') : s.id;
-        const shotFrames = en ? s.frames.replace('←', '→') : s.frames;
-        const tr = document.createElement('tr');
-        tr.dataset.idx = idx;
-        tr.innerHTML = `
-          <td><strong>${shotId}</strong></td>
-          <td><span class="badge ${s.type === 'Forehand' ? 'badge-ok' : 'badge-info'}">${s.type}</span></td>
-          <td style="white-space:nowrap;">${shotFrames}</td>
-          <td class="mono">${s.dt}</td>
-          <td class="mono"><strong>${s.speed}</strong></td>
-          ${s.u !== null ? `<td class="mono">(${s.u.toFixed(3)}, ${s.v.toFixed(3)})</td>` : `<td>${en ? 'No coords' : 'ללא מיקום'}</td>`}
-        `;
-        tr.style.cursor = 'pointer';
-        tr.addEventListener('click', () => highlightShot(idx));
-        tbody.appendChild(tr);
-
-        if (s.u !== null && s.v !== null) {
-          const cx = Math.max(8, Math.min(312, s.u * 320));
-          const cy = Math.max(8, Math.min(232, s.v * 240));
-          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          circle.setAttribute('cx', cx);
-          circle.setAttribute('cy', cy);
-          circle.setAttribute('r', '6');
-          circle.setAttribute('fill', s.type === 'Forehand' ? '#34d399' : '#38bdf8');
-          circle.setAttribute('stroke', '#0f172a');
-          circle.setAttribute('stroke-width', '2');
-          circle.classList.add('shot-dot');
-          circle.dataset.idx = idx;
-          circle.innerHTML = `<title>${shotId} · ${s.type} · ${s.speed}</title>`;
-          circle.addEventListener('click', () => highlightShot(idx));
-          dotsGroup.appendChild(circle);
-        }
-      });
-    }
-
     function highlightShot(idx) {
       document.querySelectorAll('#wallTableBody tr').forEach(tr => {
         tr.classList.toggle('row-highlight', parseInt(tr.dataset.idx, 10) === idx);
