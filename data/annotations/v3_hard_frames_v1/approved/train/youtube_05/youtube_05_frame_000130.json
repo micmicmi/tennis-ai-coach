@@ -1,0 +1,43 @@
+{
+  "status": "approved_by_user",
+  "annotator": "user",
+  "source_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000130.png",
+  "source_image_sha256": "4c4d98085ed81481fba06845bbc02b83bf5f6e1efdd2cb98a211f064d64413fb",
+  "split": "train",
+  "source_group": "youtube_05",
+  "clip_id": "youtube_05",
+  "frame": 130,
+  "width": 1080,
+  "height": 1920,
+  "selection_reason": "no_ball_mid_rally",
+  "coordinate_format": "xyxy_pixels",
+  "boxes": [
+    {
+      "class": "tennis_racket",
+      "xyxy": [
+        544,
+        778,
+        784,
+        898
+      ]
+    },
+    {
+      "class": "player",
+      "xyxy": [
+        321,
+        720,
+        558,
+        1488
+      ]
+    },
+    {
+      "class": "tennis_ball",
+      "xyxy": [
+        685,
+        854,
+        715,
+        877
+      ]
+    }
+  ]
+}

@@ -1,8 +1,22 @@
-# תמונת מצב — מעודכן ל־13.12.2026
+# תמונת מצב — מעודכן ל־14.12.2026
 
 סרטוני המקור בתיקיית `data/incoming` מוספרו YouTube 01–12, כולל שתי גרסאות לסרטון 06. [מיפוי שמות ומזהי מקור](YOUTUBE_VIDEO_INDEX.md).
 
+## תוכנית המשך מאושרת (`14.12.2026` — ביצוע אפשרויות 2 + 1)
+
+1. **אפשרות 2 — אבחון שורש `youtube_01b` (`+3 FP`) ו־Threshold Sweep על מטמון `v3` (ללא GPU):** ניתוח 3 מגעי השווא הנוספים ב־`youtube_01b` וה־`+1 FP` ב־`youtube_04_test` מתוך המטמון השמור `outputs/stage34_v3_eval_20261214/detections_conf015/`, ובדיקה אם העלאת סף הביטחון (`conf=0.55` או `0.60`) ב־`v3` משחזרת את דיוק `youtube_all_4` בלי לפגוע ב־`indoor_all_7` ובסינון המסיחים.
+2. **אפשרות 1 — אימון המשך עדין `v3b` ישירות ממשקלי `v2` (`2fed23dd...`):** יצירת `scripts/train_hard_frames_v3b.py` בקצב למידה נמוך (`lr=2e-5`, `lr_encoder=2e-6`, `12–15` אפוקים, `patience=4`) על דאטהסט `youtube_hard_frames_combined_v3` הקיים (`222` אימון / `80` אימות), ייצוא ONNX והערכת Zero-Regression Gate מלאה על 11 סרטוני ה־GT + מבחן מסיחים; ורק לאחר `GO` מאומת: קידום לייצור, בניית `TensorRT FP16` + `INT8` לענן, ופתיחה חד־פעמית של המבחן השמור `youtube_07.mp4`.
+
 ## השלבים הבאים שסוכמו
+
+- **שלב 34 (הושלם כניסוי מחקרי — `14.12.2026`, `ADR-040`, החלטה: `REVIEW / NO-GO` לייצור מיידי — `v2` נשאר בייצור):**
+  - **כרייה, תיוג ומערך גרסתי (`youtube_hard_frames_combined_v3`):** נכרו ותויגו ואושרו `68/68` פריימים קשים (`48 train / 20 valid`, `scripts/prepare_v3_hard_frames.py` + `annotate_v3_hard_frames.py`) ואוחדו ל־**`222` אימון (`493` תיבות) / `80` אימות (`212` תיבות)** (`scripts/build_hard_frames_dataset_v3.py`, [manifest](../data/manifests/youtube_hard_frames_combined_v3_manifest.json)). הסרטון `video_04_test_target.mp4` (`SHA256 265f24a37081...`) זוהה כזהה ל־`youtube_04_test` ונשאר נעול במבחן השמור לצד `session05`, `session07` ו־`youtube_07.mp4`; `video_03` ו־`youtube_10_rallies` הושארו באימות בלבד.
+  - **אימון מקומי וייצוא ONNX (`scripts/train_hard_frames_v3.py`):** אומן על `GTX 1660 SUPER` ממשקלי Roboflow `v0` (`71f7d65c...`), עצירה מוקדמת באפוק `13/20` (`patience=5`), שיא EMA `mAP@50:95 = 0.7534`, `mAP@50 = 96.47%`; יוצא ל־`rfdetr_small_v3.onnx` (`SHA256 42c7108f...`).
+  - **הערכה על 11 סרטוני GT + מבחן מסיחים (`scripts/eval_v3_vs_v2_all_gt.py`, [results.json](../outputs/stage34_v3_eval_20261214/results.json), `tol=5`, מלא + אודיו):**
+    - **במבחן העומס (`conf >= 0.50`):** `youtube_06_1024p` ירד מ־`86 → 3` ריבוי כדורים (`-96.5%`) ומ־`164 → 45` פגיעות סטטיות (`-72.6%`); ב־`youtube_10_rally_01/08/14` (רוחב שלא נראה באימון) **זיהויי נעליים נעלמו מ־`114 / 148 / 27` ל־`0 / 0 / 0` (`-100%`)**, וריבוי/סטטי ירדו ב־`72–97%`.
+    - **בפנים (`indoor_all_7` + `session07_holdout`):** הקיר עלה (`78.0% → 78.7%`), הזיווג עלה (`63.1% → 64.9%`), `session05_test` קיר קפץ (`72.7% → 83.3%`), ו־`session07_holdout` שמר **`0.0%`** רגרסיה (`93.3% W / 71.4% P`).
+    - **חסם `NO-GO` בסרטוני YouTube האנכיים (`youtube_all_4`):** `C 82.5% → 75.8% (-6.78%, +4 FP)`, `W 84.4% → 71.9% (-12.50%)`, `P 79.3% → 66.7% (-12.64%)`, בעיקר בשל `+3 FP` מגעים ב־`youtube_01b` (ו־`+1 FP` ב־`youtube_04_test`, שבו `Pairs` נשמר `80.0%`).
+  - **דוח המחקר (`reports/process/index_new.html` + `index_new_en.js`):** יומן השלבים עודכן ל־**33 שלבים** (נוסף **שלב 33** עם 2 טבלאות ההשוואה, פסקת המסקנות והשורה התחתונה).
 
 - **שלב 33 (הוטמע ואומת במלואו — `13.12.2026`, `ADR-039`): ניסוי והטמעת `ByteTrack-2Stage (Raw)` המותנה לקירות קרובים (`coverage >= 0.42`):**
   - **ניסוי Ablation מבודד (`scripts/eval_bytetrack_ablation.py`, [results.json](../outputs/bytetrack_ablation_20261213/results.json)):** כל 11 סרטוני ה־GT (`7,516` פריימים) הורצו ב־`TensorRT FP16` בסף `conf >= 0.15` ונבדקו 5 זרועות (`baseline_050`, `bytetrack_iou`, `bytetrack_dist`, `bytetrack_dist_wall_only`, `bytetrack_dist_no_decoy`).

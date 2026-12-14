@@ -1,0 +1,25 @@
+{
+  "status": "approved_by_user",
+  "annotator": "user",
+  "source_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_08_frame_000209.png",
+  "source_image_sha256": "ccd988003f137836c910137911ea8b3de0a05849f329d82916406f2f3532fbcd",
+  "split": "train",
+  "source_group": "youtube_08_rallies",
+  "clip_id": "youtube_08_rally_08",
+  "frame": 209,
+  "width": 1920,
+  "height": 1080,
+  "selection_reason": "persistent_static_decoy",
+  "coordinate_format": "xyxy_pixels",
+  "boxes": [
+    {
+      "class": "player",
+      "xyxy": [
+        782,
+        205,
+        1020,
+        696
+      ]
+    }
+  ]
+}

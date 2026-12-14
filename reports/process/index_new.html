@@ -5301,7 +5301,7 @@
       <a href="#youtube-training" class="subnav-link"><span class="subnav-idx">08</span> סבב נוסף</a>
       <a href="#product-ux" class="subnav-link"><span class="subnav-idx">09</span> זיהוי בסביבות</a>
       <a href="#roadmap" class="subnav-link"><span class="subnav-idx">10</span> המשך עבודה</a>
-      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 32 שלבים</a>
+      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 33 שלבים</a>
     </div>
   </nav>
 
@@ -9752,18 +9752,18 @@
       </div>
     </section>
 
-    <!-- APPENDIX · 28-STAGE LOG (moved from former chapter 07; collapsed by default for progressive disclosure) -->
+    <!-- APPENDIX · 33-STAGE LOG (moved from former chapter 07; collapsed by default for progressive disclosure) -->
     <section class="section-card" id="journey" aria-labelledby="journey-title">
       <div class="section-header">
         <div>
           <span class="section-step-num">נספח · יומן המחקר</span>
-          <h2 id="journey-title">יומן 32 השלבים, למי שרוצה את הפירוט המלא</h2>
+          <h2 id="journey-title">יומן 33 השלבים, למי שרוצה את הפירוט המלא</h2>
           <p>כל שלב הוא ניסוי עם תוצאה, החלטה וגבול. הפרקים מסוכמים כאן; המשך הפירוט נפתח בלחיצה.</p>
         </div>
       </div>
 
       <details class="accordion test-review-details" id="journey-log-details">
-        <summary>פתיחת היומן המלא · שלבים 01–32</summary>
+        <summary>פתיחת היומן המלא · שלבים 01–33</summary>
         <div class="accordion" id="journeyAccordion" style="padding-right: 0;">
           <div class="acc-item">
             <button class="acc-trigger">
@@ -10356,6 +10356,103 @@
                 <div class="acc-pill-box"><strong>אימות מלא:</strong> <span class="mono">20/20</span> בדיקות יחידה
                   (<code>test_bytetrack_ball.py</code>) ו־<code>ruff</code> עברו; סך ה־GT (<code>all_11</code>) עלה
                   ל־<span class="mono">C 74.6% · W 75.7% · P 64.1%</span>.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger">
+              <span class="acc-left"><span class="acc-stage">שלב 33</span><span class="acc-title">סבב אימון <span class="mono">RF-DETR Small v3</span> מונחה־נתונים (<span class="mono">68</span> פריימים קשים) והערכת <span class="mono">Zero-Regression Gate</span></span></span>
+              <span class="acc-chevron">▾</span>
+            </button>
+            <div class="acc-content">
+              <p><strong>למה אימנו את <code>v3</code> ומה נבדק?</strong> כדי להעלים זיהויי שווא של נעליים, מטרות קיר סטטיות וכדורים כפולים בסרטונים חדשים ובצילום רוחב מבלי לשבור סשנים קיימים. מתוך סרטוני אימון ייעודיים נכרו ואושרו <span class="mono">68</span> פריימים קשים (<span class="mono">48</span> אימון / <span class="mono">20</span> אימות) שאוחדו למערך <code>youtube_hard_frames_combined_v3</code> (<span class="mono">222</span> תמונות אימון / <span class="mono">80</span> אימות), תוך שמירת המבחנים השמורים <code>session05</code>, <code>session07</code>, <code>video_04_test_target</code> (=<code>youtube_04_test</code>) ו־<code>youtube_07</code> נעולים לחלוטין. האימון ממשקלי Roboflow המקוריים (<code>v0</code>) עצר מוקדם באפוק <span class="mono">13/20</span> (<span class="mono">96.47% EMA mAP@50</span>), אך נמדד מול <code>v2</code> על כל 11 סרטוני ה־GT ועל 4 סרטוני עומס מסיחים.</p>
+              <div class="table-wrap" style="margin:0.75rem 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>קבוצת מבחן (<code>tol=5</code>, מלא + אודיו)</th>
+                      <th><code>v2</code> (ייצור פעיל)</th>
+                      <th><code>v3</code> (מועמד)</th>
+                      <th>שורה תחתונה</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>סשנים ביתיים · <code>indoor_all_7</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">מגעים · פגיעות קיר · זיווג</span></td>
+                      <td class="mono">C 71.2% · W 78.0% · P 63.1%</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">C 68.1% · W 78.7% · P 64.9%</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">+1.8% Pairs F1</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>מבחן שמור ביתי · <code>session05_test</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span></td>
+                      <td class="mono">W 72.7% · P 72.7%</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">W 83.3% · P 72.7%</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">+10.6% Walls F1</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>מבחן שמור ביתי · <code>session07_holdout</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span></td>
+                      <td class="mono">W 93.3% · P 71.4%</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">W 93.3% · P 71.4%</strong></td>
+                      <td><span class="badge badge-info" dir="ltr">0 שינוי (אפס רגרסיה)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>קירות רחוקים · <code>youtube_all_4</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">מגעים · פגיעות קיר · זיווג</span></td>
+                      <td class="mono">C 82.5% · W 84.4% · P 79.3%</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">C 75.8% · W 71.9% · P 66.7%</strong></td>
+                      <td><span class="badge badge-err" dir="ltr">-12.6% Pairs (+4 FP)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>מבחן שמור YouTube · <code>youtube_04_test</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span></td>
+                      <td class="mono">W 80.0% · P 80.0%</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">W 72.7% · P 80.0%</strong></td>
+                      <td><span class="badge badge-warn" dir="ltr">Pairs 80.0% · +1 FP</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-wrap" style="margin:0.75rem 0;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>סרטון מבחן מסיחים (ללא GT, <span class="mono">conf &gt;= 0.50</span>)</th>
+                      <th><code>v2</code> (ייצור פעיל)</th>
+                      <th><code>v3</code> (מועמד)</th>
+                      <th>שורה תחתונה</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong><code>YouTube 06 · 1024p</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">ריבוי כדורים · מטרות סטטיות</span></td>
+                      <td class="mono">86 ריבוי · 164 סטטי</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">3 ריבוי · 45 סטטי</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">-96.5% ריבוי · -72.6% סטטי</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><code>YouTube 10 · ראלי 01</code> (רוחב)</strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">זיהויי נעליים · ריבוי כדורים</span></td>
+                      <td class="mono">114 נעליים · 144 ריבוי</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">0 נעליים · 65 ריבוי</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">-100% נעליים</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><code>YouTube 10 · ראלי 08</code> (רוחב)</strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">זיהויי נעליים · ריבוי · סטטי</span></td>
+                      <td class="mono">148 נעליים · 103 ריבוי · 127 סטטי</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">0 נעליים · 3 ריבוי · 22 סטטי</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">-100% נעליים · -97% ריבוי</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><code>YouTube 10 · ראלי 14</code> (רוחב)</strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">זיהויי נעליים · ריבוי · סטטי</span></td>
+                      <td class="mono">27 נעליים · 164 ריבוי · 291 סטטי</td>
+                      <td><strong class="mono" style="font-size:0.95rem;">0 נעליים · 5 ריבוי · 28 סטטי</strong></td>
+                      <td><span class="badge badge-ok" dir="ltr">-100% נעליים · -90% סטטי</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>מסקנות מסבב האימון <code>v3</code>:</strong> הנתונים החדשים פתרו את בעיית המסיחים בצורה דרמטית — ניקוי מוחלט של זיהויי נעליים בסרטוני רוחב שלא נראו באימון (<span class="mono">114 / 148 / 27 → 0</span>) והפחתה של <span class="mono">72%–97%</span> במטרות קיר סטטיות וריבוי כדורים, תוך שיפור בבית (<span class="mono">+1.8% Pairs</span>) ואפס רגרסיה ב־<code>session07_holdout</code>. עם זאת, אימון מחדש מנקודת האפס (<code>v0</code>) כשחלק ניכר מהפריימים החדשים הם צילום רוחב <span class="mono">1920×1080</span> הטה את העצירה המוקדמת לטובת ניקוי מסיחי רוחב, והוסיף <span class="mono">+4 FP</span> מגעים בסרטוני האורך של YouTube (בעיקר <code>youtube_01b</code>), שגררו ירידת זיווג ב־<code>youtube_all_4</code>.</p>
+              <div class="acc-meta-grid">
+                <div class="acc-pill-box"><strong>השורה התחתונה (<code>REVIEW / NO-GO</code>):</strong> שער אפס־הרגרסיה עצר קידום מיידי — <strong><code>v2</code> נשאר מודל הייצור הפעיל</strong> עד לשחזור דיוק סרטוני האורך ב־YouTube.</div>
+                <div class="acc-pill-box"><strong>תוכנית ההמשך (אפשרויות 2 + 1):</strong> אבחון ללא <bdi dir="ltr">GPU</bdi> של <code>youtube_01b</code> (<span class="mono">+3 FP</span>) ובדיקת סף ביטחון (<span class="mono">0.55/0.60</span>) על מטמון <code>v3</code>, ולאחר מכן אימון המשך עדין <code>v3b</code> ישירות ממשקלי <strong><code>v2</code></strong> (<code>lr=2e-5</code>) לשילוב שני היתרונות.</div>
               </div>
             </div>
           </div>

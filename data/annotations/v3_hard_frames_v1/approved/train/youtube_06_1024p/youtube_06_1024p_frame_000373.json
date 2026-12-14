@@ -1,0 +1,34 @@
+{
+  "status": "approved_by_user",
+  "annotator": "user",
+  "source_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000373.png",
+  "source_image_sha256": "79c3f16118e3b81997c3e2eaa88d72642df16d8b37e3a4991a97244610892496",
+  "split": "train",
+  "source_group": "youtube_06_1024p",
+  "clip_id": "youtube_06_1024p",
+  "frame": 373,
+  "width": 576,
+  "height": 1024,
+  "selection_reason": "shoe_area",
+  "coordinate_format": "xyxy_pixels",
+  "boxes": [
+    {
+      "class": "player",
+      "xyxy": [
+        339,
+        542,
+        488,
+        930
+      ]
+    },
+    {
+      "class": "tennis_ball",
+      "xyxy": [
+        493,
+        625,
+        507,
+        644
+      ]
+    }
+  ]
+}

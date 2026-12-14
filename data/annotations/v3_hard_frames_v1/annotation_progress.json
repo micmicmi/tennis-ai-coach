@@ -1,0 +1,805 @@
+{
+  "total": 68,
+  "approved": 68,
+  "remaining": 0,
+  "by_split": {
+    "train": {
+      "total": 48,
+      "approved": 48,
+      "remaining": 0
+    },
+    "validation": {
+      "total": 20,
+      "approved": 20,
+      "remaining": 0
+    }
+  },
+  "by_source_group": {
+    "youtube_01_02_missed_walls": {
+      "split": "train",
+      "total": 8,
+      "approved": 8,
+      "remaining": 0
+    },
+    "youtube_05": {
+      "split": "train",
+      "total": 10,
+      "approved": 10,
+      "remaining": 0
+    },
+    "youtube_06_1024p": {
+      "split": "train",
+      "total": 12,
+      "approved": 12,
+      "remaining": 0
+    },
+    "youtube_08_rallies": {
+      "split": "train",
+      "total": 18,
+      "approved": 18,
+      "remaining": 0
+    },
+    "youtube_03_hard_frames": {
+      "split": "validation",
+      "total": 8,
+      "approved": 8,
+      "remaining": 0
+    },
+    "youtube_10_rallies": {
+      "split": "validation",
+      "total": 12,
+      "approved": 12,
+      "remaining": 0
+    }
+  },
+  "frames": [
+    {
+      "id": "youtube_01_frame_000485",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_01",
+      "frame": 485,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_01_frame_000485.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_01_frame_000485.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_01_frame_000848",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_01",
+      "frame": 848,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_01_frame_000848.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_01_frame_000848.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_02_frame_000044",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_02",
+      "frame": 44,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_02_frame_000044.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_02_frame_000044.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_02_frame_000098",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_02",
+      "frame": 98,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_02_frame_000098.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_02_frame_000098.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_02_frame_000149",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_02",
+      "frame": 149,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_02_frame_000149.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_02_frame_000149.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_02_frame_000254",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_02",
+      "frame": 254,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_02_frame_000254.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_02_frame_000254.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_02_frame_000409",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_02",
+      "frame": 409,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_02_frame_000409.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_02_frame_000409.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_02_frame_000467",
+      "split": "train",
+      "source_group": "youtube_01_02_missed_walls",
+      "clip_id": "youtube_02",
+      "frame": 467,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_02_frame_000467.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_01_02_missed_walls/youtube_02_frame_000467.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000005",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 5,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000005.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000005.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000020",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 20,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000020.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000020.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000036",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 36,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000036.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000036.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000053",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 53,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000053.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000053.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000084",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 84,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000084.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000084.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000102",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 102,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000102.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000102.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000130",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 130,
+      "reason": "no_ball_mid_rally",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000130.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000130.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000147",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 147,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000147.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000147.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000162",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 162,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000162.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000162.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_05_frame_000188",
+      "split": "train",
+      "source_group": "youtube_05",
+      "clip_id": "youtube_05",
+      "frame": 188,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_05/youtube_05_frame_000188.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_05/youtube_05_frame_000188.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000020",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 20,
+      "reason": "no_ball_mid_rally",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000020.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000020.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000039",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 39,
+      "reason": "no_ball_mid_rally",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000039.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000039.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000084",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 84,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000084.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000084.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000125",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 125,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000125.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000125.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000181",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 181,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000181.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000181.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000220",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 220,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000220.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000220.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000253",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 253,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000253.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000253.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000304",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 304,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000304.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000304.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000320",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 320,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000320.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000320.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000348",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 348,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000348.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000348.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000373",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 373,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000373.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000373.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_06_1024p_frame_000397",
+      "split": "train",
+      "source_group": "youtube_06_1024p",
+      "clip_id": "youtube_06_1024p",
+      "frame": 397,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_06_1024p/youtube_06_1024p_frame_000397.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_06_1024p/youtube_06_1024p_frame_000397.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_01_frame_000066",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_01",
+      "frame": 66,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_01_frame_000066.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_01_frame_000066.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_01_frame_000094",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_01",
+      "frame": 94,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_01_frame_000094.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_01_frame_000094.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_01_frame_000228",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_01",
+      "frame": 228,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_01_frame_000228.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_01_frame_000228.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_04_frame_000092",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_04",
+      "frame": 92,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_04_frame_000092.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_04_frame_000092.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_04_frame_000107",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_04",
+      "frame": 107,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_04_frame_000107.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_04_frame_000107.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_04_frame_000327",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_04",
+      "frame": 327,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_04_frame_000327.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_04_frame_000327.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_08_frame_000209",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_08",
+      "frame": 209,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_08_frame_000209.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_08_frame_000209.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_08_frame_000269",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_08",
+      "frame": 269,
+      "reason": "no_ball_mid_rally",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_08_frame_000269.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_08_frame_000269.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_08_frame_000441",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_08",
+      "frame": 441,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_08_frame_000441.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_08_frame_000441.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_16_frame_000014",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_16",
+      "frame": 14,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_16_frame_000014.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_16_frame_000014.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_16_frame_000200",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_16",
+      "frame": 200,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_16_frame_000200.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_16_frame_000200.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_16_frame_000420",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_16",
+      "frame": 420,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_16_frame_000420.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_16_frame_000420.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_22_frame_000052",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_22",
+      "frame": 52,
+      "reason": "no_ball_mid_rally",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_22_frame_000052.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_22_frame_000052.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_22_frame_000124",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_22",
+      "frame": 124,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_22_frame_000124.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_22_frame_000124.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_22_frame_000273",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_22",
+      "frame": 273,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_22_frame_000273.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_22_frame_000273.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_27_frame_000023",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_27",
+      "frame": 23,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_27_frame_000023.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_27_frame_000023.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_27_frame_000153",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_27",
+      "frame": 153,
+      "reason": "no_ball_mid_rally",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_27_frame_000153.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_27_frame_000153.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_08_rally_27_frame_000292",
+      "split": "train",
+      "source_group": "youtube_08_rallies",
+      "clip_id": "youtube_08_rally_27",
+      "frame": 292,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_08_rallies/youtube_08_rally_27_frame_000292.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/train/youtube_08_rallies/youtube_08_rally_27_frame_000292.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000007",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 7,
+      "reason": "no_ball_mid_rally",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000007.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000007.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000056",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 56,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000056.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000056.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000088",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 88,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000088.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000088.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000138",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 138,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000138.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000138.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000153",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 153,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000153.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000153.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000187",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 187,
+      "reason": "missed_gt_wall",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000187.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000187.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000229",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 229,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000229.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000229.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_03_frame_000249",
+      "split": "validation",
+      "source_group": "youtube_03_hard_frames",
+      "clip_id": "youtube_03",
+      "frame": 249,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000249.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_03_hard_frames/youtube_03_frame_000249.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_01_frame_000029",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_01",
+      "frame": 29,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_01_frame_000029.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_01_frame_000029.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_01_frame_000090",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_01",
+      "frame": 90,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_01_frame_000090.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_01_frame_000090.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_01_frame_000137",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_01",
+      "frame": 137,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_01_frame_000137.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_01_frame_000137.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_01_frame_000165",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_01",
+      "frame": 165,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_01_frame_000165.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_01_frame_000165.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_08_frame_000058",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_08",
+      "frame": 58,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_08_frame_000058.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_08_frame_000058.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_08_frame_000128",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_08",
+      "frame": 128,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_08_frame_000128.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_08_frame_000128.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_08_frame_000330",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_08",
+      "frame": 330,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_08_frame_000330.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_08_frame_000330.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_08_frame_000443",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_08",
+      "frame": 443,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_08_frame_000443.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_08_frame_000443.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_14_frame_000010",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_14",
+      "frame": 10,
+      "reason": "persistent_static_decoy",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_14_frame_000010.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_14_frame_000010.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_14_frame_000202",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_14",
+      "frame": 202,
+      "reason": "shoe_area",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_14_frame_000202.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_14_frame_000202.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_14_frame_000236",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_14",
+      "frame": 236,
+      "reason": "low_conf_ball",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_14_frame_000236.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_14_frame_000236.json",
+      "status": "approved_by_user"
+    },
+    {
+      "id": "youtube_10_rally_14_frame_000294",
+      "split": "validation",
+      "source_group": "youtube_10_rallies",
+      "clip_id": "youtube_10_rally_14",
+      "frame": 294,
+      "reason": "multiple_balls",
+      "clean_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_10_rallies/youtube_10_rally_14_frame_000294.png",
+      "annotation": "data/annotations/v3_hard_frames_v1/approved/validation/youtube_10_rallies/youtube_10_rally_14_frame_000294.json",
+      "status": "approved_by_user"
+    }
+  ]
+}

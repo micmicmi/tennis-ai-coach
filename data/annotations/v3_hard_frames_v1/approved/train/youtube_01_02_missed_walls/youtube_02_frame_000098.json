@@ -1,0 +1,43 @@
+{
+  "status": "approved_by_user",
+  "annotator": "user",
+  "source_image": "outputs/stage34_v3_mining_20261214/frames/train/youtube_01_02_missed_walls/youtube_02_frame_000098.png",
+  "source_image_sha256": "6a276033e3bad1c4d957d3112394d4598c105728ccc9491cc416a8d81f8d7b55",
+  "split": "train",
+  "source_group": "youtube_01_02_missed_walls",
+  "clip_id": "youtube_02",
+  "frame": 98,
+  "width": 1080,
+  "height": 1920,
+  "selection_reason": "missed_gt_wall",
+  "coordinate_format": "xyxy_pixels",
+  "boxes": [
+    {
+      "class": "tennis_racket",
+      "xyxy": [
+        0,
+        789,
+        169,
+        1001
+      ]
+    },
+    {
+      "class": "player",
+      "xyxy": [
+        45,
+        690,
+        425,
+        1549
+      ]
+    },
+    {
+      "class": "tennis_ball",
+      "xyxy": [
+        829,
+        763,
+        844,
+        786
+      ]
+    }
+  ]
+}

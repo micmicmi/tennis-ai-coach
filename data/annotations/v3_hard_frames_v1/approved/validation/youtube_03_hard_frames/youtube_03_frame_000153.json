@@ -1,0 +1,43 @@
+{
+  "status": "approved_by_user",
+  "annotator": "user",
+  "source_image": "outputs/stage34_v3_mining_20261214/frames/validation/youtube_03_hard_frames/youtube_03_frame_000153.png",
+  "source_image_sha256": "2eb6efda2e7415e249fe5c8ca033ecc460d7a88b8401a3c2d2f99d1696509cdb",
+  "split": "validation",
+  "source_group": "youtube_03_hard_frames",
+  "clip_id": "youtube_03",
+  "frame": 153,
+  "width": 720,
+  "height": 1280,
+  "selection_reason": "multiple_balls",
+  "coordinate_format": "xyxy_pixels",
+  "boxes": [
+    {
+      "class": "player",
+      "xyxy": [
+        0,
+        506,
+        316,
+        1147
+      ]
+    },
+    {
+      "class": "tennis_racket",
+      "xyxy": [
+        182,
+        401,
+        285,
+        678
+      ]
+    },
+    {
+      "class": "tennis_ball",
+      "xyxy": [
+        465,
+        748,
+        480,
+        765
+      ]
+    }
+  ]
+}
