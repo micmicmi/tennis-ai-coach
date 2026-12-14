@@ -9173,7 +9173,7 @@
           <div class="tab-panel active" id="current-ball-status">
             <p style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 0.75rem;">
               למה רק <span class="mono">2</span> מתוך <span class="mono">25</span> זוגות נסגרו בהצלחה? הרצנו שלוש
-              בדיקות בידוד: אלגוריתם הזיווג עצמו תקין ב־<span class="mono">100%</span>, והבעיה היא בשלב הקודם —
+              בדיקות בידוד: אלגוריתם הזיווג עצמו תקין ב־<span class="mono">100%</span>, והבעיה היא בשלב הקודם -
               ב־<span class="mono">22/25</span> מקרים לא הגיעה אליו פגיעת קיר מזוהה:
             </p>
 
@@ -9701,7 +9701,8 @@
           <span class="section-step-num">10 · סיכום ביצוע וחזון המשך</span>
           <h2>החזון שהפך למימוש- והשלב הבא</h2>
           <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–32</span>
-            (היתוך אודיו, מעקב <code>ByteTrack</code> לקיר קרוב, תשתית <code>ONNX / TensorRT FP16</code> ומאמן מבוסס רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
+            (היתוך אודיו, מעקב <code>ByteTrack</code> לקיר קרוב, תשתית <code>ONNX / TensorRT FP16</code> ומאמן מבוסס
+            רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
             לצד צעד ההמשך הטבעי הבא.</p>
         </div>
       </div>
@@ -9711,8 +9712,11 @@
         <article class="phase-card phase-card--amber">
           <span class="phase-pill">Phase A · ✓ הוטמע בשלבים 28 ו־32</span>
           <h4>היתוך אודיו (<code>Audio Peaks</code>) ו־<code>ByteTrack</code> לקיר קרוב</h4>
-          <p>שחזור פגיעות קיר מאותות קול (<code>v3-E7</code>) הקפיץ את YouTube ל־<span
-              class="mono">84.4% F1</span> בקיר ו־<span class="mono">79.3% F1</span> בזיווג, ושכבת <code>ByteTrack-2Stage (Raw)</code> לקירות קרובים (<code>coverage &gt;= 0.42</code>) העלתה את הבית ל־<span class="mono">63.1%</span> זיווג ו־<span class="mono">93.3%</span> ב־<code>session07</code> (<span class="mono">0</span> רגרסיה). <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים וכדורים קטנים.
+          <p>שחזור פגיעות קיר מאותות קול (<code>v3-E7</code>) הקפיץ את YouTube ל־<span class="mono">84.4% F1</span> בקיר
+            ו־<span class="mono">79.3% F1</span> בזיווג, ושכבת <code>ByteTrack-2Stage (Raw)</code> לקירות קרובים
+            (<code>coverage &gt;= 0.42</code>) העלתה את הבית ל־<span class="mono">63.1%</span> זיווג ו־<span
+              class="mono">93.3%</span> ב־<code>session07</code> (<span class="mono">0</span> רגרסיה).
+            <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים וכדורים קטנים.
           </p>
         </article>
 
@@ -9722,7 +9726,8 @@
           <p>הגלאי יוצא ל־<code>ONNX</code> ו־<code>TensorRT FP16</code> עם קדם־עיבוד <span class="mono">LUT</span>
             וחפיפת פייפליין + <span class="mono">POSE_STRIDE=3</span>: עד <span class="mono">36.3 ms</span> (<span
               class="mono">27.1 FPS</span>, פי <span class="mono">1.86×</span> מ־<code>LocalDetector</code>).
-            <strong>המשך:</strong> הטמעת מצלמת אימון חיה מעל <bdi dir="ltr">WebSocket</bdi>, מצב <bdi dir="ltr">RTX Tensor Cores</bdi> והקלטת סשן חי לניתוח עומק.
+            <strong>המשך:</strong> הטמעת מצלמת אימון חיה מעל <bdi dir="ltr">WebSocket</bdi>, מצב <bdi dir="ltr">RTX
+              Tensor Cores</bdi> והקלטת סשן חי לניתוח עומק.
           </p>
         </article>
 
@@ -10211,7 +10216,9 @@
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>השורה התחתונה (ההישג):</strong> מעבר ל־<code>ONNX Runtime</code>
                   קיצץ <span class="mono">~37%</span> מזמן ההסקה ב־GPU מקומי (<span class="mono">1.59×</span>, עד <span
-                    class="mono">24.3 FPS</span>) ו־<span class="mono">1.14×</span> ב־CPU (עם קוונטיזציית <code>INT8</code> בענן ל־<span class="mono">43.0 MB</span>, פי <span class="mono">2.75×</span> קטן יותר ו־<span class="mono">+10%</span> מהיר יותר ב־CPU) ללא פגיעה בזיהוי, והופעל
+                    class="mono">24.3 FPS</span>) ו־<span class="mono">1.14×</span> ב־CPU (עם קוונטיזציית
+                  <code>INT8</code> בענן ל־<span class="mono">43.0 MB</span>, פי <span class="mono">2.75×</span> קטן
+                  יותר ו־<span class="mono">+10%</span> מהיר יותר ב־CPU) ללא פגיעה בזיהוי, והופעל
                   כברירת המחדל בענן ב־Hugging Face Spaces לצד שכבת האימון מבוססת הרצפים.</div>
                 <div class="acc-pill-box"><strong>הגבול:</strong> ב־<code>Python 3.14</code> המקומי
                   <code>onnxruntime-gpu 1.32</code> דורש <code>CUDA 13</code>; הרצת ה־GPU המואצת ב־<code>CUDA 12</code>
@@ -10270,14 +10277,16 @@
                 (<code>TensorRT → CUDA → CPU</code>). במקביל, במקום לחשב מחדש את המרת הצבע והנרמול ב־CPU בכל פריים,
                 שילבנו טבלת חיפוש מוכנה מראש (<code>_RGB_NORM_LUTS</code>) שקיצרה את הכנת התמונה מ־<span
                   class="mono">14.6 ms</span> ל־<strong class="mono">6.86 ms</strong> -בדיוק זהה (הפרש נומרי <span
-                  class="mono">0.0</span>).</p>
+                  class="mono">0.0</span>).
+              </p>
               <div class="acc-meta-grid">
                 <div class="acc-pill-box"><strong>התוצאה (60 פריימים מ־<code>home-session.mp4</code>):</strong>
                   <code>TensorRT FP16</code> הגיע ל־<strong class="mono">36.3 ms</strong> (<strong class="mono">27.1
                     FPS</strong>, <code>p95: 42.8 ms</code>, <span class="mono">9/9</span> כדורים,
                   <code>delta = 0.000</code>) -פי <strong class="mono">1.21×</strong> מ־CUDA FP32 (<span
                     class="mono">44.1 ms</span>) ופי <strong class="mono">1.86×</strong> מ־<code>LocalDetector</code>
-                  IPC (<span class="mono">67.7 ms</span>).</div>
+                  IPC (<span class="mono">67.7 ms</span>).
+                </div>
                 <div class="acc-pill-box"><strong>הגבול החומרתי:</strong> כרטיס <code>GTX 1660 SUPER</code> (ארכיטקטורת
                   Turing ללא ליבות Tensor) נעצר בתקרת <span class="mono">~27 FPS</span> (לעומת <span class="mono">45–60
                     FPS</span> בכרטיסי <code>RTX</code>), והפעלה חי של <code>RF-DETR + Pose</code> על CPU בענן נותרת
@@ -10303,7 +10312,8 @@
                 החלקת <code>Δvy</code>). בניסוי על 11 סרטוני ה־GT התגלה שב<strong>קירות רחוקים
                   (<code>YouTube</code>)</strong> טווח הביטחון הנמוך רווי ברעש רקע (<strong>NO-GO</strong>), ולכן השכבה
                 הופעלה רק ב<strong>קירות קרובים (<code>Indoor</code>, <code>coverage &gt;= 0.42</code>)</strong> -ופתרה
-                את פערי הטשטוש בבית עם <strong>0 רגרסיה בחוץ</strong>.</p>
+                את פערי הטשטוש בבית עם <strong>0 רגרסיה בחוץ</strong>.
+              </p>
               <div class="table-wrap" style="margin:0.75rem 0;">
                 <table class="data-table">
                   <thead>
@@ -10352,7 +10362,8 @@
                 <div class="acc-pill-box"><strong>הטמעה בייצור (<code>bytetrack_ball.py</code> +
                     <code>pipeline.py</code>):</strong> <code>ByteTrackBallFilter</code> מופעל רק כאשר
                   <code>wall_coverage_ratio &gt;= 0.42</code> באותו מעבר גלאי יחיד (<span class="mono">0 ms</span> תקורת
-                  GPU) -משלים סימטרי ל־<code>Wall-Crop</code> ו־<code>Audio Peaks</code> (<code>&lt; 0.42</code>).</div>
+                  GPU) -משלים סימטרי ל־<code>Wall-Crop</code> ו־<code>Audio Peaks</code> (<code>&lt; 0.42</code>).
+                </div>
                 <div class="acc-pill-box"><strong>אימות מלא:</strong> <span class="mono">20/20</span> בדיקות יחידה
                   (<code>test_bytetrack_ball.py</code>) ו־<code>ruff</code> עברו; סך ה־GT (<code>all_11</code>) עלה
                   ל־<span class="mono">C 74.6% · W 75.7% · P 64.1%</span>.</div>
@@ -10362,12 +10373,25 @@
 
           <div class="acc-item">
             <button class="acc-trigger">
-              <span class="acc-left"><span class="acc-stage">שלב 33</span><span class="acc-title">סבב אימון <span class="mono">RF-DETR Small v3</span> מונחה־נתונים (<span class="mono">68</span> פריימים קשים) והערכת <span class="mono">Zero-Regression Gate</span></span></span>
+              <span class="acc-left"><span class="acc-stage">שלב 33</span><span class="acc-title">סבב אימון <span
+                    class="mono">RF-DETR Small v3</span> מונחה־נתונים (<span class="mono">68</span> פריימים קשים) והערכת
+                  <span class="mono">Zero-Regression Gate</span></span></span>
               <span class="acc-chevron">▾</span>
             </button>
             <div class="acc-content">
-              <p><strong>למה אימנו את <code>v3</code> ומה נבדק?</strong> כדי להעלים זיהויי שווא של נעליים, מטרות קיר סטטיות וכדורים כפולים בסרטונים חדשים ובצילום רוחב מבלי לשבור סשנים קיימים. מתוך סרטוני אימון ייעודיים נכרו ואושרו <span class="mono">68</span> פריימים קשים (<span class="mono">48</span> אימון / <span class="mono">20</span> אימות) שאוחדו למערך <code>youtube_hard_frames_combined_v3</code> (<span class="mono">222</span> תמונות אימון / <span class="mono">80</span> אימות), תוך שמירת המבחנים השמורים <code>session05</code>, <code>session07</code>, <code>youtube_04_test</code> ו־<code>youtube_07</code> נעולים לחלוטין. האימון ממשקלי Roboflow המקוריים (<code>v0</code>) עצר מוקדם באפוק <span class="mono">13/20</span> (<span class="mono">96.47% EMA mAP@50</span>), אך נמדד מול <code>v2</code> על כל 11 סרטוני ה־GT ועל 4 סרטוני עומס מסיחים.</p>
-              <p style="margin:0.75rem 0 0.25rem; font-size:0.88rem; color:var(--text-muted);"><strong>מקרא מדדי <bdi dir="ltr">F1</bdi> בטבלה (טווח <bdi dir="ltr" class="mono">±5</bdi> פריימים):</strong> <strong class="mono">C</strong> = מגעי מחבט · <strong class="mono">W</strong> = פגיעות קיר · <strong class="mono">P</strong> = זיווג חבטה–קיר.</p>
+              <p><strong>למה אימנו את <code>v3</code> ומה נבדק?</strong> כדי להעלים זיהויי שווא של נעליים, מטרות קיר
+                סטטיות וכדורים כפולים בסרטונים חדשים ובצילום רוחב מבלי לשבור סשנים קיימים. מתוך סרטוני אימון ייעודיים
+                נכרו ואושרו <span class="mono">68</span> פריימים קשים (<span class="mono">48</span> אימון / <span
+                  class="mono">20</span> אימות) שאוחדו למערך <code>youtube_hard_frames_combined_v3</code> (<span
+                  class="mono">222</span> תמונות אימון / <span class="mono">80</span> אימות), תוך שמירת המבחנים השמורים
+                <code>session05</code>, <code>session07</code>, <code>youtube_04_test</code> ו־<code>youtube_07</code>
+                נעולים לחלוטין. האימון ממשקלי Roboflow המקוריים (<code>v0</code>) עצר מוקדם באפוק <span
+                  class="mono">13/20</span> (<span class="mono">96.47% EMA mAP@50</span>), אך נמדד מול <code>v2</code>
+                על כל 11 סרטוני ה־GT ועל 4 סרטוני עומס מסיחים.</p>
+              <p style="margin:0.75rem 0 0.25rem; font-size:0.88rem; color:var(--text-muted);"><strong>מקרא מדדי <bdi
+                    dir="ltr">F1</bdi> בטבלה (טווח <bdi dir="ltr" class="mono">±5</bdi> פריימים):</strong> <strong
+                  class="mono">C</strong> = מגעי מחבט · <strong class="mono">W</strong> = פגיעות קיר · <strong
+                  class="mono">P</strong> = זיווג חבטה–קיר.</p>
               <div class="table-wrap" style="margin:0.35rem 0 0.75rem;">
                 <table class="data-table">
                   <thead>
@@ -10380,31 +10404,41 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>סשנים ביתיים · <code>indoor_all_7</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">מגעים · פגיעות קיר · זיווג</span></td>
+                      <td><strong>סשנים ביתיים · <code>indoor_all_7</code></strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">מגעים · פגיעות קיר ·
+                          זיווג</span></td>
                       <td class="mono">C 71.2% · W 78.0% · P 63.1%</td>
                       <td><strong class="mono" style="font-size:0.95rem;">C 68.1% · W 78.7% · P 64.9%</strong></td>
                       <td><span class="badge badge-ok" dir="ltr">+1.8% Pairs F1</span></td>
                     </tr>
                     <tr>
-                      <td><strong>מבחן שמור ביתי · <code>session05_test</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span></td>
+                      <td><strong>מבחן שמור ביתי · <code>session05_test</code></strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span>
+                      </td>
                       <td class="mono">W 72.7% · P 72.7%</td>
                       <td><strong class="mono" style="font-size:0.95rem;">W 83.3% · P 72.7%</strong></td>
                       <td><span class="badge badge-ok" dir="ltr">+10.6% Walls F1</span></td>
                     </tr>
                     <tr>
-                      <td><strong>מבחן שמור ביתי · <code>session07_holdout</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span></td>
+                      <td><strong>מבחן שמור ביתי · <code>session07_holdout</code></strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span>
+                      </td>
                       <td class="mono">W 93.3% · P 71.4%</td>
                       <td><strong class="mono" style="font-size:0.95rem;">W 93.3% · P 71.4%</strong></td>
                       <td><span class="badge badge-info"><bdi dir="ltr">0</bdi> שינוי (אפס רגרסיה)</span></td>
                     </tr>
                     <tr>
-                      <td><strong>קירות רחוקים · <code>youtube_all_4</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">מגעים · פגיעות קיר · זיווג</span></td>
+                      <td><strong>קירות רחוקים · <code>youtube_all_4</code></strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">מגעים · פגיעות קיר ·
+                          זיווג</span></td>
                       <td class="mono">C 82.5% · W 84.4% · P 79.3%</td>
                       <td><strong class="mono" style="font-size:0.95rem;">C 75.8% · W 71.9% · P 66.7%</strong></td>
                       <td><span class="badge badge-err" dir="ltr">-12.6% Pairs (+4 FP)</span></td>
                     </tr>
                     <tr>
-                      <td><strong>מבחן שמור YouTube · <code>youtube_04_test</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span></td>
+                      <td><strong>מבחן שמור YouTube · <code>youtube_04_test</code></strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">פגיעות קיר · זיווג</span>
+                      </td>
                       <td class="mono">W 80.0% · P 80.0%</td>
                       <td><strong class="mono" style="font-size:0.95rem;">W 72.7% · P 80.0%</strong></td>
                       <td><span class="badge badge-warn" dir="ltr">Pairs 80.0% · +1 FP</span></td>
@@ -10412,7 +10446,11 @@
                   </tbody>
                 </table>
               </div>
-              <p style="margin:0.75rem 0 0.25rem; font-size:0.88rem; color:var(--text-muted);"><strong>מבחן עומס מסיחים (ללא GT, סף <bdi dir="ltr" class="mono">conf &gt;= 0.50</bdi>, פחות = טוב יותר):</strong> <strong>נעליים</strong> = נעל שחקן שזוהתה ככדור · <strong>כדורים כפולים</strong> = פריימים שבהם זוהו <bdi dir="ltr">2+</bdi> כדורים יחד · <strong>נקודות קבועות</strong> = זיהויים חוזרים על אותה נקודה סטטית בקיר/ברקע.</p>
+              <p style="margin:0.75rem 0 0.25rem; font-size:0.88rem; color:var(--text-muted);"><strong>מבחן עומס מסיחים
+                  (ללא GT, סף <bdi dir="ltr" class="mono">conf &gt;= 0.50</bdi>, פחות = טוב יותר):</strong>
+                <strong>נעליים</strong> = נעל שחקן שזוהתה ככדור · <strong>כדורים כפולים</strong> = פריימים שבהם זוהו
+                <bdi dir="ltr">2+</bdi> כדורים יחד · <strong>נקודות קבועות</strong> = זיהויים חוזרים על אותה נקודה סטטית
+                בקיר/ברקע.</p>
               <div class="table-wrap" style="margin:0.35rem 0 0.75rem;">
                 <table class="data-table">
                   <thead>
@@ -10425,36 +10463,102 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong><code>YouTube 06 · 1024p</code></strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">מסיחי קיר וגדר</span></td>
-                      <td><div>כדורים כפולים: <bdi dir="ltr" class="mono">86</bdi></div><div>נקודות קבועות: <bdi dir="ltr" class="mono">164</bdi></div></td>
-                      <td><div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">3</bdi></strong></div><div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">45</bdi></strong></div></td>
-                      <td><div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span class="badge badge-ok">כפולים <bdi dir="ltr">-96.5%</bdi></span><span class="badge badge-ok">קבועות <bdi dir="ltr">-72.6%</bdi></span></div></td>
+                      <td><strong><code>YouTube 06 · 1024p</code></strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">מסיחי קיר וגדר</span></td>
+                      <td>
+                        <div>כדורים כפולים: <bdi dir="ltr" class="mono">86</bdi></div>
+                        <div>נקודות קבועות: <bdi dir="ltr" class="mono">164</bdi></div>
+                      </td>
+                      <td>
+                        <div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">3</bdi></strong></div>
+                        <div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">45</bdi></strong></div>
+                      </td>
+                      <td>
+                        <div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span
+                            class="badge badge-ok">כפולים <bdi dir="ltr">-96.5%</bdi></span><span
+                            class="badge badge-ok">קבועות <bdi dir="ltr">-72.6%</bdi></span></div>
+                      </td>
                     </tr>
                     <tr>
-                      <td><strong><code>YouTube 10 · ראלי 01</code> (רוחב)</strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">רוחב חדש · לא נראה באימון</span></td>
-                      <td><div>נעליים: <bdi dir="ltr" class="mono">114</bdi></div><div>כדורים כפולים: <bdi dir="ltr" class="mono">144</bdi></div><div>נקודות קבועות: <bdi dir="ltr" class="mono">175</bdi></div></td>
-                      <td><div>נעליים: <strong class="mono"><bdi dir="ltr">0</bdi></strong></div><div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">65</bdi></strong></div><div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">108</bdi></strong></div></td>
-                      <td><div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span class="badge badge-ok">נעליים <bdi dir="ltr">-100%</bdi></span><span class="badge badge-ok">כפולים <bdi dir="ltr">-54.9%</bdi></span></div></td>
+                      <td><strong><code>YouTube 10 · ראלי 01</code> (רוחב)</strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">רוחב חדש · לא נראה
+                          באימון</span></td>
+                      <td>
+                        <div>נעליים: <bdi dir="ltr" class="mono">114</bdi></div>
+                        <div>כדורים כפולים: <bdi dir="ltr" class="mono">144</bdi></div>
+                        <div>נקודות קבועות: <bdi dir="ltr" class="mono">175</bdi></div>
+                      </td>
+                      <td>
+                        <div>נעליים: <strong class="mono"><bdi dir="ltr">0</bdi></strong></div>
+                        <div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">65</bdi></strong></div>
+                        <div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">108</bdi></strong></div>
+                      </td>
+                      <td>
+                        <div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span
+                            class="badge badge-ok">נעליים <bdi dir="ltr">-100%</bdi></span><span
+                            class="badge badge-ok">כפולים <bdi dir="ltr">-54.9%</bdi></span></div>
+                      </td>
                     </tr>
                     <tr>
-                      <td><strong><code>YouTube 10 · ראלי 08</code> (רוחב)</strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">רוחב חדש · לא נראה באימון</span></td>
-                      <td><div>נעליים: <bdi dir="ltr" class="mono">148</bdi></div><div>כדורים כפולים: <bdi dir="ltr" class="mono">103</bdi></div><div>נקודות קבועות: <bdi dir="ltr" class="mono">127</bdi></div></td>
-                      <td><div>נעליים: <strong class="mono"><bdi dir="ltr">0</bdi></strong></div><div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">3</bdi></strong></div><div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">22</bdi></strong></div></td>
-                      <td><div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span class="badge badge-ok">נעליים <bdi dir="ltr">-100%</bdi></span><span class="badge badge-ok">כפולים <bdi dir="ltr">-97.1%</bdi></span></div></td>
+                      <td><strong><code>YouTube 10 · ראלי 08</code> (רוחב)</strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">רוחב חדש · לא נראה
+                          באימון</span></td>
+                      <td>
+                        <div>נעליים: <bdi dir="ltr" class="mono">148</bdi></div>
+                        <div>כדורים כפולים: <bdi dir="ltr" class="mono">103</bdi></div>
+                        <div>נקודות קבועות: <bdi dir="ltr" class="mono">127</bdi></div>
+                      </td>
+                      <td>
+                        <div>נעליים: <strong class="mono"><bdi dir="ltr">0</bdi></strong></div>
+                        <div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">3</bdi></strong></div>
+                        <div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">22</bdi></strong></div>
+                      </td>
+                      <td>
+                        <div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span
+                            class="badge badge-ok">נעליים <bdi dir="ltr">-100%</bdi></span><span
+                            class="badge badge-ok">כפולים <bdi dir="ltr">-97.1%</bdi></span></div>
+                      </td>
                     </tr>
                     <tr>
-                      <td><strong><code>YouTube 10 · ראלי 14</code> (רוחב)</strong><span style="display:block; font-size:0.78rem; color:var(--text-muted);">רוחב חדש · לא נראה באימון</span></td>
-                      <td><div>נעליים: <bdi dir="ltr" class="mono">27</bdi></div><div>כדורים כפולים: <bdi dir="ltr" class="mono">164</bdi></div><div>נקודות קבועות: <bdi dir="ltr" class="mono">291</bdi></div></td>
-                      <td><div>נעליים: <strong class="mono"><bdi dir="ltr">0</bdi></strong></div><div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">5</bdi></strong></div><div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">28</bdi></strong></div></td>
-                      <td><div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span class="badge badge-ok">נעליים <bdi dir="ltr">-100%</bdi></span><span class="badge badge-ok">קבועות <bdi dir="ltr">-90.4%</bdi></span></div></td>
+                      <td><strong><code>YouTube 10 · ראלי 14</code> (רוחב)</strong><span
+                          style="display:block; font-size:0.78rem; color:var(--text-muted);">רוחב חדש · לא נראה
+                          באימון</span></td>
+                      <td>
+                        <div>נעליים: <bdi dir="ltr" class="mono">27</bdi></div>
+                        <div>כדורים כפולים: <bdi dir="ltr" class="mono">164</bdi></div>
+                        <div>נקודות קבועות: <bdi dir="ltr" class="mono">291</bdi></div>
+                      </td>
+                      <td>
+                        <div>נעליים: <strong class="mono"><bdi dir="ltr">0</bdi></strong></div>
+                        <div>כדורים כפולים: <strong class="mono"><bdi dir="ltr">5</bdi></strong></div>
+                        <div>נקודות קבועות: <strong class="mono"><bdi dir="ltr">28</bdi></strong></div>
+                      </td>
+                      <td>
+                        <div style="display:flex; flex-direction:column; gap:0.25rem; align-items:flex-start;"><span
+                            class="badge badge-ok">נעליים <bdi dir="ltr">-100%</bdi></span><span
+                            class="badge badge-ok">קבועות <bdi dir="ltr">-90.4%</bdi></span></div>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p><strong>מסקנות מסבב האימון <code>v3</code>:</strong> הנתונים החדשים פתרו את בעיית המסיחים בצורה דרמטית — ניקוי מוחלט של זיהויי נעליים בסרטוני רוחב שלא נראו באימון (<bdi dir="ltr" class="mono">114 / 148 / 27 → 0</bdi>) והפחתה של <bdi dir="ltr" class="mono">72%–97%</bdi> בנקודות קבועות ברקע ובכדורים כפולים, תוך שיפור בבית (<bdi dir="ltr" class="mono">+1.8% Pairs</bdi>) ואפס רגרסיה ב־<code>session07_holdout</code>. עם זאת, אימון מחדש מנקודת האפס (<code>v0</code>) כשחלק ניכר מהפריימים החדשים הם צילום רוחב <bdi dir="ltr" class="mono">1920×1080</bdi> הטה את העצירה המוקדמת לטובת ניקוי מסיחי רוחב, והוסיף <bdi dir="ltr" class="mono">+4 FP</bdi> מגעים בסרטוני האורך של YouTube (בעיקר <code>youtube_01b</code>), שגררו ירידת זיווג ב־<code>youtube_all_4</code>.</p>
+              <p><strong>מסקנות מסבב האימון <code>v3</code>:</strong> הנתונים החדשים פתרו את בעיית המסיחים בצורה דרמטית
+                - ניקוי מוחלט של זיהויי נעליים בסרטוני רוחב שלא נראו באימון (<bdi dir="ltr" class="mono">114 / 148 / 27
+                  → 0</bdi>) והפחתה של <bdi dir="ltr" class="mono">72%–97%</bdi> בנקודות קבועות ברקע ובכדורים כפולים,
+                תוך שיפור בבית (<bdi dir="ltr" class="mono">+1.8% Pairs</bdi>) ואפס רגרסיה
+                ב־<code>session07_holdout</code>. עם זאת, אימון מחדש מנקודת האפס (<code>v0</code>) כשחלק ניכר מהפריימים
+                החדשים הם צילום רוחב <bdi dir="ltr" class="mono">1920×1080</bdi> הטה את העצירה המוקדמת לטובת ניקוי מסיחי
+                רוחב, והוסיף <bdi dir="ltr" class="mono">+4 FP</bdi> מגעים בסרטוני האורך של YouTube (בעיקר
+                <code>youtube_01b</code>), שגררו ירידת זיווג ב־<code>youtube_all_4</code>.</p>
               <div class="acc-meta-grid">
-                <div class="acc-pill-box"><strong>השורה התחתונה (<code>REVIEW / NO-GO</code>):</strong> שער אפס־הרגרסיה עצר קידום מיידי — <strong><code>v2</code> נשאר מודל הייצור הפעיל</strong> עד לשחזור דיוק סרטוני האורך ב־YouTube.</div>
-                <div class="acc-pill-box"><strong>תוכנית ההמשך (אפשרויות 2 + 1):</strong> אבחון ללא <bdi dir="ltr">GPU</bdi> של <code>youtube_01b</code> (<span class="mono">+3 FP</span>) ובדיקת סף ביטחון (<span class="mono">0.55/0.60</span>) על מטמון <code>v3</code>, ולאחר מכן אימון המשך עדין <code>v3b</code> ישירות ממשקלי <strong><code>v2</code></strong> (<code>lr=2e-5</code>) לשילוב שני היתרונות.</div>
+                <div class="acc-pill-box"><strong>השורה התחתונה (<code>REVIEW / NO-GO</code>):</strong> שער אפס־הרגרסיה
+                  עצר קידום מיידי - <strong><code>v2</code> נשאר מודל הייצור הפעיל</strong> עד לשחזור דיוק סרטוני האורך
+                  ב־YouTube.</div>
+                <div class="acc-pill-box"><strong>תוכנית ההמשך (אפשרויות 2 + 1):</strong> אבחון ללא <bdi
+                    dir="ltr">GPU</bdi> של <code>youtube_01b</code> (<span class="mono">+3 FP</span>) ובדיקת סף ביטחון
+                  (<span class="mono">0.55/0.60</span>) על מטמון <code>v3</code>, ולאחר מכן אימון המשך עדין
+                  <code>v3b</code> ישירות ממשקלי <strong><code>v2</code></strong> (<code>lr=2e-5</code>) לשילוב שני
+                  היתרונות.</div>
               </div>
             </div>
           </div>
