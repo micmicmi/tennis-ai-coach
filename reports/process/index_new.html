@@ -772,6 +772,7 @@
       font-weight: 800;
       color: var(--text-primary);
       letter-spacing: -0.01em;
+      line-height: 26px;
       margin-bottom: 0.35rem;
     }
 
@@ -11240,58 +11241,6 @@
       const barEl = document.getElementById('speedCalcBar');
       const statusEl = document.getElementById('speedCalcStatus');
 
-      if (resultEl) resultEl.innerHTML = speed.toFixed(1) + ` <span style="font-size:1.1rem; font-weight:600;">${en ? 'km/h' : 'קמ״ש'}</span>`;
-
-      const pct = Math.min(100, Math.max(5, (speed / 100) * 100));
-      if (barEl) barEl.style.width = pct + '%';
-
-      let color = 'var(--court-emerald)';
-      let statusText = en ? 'Normal range · Controlled practice shot' : 'טווח תקין · חבטת אימון מבוקרת';
-
-      if (speed < 20) {
-        color = 'var(--sky-blue)';
-        statusText = en ? 'Slow shot / High arc' : 'חבטה איטית / קשת גבוהה';
-      } else if (speed >= 20 && speed < 40) {
-        color = 'var(--court-emerald)';
-        statusText = en ? 'Normal range · Controlled practice shot' : 'טווח תקין · חבטת אימון מבוקרת';
-      } else if (speed >= 40 && speed < 70) {
-        color = 'var(--amber-warn)';
-        statusText = en ? 'Fast, powerful stroke' : 'חבטה מהירה ועוצמתית';
-      } else if (speed >= 70 && speed < 250) {
-        color = 'var(--coral-accent)';
-        statusText = en ? 'Peak-speed stroke' : 'חבטה במהירות שיא';
-      } else {
-        color = '#ef4444';
-        statusText = en ? 'Outlier above 250 km/h (rejected as non-physical)' : 'חריג מעל 250 קמ״ש (נפסל כבלתי פיזיקלי)';
-      }
-
-      if (resultEl) resultEl.style.color = color;
-      if (barEl) barEl.style.background = color;
-      if (statusEl) {
-        statusEl.textContent = statusText;
-        statusEl.style.color = color;
-      }
-    }
-    updateSpeedCalculator();
-
-    // 5. Forehand / Backhand Simulator
-    let dominantHand = 'right';
-    const dxSlider = document.getElementById('dxSlider');
-    const handRightBtn = document.getElementById('handRightBtn');
-    const handLeftBtn = document.getElementById('handLeftBtn');
-
-    function updateStrokeSim() {
-      const en = reportIsEn();
-      const dx = parseFloat(dxSlider.value);
-      document.getElementById('dxVal').textContent = (dx >= 0 ? '+' : '') + dx.toFixed(2);
-      const out = document.getElementById('strokeOut');
-      const reason = document.getElementById('strokeReason');
-      if (Math.abs(dx) < 0.15) {
-        out.textContent = en ? 'unknown (Abstain)' : 'unknown (הימנעות · Abstain)';
-        out.style.color = '#d97706';
-        reason.textContent = en
-          ? 'Ball is inside the central uncertainty band (|dx| < 0.15)-the system abstains from guessing.'
-          : 'הכדור בתוך אזור אי-הוודאות המרכזי (|dx| < 0.15) -המערכת נמנעת מניחוש.';
       } else {
         const isForehand = (dominantHand === 'right' && dx > 0) || (dominantHand === 'left' && dx < 0);
         out.textContent = en ? (isForehand ? 'Forehand' : 'Backhand') : (isForehand ? 'Forehand (כף יד)' : 'Backhand (גב יד)');
