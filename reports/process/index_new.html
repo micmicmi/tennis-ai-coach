@@ -2277,7 +2277,13 @@
     /* ===== ACCORDION (20-Stage Research Journey) ===== */
     .accordion {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.6rem;
+    }
+
+    .accordion > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .acc-item {
@@ -5511,7 +5517,8 @@
       }
 
       .test-review .event-timeline-head {
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: stretch;
         gap: 0.5rem;
       }
 
@@ -5525,6 +5532,26 @@
       .test-review .event-timeline-scroll {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
+      }
+
+      .cascade-scroll {
+        padding: 0.5rem 0;
+        overflow: visible;
+      }
+
+      .cascade-flow {
+        min-width: 0;
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.45rem;
+        direction: inherit;
+      }
+
+      .cascade-arrow {
+        transform: rotate(-90deg);
+        justify-self: center;
+        padding: 0.1rem 0;
+        line-height: 1;
       }
 
       .report-footer {
@@ -11261,7 +11288,6 @@
       } else if (speed >= 70 && speed < 250) {
         color = 'var(--coral-accent)';
         statusText = en ? 'Peak-speed stroke' : 'חבטה במהירות שיא';
-      } else {
         color = '#ef4444';
         statusText = en ? 'Outlier above 250 km/h (rejected as non-physical)' : 'חריג מעל 250 קמ״ש (נפסל כבלתי פיזיקלי)';
       }
