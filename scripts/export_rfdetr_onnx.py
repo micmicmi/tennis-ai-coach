@@ -23,6 +23,12 @@ def main() -> None:
         help="Directory for exported ONNX model and metadata",
     )
     parser.add_argument("--opset", type=int, default=17, help="ONNX opset version")
+    parser.add_argument(
+        "--onnx-name",
+        type=str,
+        default="rfdetr_small_v2.onnx",
+        help="Target ONNX filename inside --output-dir",
+    )
     args = parser.parse_args()
 
     from rfdetr import RFDETRSmall
@@ -34,7 +40,7 @@ def main() -> None:
     model = RFDETRSmall(pretrain_weights=str(weights_path), num_classes=3, device="cpu")
     exported_path = Path(model.export(output_dir=str(out_dir), opset_version=args.opset))
 
-    target_onnx = out_dir / "rfdetr_small_v2.onnx"
+    target_onnx = out_dir / args.onnx_name
     if exported_path.resolve() != target_onnx.resolve():
         exported_path.replace(target_onnx)
 

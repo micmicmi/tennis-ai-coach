@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 import sys
 from dataclasses import dataclass
@@ -81,6 +82,13 @@ class AppSettings:
         "no",
     )
     bytetrack_low_confidence: float = float(os.getenv("BYTETRACK_LOW_CONFIDENCE", "0.15"))
+    ball_size_gate: bool = os.getenv("BALL_SIZE_GATE", "1").lower() not in (
+        "0",
+        "false",
+        "no",
+    )
+    ball_size_gate_max_ratio: float = float(os.getenv("BALL_SIZE_GATE_MAX_RATIO", "2.2"))
+    ball_size_gate_min_samples: int = int(os.getenv("BALL_SIZE_GATE_MIN_SAMPLES", "15"))
     detection_workers: int = max(1, min(8, int(os.getenv("DETECTION_WORKERS", "4"))))
     pose_stride: int = max(1, int(os.getenv("POSE_STRIDE", "3")))
     dashboard_size: int = max(720, min(1280, int(os.getenv("DASHBOARD_SIZE", "720"))))
@@ -100,3 +108,7 @@ class AppSettings:
             raise ValueError("CONTACT_SUPPRESSION must be 'legacy' or 'nms'")
         if self.pose_stride < 1:
             raise ValueError("POSE_STRIDE must be >= 1")
+        if not math.isfinite(self.ball_size_gate_max_ratio) or self.ball_size_gate_max_ratio <= 1.0:
+            raise ValueError("BALL_SIZE_GATE_MAX_RATIO must be > 1.0")
+        if self.ball_size_gate_min_samples < 1:
+            raise ValueError("BALL_SIZE_GATE_MIN_SAMPLES must be >= 1")

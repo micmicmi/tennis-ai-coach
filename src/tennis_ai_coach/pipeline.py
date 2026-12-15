@@ -37,6 +37,7 @@ from tennis_ai_coach.reporting import (
 )
 from tennis_ai_coach.reporting.overlay import advance_ball_trail
 from tennis_ai_coach.streaming import StreamingSessionAnalyzer
+from tennis_ai_coach.tracking.ball_size_gate import build_ball_size_gate
 from tennis_ai_coach.tracking.bytetrack_ball import ByteTrackBallConfig, ByteTrackBallFilter
 from tennis_ai_coach.tracking.kalman import BallTracker, TrackerConfig
 from tennis_ai_coach.video import ProgressiveVideoReader, VideoReader, VideoWriter
@@ -232,6 +233,7 @@ def _run_cached_scan(
     measured_pose_frames: set[int],
     ball_xy_map: dict[int, tuple[float, float]],
     ball_min_conf: float,
+    frame_filter: Callable[[FrameDetections], FrameDetections] | None = None,
 ) -> tuple[list[FrameDetections], int, float]:
     """Load cached detections and estimate pose on player frames."""
     cached = load_detection_cache(detection_cache)
@@ -285,6 +287,9 @@ def _run_cached_scan(
                                 pose = cand_pose
                 elif det.frame_index in player_indices and last_pose is not None:
                     poses[det.frame_index] = last_pose
+                if frame_filter is not None:
+                    det = frame_filter(det)
+                    frames_list[i] = det
                 _record_ball_xy(det, ball_min_conf, ball_xy_map)
                 analyzer.ingest(det, pose)
                 if (det.frame_index + 1) % event_poll_interval == 0:
@@ -300,8 +305,11 @@ def _run_cached_scan(
         finally:
             reader.close()
     else:
-        for det in frames_list:
+        for i, det in enumerate(frames_list):
             _check_cancelled(cancellation_check)
+            if frame_filter is not None:
+                det = frame_filter(det)
+                frames_list[i] = det
             _record_ball_xy(det, ball_min_conf, ball_xy_map)
             analyzer.ingest(det, None)
             if (det.frame_index + 1) % event_poll_interval == 0:
@@ -857,6 +865,7 @@ def analyze_video(
         reuse_detections and detection_cache and Path(detection_cache).is_file()
     )
     wall_max_cov = float(getattr(settings, "wall_crop_max_coverage", 0.42))
+    ball_size_gate = build_ball_size_gate(settings)
     near_wall_bt_filter: ByteTrackBallFilter | None = None
     live_detect_threshold: float | None = None
     if (
@@ -896,9 +905,29 @@ def analyze_video(
             measured_pose_frames=measured_pose_frames,
             ball_xy_map=ball_xy_map,
             ball_min_conf=ball_min_conf,
+            frame_filter=ball_size_gate.filter_frame if ball_size_gate is not None else None,
         )
         det_workers = 1
     else:
+        active_filters = [
+            f
+            for f in (
+                ball_size_gate.filter_frame if ball_size_gate is not None else None,
+                near_wall_bt_filter.filter_frame if near_wall_bt_filter is not None else None,
+            )
+            if f is not None
+        ]
+        live_frame_filter: Callable[[FrameDetections], FrameDetections] | None
+        if not active_filters:
+            live_frame_filter = None
+        elif len(active_filters) == 1:
+            live_frame_filter = active_filters[0]
+        else:
+            def live_frame_filter(det: FrameDetections) -> FrameDetections:
+                for fn in active_filters:
+                    det = fn(det)
+                return det
+
         frames_list, det_workers, player_frames_seen, pose_time_s = _run_live_scan(
             video_path,
             detector,
@@ -918,10 +947,12 @@ def analyze_video(
             ball_min_conf=ball_min_conf,
             video_reader=video_reader,
             detect_threshold=live_detect_threshold,
-            frame_filter=near_wall_bt_filter.filter_frame if near_wall_bt_filter is not None else None,
+            frame_filter=live_frame_filter,
         )
         if near_wall_bt_filter is not None:
             timings["_bytetrack_low_recovered"] = near_wall_bt_filter.stats["low_recovered"]
+    if ball_size_gate is not None:
+        timings["_ball_size_gate_filtered"] = ball_size_gate.stats["filtered"]
 
     # אם לא זוהתה שחקנית כלל, מנסים מסלול גיבוי של Pose על פריימי הווידאו.
     if player_frames_seen == 0 and len(frames_list) > 0:

@@ -25,6 +25,7 @@ from tennis_ai_coach.events.wall_impact import WallImpulseConfig
 from tennis_ai_coach.pose import MediaPipePoseEstimator, PoseFrame
 from tennis_ai_coach.pose.mediapipe_estimator import POSE_LANDMARK_NAMES
 from tennis_ai_coach.streaming import StreamingSessionAnalyzer
+from tennis_ai_coach.tracking.ball_size_gate import build_ball_size_gate
 
 logger = logging.getLogger(__name__)
 
@@ -167,6 +168,7 @@ class LiveCameraProcessor:
         self._last_cue: str | None = None
         self._arrival_times: deque[float] = deque(maxlen=20)
         self._effective_fps: float = float(config.fps)
+        self._ball_size_gate = build_ball_size_gate(settings)
         self._pose_executor = (
             ThreadPoolExecutor(max_workers=1, thread_name_prefix="live-pose")
             if pose_estimator is not None
@@ -265,6 +267,8 @@ class LiveCameraProcessor:
                 det = self.detector.predict(frame_bgr, idx)
         else:
             det = self.detector.predict(frame_bgr, idx)
+        if self._ball_size_gate is not None:
+            det = self._ball_size_gate.filter_frame(det)
 
         wall_det: FrameDetections | None = None
         if self._wall_crop_box is not None and not det.has_class(self.settings.ball_class):

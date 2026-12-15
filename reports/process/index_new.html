@@ -5854,7 +5854,7 @@
       <a href="#youtube-training" class="subnav-link"><span class="subnav-idx">08</span> סבב נוסף</a>
       <a href="#product-ux" class="subnav-link"><span class="subnav-idx">09</span> זיהוי בסביבות</a>
       <a href="#roadmap" class="subnav-link"><span class="subnav-idx">10</span> המשך עבודה</a>
-      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 33 שלבים</a>
+      <a href="#journey" class="subnav-link"><span class="subnav-idx">A</span> יומן 34 שלבים</a>
     </div>
   </nav>
 
@@ -10253,9 +10253,9 @@
         <div>
           <span class="section-step-num">10 · סיכום ביצוע וחזון המשך</span>
           <h2>החזון שהפך למימוש- והשלב הבא</h2>
-          <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–32</span>
-            (היתוך אודיו, מעקב <code>ByteTrack</code> לקיר קרוב, תשתית <code>ONNX / TensorRT FP16</code> ומאמן מבוסס
-            רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
+          <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–34</span>
+            (היתוך אודיו, מעקב <code>ByteTrack</code> לקיר קרוב, שער גודל כדור חציוני רץ, תשתית
+            <code>ONNX / TensorRT FP16</code> ומאמן מבוסס רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
             לצד צעד ההמשך הטבעי הבא.</p>
         </div>
       </div>
@@ -10263,13 +10263,14 @@
 
       <div class="phase-grid">
         <article class="phase-card phase-card--amber">
-          <span class="phase-pill">Phase A · ✓ הוטמע בשלבים 28 ו־32</span>
-          <h4>היתוך אודיו (<code>Audio Peaks</code>) ו־<code>ByteTrack</code> לקיר קרוב</h4>
+          <span class="phase-pill">Phase A · ✓ הוטמע בשלבים 28, 32 ו־34</span>
+          <h4>היתוך אודיו, <code>ByteTrack</code> ושער גודל כדור</h4>
           <p>שחזור פגיעות קיר מאותות קול (<code>v3-E7</code>) הקפיץ את YouTube ל־<span class="mono">84.4% F1</span> בקיר
-            ו־<span class="mono">79.3% F1</span> בזיווג, ושכבת <code>ByteTrack-2Stage (Raw)</code> לקירות קרובים
+            ו־<span class="mono">79.3% F1</span> בזיווג, שכבת <code>ByteTrack-2Stage (Raw)</code> לקירות קרובים
             (<code>coverage &gt;= 0.42</code>) העלתה את הבית ל־<span class="mono">63.1%</span> זיווג ו־<span
-              class="mono">93.3%</span> ב־<code>session07</code> (<span class="mono">0</span> רגרסיה).
-            <strong>המשך:</strong> סבב אימון <code>v3</code> על פריימים קשים וכדורים קטנים.
+              class="mono">93.3%</span> ב־<code>session07</code>, ושער גודל הכדור החציוני הרץ (<span
+              class="mono">2.2×</span> על <code>conf &gt;= 0.50</code>) צמצם ב־<span class="mono">63.0%</span> זיהויי
+            נעליים על גבי <code>v2</code> עם <span class="mono">0</span> רגרסיה ב־GT.
           </p>
         </article>
 
@@ -10315,13 +10316,13 @@
       <div class="section-header">
         <div>
           <span class="section-step-num">נספח · יומן המחקר</span>
-          <h2 id="journey-title">יומן 33 השלבים, למי שרוצה את הפירוט המלא</h2>
+          <h2 id="journey-title">יומן 34 השלבים, למי שרוצה את הפירוט המלא</h2>
           <p>כל שלב הוא ניסוי עם תוצאה, החלטה וגבול. הפרקים מסוכמים כאן; המשך הפירוט נפתח בלחיצה.</p>
         </div>
       </div>
 
       <details class="accordion test-review-details" id="journey-log-details">
-        <summary>פתיחת היומן המלא · שלבים 01–33</summary>
+        <summary>פתיחת היומן המלא · שלבים 01–34</summary>
         <div class="accordion" id="journeyAccordion" style="padding-right: 0;">
           <div class="acc-item">
             <button class="acc-trigger">
@@ -10925,7 +10926,7 @@
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item" hidden aria-hidden="true" style="display:none !important;">
             <button class="acc-trigger">
               <span class="acc-left"><span class="acc-stage">שלב 33</span><span class="acc-title">סבב אימון <span
                     class="mono">RF-DETR Small v3</span> מונחה־נתונים (<span class="mono">68</span> פריימים קשים) והערכת
@@ -11117,6 +11118,43 @@
                   <code>v3b</code> ישירות ממשקלי <strong><code>v2</code></strong> (<code>lr=2e-5</code>) לשילוב שני
                   היתרונות.
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger">
+              <span class="acc-left"><span class="acc-stage">שלב 34</span><span class="acc-title">הטמעת שער גודל כדור
+                  חציוני רץ (<span class="mono">2.2×</span> על <span class="mono">conf &gt;= 0.50</span>) על גבי
+                  <code>v2</code></span></span>
+              <span class="acc-chevron">▾</span>
+            </button>
+            <div class="acc-content">
+              <p><strong>למה השער הוטמע ומה רצינו לפתור?</strong> בסרטוני מגרש רחבים ובצילום מזוויות חדשות (כגון
+                <code>YouTube 10</code>), מודל <code>v2</code> מסווג לעיתים נעליים או עצמים גדולים בביטחון גבוה (<span
+                  class="mono">&gt;= 0.50</span>) ככדור, מה שיוצר התראות כדור כפולות ומסיחי מסלול - בעוד שמודלי האימון
+                החלופיים פגעו בזיהוי כדורי הקיר הרחוקים בסרטוני YouTube. כדי לפתור את מסיחי הנעליים והעצמים הגדולים
+                ישירות בזמן אמת (גם בהעלאת וידאו וגם במצלמה חיה) מבלי לפגוע בדיוק הקיים ובלי לאמן מחדש, הוטמע פילטר
+                סטרימינג סיבתי (<code>BallSizeGateFilter</code> ב־<code>ball_size_gate.py</code>, <code>config.py</code>,
+                <code>pipeline.py</code> ו־<code>live_session.py</code>). הפילטר מחשב חציון רץ של הצד הקטן בתיבת הכדור
+                (<code>min(width, height)</code>, החסין למריחה חד־ממדית של תנועה מהירה) מתוך זיהויי <span
+                  class="mono">&gt;= 0.50</span> לאחר כיול של <span class="mono">15</span> דגימות (חלון של עד <span
+                  class="mono">250</span> דגימות), ודוחה כל זיהוי <span class="mono">&gt;= 0.50</span> שחורג מ־<span
+                  class="mono">2.2×</span> החציון הרץ מבלי לזהם את ההיסטוריה ומבלי לחסום את טווח <span
+                  class="mono">0.15–0.49</span> של שכבת <code>ByteTrack</code>.
+              </p>
+              <div class="acc-meta-grid">
+                <div class="acc-pill-box"><strong>תוצאות (אימות מלא על גבי <code>v2</code>):</strong> נשמר <strong
+                    class="mono">0.0%</strong> רגרסיה בכל <span class="mono">11</span> סרטוני ה־GT (אודיו + ויזואלי,
+                  <code>all_11</code>: <span class="mono">C 74.6% · W 80.2% · P 68.6%</span>) ובכל המבחנים השמורים;
+                  במבחן המסיחים (<code>YouTube 10</code>) זיהויי נעליים צנחו ב־<strong class="mono">63.0%</strong> (<span
+                    class="mono">289 → 107</span>: <span class="mono">114→25</span>, <span
+                    class="mono">148→77</span>, <span class="mono">27→5</span>) ופריימי כדורים כפולים ירדו ב־<strong
+                    class="mono">33.6%</strong> (<span class="mono">411 → 273</span>).</div>
+                <div class="acc-pill-box"><strong>מסקנות וגבול:</strong> אילוץ גאומטרי פשוט בזמן ריצה פותר חלק משמעותי
+                  מזיהויי השווא של עצמים גדולים על גבי <code>v2</code> בעלות זניחה וללא פגיעה בריקול; <strong><code>v2</code>
+                    + <code>BallSizeGateFilter</code> פעיל כעת בייצור</strong>, בעוד מסיחים סטטיים קטנים הדומים בגודלם
+                  לכדור (<span class="mono">~16–18px</span>) אינם מסוננים על ידי שער גודל.</div>
               </div>
             </div>
           </div>

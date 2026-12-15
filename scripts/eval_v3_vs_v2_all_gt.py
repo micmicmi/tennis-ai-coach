@@ -111,35 +111,43 @@ def _scan_to_jsonl(detector: Any, video_path: Path, out_path: Path, label: str) 
     print(f"  Cached {label}: {n_frames} frames in {dt:.1f}s ({n_frames / max(dt, 1e-6):.1f} FPS)", flush=True)
 
 
-def _ensure_v3_caches(v3_onnx: Path) -> tuple[dict[str, tuple[FrameDetections, ...]], dict[str, Path]]:
+def _ensure_v3_caches(
+    v3_onnx: Path,
+    out_dir: Path = OUT_DIR,
+    cand_label: str = "v3",
+) -> tuple[dict[str, tuple[FrameDetections, ...]], dict[str, Path]]:
     from tennis_ai_coach.detection.onnx_detector import OnnxDetector
 
+    det_dir = out_dir / "detections_conf015"
+    crop_dir = out_dir / "crop_windows"
+    stress_dir = out_dir / "stress_conf015"
+
     video_ids = sorted(VIDEO_SOURCES.keys())
-    missing_gt = [vid for vid in video_ids if not (V3_DET_DIR / f"{vid}.jsonl").is_file()]
-    missing_stress = [cid for cid, _ in STRESS_CLIPS if not (V3_STRESS_DIR / f"{cid}.jsonl").is_file()]
+    missing_gt = [vid for vid in video_ids if not (det_dir / f"{vid}.jsonl").is_file()]
+    missing_stress = [cid for cid, _ in STRESS_CLIPS if not (stress_dir / f"{cid}.jsonl").is_file()]
     yt_vids = ["youtube_01", "youtube_02", "youtube_03", "youtube_04"]
-    missing_crops = [vid for vid in yt_vids if not (V3_CROP_DIR / f"{vid}.json").is_file()]
+    missing_crops = [vid for vid in yt_vids if not (crop_dir / f"{vid}.json").is_file()]
 
     detector = None
     if missing_gt or missing_stress or missing_crops:
         if not v3_onnx.is_file():
-            raise FileNotFoundError(f"v3 ONNX weights not found: {v3_onnx}")
-        print(f"[v3 Cache] Initializing OnnxDetector (CUDA FP32, conf={LOW_CONF}) from {v3_onnx}...", flush=True)
+            raise FileNotFoundError(f"{cand_label} ONNX weights not found: {v3_onnx}")
+        print(f"[{cand_label} Cache] Initializing OnnxDetector (CUDA FP32, conf={LOW_CONF}) from {v3_onnx}...", flush=True)
         detector = OnnxDetector(v3_onnx, device="cuda", confidence=LOW_CONF, trt_fp16=False)
-        print(f"[v3 Cache] Providers: {detector.providers}", flush=True)
+        print(f"[{cand_label} Cache] Providers: {detector.providers}", flush=True)
 
     for vid in missing_gt:
-        _scan_to_jsonl(detector, Path(VIDEO_SOURCES[vid]["video"]), V3_DET_DIR / f"{vid}.jsonl", f"gt/{vid}")
+        _scan_to_jsonl(detector, Path(VIDEO_SOURCES[vid]["video"]), det_dir / f"{vid}.jsonl", f"gt/{vid}")
 
     for cid, vpath in STRESS_CLIPS:
         if cid in missing_stress:
-            _scan_to_jsonl(detector, vpath, V3_STRESS_DIR / f"{cid}.jsonl", f"stress/{cid}")
+            _scan_to_jsonl(detector, vpath, stress_dir / f"{cid}.jsonl", f"stress/{cid}")
 
-    v3_dets = {vid: load_roboflow_frames(V3_DET_DIR / f"{vid}.jsonl") for vid in video_ids}
+    v3_dets = {vid: load_roboflow_frames(det_dir / f"{vid}.jsonl") for vid in video_ids}
 
-    # Build v3's own Wall-Crop caches for far-wall YouTube videos
+    # Build candidate's own Wall-Crop caches for far-wall YouTube videos
     if missing_crops:
-        V3_CROP_DIR.mkdir(parents=True, exist_ok=True)
+        crop_dir.mkdir(parents=True, exist_ok=True)
         wall_cfg = WallImpulseConfig(normalize_to_reference=True, enable_2d_rebound_fallback=True)
         for vid in missing_crops:
             segs = [s for s in SEGMENTS if s["video_id"] == vid]
@@ -230,11 +238,11 @@ def _ensure_v3_caches(v3_onnx: Path) -> tuple[dict[str, tuple[FrameDetections, .
                 finally:
                     reader.close()
 
-            crop_out = V3_CROP_DIR / f"{vid}.json"
+            crop_out = crop_dir / f"{vid}.json"
             crop_out.write_text(json.dumps({"frames": crop_frames}, indent=2), encoding="utf-8")
-            print(f"  Cached v3 Wall-Crop {vid}: {len(crop_frames)} frames", flush=True)
+            print(f"  Cached {cand_label} Wall-Crop {vid}: {len(crop_frames)} frames", flush=True)
 
-    crop_paths = {vid: V3_CROP_DIR / f"{vid}.json" for vid in yt_vids}
+    crop_paths = {vid: crop_dir / f"{vid}.json" for vid in yt_vids}
     return v3_dets, crop_paths
 
 
@@ -494,12 +502,20 @@ def main() -> None:
         type=Path,
         default=ROOT / "outputs/exact_original_hard_frames_v3_train_20261214/export/rfdetr_small_v3.onnx",
     )
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--candidate-name", type=str, default="v3")
     args = parser.parse_args()
+
+    out_dir: Path = args.out_dir
+    cand = args.candidate_name
+    cand_vis = f"{cand}_visual_prod"
+    cand_full = f"{cand}_full_audio"
+    stress_dir = out_dir / "stress_conf015"
 
     video_ids = sorted(VIDEO_SOURCES.keys())
     v2_dets = {vid: load_roboflow_frames(V2_DET_DIR / f"{vid}.jsonl") for vid in video_ids}
     v2_crops = {vid: VIDEO_SOURCES[vid].get("crop_cache_new") for vid in video_ids}
-    v3_dets, v3_crops = _ensure_v3_caches(args.v3_onnx)
+    v3_dets, v3_crops = _ensure_v3_caches(args.v3_onnx, out_dir=out_dir, cand_label=cand)
     poses_by_vid = {vid: _load_or_compute_poses(vid) for vid in video_ids}
     audio_onsets = _precompute_audio_onsets()
 
@@ -512,8 +528,8 @@ def main() -> None:
             audio_onsets=audio_onsets,
             use_audio=False,
         ),
-        "v3_visual_prod": _evaluate_model_arm(
-            model_name="v3",
+        cand_vis: _evaluate_model_arm(
+            model_name=cand,
             dets_by_vid=v3_dets,
             crop_paths_by_vid=v3_crops,
             poses_by_vid=poses_by_vid,
@@ -528,8 +544,8 @@ def main() -> None:
             audio_onsets=audio_onsets,
             use_audio=True,
         ),
-        "v3_full_audio": _evaluate_model_arm(
-            model_name="v3",
+        cand_full: _evaluate_model_arm(
+            model_name=cand,
             dets_by_vid=v3_dets,
             crop_paths_by_vid=v3_crops,
             poses_by_vid=poses_by_vid,
@@ -541,14 +557,14 @@ def main() -> None:
     stress: dict[str, Any] = {}
     for cid, _ in STRESS_CLIPS:
         m_v2 = _stress_metrics(load_roboflow_frames(V2_STRESS_DET_DIR / f"{cid}.jsonl"))
-        m_v3 = _stress_metrics(load_roboflow_frames(V3_STRESS_DIR / f"{cid}.jsonl"))
-        stress[cid] = {"v2": m_v2, "v3": m_v3}
+        m_v3 = _stress_metrics(load_roboflow_frames(stress_dir / f"{cid}.jsonl"))
+        stress[cid] = {"v2": m_v2, cand: m_v3}
 
-    # Zero-Regression Gate check (v3 vs v2)
+    # Zero-Regression Gate check (candidate vs v2)
     v2f = arms["v2_full_audio"]["groups"]
-    v3f = arms["v3_full_audio"]["groups"]
+    v3f = arms[cand_full]["groups"]
     v2v = arms["v2_visual_prod"]["groups"]
-    v3v = arms["v3_visual_prod"]["groups"]
+    v3v = arms[cand_vis]["groups"]
 
     indoor_zero_reg = (
         v3f["indoor_all_7"]["walls"]["f1"] >= v2f["indoor_all_7"]["walls"]["f1"]
@@ -585,17 +601,17 @@ def main() -> None:
         },
     }
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    res_path = OUT_DIR / "results.json"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res_path = out_dir / "results.json"
     res_path.write_text(
         json.dumps({"arms": arms, "stress_check": stress, "gate": verdict}, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 
-    print("\n=== STAGE 34 RF-DETR v3 vs v2 EVALUATION (tol=5) ===")
+    print(f"\n=== STAGE 34 RF-DETR {cand} vs v2 EVALUATION (tol=5) ===")
     for g in ("indoor_all_7", "session05_test", "session07_holdout", "youtube_all_4", "youtube_04_test", "all_11"):
         print(f"\n[{g}]")
-        for arm_key in ("v2_visual_prod", "v3_visual_prod", "v2_full_audio", "v3_full_audio"):
+        for arm_key in ("v2_visual_prod", cand_vis, "v2_full_audio", cand_full):
             c = arms[arm_key]["groups"][g]["contacts"]
             w_m = arms[arm_key]["groups"][g]["walls"]
             p = arms[arm_key]["groups"][g]["pairs"]
@@ -606,20 +622,20 @@ def main() -> None:
                 f"P: {p['tp']:2d}/{p['fp']:2d}/{p['fn']:2d} (F1 {p['f1']*100:5.1f}%)"
             )
 
-    print("\n=== PER-SEGMENT DELTAS (v3_full_audio vs v2_full_audio) ===")
+    print(f"\n=== PER-SEGMENT DELTAS ({cand_full} vs v2_full_audio) ===")
     for seg in SEGMENTS:
         sid = seg["id"]
         d2 = arms["v2_full_audio"]["per_segment"][sid]
-        d3 = arms["v3_full_audio"]["per_segment"][sid]
+        d3 = arms[cand_full]["per_segment"][sid]
         if d2 != d3:
             print(
                 f"  {sid:12s} | v2 C/W/P={d2['contacts']}/{d2['walls']}/{d2['pairs']} "
-                f"-> v3 C/W/P={d3['contacts']}/{d3['walls']}/{d3['pairs']}"
+                f"-> {cand} C/W/P={d3['contacts']}/{d3['walls']}/{d3['pairs']}"
             )
 
     print("\n=== DECOY & LANDSCAPE STRESS CHECK (conf >= 0.50) ===")
     for cid, pair in stress.items():
-        m2, m3 = pair["v2"], pair["v3"]
+        m2, m3 = pair["v2"], pair[cand]
         print(
             f"  {cid:20s} | hi_ball: {m2['hi_ball_frames']:3d}->{m3['hi_ball_frames']:3d} | "
             f"multi: {m2['multi_ball_ge050']:3d}->{m3['multi_ball_ge050']:3d} | "
