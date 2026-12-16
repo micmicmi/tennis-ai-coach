@@ -5174,7 +5174,10 @@ dialog#gallery-preview-dialog::backdrop {
 
 .live-cam-source-toggle {
   display: inline-flex;
-  padding: 3px;
+  align-items: center;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 2px;
   border-radius: 10px;
   background: #f1f5f9;
   border: 1px solid var(--border-subtle);
@@ -5182,12 +5185,15 @@ dialog#gallery-preview-dialog::backdrop {
 }
 
 .live-mode-btn {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
   border: none;
   background: transparent;
   color: #475569;
   font-size: 13px;
   font-weight: 600;
-  padding: 6px 14px;
+  padding: 0 14px;
   border-radius: 7px;
   cursor: pointer;
   white-space: nowrap;
@@ -5414,7 +5420,7 @@ dialog#gallery-preview-dialog::backdrop {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 20px;
+  /* padding: 20px; */
   text-align: center;
   max-width: 440px;
 }
@@ -5563,4 +5569,247 @@ dialog#gallery-preview-dialog::backdrop {
   font-size: 13px;
   display: grid;
   gap: 4px;
+}
+
+.live-summary-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.live-download-rec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.live-cam-player-stack {
+  position: relative;
+}
+
+.live-stack-fs-btn {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.live-stack-fs-btn:hover {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(16, 185, 129, 0.65);
+}
+
+#live-cam-player-stack:fullscreen,
+#live-cam-player-stack.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100dvh;
+  background: #0b1220;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  gap: 8px;
+}
+
+#live-cam-player-stack:fullscreen .live-cam-stage,
+#live-cam-player-stack.is-fullscreen .live-cam-stage {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  background: transparent;
+}
+
+#live-cam-player-stack:fullscreen #live-cam-dashboard-canvas,
+#live-cam-player-stack.is-fullscreen #live-cam-dashboard-canvas {
+  width: min(820px, 100%);
+  height: auto;
+  aspect-ratio: 760 / 230;
+  flex: 0 0 auto;
+  border-radius: 12px;
+}
+
+/* Option B: Clean vertical header popover + contextual action bar */
+.live-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-settings-anchor {
+  position: relative;
+}
+
+.live-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#close-live-cam-dialog {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-secondary, #475569);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+#close-live-cam-dialog:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text-primary, #0f172a);
+}
+
+.live-settings-chip {
+  color: var(--text-secondary, #475569);
+  font-weight: 600;
+}
+
+.live-settings-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 30;
+  width: 240px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  display: grid;
+  gap: 10px;
+}
+
+.live-settings-popover[hidden] {
+  display: none !important;
+}
+
+.live-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-muted, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.live-action-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.live-status-dot.is-live {
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22);
+}
+
+.live-cal-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: 4px;
+}
+
+.live-cal-dots[hidden] {
+  display: none !important;
+}
+
+.live-cal-dots .cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.live-cal-dots .cal-dot.is-filled {
+  background: #f59e0b;
+  transform: scale(1.1);
+}
+
+.live-cal-dots .cal-dot.is-filled.is-valid {
+  background: #10b981;
+}
+
+.live-action-btns {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-action-btns button,
+.live-action-btns .live-pick-video-btn {
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-action-btns .live-pick-video-btn.primary {
+  background: var(--accent, #007a4e);
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.live-action-btns .live-pick-video-btn.primary:hover {
+  filter: brightness(1.06);
+}
+
+#live-start-stop-btn.is-stop {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+#live-start-stop-btn.is-stop:hover {
+  background: #b91c1c;
 }

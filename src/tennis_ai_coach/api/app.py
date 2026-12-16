@@ -7,8 +7,12 @@ import asyncio
 import json
 import os
 import queue
+import re
 import shutil
+import tempfile
+import threading
 import time
+import uuid
 import zipfile
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -35,6 +39,7 @@ from tennis_ai_coach.api.live_session import (
     _SHARED_DETECTOR,
     LiveCameraProcessor,
     build_default_pose_estimator,
+    encode_preview_jpeg,
     get_shared_live_detector,
     parse_live_config,
 )
@@ -55,13 +60,14 @@ from tennis_ai_coach.coaching.report import (
     extract_session_snapshot_data_uri,
 )
 from tennis_ai_coach.config import AppSettings
+from tennis_ai_coach.video.io import VideoReader
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 WEB_ROOT = PROJECT_ROOT / "web"
 REPORTS_ROOT = PROJECT_ROOT / "reports" / "process"
 ARTIFACTS_ROOT = PROJECT_ROOT / "artifacts"
 DEMO_ROOT = PROJECT_ROOT / "demo" / "session"
-ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".avi"}
+ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".avi", ".webm"}
 MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(500 * 1024 * 1024)))
 MAX_CHUNK_BYTES = 16 * 1024 * 1024
 
@@ -791,13 +797,175 @@ def analysis_bundle(session_id: str, lang: str = "he"):
     )
 
 
+_LIVE_UPLOAD_ID_RE = re.compile(r"^[0-9a-f]{32}$")
+
+
+def _live_uploads_dir() -> Path:
+    # Use fast local temp storage (SSD) instead of external project disks for instant live video caching.
+    target = Path(tempfile.gettempdir()) / "tennis_ai_coach_live_uploads"
+    target.mkdir(parents=True, exist_ok=True)
+    return target
+
+
+def _cleanup_old_live_uploads(max_age_sec: float = 7200.0) -> None:
+    uploads_dir = _live_uploads_dir()
+    cutoff = time.time() - max_age_sec
+    for item in uploads_dir.iterdir():
+        try:
+            if item.is_file() and item.stat().st_mtime < cutoff:
+                item.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+def _resolve_live_upload(upload_id: str) -> Path:
+    if not _LIVE_UPLOAD_ID_RE.match(upload_id):
+        raise ValueError("Invalid upload_id")
+    uploads_dir = _live_uploads_dir()
+    for ext in ALLOWED_EXTENSIONS:
+        cand = uploads_dir / f"{upload_id}{ext}"
+        if cand.is_file():
+            return cand
+    raise FileNotFoundError(f"Live upload not found: {upload_id}")
+
+
+@app.post("/live-video/upload", status_code=status.HTTP_201_CREATED)
+async def upload_live_video(video: Annotated[UploadFile, File()]) -> dict[str, Any]:
+    """Upload a video file once for zero-drop server-side PyAV live streaming."""
+    extension = Path(video.filename or "").suffix.lower()
+    if extension not in ALLOWED_EXTENSIONS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Unsupported video format '{extension}'. Allowed: {', '.join(sorted(ALLOWED_EXTENSIONS))}",
+        )
+    _cleanup_old_live_uploads()
+    upload_id = uuid.uuid4().hex
+    uploads_dir = _live_uploads_dir()
+    tmp_path = uploads_dir / f"{upload_id}{extension}.tmp"
+    final_path = uploads_dir / f"{upload_id}{extension}"
+    total_bytes = 0
+    try:
+        with tmp_path.open("wb") as handle:
+            while True:
+                chunk = await video.read(1024 * 1024)
+                if not chunk:
+                    break
+                total_bytes += len(chunk)
+                if total_bytes > MAX_UPLOAD_BYTES:
+                    raise HTTPException(
+                        status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                        detail=f"Video exceeds maximum allowed size ({MAX_UPLOAD_BYTES // (1024 * 1024)} MB)",
+                    )
+                handle.write(chunk)
+        tmp_path.replace(final_path)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        final_path.unlink(missing_ok=True)
+        raise
+    finally:
+        await video.close()
+
+    def _probe(path: Path) -> tuple[int, int, float, int]:
+        reader = VideoReader(path)
+        try:
+            return reader.width, reader.height, float(reader.fps), int(reader.frame_count)
+        finally:
+            reader.close()
+
+    try:
+        w, h, fps, frame_count = await asyncio.to_thread(_probe, final_path)
+    except Exception as exc:
+        final_path.unlink(missing_ok=True)
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Could not read video metadata: {exc}",
+        ) from exc
+
+    return {
+        "upload_id": upload_id,
+        "frame_width": w,
+        "frame_height": h,
+        "fps": round(fps, 3),
+        "frame_count": frame_count,
+        "duration_s": round(frame_count / max(fps, 1.0), 3) if frame_count > 0 else 0.0,
+    }
+
+
+@app.delete("/live-video/{upload_id}")
+def delete_live_video(upload_id: str) -> dict[str, bool]:
+    """Delete a temporary server-side live video upload."""
+    try:
+        target = _resolve_live_upload(upload_id)
+    except (ValueError, FileNotFoundError):
+        return {"deleted": False}
+    target.unlink(missing_ok=True)
+    return {"deleted": True}
+
+
 @app.websocket("/ws/live-session")
 async def live_camera_session(websocket: WebSocket):
-    """Real-time WebSocket stream for Live Camera Coaching (config JSON -> binary JPEG frames)."""
+    """Real-time WebSocket stream for Live Camera & Server-Side Live Video Coaching."""
     await websocket.accept()
     settings = AppSettings()
     processor: LiveCameraProcessor | None = None
     pose_est: Any = None
+    video_stream_task: asyncio.Task[None] | None = None
+    video_stop_event = threading.Event()
+    ws_send_lock = asyncio.Lock()
+
+    async def _send_json_safe(payload: dict[str, Any]) -> None:
+        async with ws_send_lock:
+            await websocket.send_json(payload)
+
+    async def _send_frame_pair(preview_bytes: bytes, payload: dict[str, Any]) -> None:
+        async with ws_send_lock:
+            await websocket.send_bytes(preview_bytes)
+            await websocket.send_json(payload)
+
+    async def _run_server_video_stream(
+        video_path: Path,
+        proc: LiveCameraProcessor,
+        total_frames: int,
+    ) -> None:
+        reader = VideoReader(video_path)
+        try:
+            frame_iter = iter(reader.frames())
+
+            def _next_processed() -> tuple[bytes, dict[str, Any]] | None:
+                if video_stop_event.is_set():
+                    return None
+                try:
+                    _idx, frame_bgr = next(frame_iter)
+                except StopIteration:
+                    return None
+                payload = proc.process_frame(frame_bgr)
+                payload["total_frames"] = total_frames
+                preview = encode_preview_jpeg(frame_bgr, max_side=720, quality=76)
+                return preview, payload
+
+            while not video_stop_event.is_set():
+                step = await asyncio.to_thread(_next_processed)
+                if step is None:
+                    break
+                preview_bytes, payload = step
+                await _send_frame_pair(preview_bytes, payload)
+        except (WebSocketDisconnect, asyncio.CancelledError):
+            return
+        except (OSError, RuntimeError, ValueError) as exc:
+            try:
+                await _send_json_safe({"type": "error", "detail": str(exc)})
+            except (WebSocketDisconnect, RuntimeError):
+                pass
+            return
+        finally:
+            reader.close()
+
+        try:
+            final_result = await asyncio.to_thread(proc.finalize)
+            await _send_json_safe({"type": "session_summary", "result": final_result})
+        except (WebSocketDisconnect, asyncio.CancelledError, RuntimeError):
+            pass
+
     try:
         while True:
             packet = await websocket.receive()
@@ -808,14 +976,14 @@ async def live_camera_session(websocket: WebSocket):
                 try:
                     msg = json.loads(text_data)
                 except ValueError as exc:
-                    await websocket.send_json({"type": "error", "detail": f"Invalid JSON: {exc}"})
+                    await _send_json_safe({"type": "error", "detail": f"Invalid JSON: {exc}"})
                     continue
                 msg_type = str(msg.get("type", "")).lower()
                 if msg_type == "config":
                     try:
                         cfg = parse_live_config(msg, settings)
                     except (TypeError, ValueError) as exc:
-                        await websocket.send_json({"type": "error", "detail": str(exc)})
+                        await _send_json_safe({"type": "error", "detail": str(exc)})
                         continue
                     det_factory = getattr(app.state, "live_detector_factory", None) or worker._create_detector
                     pose_factory = getattr(app.state, "live_pose_factory", None) or build_default_pose_estimator
@@ -826,7 +994,7 @@ async def live_camera_session(websocket: WebSocket):
                         if pose_est is None:
                             pose_est = await asyncio.to_thread(pose_factory, settings)
                     except (OSError, RuntimeError, ValueError) as exc:
-                        await websocket.send_json({"type": "error", "detail": str(exc)})
+                        await _send_json_safe({"type": "error", "detail": str(exc)})
                         continue
                     processor = LiveCameraProcessor(
                         cfg,
@@ -836,37 +1004,130 @@ async def live_camera_session(websocket: WebSocket):
                         detector_lock=det_lock,
                     )
                     active_ep = getattr(detector, "active_provider", settings.detector_mode)
-                    await websocket.send_json(
+                    await _send_json_safe(
                         {
                             "type": "configured",
                             "active_provider": active_ep,
                             "pose_stride": cfg.pose_stride,
+                            "frame_width": cfg.frame_width,
+                            "frame_height": cfg.frame_height,
+                            "fps": cfg.fps,
+                            "wall_inverse_matrix": cfg.wall.inverse_matrix.tolist(),
                         }
                     )
+                elif msg_type == "start_video":
+                    if video_stream_task is not None and not video_stream_task.done():
+                        video_stop_event.set()
+                        await video_stream_task
+                    video_stop_event.clear()
+                    try:
+                        upload_id = str(msg.get("upload_id", ""))
+                        video_path = _resolve_live_upload(upload_id)
+                        reader_probe = VideoReader(video_path)
+                        try:
+                            orig_w = reader_probe.width
+                            orig_h = reader_probe.height
+                            native_fps = float(reader_probe.fps)
+                            total_frames = int(reader_probe.frame_count)
+                        finally:
+                            reader_probe.close()
+                        raw_pts = msg.get("wall_points")
+                        if not isinstance(raw_pts, list) or len(raw_pts) != 4:
+                            raise ValueError("wall_points must contain exactly 4 [x, y] corners")
+                        canvas_w = float(msg.get("canvas_width") or orig_w)
+                        canvas_h = float(msg.get("canvas_height") or orig_h)
+                        sx = orig_w / max(canvas_w, 1.0)
+                        sy = orig_h / max(canvas_h, 1.0)
+                        scaled_pts = [[float(p[0]) * sx, float(p[1]) * sy] for p in raw_pts]
+                        cfg = parse_live_config(
+                            {
+                                "handedness": msg.get("handedness", "right"),
+                                "wall_distance_m": msg.get("wall_distance_m", 3.0),
+                                "fps": native_fps,
+                                "frame_width": orig_w,
+                                "frame_height": orig_h,
+                                "pose_stride": int(msg.get("pose_stride", settings.pose_stride)),
+                                "source_mode": "video",
+                                "wall_points": scaled_pts,
+                            },
+                            settings,
+                        )
+                    except (FileNotFoundError, TypeError, ValueError, RuntimeError) as exc:
+                        await _send_json_safe({"type": "error", "detail": str(exc)})
+                        continue
+
+                    det_factory = getattr(app.state, "live_detector_factory", None) or worker._create_detector
+                    pose_factory = getattr(app.state, "live_pose_factory", None) or build_default_pose_estimator
+                    try:
+                        detector, det_lock = await asyncio.to_thread(
+                            get_shared_live_detector, settings, det_factory
+                        )
+                        if pose_est is None:
+                            pose_est = await asyncio.to_thread(pose_factory, settings)
+                    except (OSError, RuntimeError, ValueError) as exc:
+                        await _send_json_safe({"type": "error", "detail": str(exc)})
+                        continue
+
+                    processor = LiveCameraProcessor(
+                        cfg,
+                        detector,
+                        pose_est,
+                        settings,
+                        detector_lock=det_lock,
+                        video_path=video_path,
+                    )
+                    active_ep = getattr(detector, "active_provider", settings.detector_mode)
+                    await _send_json_safe(
+                        {
+                            "type": "configured",
+                            "active_provider": active_ep,
+                            "pose_stride": cfg.pose_stride,
+                            "frame_width": orig_w,
+                            "frame_height": orig_h,
+                            "fps": round(native_fps, 3),
+                            "total_frames": total_frames,
+                            "wall_inverse_matrix": cfg.wall.inverse_matrix.tolist(),
+                            "server_video_stream": True,
+                        }
+                    )
+                    video_stream_task = asyncio.create_task(
+                        _run_server_video_stream(video_path, processor, total_frames)
+                    )
                 elif msg_type == "stop":
-                    if processor is not None:
+                    if video_stream_task is not None and not video_stream_task.done():
+                        video_stop_event.set()
+                        await video_stream_task
+                        video_stream_task = None
+                    elif processor is not None:
                         final_result = await asyncio.to_thread(processor.finalize)
-                        await websocket.send_json({"type": "session_summary", "result": final_result})
+                        await _send_json_safe({"type": "session_summary", "result": final_result})
                     else:
-                        await websocket.send_json({"type": "session_summary", "result": None})
+                        await _send_json_safe({"type": "session_summary", "result": None})
                 else:
-                    await websocket.send_json({"type": "error", "detail": f"Unknown message type: {msg_type}"})
+                    await _send_json_safe({"type": "error", "detail": f"Unknown message type: {msg_type}"})
                 continue
 
             raw_bytes = packet.get("bytes")
             if raw_bytes is not None:
                 if processor is None:
-                    await websocket.send_json({"type": "error", "detail": "Send config before streaming frames"})
+                    await _send_json_safe({"type": "error", "detail": "Send config before streaming frames"})
                     continue
                 try:
                     frame_payload = await asyncio.to_thread(processor.process_jpeg, raw_bytes)
                 except (OSError, RuntimeError, ValueError) as exc:
-                    await websocket.send_json({"type": "error", "detail": str(exc)})
+                    await _send_json_safe({"type": "error", "detail": str(exc)})
                     continue
-                await websocket.send_json(frame_payload)
+                await _send_json_safe(frame_payload)
     except WebSocketDisconnect:
         pass
     finally:
+        video_stop_event.set()
+        if video_stream_task is not None and not video_stream_task.done():
+            video_stream_task.cancel()
+            try:
+                await video_stream_task
+            except (asyncio.CancelledError, WebSocketDisconnect, RuntimeError):
+                pass
         if pose_est is not None and hasattr(pose_est, "close"):
             try:
                 pose_est.close()

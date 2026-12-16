@@ -1,22 +1,49 @@
-# Binary source media and generated presentation artifacts are represented
-# through their manifests and metadata, not parsed as graph source documents.
-data/raw/
-artifacts/
-models/
-data/processed/
-
-# Generated reports and print exports
-reports/process/index.html
-reports/process/*.pdf
-docs/*.html
-docs/*.pdf
-web/
-
-# Local caches and generated Graphify output
+# Virtual environments and tool caches
+.venv/
+.venv-annotation/
+.venv-annotation-gui/
+.venv-rfdetr-train/
+.pytest-tmp/
 .pytest_cache/
 .ruff_cache/
+.codex/
 **/__pycache__/
 graphify-out/
+
+# Binary source media, model weights, run outputs, demo, and raw/per-session data files
+data/raw/
+data/processed/
+data/incoming/
+data/annotations/**/*.json
+data/annotations/**/*.jpg
+data/annotations/**/*.png
+data/annotations/*.json
+data/calibration/*.json
+artifacts/
+models/
+outputs/
+demo/
+*.mp4
+
+# Generated reports, presentation/audit exports, and browser profiles
+reports/process/index.html
+reports/process/index_new.html
+reports/process/index_new_en.js
+reports/process/report_data.json
+reports/process/*.pdf
+reports/process/*.jpg
+reports/process/assets/
+reports/process/vendor/
+reports/process/archive/
+reports/process/stages/
+docs/*.html
+docs/*.pdf
+tennis_defense_audit/
+TENNIS_AI_COACH_SITE_MAP.pdf
+
+# Static web assets (keep web/*.js, web/*.html, web/*.css, web/README.md)
+web/report_assets/
+web/fonts/
 
 # Operating-system metadata
 desktop.ini
