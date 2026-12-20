@@ -391,10 +391,46 @@ def test_server_side_live_video_upload_and_zero_drop_ws_stream(tmp_path) -> None
                 assert summary_msg is not None
                 assert "sequence_coaching" in summary_msg["result"]["summary"]
 
+            head_ok = client.head(f"/live-video/{upload_id}")
+            assert head_ok.status_code == 200
+            get_ok = client.get(f"/live-video/{upload_id}")
+            assert get_ok.status_code == 200
+            assert get_ok.json() == {"exists": True, "upload_id": upload_id}
+
             dl = client.delete(f"/live-video/{upload_id}")
             assert dl.status_code == 200
             assert dl.json()["deleted"] is True
+
+            head_gone = client.head(f"/live-video/{upload_id}")
+            assert head_gone.status_code == 404
     finally:
         app.state.live_detector_factory = None
         app.state.live_pose_factory = None
         _SHARED_DETECTOR.detector, _SHARED_DETECTOR.detector_key = prev_det_cache
+
+
+def test_live_camera_frontend_cache_and_calibration_guards() -> None:
+    """Ensure web assets disable stale browser caching and guard calibration overlays & pre-cache."""
+    with TestClient(app) as client:
+        root_resp = client.get("/")
+        assert root_resp.status_code == 200
+        assert root_resp.headers.get("cache-control") == "no-cache"
+
+        js_resp = client.get("/live_camera.js")
+        assert js_resp.status_code == 200
+        assert js_resp.headers.get("cache-control") == "no-cache"
+        js = js_resp.text
+
+        # Calibration guard: wall impact markers must not render during wall calibration
+        assert "if (!showAnalysisOverlay) return;" in js
+        assert "function resetLiveAnalysisState()" in js
+        # Pre-cache persistence and server existence verification
+        assert "LIVE_UPLOAD_CACHE_KEY" in js
+        assert "verifyCachedUploadOnServer" in js
+        # Regression check: toggleCamera must never call preloadLiveVideoUpload(file) with undefined file
+        toggle_start = js.index("async function toggleCamera()")
+        toggle_end = js.index("async function onVideoFileSelected(", toggle_start)
+        assert "preloadLiveVideoUpload(" not in js[toggle_start:toggle_end]
+        # onVideoFileSelected must not unconditionally wipe cache before preloadLiveVideoUpload
+        select_end = js.index("async function startLiveSession()", toggle_end)
+        assert "deleteUploadedLiveVideo();" not in js[toggle_end:select_end]

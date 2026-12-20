@@ -170,6 +170,7 @@
     uploadAbortController: null,
     ws: null,
     running: false,
+    hasSessionResults: false,
     inFlight: false,
     points: [],
     calValid: false,
@@ -506,15 +507,17 @@
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // During active streaming, draw the exact synced frame (0-frame lag)
-    if (state.serverVideoStream && state.serverPreviewBitmap) {
+    const showAnalysisOverlay = state.running || state.hasSessionResults;
+
+    // During active streaming (or final summary), draw the exact synced frame (0-frame lag)
+    if (showAnalysisOverlay && state.serverVideoStream && state.serverPreviewBitmap) {
       ctx.drawImage(state.serverPreviewBitmap, 0, 0, canvas.width, canvas.height);
     } else if (state.running && state.dispCanvas && state.dispCanvas.width === canvas.width) {
       ctx.drawImage(state.dispCanvas, 0, 0, canvas.width, canvas.height);
     }
 
     // Draw wall calibration polygon/points only during calibration (before live session starts)
-    if (!state.running && state.points.length > 0) {
+    if (!showAnalysisOverlay && state.points.length > 0) {
       ctx.save();
       const strokeColor =
         state.points.length < 4 ? '#f59e0b' : (state.calValid ? '#10b981' : '#ef4444');
@@ -548,6 +551,9 @@
       });
       ctx.restore();
     }
+
+    // Never draw impact markers, ball trail, or pose skeleton during wall calibration
+    if (!showAnalysisOverlay) return;
 
     // Draw wall impact markers directly on the calibrated wall in the video (matching canvas_player.js)
     const inv = state.points.length === 4
@@ -888,6 +894,54 @@
     }
   }
 
+  const LIVE_UPLOAD_CACHE_KEY = 'tennis-live-upload-cache-v1';
+
+  function getFileCacheKey(file) {
+    if (!file) return null;
+    return `${file.name || ''}:${file.size || 0}:${file.lastModified || 0}`;
+  }
+
+  function readCachedUploadMap() {
+    try {
+      const raw = sessionStorage.getItem(LIVE_UPLOAD_CACHE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function writeCachedUploadEntry(key, meta) {
+    if (!key || !meta?.upload_id) return;
+    try {
+      const map = readCachedUploadMap();
+      map[key] = {
+        upload_id: meta.upload_id,
+        frame_width: Number(meta.frame_width) || 0,
+        frame_height: Number(meta.frame_height) || 0,
+        frame_count: Number(meta.frame_count) || 0,
+        fps: Number(meta.fps) || 0,
+      };
+      // Keep at most the 5 most recent entries
+      const keys = Object.keys(map);
+      if (keys.length > 5) {
+        delete map[keys[0]];
+      }
+      sessionStorage.setItem(LIVE_UPLOAD_CACHE_KEY, JSON.stringify(map));
+    } catch { /* ignore storage errors */ }
+  }
+
+  function removeCachedUploadEntry(key) {
+    if (!key) return;
+    try {
+      const map = readCachedUploadMap();
+      if (key in map) {
+        delete map[key];
+        sessionStorage.setItem(LIVE_UPLOAD_CACHE_KEY, JSON.stringify(map));
+      }
+    } catch { /* ignore storage errors */ }
+  }
+
   function clearServerPreview() {
     state.pendingBitmapPromise = null;
     if (state.serverPreviewBitmap) {
@@ -896,69 +950,135 @@
     }
   }
 
-  function deleteUploadedLiveVideo() {
+  function resetLiveAnalysisState() {
+    clearServerPreview();
+    state.serverVideoStream = false;
+    state.hasSessionResults = false;
+    state.wallInverseMatrix = null;
+    state.shotsByFrame = new Map();
+    state.unpairedWalls = [];
+    state.ballTrail = [];
+    state.frameIndex = 0;
+    state.fpsEst = 0;
+    state.lastResult = null;
+    const summaryBox = $('#live-cam-summary');
+    if (summaryBox) summaryBox.hidden = true;
+    drawLiveDashboard();
+  }
+
+  function abortInFlightLiveUpload() {
     if (state.uploadAbortController) {
       try { state.uploadAbortController.abort(); } catch { /* noop */ }
       state.uploadAbortController = null;
     }
     state.videoUploadPromise = null;
+  }
+
+  function deleteUploadedLiveVideo() {
+    abortInFlightLiveUpload();
+    const prevKey = state.videoUploadKey;
     state.videoUploadKey = null;
     const id = state.videoUploadId;
     state.videoUploadId = null;
+    if (prevKey) removeCachedUploadEntry(prevKey);
     if (id) {
       fetch(`/live-video/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
     }
   }
 
+  async function verifyCachedUploadOnServer(uploadId, signal) {
+    if (!uploadId) return false;
+    try {
+      const resp = await fetch(`/live-video/${encodeURIComponent(uploadId)}`, {
+        method: 'HEAD',
+        cache: 'no-store',
+        signal,
+      });
+      return resp.ok;
+    } catch (err) {
+      if (err?.name === 'AbortError') throw err;
+      return false;
+    }
+  }
+
   function preloadLiveVideoUpload(file) {
     if (!file) return null;
-    const key = `${file.name || ''}:${file.size || 0}:${file.lastModified || 0}`;
-    if (state.videoUploadKey === key && state.videoUploadId) {
-      return Promise.resolve(state.videoUploadId);
-    }
+    const key = getFileCacheKey(file);
     if (state.videoUploadKey === key && state.videoUploadPromise) {
       return state.videoUploadPromise;
     }
-    deleteUploadedLiveVideo();
+    if (state.videoUploadKey && state.videoUploadKey !== key) {
+      deleteUploadedLiveVideo();
+    } else {
+      abortInFlightLiveUpload();
+    }
     state.videoUploadKey = key;
     const ac = new AbortController();
     state.uploadAbortController = ac;
-    const form = new FormData();
-    form.append('video', file, file.name || 'video.mp4');
-    const promise = fetch('/live-video/upload', {
-      method: 'POST',
-      body: form,
-      signal: ac.signal,
-    })
-      .then(async (resp) => {
-        if (!resp.ok) {
-          const errBody = await resp.json().catch(() => ({}));
-          throw new Error(errBody.detail || L().uploadFailed);
-        }
-        return resp.json();
-      })
-      .then((meta) => {
-        if (state.videoUploadKey !== key) {
-          if (meta?.upload_id) {
-            fetch(`/live-video/${encodeURIComponent(meta.upload_id)}`, { method: 'DELETE' }).catch(() => {});
+
+    const promise = (async () => {
+      // 1. Check in-memory or sessionStorage cache and verify the file still exists on the server
+      const cachedMeta = (state.videoUploadId
+        ? {
+            upload_id: state.videoUploadId,
+            frame_width: state.nativeWidth,
+            frame_height: state.nativeHeight,
+            frame_count: state.totalFrames,
+            fps: state.fps,
           }
-          return null;
-        }
-        state.uploadAbortController = null;
-        state.videoUploadId = meta.upload_id;
-        state.nativeWidth = Number(meta.frame_width) || 0;
-        state.nativeHeight = Number(meta.frame_height) || 0;
-        state.totalFrames = Number(meta.frame_count) || 0;
-        if (Number(meta.fps) > 0) state.fps = Number(meta.fps);
-        return meta.upload_id;
-      })
-      .catch((err) => {
-        if (state.videoUploadKey === key) {
+        : readCachedUploadMap()[key]) || null;
+
+      if (cachedMeta?.upload_id) {
+        const exists = await verifyCachedUploadOnServer(cachedMeta.upload_id, ac.signal);
+        if (state.videoUploadKey !== key) return null;
+        if (exists) {
           state.uploadAbortController = null;
-          state.videoUploadPromise = null;
+          state.videoUploadId = cachedMeta.upload_id;
+          state.nativeWidth = Number(cachedMeta.frame_width) || state.nativeWidth;
+          state.nativeHeight = Number(cachedMeta.frame_height) || state.nativeHeight;
+          state.totalFrames = Number(cachedMeta.frame_count) || state.totalFrames;
+          if (Number(cachedMeta.fps) > 0) state.fps = Number(cachedMeta.fps);
+          return cachedMeta.upload_id;
         }
-        throw err;
+        state.videoUploadId = null;
+        removeCachedUploadEntry(key);
+      }
+
+      // 2. Cache miss -> upload once to server Temp SSD cache
+      const form = new FormData();
+      form.append('video', file, file.name || 'video.mp4');
+      const resp = await fetch('/live-video/upload', {
+        method: 'POST',
+        body: form,
+        signal: ac.signal,
       });
+      if (!resp.ok) {
+        const errBody = await resp.json().catch(() => ({}));
+        throw new Error(errBody.detail || L().uploadFailed);
+      }
+      const meta = await resp.json();
+      if (state.videoUploadKey !== key) {
+        if (meta?.upload_id) {
+          fetch(`/live-video/${encodeURIComponent(meta.upload_id)}`, { method: 'DELETE' }).catch(() => {});
+        }
+        return null;
+      }
+      state.uploadAbortController = null;
+      state.videoUploadId = meta.upload_id;
+      state.nativeWidth = Number(meta.frame_width) || 0;
+      state.nativeHeight = Number(meta.frame_height) || 0;
+      state.totalFrames = Number(meta.frame_count) || 0;
+      if (Number(meta.fps) > 0) state.fps = Number(meta.fps);
+      writeCachedUploadEntry(key, meta);
+      return meta.upload_id;
+    })().catch((err) => {
+      if (state.videoUploadKey === key) {
+        state.uploadAbortController = null;
+        state.videoUploadPromise = null;
+      }
+      throw err;
+    });
+
     state.videoUploadPromise = promise;
     return promise;
   }
@@ -966,6 +1086,7 @@
   function renderFinalSummary(result) {
     state.running = false;
     state.inFlight = false;
+    state.hasSessionResults = true;
     const box = $('#live-cam-summary');
     if (!box || !result) return;
     if (Array.isArray(result.shots)) {
@@ -986,10 +1107,16 @@
     const s = result.summary || {};
     const seq = s.sequence_coaching || {};
     const insights = Array.isArray(seq.insights) ? seq.insights : [];
-    const bullets = insights.map((item) => {
-      const txt = getLang() === 'en' ? (item.en || item.he) : (item.he || item.en);
-      return txt ? `<li>${txt}</li>` : '';
-    }).filter(Boolean).join('');
+    const bulletItems = insights.map((item) =>
+      getLang() === 'en' ? (item.en || item.he) : (item.he || item.en)
+    ).filter(Boolean);
+    if (typeof window.tennisCoachInsights === 'function') {
+      const baseTips = window.tennisCoachInsights(result, getLang()) || [];
+      for (const tip of baseTips) {
+        if (tip && !bulletItems.includes(tip)) bulletItems.push(tip);
+      }
+    }
+    const bullets = bulletItems.map((txt) => `<li>${txt}</li>`).join('');
     const statsLine = `${t.hudShots(s)} · ${t.hudWalls(s)} · ${t.hudSpeed(s)}`;
     const downloadRow =
       `<div class="live-summary-actions">` +
@@ -1047,10 +1174,10 @@
   function clearActiveMedia() {
     stopLiveSession(false);
     clearRecordingBlob();
-    clearServerPreview();
-    deleteUploadedLiveVideo();
+    // Abort only an in-flight upload; keep completed Temp SSD cache so reopening the same video is instant
+    abortInFlightLiveUpload();
+    resetLiveAnalysisState();
     state.videoFile = null;
-    state.serverVideoStream = false;
     state.nativeWidth = 0;
     state.nativeHeight = 0;
     state.totalFrames = 0;
@@ -1074,8 +1201,6 @@
     if (fileInput) fileInput.value = '';
     state.points = [];
     state.calValid = false;
-    state.wallInverseMatrix = null;
-    state.lastResult = null;
     drawOverlay();
     setStatus(state.sourceMode === 'video' ? L().waitingVideo : L().waitingCam);
     updateButtons();
@@ -1109,17 +1234,13 @@
       video.srcObject = stream;
       await video.play();
       const { width: vw, height: vh } = await waitForVideoDimensions(video);
+      resetLiveAnalysisState();
       state.points = [];
       state.calValid = false;
-      state.lastResult = null;
-      const summaryBox = $('#live-cam-summary');
-      if (summaryBox) summaryBox.hidden = true;
       updateButtons();
       configureCanvasForVideo(vw, vh);
       drawOverlay();
       setStatus(t.markPoints(0));
-      // Pre-cache video on server in the background while the user calibrates the 4 wall corners
-      preloadLiveVideoUpload(file)?.catch(() => {});
     } catch {
       setStatus(t.camDenied, true);
     }
@@ -1129,13 +1250,16 @@
     const file = ev.target?.files?.[0];
     if (!file) return;
     const t = L();
-    clearServerPreview();
-    deleteUploadedLiveVideo();
+    resetLiveAnalysisState();
+    const sameFile = getFileCacheKey(file) === state.videoUploadKey;
     state.videoFile = file;
-    state.serverVideoStream = false;
-    state.nativeWidth = 0;
-    state.nativeHeight = 0;
-    state.totalFrames = 0;
+    if (!sameFile) {
+      state.nativeWidth = 0;
+      state.nativeHeight = 0;
+      state.totalFrames = 0;
+    }
+    // Start pre-caching immediately (reusing cached upload when the same file is selected)
+    preloadLiveVideoUpload(file)?.catch(() => {});
     if (state.stream) {
       state.stream.getTracks().forEach((tr) => tr.stop());
       state.stream = null;
@@ -1156,9 +1280,6 @@
       state.videoReady = true;
       state.points = [];
       state.calValid = false;
-      state.lastResult = null;
-      const summaryBox = $('#live-cam-summary');
-      if (summaryBox) summaryBox.hidden = true;
 
       const scrub = $('#live-video-scrub');
       const scrubTime = $('#live-scrub-time');
@@ -1174,8 +1295,6 @@
       configureCanvasForVideo(vw, vh);
       drawOverlay();
       setStatus(t.markPoints(0));
-      // Pre-cache video on server in the background while the user calibrates the 4 wall corners
-      preloadLiveVideoUpload(file)?.catch(() => {});
     } catch {
       state.videoReady = false;
       updateButtons();
@@ -1190,19 +1309,13 @@
     }
     if (!hasActiveSource() || !state.calValid || state.points.length !== 4) return;
     const t = L();
-    const summaryBox = $('#live-cam-summary');
-    if (summaryBox) summaryBox.hidden = true;
-    clearServerPreview();
-    state.shotsByFrame = new Map();
-    state.unpairedWalls = [];
-    state.ballTrail = [];
-    state.frameIndex = 0;
-    state.fps = 30;
-    state.fpsEst = 0;
+    resetLiveAnalysisState();
+    if (state.sourceMode !== 'video' || !state.videoUploadId) {
+      state.fps = 30;
+    }
     state.rttEmaMs = 70;
     state.videoStepTime = 0;
     state.lastVideoTime = -1;
-    state.serverVideoStream = false;
     if (state.sourceMode === 'video') {
       const video = $('#live-cam-video');
       if (video) {
@@ -1210,27 +1323,27 @@
         video.currentTime = 0;
       }
       if (!state.videoFile) return;
+      state.running = true;
+      updateButtons();
       if (!state.videoUploadId) {
-        state.running = true;
-        updateButtons();
         setStatus(t.uploadingVideo);
-        try {
-          const uploadId = await (state.videoUploadPromise || preloadLiveVideoUpload(state.videoFile));
-          if (!state.running || !uploadId) {
-            state.running = false;
-            updateButtons();
-            return;
-          }
-        } catch (err) {
+      }
+      try {
+        const uploadId = await (state.videoUploadPromise || preloadLiveVideoUpload(state.videoFile));
+        if (!state.running || !uploadId) {
           state.running = false;
           updateButtons();
-          if (err?.name === 'AbortError') {
-            setStatus(L().markPoints(4));
-          } else {
-            setStatus(err?.message || t.uploadFailed, true);
-          }
           return;
         }
+      } catch (err) {
+        state.running = false;
+        updateButtons();
+        if (err?.name === 'AbortError') {
+          setStatus(L().markPoints(4));
+        } else {
+          setStatus(err?.message || t.uploadFailed, true);
+        }
+        return;
       }
     }
     drawLiveDashboard();
@@ -1543,15 +1656,22 @@
       const out = $('#live-scrub-time');
       if (out) out.textContent = formatSec(sec);
       if (video && state.videoReady && !state.running) {
+        if (state.hasSessionResults || state.serverPreviewBitmap) {
+          resetLiveAnalysisState();
+          drawOverlay();
+        }
         video.currentTime = sec;
       }
     });
     $('#live-reset-cal-btn')?.addEventListener('click', () => {
+      resetLiveAnalysisState();
       state.points = [];
       state.calValid = false;
-      state.wallInverseMatrix = null;
-      const summaryBox = $('#live-cam-summary');
-      if (summaryBox) summaryBox.hidden = true;
+      if (state.sourceMode === 'video' && state.videoReady) {
+        const video = $('#live-cam-video');
+        const scrub = $('#live-video-scrub');
+        if (video) video.currentTime = Number(scrub?.value) || 0;
+      }
       drawOverlay();
       setStatus(L().markPoints(0));
       updateButtons();
@@ -1559,11 +1679,14 @@
     });
     $('#live-undo-cal-btn')?.addEventListener('click', () => {
       if (state.running || state.points.length === 0) return;
+      resetLiveAnalysisState();
       state.points.pop();
       state.calValid = false;
-      state.wallInverseMatrix = null;
-      const summaryBox = $('#live-cam-summary');
-      if (summaryBox) summaryBox.hidden = true;
+      if (state.sourceMode === 'video' && state.videoReady) {
+        const video = $('#live-cam-video');
+        const scrub = $('#live-video-scrub');
+        if (video) video.currentTime = Number(scrub?.value) || 0;
+      }
       drawOverlay();
       setStatus(L().markPoints(state.points.length));
       updateButtons();

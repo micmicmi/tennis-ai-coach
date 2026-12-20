@@ -207,11 +207,14 @@ def health():
     }
 
 
+_NO_CACHE_HEADERS = {"Cache-Control": "no-cache"}
+
+
 @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 @app.api_route("/app", methods=["GET", "HEAD"], include_in_schema=False)
 def product_page():
     """Serve the main wizard interface."""
-    return FileResponse(WEB_ROOT / "app_modern.html")
+    return FileResponse(WEB_ROOT / "app_modern.html", headers=_NO_CACHE_HEADERS)
 
 
 def _classic_file(filename: str, media_type: str | None = None) -> FileResponse:
@@ -219,7 +222,7 @@ def _classic_file(filename: str, media_type: str | None = None) -> FileResponse:
     path = WEB_ROOT / "classic" / filename
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Classic interface is archived")
-    return FileResponse(path, media_type=media_type)
+    return FileResponse(path, media_type=media_type, headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/classic", include_in_schema=False)
@@ -231,37 +234,37 @@ def classic_product_page():
 @app.get("/design_system.css", include_in_schema=False)
 def shared_design_styles():
     """Serve the shared design stylesheet."""
-    return FileResponse(WEB_ROOT / "design_system.css", media_type="text/css")
+    return FileResponse(WEB_ROOT / "design_system.css", media_type="text/css", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/app_wizard.css", include_in_schema=False)
 def wizard_styles():
     """Serve the wizard stylesheet."""
-    return FileResponse(WEB_ROOT / "app_wizard.css", media_type="text/css")
+    return FileResponse(WEB_ROOT / "app_wizard.css", media_type="text/css", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/app_wizard.js", include_in_schema=False)
 def wizard_script():
     """Serve the wizard browser script."""
-    return FileResponse(WEB_ROOT / "app_wizard.js", media_type="text/javascript")
+    return FileResponse(WEB_ROOT / "app_wizard.js", media_type="text/javascript", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/canvas_player.js", include_in_schema=False)
 def canvas_player_script():
     """Serve the canvas video player script."""
-    return FileResponse(WEB_ROOT / "canvas_player.js", media_type="text/javascript")
+    return FileResponse(WEB_ROOT / "canvas_player.js", media_type="text/javascript", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/coach_insights.js", include_in_schema=False)
 def insights_script():
     """Serve the coaching insights script."""
-    return FileResponse(WEB_ROOT / "coach_insights.js", media_type="text/javascript")
+    return FileResponse(WEB_ROOT / "coach_insights.js", media_type="text/javascript", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/live_camera.js", include_in_schema=False)
 def live_camera_script():
     """Serve the live camera coaching script."""
-    return FileResponse(WEB_ROOT / "live_camera.js", media_type="text/javascript")
+    return FileResponse(WEB_ROOT / "live_camera.js", media_type="text/javascript", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/app.css", include_in_schema=False)
@@ -889,6 +892,19 @@ async def upload_live_video(video: Annotated[UploadFile, File()]) -> dict[str, A
         "frame_count": frame_count,
         "duration_s": round(frame_count / max(fps, 1.0), 3) if frame_count > 0 else 0.0,
     }
+
+
+@app.api_route("/live-video/{upload_id}", methods=["GET", "HEAD"])
+def check_live_video(upload_id: str) -> dict[str, Any]:
+    """Check whether a pre-cached live video upload still exists on the server."""
+    try:
+        _resolve_live_upload(upload_id)
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Live upload not found",
+        ) from exc
+    return {"exists": True, "upload_id": upload_id}
 
 
 @app.delete("/live-video/{upload_id}")

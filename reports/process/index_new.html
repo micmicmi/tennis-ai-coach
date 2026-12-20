@@ -5925,7 +5925,7 @@
       </div>
       <div class="fact-item">
         <dt><span>סיווג FH / BH וזיווג</span><span class="badge badge-ok">מותנה יד</span></dt>
-        <dd><bdi dir="ltr">95.7%</bdi> · <bdi dir="ltr">43.1% <span class="fact-unit">R</span></bdi></dd>
+        <dd><bdi dir="ltr">95.7% <span class="fact-unit">P</span></bdi> · <bdi dir="ltr">43.1% <span class="fact-unit">R</span></bdi></dd>
         <div class="fact-detail"><span class="mono">22/23</span> סיווגים נכונים (<strong class="mono">100%</strong>
           ב־<bdi dir="ltr">01-05</bdi>). בזיווג חבטה-קיר: <strong class="mono">43.1% R</strong> ו־<span
             class="mono">84.8% P</span> (<span class="mono">100%</span> ב־05).</div>
@@ -6263,8 +6263,8 @@
       <div class="pipeline-flow">
         <div class="pipe-step">
           <div class="pipe-num">01</div>
-          <h5>קריאת וידאו</h5>
-          <p>Progressive Reader (4MB chunks)</p>
+          <h5>קלט וכיול</h5>
+          <p>קריאת וידאו (4MB) + כיול קיר (4 פינות), מרחק ויד</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">02</div>
@@ -10256,7 +10256,8 @@
           <p>שלושת צירי החזון שהוגדרו בתחילת המחקר הוטמעו ונמדדו במלואם בשלבים <span class="mono">28–33</span>
             (היתוך אודיו, מעקב <code>ByteTrack</code> לקיר קרוב, שער גודל כדור חציוני רץ, תשתית
             <code>ONNX / TensorRT FP16</code> ומאמן מבוסס רצפים). בכל כרטיסייה מוצג מה שכבר עובד היום
-            לצד צעד ההמשך הטבעי הבא.</p>
+            לצד צעד ההמשך הטבעי הבא.
+          </p>
         </div>
       </div>
 
@@ -10932,8 +10933,9 @@
 
           <div class="acc-item" hidden aria-hidden="true" style="display:none !important;">
             <button class="acc-trigger">
-              <span class="acc-left"><span class="acc-stage">שלב v3 (מוסתר)</span><span class="acc-title">סבב אימון <span
-                    class="mono">RF-DETR Small v3</span> מונחה־נתונים (<span class="mono">68</span> פריימים קשים) והערכת
+              <span class="acc-left"><span class="acc-stage">שלב v3 (מוסתר)</span><span class="acc-title">סבב אימון
+                  <span class="mono">RF-DETR Small v3</span> מונחה־נתונים (<span class="mono">68</span> פריימים קשים)
+                  והערכת
                   <span class="mono">Zero-Regression Gate</span></span></span>
               <span class="acc-chevron">▾</span>
             </button>
@@ -11139,7 +11141,8 @@
                   class="mono">&gt;= 0.50</span>) ככדור, מה שיוצר התראות כדור כפולות ומסיחי מסלול - בעוד שמודלי האימון
                 החלופיים פגעו בזיהוי כדורי הקיר הרחוקים בסרטוני YouTube. כדי לפתור את מסיחי הנעליים והעצמים הגדולים
                 ישירות בזמן אמת (גם בהעלאת וידאו וגם במצלמה חיה) מבלי לפגוע בדיוק הקיים ובלי לאמן מחדש, הוטמע פילטר
-                סטרימינג סיבתי (<code>BallSizeGateFilter</code> ב־<code>ball_size_gate.py</code>, <code>config.py</code>,
+                סטרימינג סיבתי (<code>BallSizeGateFilter</code> ב־<code>ball_size_gate.py</code>,
+                <code>config.py</code>,
                 <code>pipeline.py</code> ו־<code>live_session.py</code>). הפילטר מחשב חציון רץ של הצד הקטן בתיבת הכדור
                 (<code>min(width, height)</code>, החסין למריחה חד־ממדית של תנועה מהירה) מתוך זיהויי <span
                   class="mono">&gt;= 0.50</span> לאחר כיול של <span class="mono">15</span> דגימות (חלון של עד <span
@@ -11151,12 +11154,14 @@
                 <div class="acc-pill-box"><strong>תוצאות (אימות מלא על גבי <code>v2</code>):</strong> נשמר <strong
                     class="mono">0.0%</strong> רגרסיה בכל <span class="mono">11</span> סרטוני ה־GT (אודיו + ויזואלי,
                   <code>all_11</code>: <span class="mono">C 74.6% · W 80.2% · P 68.6%</span>) ובכל המבחנים השמורים;
-                  במבחן המסיחים (<code>YouTube 10</code>) זיהויי נעליים צנחו ב־<strong class="mono">63.0%</strong> (<span
-                    class="mono">289 → 107</span>: <span class="mono">114→25</span>, <span
+                  במבחן המסיחים (<code>YouTube 10</code>) זיהויי נעליים צנחו ב־<strong class="mono">63.0%</strong>
+                  (<span class="mono">289 → 107</span>: <span class="mono">114→25</span>, <span
                     class="mono">148→77</span>, <span class="mono">27→5</span>) ופריימי כדורים כפולים ירדו ב־<strong
-                    class="mono">33.6%</strong> (<span class="mono">411 → 273</span>).</div>
+                    class="mono">33.6%</strong> (<span class="mono">411 → 273</span>).
+                </div>
                 <div class="acc-pill-box"><strong>מסקנות וגבול:</strong> אילוץ גאומטרי פשוט בזמן ריצה פותר חלק משמעותי
-                  מזיהויי השווא של עצמים גדולים על גבי <code>v2</code> בעלות זניחה וללא פגיעה בריקול; <strong><code>v2</code>
+                  מזיהויי השווא של עצמים גדולים על גבי <code>v2</code> בעלות זניחה וללא פגיעה בריקול;
+                  <strong><code>v2</code>
                     + <code>BallSizeGateFilter</code> פעיל כעת בייצור</strong>, בעוד מסיחים סטטיים קטנים הדומים בגודלם
                   לכדור (<span class="mono">~16–18px</span>) אינם מסוננים על ידי שער גודל.</div>
               </div>
