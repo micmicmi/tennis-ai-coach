@@ -105,6 +105,7 @@
     .mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       font-variant-numeric: tabular-nums;
+      font-variant-ligatures: none;
       direction: ltr;
       unicode-bidi: isolate;
     }
@@ -130,6 +131,9 @@
       border-radius: var(--radius-sm);
       font-weight: 600;
       border: 1px solid var(--border-light);
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-ligatures: none;
     }
 
     a {
@@ -1855,6 +1859,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       direction: ltr;
+      font-variant-ligatures: none;
       text-align: center;
       display: flex;
       flex-wrap: wrap;
@@ -2621,7 +2626,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: auto;
     }
 
     .lightbox-body img {
@@ -5925,7 +5929,8 @@
       </div>
       <div class="fact-item">
         <dt><span>סיווג FH / BH וזיווג</span><span class="badge badge-ok">מותנה יד</span></dt>
-        <dd><bdi dir="ltr">95.7% <span class="fact-unit">P</span></bdi> · <bdi dir="ltr">43.1% <span class="fact-unit">R</span></bdi></dd>
+        <dd><bdi dir="ltr">95.7% <span class="fact-unit">P</span></bdi> · <bdi dir="ltr">43.1% <span
+              class="fact-unit">R</span></bdi></dd>
         <div class="fact-detail"><span class="mono">22/23</span> סיווגים נכונים (<strong class="mono">100%</strong>
           ב־<bdi dir="ltr">01-05</bdi>). בזיווג חבטה-קיר: <strong class="mono">43.1% R</strong> ו־<span
             class="mono">84.8% P</span> (<span class="mono">100%</span> ב־05).</div>
@@ -6000,7 +6005,7 @@
           </div>
           <div
             style="font-size:0.74rem; color:var(--text-muted); background:var(--bg-subtle); padding:0.4rem 0.55rem; border-radius:6px;">
-            בקרה: סף ביטחון גלאי (&gt; 0.50) והשוואה מול תיוג אמת.
+            בקרה: סף ביטחון גלאי (<bdi dir="ltr">&gt; 0.50</bdi>) והשוואה מול תיוג אמת.
           </div>
         </div>
         <div class="certainty-card certainty-card--sky"
@@ -6172,7 +6177,7 @@
                 <th>תפקיד</th>
                 <th>יד דומיננטית</th>
                 <th>פריימים</th>
-                <th>כיסוי כדור (Raw ≥0.50)</th>
+                <th>כיסוי כדור (<bdi dir="ltr">Raw ≥0.50</bdi>)</th>
                 <th>מגעים (GT)</th>
                 <th>פגיעות קיר (זוהו מתוך GT)</th>
                 <th>טווח מהירות (2.0m)</th>
@@ -6491,7 +6496,7 @@
               <div class="sim-readout">
                 <div class="big" id="strokeOut" style="font-size:1.45rem;">Forehand (כף יד)</div>
                 <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.25rem;" id="strokeReason">הכדור
-                  בצד היד הדומיננטית · |dx| ≥ 0.15</div>
+                  בצד היד הדומיננטית · <bdi dir="ltr">|dx| ≥ 0.15</bdi></div>
               </div>
             </div>
             <div>
@@ -6622,7 +6627,7 @@
                   <rect x="18" y="96" width="166" height="30" rx="4" fill="#fef2f2" stroke="#fecaca"
                     stroke-width="1.2" />
                   <text x="101" y="115" font-family="Heebo, sans-serif" font-size="11" font-weight="800" fill="#dc2626"
-                    text-anchor="middle">✕ רצפה (v &gt; 0.85)</text>
+                    text-anchor="middle">✕ רצפה (<tspan direction="ltr" unicode-bidi="isolate">v &gt; 0.85</tspan>)</text>
                   <!-- Racket rejection card -->
                   <rect x="200" y="14" width="104" height="112" rx="8" fill="#fffbeb" stroke="#fde68a"
                     stroke-width="1.5" />
@@ -6743,7 +6748,7 @@
           <!-- Visual Concept Explainers (Contact NMS) -->
           <div class="detail-card">
             <div>
-              <h3>פתרון בעיית שרשור המגעים -Legacy מול Contact NMS (±25 פריימים)</h3>
+              <h3>פתרון בעיית שרשור המגעים - שרשור טרנזיטיבי מול Contact NMS (±25 פריימים)</h3>
             </div>
 
             <div class="detail-card-header">
@@ -6752,27 +6757,27 @@
             </div>
 
             <p style="font-size:0.92rem; color:var(--text-secondary); margin:0.15rem 0 0.95rem; line-height:1.65;">
-              <strong>במילים פשוטות:</strong> בכל חבטה הכדור נמצא קרוב למחבט למשך כמה פריימים רצופים, ולכן המערכת צריכה
-              לבחור פריים אחד שמייצג את המכה ולא לספור אותה כמה פעמים. בשיטה הישנה המחיקה התגלגלה ממועמד לשכן הבא כמו
-              דומינו ובטעות מחקה גם את החבטה הבאה; בשיטה החדשה (<code>Contact NMS</code>) בוחרים את רגע המגע המדויק
-              ביותר ומנקים סביבו רק חלון קבוע של <span class="mono">±25</span> פריימים -בלי לפגוע בחבטות הבאות.
+              <strong>במילים פשוטות:</strong> בכל חבטה הכדור נמצא ליד המחבט במשך כמה פריימים רצופים, ולכן המערכת חייבת
+              לבחור פריים אחד שמייצג את המכה ולא לספור אותה שוב ושוב. ב<strong>שרשור טרנזיטיבי</strong>, כל מועמד מחק את
+              שכנו בתגובת שרשרת כמו אבני דומינו - ולעיתים בלע גם את החבטה הבאה. ב־<code>Contact NMS</code>, לעומת זאת,
+              נבחר פריים המגע המדויק ביותר וסביבו מנוקה חלון קבוע של <span class="mono">±25</span> פריימים בלבד, בלי
+              לפגוע
+              בחבטות הבאות.
             </p>
 
             <div class="card-grid-2" style="margin-top:0;">
               <!-- Right column (RTL first): Legacy -->
               <div class="sub-card" style="border-inline-start: 3px solid var(--rose-danger);">
                 <div>
-                  <span class="badge badge-err" style="margin-bottom:0.5rem;">הגישה הישנה · legacy (שרשור
-                    טרנזיטיבי)</span>
-                  <h4>דיכוי בשרשור דומינו ללא גבול</h4>
+                  <span class="badge badge-err" style="margin-bottom:0.5rem;">שרשור טרנזיטיבי</span>
+                  <h4>איחוד מועמדים בשרשרת (א׳→ב׳→ג׳) ללא גבול</h4>
                   <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.35rem; line-height:1.55;">
-                    מחיקת מועמד אחד גוררת מחיקה של השכן הבא בתור, וכך הלאה לקבוצות של 86-101 פריימים. התוצאה: חבטות
-                    נפרדות
-                    נבלעות ונמחקות בטעות.
+                    אם פריים א׳ קרוב לפריים ב׳, ופריים ב׳ קרוב לפריים ג׳ - שלושתם מאוחדים לאותה חבטה גם כשפריים ג׳ כבר
+                    רחוק מפריים א׳. כך נוצרים אשכולות של 86–101 פריימים שבולעים בטעות חבטות נפרדות.
                   </p>
                 </div>
                 <div class="concept-svg-box">
-                  <svg viewBox="0 0 340 115" aria-label="שרשור טרנזיטיבי בגישת legacy">
+                  <svg viewBox="0 0 340 115" aria-label="שרשור טרנזיטיבי">
                     <defs>
                       <marker id="arrowOrange" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
                         <path d="M0,0 L6,3 L0,6 Z" fill="#d97706" />
@@ -6780,36 +6785,42 @@
                       <marker id="arrowRed" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
                         <path d="M0,0 L6,0 L3,6 Z" fill="#dc2626" />
                       </marker>
+                      <marker id="arrowRedUp" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                        <path d="M0,6 L3,0 L6,6 Z" fill="#dc2626" />
+                      </marker>
+                      <marker id="arrowGreenUpLegacy" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                        <path d="M0,6 L3,0 L6,6 Z" fill="#059669" />
+                      </marker>
                     </defs>
                     <!-- Timeline -->
                     <line x1="16" y1="60" x2="326" y2="60" stroke="#334155" stroke-width="2" />
                     <!-- First preserved candidate -->
-                    <text x="36" y="34" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800"
-                      fill="#059669" text-anchor="middle">+</text>
                     <circle cx="36" cy="60" r="10" fill="#a3e635" stroke="#059669" stroke-width="2" />
+                    <line x1="36" y1="88" x2="36" y2="75" stroke="#059669" stroke-width="2"
+                      marker-end="url(#arrowGreenUpLegacy)" />
+                    <text x="38" y="102" font-family="Heebo, sans-serif" font-size="10.5" font-weight="800"
+                      fill="#047857" text-anchor="middle">מגע ראשון</text>
                     <!-- Delete trigger arrow -->
                     <text x="64" y="15" font-family="Heebo, sans-serif" font-size="11" font-weight="800" fill="#dc2626"
                       text-anchor="middle">מחיקה</text>
                     <line x1="64" y1="20" x2="64" y2="42" stroke="#dc2626" stroke-width="2.2"
                       marker-end="url(#arrowRed)" />
                     <!-- Over-suppression domino span -->
-                    <text x="194" y="20" font-family="Heebo, sans-serif" font-size="11" font-weight="700" fill="#b45309"
+                    <text x="190" y="20" font-family="Heebo, sans-serif" font-size="11" font-weight="700" fill="#b45309"
                       text-anchor="middle">מעל 25 פריימים (שרשור דומינו)</text>
-                    <line x1="76" y1="29" x2="312" y2="29" stroke="#d97706" stroke-width="2.2"
+                    <line x1="76" y1="29" x2="294" y2="29" stroke="#d97706" stroke-width="2.2"
                       marker-end="url(#arrowOrange)" />
-                    <!-- Chained crossed-out balls -->
+                    <!-- Chained crossed-out intermediate candidates -->
                     <g>
-                      <circle cx="64" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="88" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="112" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="136" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="160" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="184" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="208" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="232" cy="60" r="9.5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
-                      <circle cx="256" cy="60" r="9.5" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" />
-                      <circle cx="280" cy="60" r="9.5" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" />
-                      <circle cx="304" cy="60" r="9.5" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" />
+                      <circle cx="64" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="88" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="112" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="136" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="160" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="184" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="208" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="232" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
+                      <circle cx="256" cy="60" r="9" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" />
                     </g>
                     <g stroke="#dc2626" stroke-width="2" stroke-linecap="round">
                       <path d="M59 55 L69 65 M69 55 L59 65" />
@@ -6820,9 +6831,17 @@
                       <path d="M179 55 L189 65 M189 55 L179 65" />
                       <path d="M203 55 L213 65 M213 55 L203 65" />
                       <path d="M227 55 L237 65 M237 55 L227 65" />
+                      <path d="M251 55 L261 65 M261 55 L251 65" />
                     </g>
-                    <text x="170" y="99" font-family="Heebo, sans-serif" font-size="11.5" font-weight="700"
-                      fill="#991b1b" text-anchor="middle">שרשור יתר בולע גם מגעים אמיתיים נפרדים</text>
+                    <!-- Swallowed second real contact (aligned with Contact NMS x=282) -->
+                    <circle cx="282" cy="60" r="16.5" fill="rgba(220, 38, 38, 0.16)" />
+                    <circle cx="282" cy="60" r="11" fill="#fecaca" stroke="#dc2626" stroke-width="2.2" />
+                    <path d="M276 54 L288 66 M288 54 L276 66" stroke="#991b1b" stroke-width="2.4"
+                      stroke-linecap="round" />
+                    <line x1="282" y1="88" x2="282" y2="75" stroke="#dc2626" stroke-width="2"
+                      marker-end="url(#arrowRedUp)" />
+                    <text x="274" y="102" font-family="Heebo, sans-serif" font-size="10.5" font-weight="800"
+                      fill="#991b1b" text-anchor="middle">חבטה שנייה שנבלעה</text>
                   </svg>
                 </div>
                 <div class="nms-result-bar legacy">
@@ -6836,7 +6855,8 @@
                   <span class="badge badge-ok" style="margin-bottom:0.5rem; ">הגישה החדשה · Contact NMS
                     (contact-nms-v1)</span>
                   <h4>דיכוי לא-מקסימום (Non-Maximum Suppression) ממוקד</h4>
-                  <ol style="margin-top:0.35rem; margin-inline-start: 1rem;">
+                  <ol
+                    style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.35rem; margin-inline-start: 1rem; line-height:1.55;">
                     <li>בחירת המועמד בעל ציון הקרבה הגבוה ביותר (פסגת המגע החזקה).</li>
                     <li>מחיקת שכנים ישירים בלבד בתוך חלון קבוע של <span class="mono">±25</span> פריימים.</li>
                     <li>ללא שרשור הלאה -כל מגע אמיתי מחוץ לחלון נשמר.</li>
@@ -6948,7 +6968,7 @@
                     <span class="metric-breakdown">R 66.7% · P 85.7%</span>
                   </div>
                 </td>
-                <td class="col-takeaway">NMS שיפר את ה-F1 מול Legacy; הכיסוי עדיין מוגבל על ידי הגלאי.</td>
+                <td class="col-takeaway">NMS שיפר את ה-F1 מול שרשור טרנזיטיבי; הכיסוי עדיין מוגבל על ידי הגלאי.</td>
               </tr>
               <tr class="row-highlight">
                 <td class="col-metric"><span class="metric-title">פגיעות קיר</span><span class="metric-sub">Wall
@@ -7260,7 +7280,7 @@
               <rect x="0" y="204" width="320" height="36" fill="rgba(220,38,38,0.22)" />
               <line x1="0" y1="204" x2="320" y2="204" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 3" />
               <text x="160" y="226" fill="#fecaca" font-size="10" text-anchor="middle" font-family="JetBrains Mono">אזור
-                סינון רצפה (v &gt; 0.85)</text>
+                סינון רצפה (<tspan direction="ltr" unicode-bidi="isolate">v &gt; 0.85</tspan>)</text>
               <g id="wallDotsGroup"></g>
             </svg>
             <div
@@ -7374,7 +7394,7 @@
           </div>
 
           <div class="availability-legend" aria-label="מקרא התרשים" style="direction: rtl;">
-            <span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>כיסוי כדור (Raw ≥ 0.50)</span>
+            <span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>כיסוי כדור (<bdi dir="ltr">Raw ≥ 0.50</bdi>)</span>
             <span><i class="availability-key" style="--key-color: var(--sky-blue);"></i>כיסוי מחבט</span>
             <span><i class="availability-key" style="--key-color: var(--court-emerald);"></i>כיסוי Pose (כשזוהה
               שחקן)</span>
@@ -9297,7 +9317,7 @@
               F1</strong> (<span class="mono">11</span> סרטוני GT, <span class="mono">7,516</span> פריימים) והזניקו את
             YouTube פי <strong class="mono">7.5</strong>, עם <strong class="mono">0</strong> רגרסיה בחדר הבית.</p>
         </div>
-        <span class="badge badge-ok">שלבים 22–27 · הוטמע באפליקציה וב־HF Spaces · 02.12.2026</span>
+        <span class="badge badge-ok">שלבים 22–27 · הוטמע באפליקציה וב־HF Spaces</span>
       </div>
 
       <!-- 1. ABOVE THE FOLD: 4 Core Post-Change KPI Cards -->
@@ -9941,7 +9961,7 @@
                     <div class="ch09-crop-excluded">שחקן ומחבט -מוחרגים</div>
                   </div>
                   <div class="ch09-crop-conds">
-                    <span><b>✓</b> coverage &lt; 42%</span>
+                    <span><b>✓</b> <bdi dir="ltr">coverage &lt; 42%</bdi></span>
                     <span><b>✓</b> חלון 0.20s–1.50s</span>
                     <span><b>✓</b> 0 חיתוכים בחדר קטן</span>
                   </div>
@@ -9976,7 +9996,7 @@
                 <thead>
                   <tr>
                     <th scope="col">מודל שנבדק</th>
-                    <th scope="col">קירבה לפגיעה ב־YT (≤30px)</th>
+                    <th scope="col">קירבה לפגיעה ב־YT (<bdi dir="ltr">≤30px</bdi>)</th>
                     <th scope="col">כדור בחדר המקורי</th>
                     <th scope="col">זיווג ב־YT 01–03</th>
                     <th scope="col">מסקנה</th>
@@ -11163,7 +11183,8 @@
                   מזיהויי השווא של עצמים גדולים על גבי <code>v2</code> בעלות זניחה וללא פגיעה בריקול;
                   <strong><code>v2</code>
                     + <code>BallSizeGateFilter</code> פעיל כעת בייצור</strong>, בעוד מסיחים סטטיים קטנים הדומים בגודלם
-                  לכדור (<span class="mono">~16–18px</span>) אינם מסוננים על ידי שער גודל.</div>
+                  לכדור (<span class="mono">~16–18px</span>) אינם מסוננים על ידי שער גודל.
+                </div>
               </div>
             </div>
           </div>
