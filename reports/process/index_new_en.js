@@ -1681,6 +1681,145 @@
         </ul>
         <p style="font-size:0.8rem; color:var(--text-muted);">Data paths: <code>data/processed/youtube_training_frames_v1/</code> · <code>data/annotations/youtube_training_v1/</code></p>
       `
+    },
+    'nms-diagnostic.json': {
+      badge: 'NMS Diagnostic Data · 30.11.2026',
+      title: 'NMS & Wall-Rejection Diagnostic Data (YouTube 06 · 412 Frames)',
+      path: 'reports/process/stages/24-ball-diagnostics/nms-diagnostic.json',
+      html: `
+        <p>Audit of temporal <code>NMS</code> and wall-impact rejection gates on <code>YouTube 06</code> (<span class="mono">412</span> frames, <span class="mono">263</span> frames with observed ball). Ball detections per frame: <span class="mono">0</span> in <span class="mono">149</span> frames, <span class="mono">1</span> in <span class="mono">151</span>, <span class="mono">2</span> in <span class="mono">101</span>, <span class="mono">3</span> in <span class="mono">8</span>, and <span class="mono">4</span> in <span class="mono">3</span> frames.</p>
+        <div class="table-wrap">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Variant / Filter</th><th>Wall Candidates</th><th>Streaming Walls</th><th>Pairs</th><th>Main Rejections (no pos / no impulse / NMS / racket / ROI / floor)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight"><td><strong>Default (<code>default</code>)</strong></td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">149 / 186 / 36 / 12 / 6 / 4</td></tr>
+              <tr><td>No temporal NMS (<code>no_temporal_nms</code>)</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">149 / 186 / 0 / 22 / 17 / 19</td></tr>
+              <tr><td>Guard before NMS (<code>guard_before_nms</code>)</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">149 / 186 / 0 / 22 / 17 / 19</td></tr>
+              <tr><td>Relax speed only (<code>relax_speed</code>)</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">149 / 186 / 36 / 2 / 11 / 9</td></tr>
+              <tr><td>Relax wall ROI only (<code>relax_wall_roi</code>)</td><td class="mono">10</td><td class="mono">10</td><td class="mono">0</td><td class="mono">149 / 186 / 36 / 12 / 0 / 0</td></tr>
+              <tr><td>Relax speed + ROI</td><td class="mono">20</td><td class="mono">20</td><td class="mono">0</td><td class="mono">149 / 186 / 36 / 2 / 0 / 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Conclusion:</strong> Even completely disabling <code>NMS</code> leaves <span class="mono">0</span> wall impacts and <span class="mono">0</span> pairs (alongside <span class="mono">8</span> streaming contacts). Relaxing the wall ROI yields <span class="mono">10–20</span> false wall candidates and still <span class="mono">0</span> pairs—proving the bottleneck is distractors and missing wall-side ball detections, not NMS.</p>
+      `
+    },
+    'full-pipeline-all-gt.json': {
+      badge: 'Full Benchmark · 01.12.2026',
+      title: 'Full Pipeline Results Across 11 GT Videos (7,516 Frames · ±5)',
+      path: 'reports/process/stages/25-exact-original-retrain/full-pipeline-all-gt.json',
+      html: `
+        <p>End-to-end comparison between <code>old_system</code>, <code>new_v2_detector_only</code>, and <code>new_system</code> (<code>v2</code> + Fix #1 2D normalization + Fix #2 conditional <code>Wall-Crop</code> on <span class="mono">1,048</span> frames) across all <span class="mono">11</span> GT videos (<span class="mono">7,516</span> frames).</p>
+        <div class="table-wrap">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Split (GT: C/W/P)</th><th>Old System (F1)</th><th>v2 Detector Only (F1)</th><th>Full v2 + Fix #1+#2 (F1)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight"><td><strong>All 11 Videos</strong> (<span class="mono">111/105/102</span>)</td><td class="mono">C 65.3% · W 61.9% · P 46.5%</td><td class="mono">C 72.5% · W 61.8% · P 48.2%</td><td class="mono"><strong>C 72.5% · W 71.8% · P 60.7%</strong></td></tr>
+              <tr class="row-highlight"><td><strong>YouTube 01–04</strong> (<span class="mono">32/33/31</span>)</td><td class="mono">C 57.7% · W 15.8% · P 11.8%</td><td class="mono">C 81.2% · W 16.7% · P 12.1%</td><td class="mono"><strong>C 81.2% · W 65.4% · P 63.8%</strong></td></tr>
+              <tr><td><strong>Indoor 01–07</strong> (<span class="mono">79/72/71</span>)</td><td class="mono">C 68.1% · W 76.9% · P 57.4%</td><td class="mono">C 68.5% · W 75.9% · P 59.3%</td><td class="mono">C 68.5% · W 74.6% · P 59.3%</td></tr>
+              <tr><td><strong>YouTube 04 Holdout</strong> (<span class="mono">6/6/6</span>)</td><td class="mono">C 25.0% · W 0.0% · P 0.0%</td><td class="mono">C 72.7% · W 0.0% · P 0.0%</td><td class="mono"><strong>C 72.7% · W 50.0% · P 50.0%</strong></td></tr>
+              <tr><td><strong>session05 Final Test</strong> (<span class="mono">9/7/7</span>)</td><td class="mono">C 75.0% · W 72.7% · P 72.7%</td><td class="mono">C 75.0% · W 72.7% · P 72.7%</td><td class="mono">C 75.0% · W 72.7% · P 72.7%</td></tr>
+              <tr><td><strong>session07 Holdout</strong> (<span class="mono">10/8/8</span>)</td><td class="mono">C 73.7% · W 93.3% · P 71.4%</td><td class="mono">C 73.7% · W 85.7% · P 71.4%</td><td class="mono">C 73.7% · W 85.7% · P 71.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Stroke Side Classification (Pose):</strong> <span class="mono">65/66</span> (<strong class="mono">98.5%</strong>) across all 11 videos, and <span class="mono">100.0%</span> on YouTube (<span class="mono">25/25</span>), <code>session05</code>, and <code>session07</code>.</p>
+      `
+    },
+    'fix1-fix2-windowed.json': {
+      badge: 'Ablation Study · 01.12.2026',
+      title: 'Fix #1 (2D Normalization) & Fix #2 (Windowed Wall-Crop) Ablation',
+      path: 'reports/process/stages/25-exact-original-retrain/fix1-fix2-windowed.json',
+      html: `
+        <p>Isolated impact of each fix on top of <code>v2</code> weights (<span class="mono">2fed23dd</span>). Post-contact windowed crop ratio: <span class="mono">36.0%–50.3%</span> on <code>YouTube 01–04</code> and <span class="mono">22.4%–40.3%</span> on indoor <code>sessions 01–03</code>.</p>
+        <div class="table-wrap">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Group</th><th>Baseline (<code>prod_baseline</code>) · W / P</th><th>Fix #1 Only · W / P</th><th>#1 + Crop (0.30) · W / P</th><th>#1 + Crop (0.25) · W / P</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight"><td><strong>YouTube 01–03</strong></td><td class="mono">3/0/24 · 2/0/23</td><td class="mono">11/0/16 · 9/1/16</td><td class="mono">13/3/14 · 11/2/14</td><td class="mono"><strong>14/3/13 · 12/2/13</strong></td></tr>
+              <tr class="row-highlight"><td><strong>YouTube 04 (Holdout)</strong></td><td class="mono">0/0/6 · 0/0/6</td><td class="mono">0/0/6 · 0/0/6</td><td class="mono">1/0/5 · 1/0/5</td><td class="mono"><strong>2/0/4 · 2/0/4</strong></td></tr>
+              <tr><td><strong>Sessions 01–03 (Indoor)</strong></td><td class="mono">13/0/11 · 7/2/16</td><td class="mono">13/1/11 · 7/2/16</td><td class="mono">14/2/10 · 6/4/17</td><td class="mono">14/2/10 · 6/4/17</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Conclusion:</strong> Fix #1 alone lifted <code>YouTube 01–03</code> walls from <span class="mono">3</span> to <span class="mono">11</span> (<span class="mono">0 FP</span>), while <code>YouTube 04</code> required <code>Wall-Crop</code> (Fix #2) to spot the tiny ball (<span class="mono">0/6 → 2/6</span>). Because cropping indoors added FPs and lost 1 pair (<span class="mono">7 → 6</span>), we gated <code>Wall-Crop</code> behind <code>wall_coverage &lt; 0.42</code> so it activates only for distant walls.</p>
+      `
+    },
+    'hard-frames-manifest.json': {
+      badge: 'Hard-Frames Manifest · 29–30.11.2026',
+      title: '37 Hard-Frame Review & Labeling Manifest (YouTube 01–03)',
+      path: 'reports/process/stages/24-ball-diagnostics/hard-frames-manifest.json',
+      html: `
+        <p>Manifest of <strong class="mono">37</strong> hard-frame candidates mined from original vs. previous YouTube model disagreements (confidence <span class="mono">0.50</span>) to eliminate recurring shoe and wall-mark false positives, all verified and labeled (<span class="mono">37/37</span>) for <code>v2</code> training.</p>
+        <div class="table-wrap">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Video</th><th>Frames (FPS)</th><th>Candidates</th><th>Selection Breakdown</th><th>Split Policy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>YouTube 01</strong></td><td class="mono">1,032 (59.94)</td><td class="mono">12</td><td><span class="mono">4</span> multiple_balls · <span class="mono">4</span> persistent_location · <span class="mono">4</span> shoe_area</td><td>Training source (edited clip)</td></tr>
+              <tr><td><strong>YouTube 02</strong></td><td class="mono">597 (29.95)</td><td class="mono">13</td><td><span class="mono">4</span> multiple_balls · <span class="mono">4</span> persistent_location · <span class="mono">4</span> shoe_area · <span class="mono">1</span> no_ball</td><td>Training source</td></tr>
+              <tr class="row-highlight"><td><strong>YouTube 03</strong></td><td class="mono">287 (30.00)</td><td class="mono">12</td><td><span class="mono">4</span> persistent_location · <span class="mono">4</span> multiple_balls · <span class="mono">4</span> shoe_area</td><td><strong>Validation only (kept out of training)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Methodological note:</strong> <code>YouTube 03</code> remained strictly out of training to validate distractor cleanup (<span class="mono">0 FP</span> in Stage 4), and <code>YouTube 04</code> was never touched by the manifest.</p>
+      `
+    },
+    'summary.json': {
+      badge: 'TrackNet V1 Localization · 29.11.2026',
+      title: 'Ball Localization: Zero-Shot TrackNet V1 vs. RF-DETR (30px Tolerance)',
+      path: 'reports/process/stages/23-tracknet/summary.json',
+      html: `
+        <p>Point localization check (<code>within 30px</code>, <code>letterbox</code>) of public pretrained <code>TrackNet V1</code> vs. <code>RF-DETR</code> across <span class="mono">27</span> YouTube wall-impact frames and <span class="mono">200</span> indoor ball-center samples.</p>
+        <div class="table-wrap">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Clip / Split</th><th>Visible Samples</th><th>TrackNet V1 (≤30px)</th><th>RF-DETR (≤30px)</th><th>Absent Samples (FP)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>YouTube 01</code> (wall impacts)</td><td class="mono">12</td><td class="mono"><strong>6 / 12</strong></td><td class="mono">0 / 12</td><td class="mono">0 (0 / 0)</td></tr>
+              <tr><td><code>YouTube 02</code> (wall impacts)</td><td class="mono">11</td><td class="mono"><strong>7 / 11</strong></td><td class="mono">3 / 11</td><td class="mono">0 (0 / 0)</td></tr>
+              <tr><td><code>YouTube 03</code> (wall impacts)</td><td class="mono">4</td><td class="mono"><strong>4 / 4</strong></td><td class="mono">3 / 4</td><td class="mono">0 (0 / 0)</td></tr>
+              <tr class="row-highlight"><td><strong>Total YouTube (Wall)</strong></td><td class="mono">27</td><td class="mono"><strong>17 / 27 (63.0%)</strong></td><td class="mono">6 / 27 (22.2%)</td><td class="mono">—</td></tr>
+              <tr><td><code>session01</code> (ball centers)</td><td class="mono">33</td><td class="mono">1 / 33</td><td class="mono"><strong>33 / 33</strong></td><td class="mono">15 (TN 0 / RF 1)</td></tr>
+              <tr><td><code>session02</code> (ball centers)</td><td class="mono">50</td><td class="mono">2 / 50</td><td class="mono"><strong>50 / 50</strong></td><td class="mono">27 (TN 0 / RF 4)</td></tr>
+              <tr><td><code>session06</code> (ball centers)</td><td class="mono">117</td><td class="mono">1 / 117</td><td class="mono"><strong>115 / 117</strong></td><td class="mono">20 (TN 1 / RF 1)</td></tr>
+              <tr class="row-highlight"><td><strong>Total Indoor Room</strong></td><td class="mono">200</td><td class="mono">4 / 200 (2.0%)</td><td class="mono"><strong>198 / 200 (99.0%)</strong></td><td class="mono">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Unlabeled shorts:</strong> <code>ATrguZby6H4</code> (<span class="mono">134/199</span> positions in <span class="mono">22.3s</span>), <code>T1U_highres</code> (<span class="mono">310/412</span> in <span class="mono">43.7s</span>). TrackNet's distant-wall advantage (<span class="mono">63.0%</span>) does not generalize to the indoor room (<span class="mono">2.0%</span>) without domain fine-tuning.</p>
+      `
+    },
+    'pairing_fusion_summary.json': {
+      badge: 'TrackNet Fusion Study · 29.11.2026',
+      title: 'TrackNet V1 Pairing Fusion Experiment Data (80px Gate)',
+      path: 'reports/process/stages/23-tracknet/pairing_fusion_summary.json',
+      html: `
+        <p>Exploratory test of two <code>TrackNet V1</code> fusion modes over <code>RF-DETR</code> (<span class="mono">80px</span> max distance): <code>tracknet_fallback</code> (fill missing ball frames) and <code>tracknet_gated</code> (filter RF-DETR ball boxes by TrackNet proximity).</p>
+        <div class="table-wrap">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Segment</th><th>Baseline · Pairs TP/FP/FN</th><th>Fallback · Pairs</th><th>Gated · Pairs</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>youtube01a</code></td><td class="mono">0 / 0 / 5</td><td class="mono">0 / 0 / 5</td><td class="mono">0 / 0 / 5</td></tr>
+              <tr><td><code>youtube01b</code></td><td class="mono">0 / 0 / 6</td><td class="mono">0 / 0 / 6</td><td class="mono">0 / 0 / 6</td></tr>
+              <tr><td><code>youtube02</code></td><td class="mono">2 / 1 / 8</td><td class="mono">2 / 1 / 8</td><td class="mono">1 / 0 / 9</td></tr>
+              <tr><td><code>youtube03</code></td><td class="mono">0 / 0 / 4</td><td class="mono">0 / 0 / 4</td><td class="mono">0 / 0 / 4</td></tr>
+              <tr class="row-highlight"><td><code>session01</code> (Indoor)</td><td class="mono"><strong>2 / 0 / 0</strong></td><td class="mono">2 / 0 / 0</td><td class="mono">0 / 0 / 2 (regression)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Decision:</strong> Neither fusion variant improved YouTube pairing (<span class="mono">2/1/23</span> fallback, <span class="mono">1/0/24</span> gated), and <code>gated</code> erased indoor pairs (<span class="mono">2/0/0 → 0/0/2</span>). Kept out of production.</p>
+      `
     }
   };
 
