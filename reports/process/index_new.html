@@ -786,7 +786,7 @@
       line-height: 1.6;
     }
 
-    /* Raw and Kalman comparison */
+    /* RF-DETR and Kalman comparison */
     .tracking-summary {
       display: grid;
       grid-template-columns: minmax(0, 1.6fr) minmax(13rem, 1fr);
@@ -6008,7 +6008,7 @@
           </div>
           <div
             style="font-size:0.74rem; color:var(--text-muted); background:var(--bg-subtle); padding:0.4rem 0.55rem; border-radius:6px;">
-            בקרה: סף ביטחון גלאי (<bdi dir="ltr">&gt; 0.50</bdi>) והשוואה מול תיוג אמת.
+            בקרה: סף ביטחון גלאי (<bdi dir="ltr"> &lt; 0.50</bdi>) והשוואה מול תיוג אמת.
           </div>
         </div>
         <div class="certainty-card certainty-card--sky"
@@ -6180,7 +6180,7 @@
                 <th>תפקיד</th>
                 <th>יד דומיננטית</th>
                 <th>פריימים</th>
-                <th>כיסוי כדור (<bdi dir="ltr">Raw ≥0.50</bdi>)</th>
+                <th>כיסוי כדור (<bdi dir="ltr">RF-DETR ≥0.50</bdi>)</th>
                 <th>מגעים (GT)</th>
                 <th>פגיעות קיר (זוהו מתוך GT)</th>
                 <th>טווח מהירות (2.0m)</th>
@@ -6266,7 +6266,7 @@
       <h3 style="font-size:1rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">שבעת שלבי
         הפייפליין: מווידאו גולמי לדשבורד חי</h3>
       <p style="font-size:0.85rem; color:var(--text-muted);">שלב 4 (Kalman) נשאר לבדיקת זמינות בלבד. זיהוי האירועים בשלב
-        5 רץ ישירות על תצפיות <strong>RF-DETR Raw</strong> כדי לשמור על חדות דחף הבלימה.</p>
+        5 רץ ישירות על תצפיות <strong>RF-DETR</strong> כדי לשמור על חדות דחף הבלימה.</p>
 
       <div class="pipeline-flow">
         <div class="pipe-step">
@@ -6923,14 +6923,15 @@
         <div>
           <span class="section-step-num">05 · תוצאות המדידה</span>
           <h2>דיוק מלא בקיר, פער בכיסוי הכדור</h2>
-          <p>כל המדדים מול תיוג ידני עצמאי (לפני הרצת המודל), השוואת Raw מול Kalman ומפת הפגיעות המנורמלת לכל 6 הסשנים.
+          <p>כל המדדים מול תיוג ידני עצמאי (לפני הרצת המודל), השוואת RF-DETR מול Kalman ומפת הפגיעות המנורמלת לכל 6
+            הסשנים.
           </p>
         </div>
       </div>
 
       <div class="tabs" data-tab-group="results" style="border: none;">
         <button class="tab-btn active" data-tab="res-main">לוח תוצאות (±3 / ±5)</button>
-        <button class="tab-btn" data-tab="res-kalman">Raw מול Kalman</button>
+        <button class="tab-btn" data-tab="res-kalman">RF-DETR מול Kalman</button>
         <button class="tab-btn" data-tab="res-wallmap">מפת פגיעות בקיר (6 סשנים)</button>
         <button class="tab-btn" data-tab="res-pose">Pose וזמינות תפיסה (6 סשנים)</button>
       </div>
@@ -7117,7 +7118,7 @@
         </div>
       </div>
 
-      <!-- Tab 2: Raw vs Kalman -->
+      <!-- Tab 2: RF-DETR vs Kalman -->
       <div class="tab-panel" id="res-kalman">
 
 
@@ -7127,14 +7128,14 @@
               גבוהה יותר לא אומרת מיקום מדויק יותר</h4>
             <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.8rem;">
               מדדנו ידנית <span class="mono">292</span> פריימים ב-3 סשני האימון (71 ב-01, 79 ב-02, 142 ב-06). בכל מדגם,
-              <strong>RF-DETR Raw</strong> היה מדויק בהרבה:
+              <strong>RF-DETR</strong> היה מדויק בהרבה:
             </p>
             <div class="table-wrap">
               <table class="table-compact tracking-table">
                 <thead>
                   <tr>
                     <th>סשן ומדגם</th>
-                    <th>Raw (px)</th>
+                    <th>RF-DETR (px)</th>
                     <th>Kalman (px)</th>
                     <th>Kalman + Recovery</th>
                   </tr>
@@ -7180,19 +7181,20 @@
               </table>
             </div>
             <p style="font-size:0.81rem; color:var(--text-muted); margin-top:0.6rem;">
-              <strong>המחיר בפגיעות קיר:</strong> Raw תפס <span class="mono">63.1%</span> (41/65, 0 FP), בזמן ש-Kalman
+              <strong>המחיר בפגיעות קיר:</strong> RF-DETR תפס <span class="mono">63.1%</span> (41/65, 0 FP), בזמן
+              ש-Kalman
               ירד ל-<span class="mono">55.9%</span> ב-Train, <span class="mono">50.0%</span> ב-Val ו-<span
                 class="mono">42.9%</span> ב-05.
             </p>
             <figure class="tracking-figure" aria-labelledby="tracking-chart-title">
-              <h4 id="tracking-chart-title">זיהוי אירועים: השוואת <bdi dir="ltr">Raw</bdi> ו־<bdi dir="ltr">Kalman</bdi>
+              <h4 id="tracking-chart-title">זיהוי אירועים: השוואת <bdi dir="ltr">RF-DETR</bdi> ו־<bdi dir="ltr">Kalman</bdi>
               </h4>
               <p>אירועים שזוהו מתוך אירועי האמת בקבוצת הוולידציה. כל פס מייצג שיעור מתוך 100%.</p>
               <div class="tracking-chart">
                 <div class="tracking-chart-group">
                   <h5>פגיעות בקיר</h5>
                   <div class="tracking-chart-row">
-                    <div class="tracking-chart-label"><span>ללא קלמן · <bdi dir="ltr">Raw</bdi></span><strong><bdi
+                    <div class="tracking-chart-label"><span>ללא קלמן · <bdi dir="ltr">RF-DETR</bdi></span><strong><bdi
                           dir="ltr">15/24 · 62.5%</bdi></strong></div>
                     <div class="tracking-chart-track" aria-hidden="true"><span class="tracking-chart-bar"
                         style="width:62.5%"></span></div>
@@ -7208,7 +7210,7 @@
                 <div class="tracking-chart-group">
                   <h5>מגעי מחבט</h5>
                   <div class="tracking-chart-row">
-                    <div class="tracking-chart-label"><span>ללא קלמן · <bdi dir="ltr">Raw</bdi></span><strong><bdi
+                    <div class="tracking-chart-label"><span>ללא קלמן · <bdi dir="ltr">RF-DETR</bdi></span><strong><bdi
                           dir="ltr">11/24 · 45.8%</bdi></strong></div>
                     <div class="tracking-chart-track" aria-hidden="true"><span class="tracking-chart-bar"
                         style="width:45.8%"></span></div>
@@ -7222,7 +7224,7 @@
                   <span class="tracking-chart-delta">ירידה של 33.3 נקודות אחוז עם קלמן</span>
                 </div>
               </div>
-              <figcaption>מסלול חלק יותר אינו בהכרח שימושי יותר לזיהוי אירועים; התוצאות תומכות בבחירה ב־Raw, אך אינן
+              <figcaption>מסלול חלק יותר אינו בהכרח שימושי יותר לזיהוי אירועים; התוצאות תומכות בבחירה ב־RF-DETR, אך אינן
                 מוכיחות לבדן את הסיבה לירידה.</figcaption>
             </figure>
           </div>
@@ -7236,7 +7238,7 @@
               <span class="frame-tag tag-fp">Frame 590 · לחצו להגדלה</span>
             </div>
             <div class="sub-card" style="font-size:0.84rem;">
-              <strong>למה נשארנו עם הזיהוי הישיר (<bdi dir="ltr">Raw</bdi>) ולא עם <bdi dir="ltr">Kalman +
+              <strong>למה נשארנו עם הזיהוי הישיר (<bdi dir="ltr">RF-DETR</bdi>) ולא עם <bdi dir="ltr">Kalman +
                   Recovery</bdi>:</strong>
               <ul
                 style="padding-inline-start:1.1rem; margin-top:0.4rem; color:var(--text-secondary); display:grid; gap:0.38rem;">
@@ -7254,7 +7256,8 @@
                 data-lightbox="stages/10-kalman-baseline/kalman-prediction-recovery.gif"
                 data-title="מסנן קלמן: חיזוי והתאוששות (Kalman Prediction &amp; Recovery)"
                 data-caption="Kalman Recovery: קליטה מחדש ואתחול רך בעת חזרת המדידות לתיקון מיידי של המסלול."
-                style="display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.65rem; font-size:0.82rem; font-weight:700; color:var(--court-emerald-dark); text-decoration:underline; text-underline-offset:3px; cursor:pointer;">תרשים הסבר: איך עובד חיזוי והתאוששות (Kalman Recovery) ↗</a>
+                style="display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.65rem; font-size:0.82rem; font-weight:700; color:var(--court-emerald-dark); text-decoration:underline; text-underline-offset:3px; cursor:pointer;">תרשים
+                הסבר: איך עובד חיזוי והתאוששות (Kalman Recovery) ↗</a>
             </div>
           </div>
         </div>
@@ -7403,7 +7406,7 @@
           </div>
 
           <div class="availability-legend" aria-label="מקרא התרשים" style="direction: rtl;">
-            <span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>כיסוי כדור (<bdi dir="ltr">Raw ≥ 0.50</bdi>)</span>
+            <span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>כיסוי כדור (<bdi dir="ltr">RF-DETR ≥ 0.50</bdi>)</span>
             <span><i class="availability-key" style="--key-color: var(--sky-blue);"></i>כיסוי מחבט</span>
             <span><i class="availability-key" style="--key-color: var(--court-emerald);"></i>כיסוי Pose (כשזוהה
               שחקן)</span>
@@ -7570,7 +7573,7 @@
                       <line class="timeline-guide" x1="180.0" y1="128" x2="950.0" y2="128" /><text
                         class="timeline-label" x="158" y="191" text-anchor="end">פגיעה בקיר · תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="186" x2="950.0" y2="186" /><text
-                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (Raw)</text>
+                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (RF-DETR)</text>
                       <line class="timeline-guide" x1="180.0" y1="244" x2="950.0" y2="244" />
                       <g>
                         <title>מגע מחבט · תיוג: פריים 356 (11.87 שניות)</title>
@@ -7625,11 +7628,11 @@
                         <path class="timeline-miss" d="M 850.50 181 L 860.50 191 M 860.50 181 L 850.50 191" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 374 (12.47 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 374 (12.47 שניות)</title>
                         <circle class="timeline-match" cx="616.33" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 525 (17.50 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 525 (17.50 שניות)</title>
                         <circle class="timeline-match" cx="792.50" cy="244" r="5" />
                       </g>
                       <line class="timeline-guide" x1="180.00" y1="302" x2="180.00" y2="309" /><text
@@ -7645,7 +7648,7 @@
                     </svg></div>
                   <figcaption>מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06),
                     Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד
-                    03-05 וטבלת הסשנים המלאה מציגים את תצורת Raw / NMS הנעולה.</figcaption>
+                    03-05 וטבלת הסשנים המלאה מציגים את תצורת RF-DETR / NMS הנעולה.</figcaption>
                 </div>
                 <div class="event-timeline-panel" hidden data-session-id="session02" role="region"
                   aria-label="תוצאות עבור session02">
@@ -7664,7 +7667,7 @@
                       <line class="timeline-guide" x1="180.0" y1="128" x2="950.0" y2="128" /><text
                         class="timeline-label" x="158" y="191" text-anchor="end">פגיעה בקיר · תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="186" x2="950.0" y2="186" /><text
-                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (Raw)</text>
+                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (RF-DETR)</text>
                       <line class="timeline-guide" x1="180.0" y1="244" x2="950.0" y2="244" />
                       <g>
                         <title>מגע מחבט · תיוג: פריים 29 (0.97 שניות)</title>
@@ -7751,19 +7754,19 @@
                         <path class="timeline-miss" d="M 911.65 181 L 921.65 191 M 921.65 181 L 911.65 191" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 39 (1.30 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 39 (1.30 שניות)</title>
                         <circle class="timeline-match" cx="207.68" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 209 (6.97 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 209 (6.97 שניות)</title>
                         <circle class="timeline-match" cx="328.32" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 799 (26.63 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 799 (26.63 שניות)</title>
                         <circle class="timeline-match" cx="747.03" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 950 (31.66 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 950 (31.66 שניות)</title>
                         <circle class="timeline-match" cx="854.19" cy="244" r="5" />
                       </g>
                       <line class="timeline-guide" x1="180.00" y1="302" x2="180.00" y2="309" /><text
@@ -7779,7 +7782,7 @@
                     </svg></div>
                   <figcaption>מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06),
                     Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד
-                    03-05 וטבלת הסשנים המלאה מציגים את תצורת Raw / NMS הנעולה.</figcaption>
+                    03-05 וטבלת הסשנים המלאה מציגים את תצורת RF-DETR / NMS הנעולה.</figcaption>
                 </div>
                 <div class="event-timeline-panel" hidden data-session-id="session03" role="region"
                   aria-label="תוצאות עבור session03">
@@ -7794,11 +7797,11 @@
                         שהוחמץ.</desc><text class="timeline-label" x="158" y="75" text-anchor="end">מגע מחבט ·
                         תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="70" x2="950.0" y2="70" /><text class="timeline-label"
-                        x="158" y="133" text-anchor="end">מגע מחבט · RF-DETR (Raw)</text>
+                        x="158" y="133" text-anchor="end">מגע מחבט · RF-DETR</text>
                       <line class="timeline-guide" x1="180.0" y1="128" x2="950.0" y2="128" /><text
                         class="timeline-label" x="158" y="191" text-anchor="end">פגיעה בקיר · תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="186" x2="950.0" y2="186" /><text
-                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (Raw)</text>
+                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (RF-DETR)</text>
                       <line class="timeline-guide" x1="180.0" y1="244" x2="950.0" y2="244" />
                       <g>
                         <title>מגע מחבט · תיוג: פריים 21 (0.70 שניות)</title>
@@ -7861,31 +7864,31 @@
                         <circle class="timeline-match" cx="815.65" cy="70" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 94 (3.14 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 94 (3.14 שניות)</title>
                         <circle class="timeline-match" cx="286.13" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 156 (5.21 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 156 (5.21 שניות)</title>
                         <circle class="timeline-match" cx="356.13" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 242 (8.08 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 242 (8.08 שניות)</title>
                         <rect class="timeline-extra" x="448.23" y="123" width="10" height="10" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 327 (10.91 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 327 (10.91 שניות)</title>
                         <circle class="timeline-match" cx="549.19" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 441 (14.72 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 441 (14.72 שניות)</title>
                         <rect class="timeline-extra" x="672.90" y="123" width="10" height="10" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 481 (16.05 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 481 (16.05 שניות)</title>
                         <circle class="timeline-match" cx="723.06" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 563 (18.79 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 563 (18.79 שניות)</title>
                         <circle class="timeline-match" cx="815.65" cy="128" r="5" />
                       </g>
                       <g>
@@ -7949,35 +7952,35 @@
                         <path class="timeline-miss" d="M 826.45 181 L 836.45 191 M 836.45 181 L 826.45 191" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 72 (2.40 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 72 (2.40 שניות)</title>
                         <circle class="timeline-match" cx="261.29" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 106 (3.54 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 106 (3.54 שניות)</title>
                         <circle class="timeline-match" cx="299.68" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 140 (4.67 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 140 (4.67 שניות)</title>
                         <circle class="timeline-match" cx="338.06" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 177 (5.91 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 177 (5.91 שניות)</title>
                         <circle class="timeline-match" cx="379.84" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 228 (7.61 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 228 (7.61 שניות)</title>
                         <circle class="timeline-match" cx="437.42" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 375 (12.51 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 375 (12.51 שניות)</title>
                         <circle class="timeline-match" cx="603.39" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 458 (15.28 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 458 (15.28 שניות)</title>
                         <circle class="timeline-match" cx="697.10" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 542 (18.09 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 542 (18.09 שניות)</title>
                         <circle class="timeline-match" cx="791.94" cy="244" r="5" />
                       </g>
                       <line class="timeline-guide" x1="180.00" y1="302" x2="180.00" y2="309" /><text
@@ -7993,7 +7996,7 @@
                     </svg></div>
                   <figcaption>מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06),
                     Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד
-                    03-05 וטבלת הסשנים המלאה מציגים את תצורת Raw / NMS הנעולה.</figcaption>
+                    03-05 וטבלת הסשנים המלאה מציגים את תצורת RF-DETR / NMS הנעולה.</figcaption>
                 </div>
                 <div class="event-timeline-panel" hidden data-session-id="session04" role="region"
                   aria-label="תוצאות עבור session04">
@@ -8008,11 +8011,11 @@
                         שהוחמץ.</desc><text class="timeline-label" x="158" y="75" text-anchor="end">מגע מחבט ·
                         תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="70" x2="950.0" y2="70" /><text class="timeline-label"
-                        x="158" y="133" text-anchor="end">מגע מחבט · RF-DETR (Raw)</text>
+                        x="158" y="133" text-anchor="end">מגע מחבט · RF-DETR</text>
                       <line class="timeline-guide" x1="180.0" y1="128" x2="950.0" y2="128" /><text
                         class="timeline-label" x="158" y="191" text-anchor="end">פגיעה בקיר · תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="186" x2="950.0" y2="186" /><text
-                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (Raw)</text>
+                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (RF-DETR)</text>
                       <line class="timeline-guide" x1="180.0" y1="244" x2="950.0" y2="244" />
                       <g>
                         <title>מגע מחבט · תיוג: פריים 31 (1.03 שניות)</title>
@@ -8051,35 +8054,35 @@
                         <circle class="timeline-match" cx="844.31" cy="70" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 29 (0.97 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 29 (0.97 שניות)</title>
                         <circle class="timeline-match" cx="223.78" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 61 (2.03 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 61 (2.03 שניות)</title>
                         <circle class="timeline-match" cx="272.10" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 97 (3.24 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 97 (3.24 שניות)</title>
                         <circle class="timeline-match" cx="326.45" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 134 (4.47 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 134 (4.47 שניות)</title>
                         <rect class="timeline-extra" x="377.31" y="123" width="10" height="10" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 215 (7.17 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 215 (7.17 שניות)</title>
                         <circle class="timeline-match" cx="504.61" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 372 (12.41 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 372 (12.41 שניות)</title>
                         <rect class="timeline-extra" x="736.65" y="123" width="10" height="10" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 402 (13.41 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 402 (13.41 שניות)</title>
                         <circle class="timeline-match" cx="786.94" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw): פריים 439 (14.64 שניות)</title>
+                        <title>מגע מחבט · RF-DETR: פריים 439 (14.64 שניות)</title>
                         <circle class="timeline-match" cx="842.80" cy="128" r="5" />
                       </g>
                       <g>
@@ -8119,31 +8122,31 @@
                         <circle class="timeline-match" cx="882.06" cy="186" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 43 (1.43 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 43 (1.43 שניות)</title>
                         <circle class="timeline-match" cx="244.92" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 76 (2.53 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 76 (2.53 שניות)</title>
                         <circle class="timeline-match" cx="294.75" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 192 (6.40 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 192 (6.40 שניות)</title>
                         <circle class="timeline-match" cx="469.88" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 226 (7.54 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 226 (7.54 שניות)</title>
                         <circle class="timeline-match" cx="521.22" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 265 (8.84 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 265 (8.84 שניות)</title>
                         <circle class="timeline-match" cx="580.10" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 420 (14.01 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 420 (14.01 שניות)</title>
                         <circle class="timeline-match" cx="814.12" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 466 (15.54 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 466 (15.54 שניות)</title>
                         <circle class="timeline-match" cx="883.57" cy="244" r="5" />
                       </g>
                       <line class="timeline-guide" x1="180.00" y1="302" x2="180.00" y2="309" /><text
@@ -8159,7 +8162,7 @@
                     </svg></div>
                   <figcaption>מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06),
                     Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד
-                    03-05 וטבלת הסשנים המלאה מציגים את תצורת Raw / NMS הנעולה.</figcaption>
+                    03-05 וטבלת הסשנים המלאה מציגים את תצורת RF-DETR / NMS הנעולה.</figcaption>
                 </div>
                 <div class="event-timeline-panel" hidden data-session-id="session05" role="region"
                   aria-label="תוצאות עבור session05">
@@ -8174,11 +8177,11 @@
                         שהוחמץ.</desc><text class="timeline-label" x="158" y="75" text-anchor="end">מגע מחבט ·
                         תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="70" x2="950.0" y2="70" /><text class="timeline-label"
-                        x="158" y="133" text-anchor="end">מגע מחבט · RF-DETR (Raw, NMS)</text>
+                        x="158" y="133" text-anchor="end">מגע מחבט · RF-DETR (NMS)</text>
                       <line class="timeline-guide" x1="180.0" y1="128" x2="950.0" y2="128" /><text
                         class="timeline-label" x="158" y="191" text-anchor="end">פגיעה בקיר · תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="186" x2="950.0" y2="186" /><text
-                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (Raw)</text>
+                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (RF-DETR)</text>
                       <line class="timeline-guide" x1="180.0" y1="244" x2="950.0" y2="244" />
                       <g>
                         <title>מגע מחבט · תיוג: פריים 0 (0.00 שניות)</title>
@@ -8217,31 +8220,31 @@
                         <path class="timeline-miss" d="M 663.52 65 L 673.52 75 M 673.52 65 L 663.52 75" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw, NMS): פריים 30 (1.00 שניות)</title>
+                        <title>מגע מחבט · RF-DETR (NMS): פריים 30 (1.00 שניות)</title>
                         <circle class="timeline-match" cx="220.60" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw, NMS): פריים 71 (2.37 שניות)</title>
+                        <title>מגע מחבט · RF-DETR (NMS): פריים 71 (2.37 שניות)</title>
                         <rect class="timeline-extra" x="271.08" y="123" width="10" height="10" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw, NMS): פריים 111 (3.70 שניות)</title>
+                        <title>מגע מחבט · RF-DETR (NMS): פריים 111 (3.70 שניות)</title>
                         <circle class="timeline-match" cx="330.21" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw, NMS): פריים 160 (5.33 שניות)</title>
+                        <title>מגע מחבט · RF-DETR (NMS): פריים 160 (5.33 שניות)</title>
                         <circle class="timeline-match" cx="396.52" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw, NMS): פריים 206 (6.87 שניות)</title>
+                        <title>מגע מחבט · RF-DETR (NMS): פריים 206 (6.87 שניות)</title>
                         <circle class="timeline-match" cx="458.77" cy="128" r="5" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw, NMS): פריים 240 (8.00 שניות)</title>
+                        <title>מגע מחבט · RF-DETR (NMS): פריים 240 (8.00 שניות)</title>
                         <rect class="timeline-extra" x="499.78" y="123" width="10" height="10" />
                       </g>
                       <g>
-                        <title>מגע מחבט · RF-DETR (Raw, NMS): פריים 328 (10.93 שניות)</title>
+                        <title>מגע מחבט · RF-DETR (NMS): פריים 328 (10.93 שניות)</title>
                         <circle class="timeline-match" cx="623.87" cy="128" r="5" />
                       </g>
                       <g>
@@ -8273,19 +8276,19 @@
                         <path class="timeline-miss" d="M 640.52 181 L 650.52 191 M 650.52 181 L 640.52 191" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 48 (1.60 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 48 (1.60 שניות)</title>
                         <circle class="timeline-match" cx="244.96" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 90 (3.00 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 90 (3.00 שניות)</title>
                         <circle class="timeline-match" cx="301.79" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 134 (4.47 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 134 (4.47 שניות)</title>
                         <circle class="timeline-match" cx="361.34" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 173 (5.77 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 173 (5.77 שניות)</title>
                         <circle class="timeline-match" cx="414.11" cy="244" r="5" />
                       </g>
                       <line class="timeline-guide" x1="180.00" y1="302" x2="180.00" y2="309" /><text
@@ -8301,7 +8304,7 @@
                     </svg></div>
                   <figcaption>מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06),
                     Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד
-                    03-05 וטבלת הסשנים המלאה מציגים את תצורת Raw / NMS הנעולה.</figcaption>
+                    03-05 וטבלת הסשנים המלאה מציגים את תצורת RF-DETR / NMS הנעולה.</figcaption>
                 </div>
                 <div class="event-timeline-panel" hidden data-session-id="session06" role="region"
                   aria-label="תוצאות עבור session06">
@@ -8320,7 +8323,7 @@
                       <line class="timeline-guide" x1="180.0" y1="128" x2="950.0" y2="128" /><text
                         class="timeline-label" x="158" y="191" text-anchor="end">פגיעה בקיר · תיוג</text>
                       <line class="timeline-guide" x1="180.0" y1="186" x2="950.0" y2="186" /><text
-                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (Raw)</text>
+                        class="timeline-label" x="158" y="249" text-anchor="end">פגיעת קיר · Wall Impulse (RF-DETR)</text>
                       <line class="timeline-guide" x1="180.0" y1="244" x2="950.0" y2="244" />
                       <g>
                         <title>מגע מחבט · תיוג: פריים 12 (0.40 שניות)</title>
@@ -8551,67 +8554,67 @@
                         <circle class="timeline-match" cx="750.39" cy="186" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 66 (2.20 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 66 (2.20 שניות)</title>
                         <circle class="timeline-match" cx="220.79" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 144 (4.80 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 144 (4.80 שניות)</title>
                         <circle class="timeline-match" cx="268.99" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 190 (6.33 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 190 (6.33 שניות)</title>
                         <circle class="timeline-match" cx="297.42" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 225 (7.50 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 225 (7.50 שניות)</title>
                         <circle class="timeline-match" cx="319.04" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 261 (8.70 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 261 (8.70 שניות)</title>
                         <circle class="timeline-match" cx="341.29" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 303 (10.10 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 303 (10.10 שניות)</title>
                         <circle class="timeline-match" cx="367.25" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 336 (11.20 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 336 (11.20 שניות)</title>
                         <circle class="timeline-match" cx="387.64" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 379 (12.63 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 379 (12.63 שניות)</title>
                         <circle class="timeline-match" cx="414.21" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 452 (15.06 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 452 (15.06 שניות)</title>
                         <circle class="timeline-match" cx="459.33" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 534 (17.80 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 534 (17.80 שניות)</title>
                         <circle class="timeline-match" cx="510.00" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 570 (19.00 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 570 (19.00 שניות)</title>
                         <circle class="timeline-match" cx="532.25" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 642 (21.40 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 642 (21.40 שניות)</title>
                         <circle class="timeline-match" cx="576.74" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 773 (25.76 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 773 (25.76 שניות)</title>
                         <circle class="timeline-match" cx="657.70" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 852 (28.39 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 852 (28.39 שניות)</title>
                         <circle class="timeline-match" cx="706.52" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 887 (29.56 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 887 (29.56 שניות)</title>
                         <circle class="timeline-match" cx="728.15" cy="244" r="5" />
                       </g>
                       <g>
-                        <title>פגיעת קיר · Wall Impulse (Raw): פריים 923 (30.76 שניות)</title>
+                        <title>פגיעת קיר · Wall Impulse (RF-DETR): פריים 923 (30.76 שניות)</title>
                         <circle class="timeline-match" cx="750.39" cy="244" r="5" />
                       </g>
                       <line class="timeline-guide" x1="180.00" y1="302" x2="180.00" y2="309" /><text
@@ -8627,7 +8630,7 @@
                     </svg></div>
                   <figcaption>מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06),
                     Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד
-                    03-05 וטבלת הסשנים המלאה מציגים את תצורת Raw / NMS הנעולה.</figcaption>
+                    03-05 וטבלת הסשנים המלאה מציגים את תצורת RF-DETR / NMS הנעולה.</figcaption>
                 </div>
                 <p class="event-timeline-status" role="status" aria-live="polite"></p>
               </figure>
@@ -8696,17 +8699,22 @@
               <div class="review-decision"><strong>מסקנות בדיקת המגעים
                 </strong>
                 <ul class="review-decision-list">
-                  <li>Train · Session01 (5 מגעים) ו־Session02 (8 מגעים): ב־01 נמצאו 3/5 (Precision 60% ב־Raw, 75% בקלמן
-                    וב־Recovery); ב־02 נמצאו 5/8 (62.5% ב־Raw, 71.4% בקלמן/Recovery). התוצאות ב־NMS זהות ל־legacy.</li>
-                  <li>Train · Session06 (24 מגעים): ב־legacy נמצאו 11/24 ב־Raw (Precision 91.7%, Recall 45.8%), 7/24
-                    בקלמן ו־9/24 ב־Recovery. מעבר ל־Contact NMS העלה את Raw ל־13/24 (Recall 54.2%, F1 65.0%, Precision
+                  <li>Train · Session01 (5 מגעים) ו־Session02 (8 מגעים): ב־01 נמצאו 3/5 (Precision 60% ב־RF-DETR, 75% בקלמן
+                    וב־Recovery); ב־02 נמצאו 5/8 (62.5% ב־RF-DETR, 71.4% בקלמן/Recovery). התוצאות ב־NMS זהות ל־legacy.</li>
+                  <li>Train · Session06 (24 מגעים): ב־legacy נמצאו 11/24 ב־RF-DETR (Precision 91.7%, Recall 45.8%),
+                    7/24
+                    בקלמן ו־9/24 ב־Recovery. מעבר ל־Contact NMS העלה את RF-DETR ל־13/24 (Recall 54.2%, F1 65.0%,
+                    Precision
                     81.2%).</li>
-                  <li>Validation · Session03 (15 מגעים): Raw השיג 5/15 (Precision 71.4% ב־legacy ו־55.6% ב־NMS), בעוד
+                  <li>Validation · Session03 (15 מגעים): RF-DETR השיג 5/15 (Precision 71.4% ב־legacy ו־55.6% ב־NMS),
+                    בעוד
                     Kalman נפל ל־2/15 (28.6%) ו־Recovery ל־4/15 (66.7%). עיקר ההחמצות ב־03 נבע מחוסר כדור/מחבט ב־RF-DETR
                     ומקבוצות מועמדים.</li>
-                  <li>Validation · Session04 (9 מגעים): Raw השיג 6/9 (Precision 75.0%, F1 70.6%) ב־legacy ועלה ל־7/9
+                  <li>Validation · Session04 (9 מגעים): RF-DETR השיג 6/9 (Precision 75.0%, F1 70.6%) ב־legacy ועלה
+                    ל־7/9
                     (Recall 77.8%, F1 73.7%, Precision 70.0%) ב־Contact NMS, בעוד Kalman השיג 1/9 ו־Recovery ‏5/9.</li>
-                  <li>Final Test · Session05 (9 מגעים, ללא כוונון): Contact NMS הנעול השיג ב־Raw ‏5/9 TP ב־±3 (Precision
+                  <li>Final Test · Session05 (9 מגעים, ללא כוונון): Contact NMS הנעול השיג ב־RF-DETR 5/9 TP ב־±3
+                    (Precision
                     71.4%, Recall 55.6%, F1 62.5%) ו־6/9 TP ב־±5 (Precision 85.7%, Recall 66.7%, F1 75.0%), מול legacy
                     שנותר ב־4/9 TP (F1 57.1%) בשני הטווחים; Kalman ירד ל־4/9 ו־Recovery ל־3/9.</li>
                 </ul>
@@ -8744,7 +8752,7 @@
                 <tr>
                   <th scope="row"><bdi dir="ltr">session01</bdi></th>
                   <td>פגיעה בקיר</td>
-                  <td><bdi dir="ltr">RF-DETR (Raw)</bdi></td>
+                  <td><bdi dir="ltr">RF-DETR</bdi></td>
                   <td>4</td>
                   <td><bdi dir="auto">2</bdi></td>
                   <td><bdi dir="auto">2</bdi></td>
@@ -8783,7 +8791,7 @@
                 <tr>
                   <th scope="row"><bdi dir="ltr">session02</bdi></th>
                   <td>פגיעה בקיר</td>
-                  <td><bdi dir="ltr">RF-DETR (Raw)</bdi></td>
+                  <td><bdi dir="ltr">RF-DETR</bdi></td>
                   <td>6</td>
                   <td><bdi dir="auto">4</bdi></td>
                   <td><bdi dir="auto">4</bdi></td>
@@ -8822,7 +8830,7 @@
                 <tr>
                   <th scope="row"><bdi dir="ltr">session03</bdi></th>
                   <td>פגיעה בקיר</td>
-                  <td><bdi dir="ltr">RF-DETR (Raw)</bdi></td>
+                  <td><bdi dir="ltr">RF-DETR</bdi></td>
                   <td>15</td>
                   <td><bdi dir="auto">8</bdi></td>
                   <td><bdi dir="auto">8</bdi></td>
@@ -8861,7 +8869,7 @@
                 <tr>
                   <th scope="row"><bdi dir="ltr">session04</bdi></th>
                   <td>פגיעה בקיר</td>
-                  <td><bdi dir="ltr">RF-DETR (Raw)</bdi></td>
+                  <td><bdi dir="ltr">RF-DETR</bdi></td>
                   <td>9</td>
                   <td><bdi dir="auto">7</bdi></td>
                   <td><bdi dir="auto">7</bdi></td>
@@ -8900,7 +8908,7 @@
                 <tr>
                   <th scope="row"><bdi dir="ltr">session05</bdi></th>
                   <td>פגיעה בקיר</td>
-                  <td><bdi dir="ltr">RF-DETR (Raw)</bdi></td>
+                  <td><bdi dir="ltr">RF-DETR</bdi></td>
                   <td>7</td>
                   <td><bdi dir="auto">4</bdi></td>
                   <td><bdi dir="auto">4</bdi></td>
@@ -8939,7 +8947,7 @@
                 <tr>
                   <th scope="row"><bdi dir="ltr">session06</bdi></th>
                   <td>פגיעה בקיר</td>
-                  <td><bdi dir="ltr">RF-DETR (Raw)</bdi></td>
+                  <td><bdi dir="ltr">RF-DETR</bdi></td>
                   <td>24</td>
                   <td><bdi dir="auto">16</bdi></td>
                   <td><bdi dir="auto">16</bdi></td>
@@ -9156,9 +9164,9 @@
             <div>
               <h4>ויתרנו על Kalman בזיהוי אירועים</h4>
               <p>המסנן העלה את זמינות מיקום הכדור ל-60.8% ב-05, אבל שגיאת המיקום שלו קפצה ל-20.8-595.4px (מול 4.0-6.3px
-                ב-Raw) וההחלקה מחקה פגיעות חדות. כל האירועים רצים על תצפיות Raw.</p>
+                ב-RF-DETR) וההחלקה מחקה פגיעות חדות. כל האירועים רצים על תצפיות RF-DETR.</p>
             </div>
-            <span class="badge badge-info" dir="ltr">Raw &gt; Kalman</span>
+            <span class="badge badge-info" dir="ltr">RF-DETR &gt; Kalman</span>
           </div>
 
           <div class="takeaway-item">
@@ -10402,10 +10410,11 @@
                 <code>null</code>
                 מתחת ל-0.65. במעקב כדור (Kalman 4-מצבים + Recovery, Gate 180px, Coasting 8fr), מדידה ידנית של 292
                 פריימים
-                הראתה ש-Raw מדויק בהרבה.
+                הראתה ש-RF-DETR מדויק בהרבה.
               </p>
               <div class="acc-meta-grid">
-                <div class="acc-pill-box"><strong>ההחלטה:</strong> אירועים רצים על Raw בלבד; Recovery נשאר ניסויי וכבוי.
+                <div class="acc-pill-box"><strong>ההחלטה:</strong> אירועים רצים על RF-DETR בלבד; Recovery נשאר ניסויי
+                  וכבוי.
                 </div>
                 <div class="acc-pill-box"><strong>הגבול:</strong> הפלט הוא 2D וזוויות המפרקים עדיין מחכות לתיקוף
                   ביומכני.
@@ -11703,11 +11712,11 @@
         title: 'בדיקת Kalman + Recovery על פלטי המודל החדש בסרטוני YouTube',
         path: 'docs/YOUTUBE_KALMAN_RECOVERY_2026-11-30.md',
         html: `
-          <p>בדיקה מבוקרת של <code>Raw</code> מול <code>Kalman</code> ו־<code>Kalman + Recovery</code> (<span class="mono">recovery_enabled=True</span>) על פלטי המודל החדש עם ספי <code>Contact NMS</code>, <code>Wall Impulse</code> ו־<code>Pairing</code> הנעולים.</p>
+          <p>בדיקה מבוקרת של <code>RF-DETR</code> מול <code>Kalman</code> ו־<code>Kalman + Recovery</code> (<span class="mono">recovery_enabled=True</span>) על פלטי המודל החדש עם ספי <code>Contact NMS</code>, <code>Wall Impulse</code> ו־<code>Pairing</code> הנעולים.</p>
           <div class="table-wrap">
             <table class="table-compact">
               <thead>
-                <tr><th>סרטון / מקבץ</th><th>זמינות · Raw ← Recovery</th><th>מגעים · Raw ← Recovery</th><th>פגיעות קיר · Raw ← Recovery</th></tr>
+                <tr><th>סרטון / מקבץ</th><th>זמינות · RF-DETR ← Recovery</th><th>מגעים · RF-DETR ← Recovery</th><th>פגיעות קיר · RF-DETR ← Recovery</th></tr>
               </thead>
               <tbody>
                 <tr class="row-highlight"><td><strong>YouTube 04</strong> (<span class="mono">381</span> פ׳)</td><td><span class="mono">278/381</span> ← <span class="mono">329/381 (86.4%)</span></td><td><span class="mono">4/1/2 (F1 72.7%)</span> ← <span class="mono">4/0/2 (F1 80.0%)</span></td><td><span class="mono">0/0/6</span> ← <span class="mono">0/0/6</span></td></tr>
@@ -11717,7 +11726,7 @@
               </tbody>
             </table>
           </div>
-          <p><strong>מסקנה:</strong> ב־<code>YouTube 04</code> <code>Kalman + Recovery</code> שיפר את רציפות המסלול וביטל מגע שווא (<span class="mono">P 100%</span>), אך ללא ניקוי המסיחים והגברת זיהויי הכדור ליד הקיר הוא אינו מחליף את <code>Raw</code> עבור <code>Wall Impulse</code>.</p>
+          <p><strong>מסקנה:</strong> ב־<code>YouTube 04</code> <code>Kalman + Recovery</code> שיפר את רציפות המסלול וביטל מגע שווא (<span class="mono">P 100%</span>), אך ללא ניקוי המסיחים והגברת זיהויי הכדור ליד הקיר הוא אינו מחליף את <code>RF-DETR</code> עבור <code>Wall Impulse</code>.</p>
         `
       },
       'EXACT_ORIGINAL_RETRAIN_2026-11-29.md': {
@@ -11776,7 +11785,7 @@
           <p>בסריקת <span class="mono">412</span> פריימי <code>YouTube 06</code> עם המשקל הקודם (<span class="mono">c294220b</span>) התקבלו 8 מגעים משוערים ו־0 פגיעות קיר. עצם בהיר וקבוע ליד הגדר סומן ככדור ב־<strong class="mono">191</strong> פריימים ונבחר ככדור המוביל ב־<strong class="mono">92</strong> מהם. גם בביטול NMS הזמני של הקיר התוצאה נותרה 0 פגיעות.</p>
           <p>נבחרו <strong class="mono">37</strong> מועמדים (<span class="mono">12</span> מ־<code>YouTube 01</code>, <span class="mono">13</span> מ־<code>02</code>, <span class="mono">12</span> מ־<code>03</code>), וכולם תויגו ואושרו על ידי מיכל (<strong class="mono">37/37</strong>) לתוך מערך <code>youtube_hard_frames_combined_v2</code> (<span class="mono">174</span> אימון / <span class="mono">60</span> אימות; <code>YouTube 03</code> נשאר באימות בלבד ו־<code>youtube_07.mp4</code> נשמר כמבחן עצמאי).</p>
           <p><strong>אימון v2 הושלם (30.11.2026):</strong> אומן מקומית ממשקלי המקור (<span class="mono">71f7d65c</span>, מזהי <span class="mono">1–3</span>) עם עצירה מוקדמת באפוק <span class="mono">17/20</span>, שיא EMA <span class="mono">mAP@50:95 = 0.7729</span> (<span class="mono">mAP@50 = 98.07%</span>, <span class="mono">F1 = 96.89%</span>), משקל <span class="mono">checkpoint_best_total.pth</span> בגיבוב <span class="mono">2fed23dd</span>.</p>
-          <p><strong>הערכת שלב 4 (01.12.2026):</strong> בפריימי האימות הקשים ב־<code>YouTube 03</code> התקבלו <strong class="mono">0 FP</strong> (<span class="mono">9/11</span> כדורים, אפס זיהויי שווא של סימון הקיר); בסשנים <code>01–03</code> נשמרה אפס רגרסיה; ב־<code>YouTube 01–03</code> מגעי <code>Raw</code> עלו ל־<span class="mono">22/5/4</span> וב־<code>YouTube 06</code> ריבוי המועמדים ירד מ־<span class="mono">112</span> ל־<span class="mono">87</span>. בשלב 4 בלבד (קודם ל־<code>Fix #1/#2</code>) פגיעות הקיר ב־YouTube נותרו חסומות (<span class="mono">0/0/6</span> ב־<code>04</code>); מיד לאחר הוספת <span class="mono">Fix #1</span> ו־<span class="mono">Fix #2</span> שולב משקל <code>v2</code> כברירת המחדל באפליקציה.</p>
+          <p><strong>הערכת שלב 4 (01.12.2026):</strong> בפריימי האימות הקשים ב־<code>YouTube 03</code> התקבלו <strong class="mono">0 FP</strong> (<span class="mono">9/11</span> כדורים, אפס זיהויי שווא של סימון הקיר); בסשנים <code>01–03</code> נשמרה אפס רגרסיה; ב־<code>YouTube 01–03</code> מגעי <code>RF-DETR</code> עלו ל־<span class="mono">22/5/4</span> וב־<code>YouTube 06</code> ריבוי המועמדים ירד מ־<span class="mono">112</span> ל־<span class="mono">87</span>. בשלב 4 בלבד (קודם ל־<code>Fix #1/#2</code>) פגיעות הקיר ב־YouTube נותרו חסומות (<span class="mono">0/0/6</span> ב־<code>04</code>); מיד לאחר הוספת <span class="mono">Fix #1</span> ו־<span class="mono">Fix #2</span> שולב משקל <code>v2</code> כברירת המחדל באפליקציה.</p>
           <p style="font-size:0.8rem; color:var(--text-muted);">ראיות: <code>reports/process/stages/24-ball-diagnostics/</code> · <code>reports/process/stages/25-exact-original-retrain/stage4-v2-eval.json</code> · <code>outputs/exact_original_hard_frames_v2_train_20261130/</code></p>
         `
       },
@@ -11811,10 +11820,10 @@
       },
       'SESSION07_HOLDOUT_COMPARISON_2026-11-28.md': {
         badge: 'מבחן Holdout נפרד · 28.11.2026',
-        title: 'מבחן אירועים-session07 (467 פריימים · Raw)',
+        title: 'מבחן אירועים-session07 (467 פריימים · RF-DETR)',
         path: 'docs/SESSION07_HOLDOUT_COMPARISON_2026-11-28.md',
         html: `
-          <p> הוכן עותק של הסרטון <code>20261105_192357.mp4</code> מהארכיון למבחן נפרד, בלי לשנות את החלוקה ההיסטורית שבה <code>session07</code> הוגדר excluded. שני מודלי ניסוי הביקורת הוקפאו לפני התיוג והורצו מקומית באותן הגדרות (<code>RF-DETR</code>, סף <span class="mono">0.50</span>, מסלול כדור <span class="mono">Raw</span>, <code>Contact NMS</code>, <code>Wall Impulse</code> וזיווג). המרחק המשוער לקיר הוא <span class="mono">2.0 מ׳</span> והיד הדומיננטית שמאל; הבדיקה אינה מעריכה Pose או סיווג חבטות.</p>
+          <p> הוכן עותק של הסרטון <code>20261105_192357.mp4</code> מהארכיון למבחן נפרד, בלי לשנות את החלוקה ההיסטורית שבה <code>session07</code> הוגדר excluded. שני מודלי ניסוי הביקורת הוקפאו לפני התיוג והורצו מקומית באותן הגדרות (<code>RF-DETR</code>, סף <span class="mono">0.50</span>, מסלול כדור ישיר (<span class="mono">RF-DETR</span>), <code>Contact NMS</code>, <code>Wall Impulse</code> וזיווג). המרחק המשוער לקיר הוא <span class="mono">2.0 מ׳</span> והיד הדומיננטית שמאל; הבדיקה אינה מעריכה Pose או סיווג חבטות.</p>
           <p>תויגו ואושרו <strong>10 מגעי מחבט ו־8 פגיעות קיר</strong>, כולם ודאיים. 8 זוגות משויכים משמשים אמת למדידת הזיווגים; למגעים בפריימים <span class="mono">19</span> ו־<span class="mono">328</span> אין פגיעת קיר מתויגת, והם נכללים במדד המגעים בלבד ולא במכנה זוגות האמת.</p>
           <div class="table-wrap">
             <table class="table-compact">
@@ -11837,7 +11846,7 @@
         title: 'ניסוי השפעת תוספת YouTube על session05 (111 מול 111+38)',
         path: 'docs/SESSION05_YOUTUBE_ABLATION_2026-11-28.md',
         html: `
-          <p>כדי לבדוק מה תורמות תמונות ה־YouTube בפועל, אומנו שתי גרסאות של מודל <code>RF-DETR</code> מאותה נקודת פתיחה בדיוק (אותם משקלים קודמים, אותן הגדרות וזרע אקראי זהה <span class="mono">42</span>): גרסת המקור אומנה על <span class="mono">111</span> תמונות מסשנים <code>01, 02, 06</code> בלבד, והגרסה המשולבת אומנה על אותן <span class="mono">111</span> תמונות בתוספת <span class="mono">38</span> תמונות מ־YouTube (<span class="mono">149</span> סה״כ). שתיהן נבחנו מול אותן <span class="mono">48</span> תמונות אימות לבחירת נקודת העצירה (checkpoint) הטובה ביותר. לאחר סיום האימון ונעילת המודלים, שתי הגרסאות הושוו על <span class="mono">569</span> פריימים של <code>session05</code> בהרצה מקומית, בסף ביטחון <span class="mono">0.50</span> ועם מעקב <span class="mono">Raw</span>.</p>
+          <p>כדי לבדוק מה תורמות תמונות ה־YouTube בפועל, אומנו שתי גרסאות של מודל <code>RF-DETR</code> מאותה נקודת פתיחה בדיוק (אותם משקלים קודמים, אותן הגדרות וזרע אקראי זהה <span class="mono">42</span>): גרסת המקור אומנה על <span class="mono">111</span> תמונות מסשנים <code>01, 02, 06</code> בלבד, והגרסה המשולבת אומנה על אותן <span class="mono">111</span> תמונות בתוספת <span class="mono">38</span> תמונות מ־YouTube (<span class="mono">149</span> סה״כ). שתיהן נבחנו מול אותן <span class="mono">48</span> תמונות אימות לבחירת נקודת העצירה (checkpoint) הטובה ביותר. לאחר סיום האימון ונעילת המודלים, שתי הגרסאות הושוו על <span class="mono">569</span> פריימים של <code>session05</code> בהרצה מקומית, בסף ביטחון <span class="mono">0.50</span> ועם מעקב <span class="mono">RF-DETR</span> ישיר.</p>
           <div class="table-wrap">
             <table class="table-compact">
               <thead>
@@ -11861,7 +11870,7 @@
         title: 'השוואת אירועים-YouTube 04 (381 פריימים · כיול 4.5 מ׳)',
         path: 'docs/YOUTUBE04_EVENT_COMPARISON_2026-11-28.md',
         html: `
-          <p>שני המודלים שהוקפאו לפני בדיקת העצמים הורצו מקומית על כל <span class="mono">381</span> פריימי הסרטון <code>YouTube 04</code>, בסף ביטחון <span class="mono">0.50</span> ובאותן הגדרות (זיהוי כדור גולמי <span class="mono">Raw</span>, <code>Contact NMS</code>, <code>Wall Impulse</code> וזיווג). הכיול הוגדר עם 
+          <p>שני המודלים שהוקפאו לפני בדיקת העצמים הורצו מקומית על כל <span class="mono">381</span> פריימי הסרטון <code>YouTube 04</code>, בסף ביטחון <span class="mono">0.50</span> ובאותן הגדרות (זיהוי כדור ישיר של <span class="mono">RF-DETR</span>, <code>Contact NMS</code>, <code>Wall Impulse</code> וזיווג). הכיול הוגדר עם 
              של <span class="mono">4.5 מ׳</span>, ותויגו <span class="mono">6</span> מגעים ו־<span class="mono">6</span> פגיעות קיר ודאיות המשויכים ל־<span class="mono">6</span> זוגות (שטח אזור הכיול כ־<span class="mono">7.8%</span> מהפריים).</p>
           <div class="table-wrap">
             <table class="table-compact">
@@ -11907,7 +11916,7 @@
         title: 'בדיקת session05: מודל הענן הקודם מול המודל המקומי החדש',
         path: 'docs/SESSION05_NEW_MODEL_EVALUATION_2026-11-27.md',
         html: `
-          <p>בדיקת רגרסיה על <span class="mono">569</span> פריימים של <code>session05</code> עם המודל החדש הקפוא (אחרי אימון מקומי על <span class="mono">149</span> תמונות), בסף ביטחון <span class="mono">0.50</span>, מעקב <span class="mono">Raw</span>, ובכללי האירועים, הכיול ונתוני ה־Pose הקיימים.</p>
+          <p>בדיקת רגרסיה על <span class="mono">569</span> פריימים של <code>session05</code> עם המודל החדש הקפוא (אחרי אימון מקומי על <span class="mono">149</span> תמונות), בסף ביטחון <span class="mono">0.50</span>, מעקב <span class="mono">RF-DETR</span> ישיר, ובכללי האירועים, הכיול ונתוני ה־Pose הקיימים.</p>
           <div class="table-wrap">
             <table class="table-compact">
               <thead>
@@ -11934,7 +11943,7 @@
         title: 'השוואת אירועים לפי סשן (01, 02, 06, 03)',
         path: 'docs/SESSION_EVENT_COMPARISON_2026-11-27.md',
         html: `
-          <p>הרצה על כל פריימי הווידאו של סשני האימון (<code>01, 02, 06</code>) והאימות (<code>03</code>) עם המודל החדש הקפוא מול זיהויי הייחוס ההיסטוריים של המודל הקודם, על אותם תיוגים, כיולים, ספי אירועים ונתוני Pose. (השוואה נקודתית זו הסתמכה על קובצי ריצה היסטוריים עם קלמן; בפייפליין הייצורי ובמבחני ההכללה הוחלט על מעקב Raw ישיר).</p>
+          <p>הרצה על כל פריימי הווידאו של סשני האימון (<code>01, 02, 06</code>) והאימות (<code>03</code>) עם המודל החדש הקפוא מול זיהויי הייחוס ההיסטוריים של המודל הקודם, על אותם תיוגים, כיולים, ספי אירועים ונתוני Pose. (השוואה נקודתית זו הסתמכה על קובצי ריצה היסטוריים עם קלמן; בפייפליין הייצורי ובמבחני ההכללה הוחלט על מעקב RF-DETR ישיר).</p>
           <div class="table-wrap">
             <table class="table-compact">
               <thead>

@@ -133,7 +133,7 @@
     'תפקיד': 'Split Role',
     'יד דומיננטית': 'Dominant Hand',
     'פריימים': 'Frames',
-    'כיסוי כדור (<bdi dir="ltr">Raw ≥0.50</bdi>)': 'Ball Coverage (Raw ≥0.50)',
+    'כיסוי כדור (<bdi dir="ltr">RF-DETR ≥0.50</bdi>)': 'Ball Coverage (RF-DETR ≥0.50)',
     'מגעים (GT)': 'Contacts (GT)',
     'פגיעות קיר (זוהו מתוך GT)': 'Wall Impacts (Detected / GT)',
     'טווח מהירות (2.0m)': 'Speed Range (2.0m)',
@@ -143,7 +143,7 @@
     '6 סשנים': '6 Sessions',
     '2 ימין · 4 שמאל': '2 Right · 4 Left',
     'שבעת שלבי הפייפליין: מווידאו גולמי לדשבורד חי': 'The 7-Stage Pipeline: From Raw Video to Live Dashboard',
-    'שלב 4 (Kalman) נשאר לבדיקת זמינות בלבד. זיהוי האירועים בשלב 5 רץ ישירות על תצפיות <strong>RF-DETR Raw</strong> כדי לשמור על חדות דחף הבלימה.': 'Stage 4 (Kalman) remains for availability monitoring only. Stage 5 event detection runs directly on <strong>RF-DETR Raw</strong> observations to preserve sharp impact deceleration.',
+    'שלב 4 (Kalman) נשאר לבדיקת זמינות בלבד. זיהוי האירועים בשלב 5 רץ ישירות על תצפיות <strong>RF-DETR</strong> כדי לשמור על חדות דחף הבלימה.': 'Stage 4 (Kalman) remains for availability monitoring only. Stage 5 event detection runs directly on <strong>RF-DETR</strong> observations to preserve sharp impact deceleration.',
     'קלט וכיול': 'Input & Calibration',
     'קריאת וידאו (4MB) + כיול קיר (4 פינות), מרחק ויד': 'Video ingestion (4MB) + wall calibration (4 corners), distance & hand',
     'זיהוי עצמים': 'Object Detection',
@@ -242,9 +242,9 @@
     'תוצאה: מניעת שרשור יתר -שיפור F1 ב-Train ל-63.6%, בזיווג 04 ל-75.0% וב-Final Test 05 ל-75.0% (±5).': 'Outcome: prevented over-chaining - improved Train F1 to 63.6%, Pairing 04 to 75.0%, and Final Test 05 to 75.0% (±5).',
     '05 · תוצאות המדידה': '05 · Measured Results',
     'דיוק מלא בקיר, פער בכיסוי הכדור': 'Full Wall Precision, Gap in Ball Coverage',
-    'כל המדדים מול תיוג ידני עצמאי (לפני הרצת המודל), השוואת Raw מול Kalman ומפת הפגיעות המנורמלת לכל 6 הסשנים.': 'All metrics scored against independent pre-run manual labels, Raw vs. Kalman comparison, and normalized impact maps across all 6 sessions.',
+    'כל המדדים מול תיוג ידני עצמאי (לפני הרצת המודל), השוואת RF-DETR מול Kalman ומפת הפגיעות המנורמלת לכל 6 הסשנים.': 'All metrics scored against independent pre-run manual labels, RF-DETR vs. Kalman comparison, and normalized impact maps across all 6 sessions.',
     'לוח תוצאות (±3 / ±5)': 'Scoreboard (±3 / ±5)',
-    'Raw מול Kalman': 'Raw vs. Kalman',
+    'RF-DETR מול Kalman': 'RF-DETR vs. Kalman',
     'מפת פגיעות בקיר (6 סשנים)': 'Wall Impact Map (6 Sessions)',
     'Pose וזמינות תפיסה (6 סשנים)': 'Pose & Perception Availability (6 Sessions)',
     'מדד (6 סשנים)': 'Metric (6 Sessions)',
@@ -270,7 +270,7 @@
     'Wall Impulse · יציבות בין Train, Val ו-Final Test': 'Wall Impulse · Stability Across Train, Val & Final Test',
     '21 מ-22 הפגיעות ב-Train זוהו בסטייה של 0 פריימים; כל 3 ההחמצות ב-05 היו בלי זיהוי כדור.': '21 of 22 Train impacts were detected at 0-frame offset; all 3 misses in 05 had zero ball detections.',
     'זמינות גבוהה יותר לא אומרת מיקום מדויק יותר': 'Higher Availability Does Not Mean Higher Position Accuracy',
-    'מדדנו ידנית <span class="mono">292</span> פריימים ב-3 סשני האימון (71 ב-01, 79 ב-02, 142 ב-06). בכל מדגם, <strong>RF-DETR Raw</strong> היה מדויק בהרבה:': 'We manually measured <span class="mono">292</span> frames across the 3 training sessions (71 in 01, 79 in 02, 142 in 06). In every stratum, <strong>RF-DETR Raw</strong> was far more accurate:',
+    'מדדנו ידנית <span class="mono">292</span> פריימים ב-3 סשני האימון (71 ב-01, 79 ב-02, 142 ב-06). בכל מדגם, <strong>RF-DETR</strong> היה מדויק בהרבה:': 'We manually measured <span class="mono">292</span> frames across the 3 training sessions (71 in 01, 79 in 02, 142 in 06). In every stratum, <strong>RF-DETR</strong> was far more accurate:',
     'סשן ומדגם': 'Session & Stratum',
     '01 · מדגם אחיד (8)': '01 · Uniform Sample (8)',
     '01 · מקרי אי-שיוך (22)': '01 · Unassociated Cases (22)',
@@ -278,21 +278,21 @@
     '02 · מקרי אי-שיוך (31)': '02 · Unassociated Cases (31)',
     '06 · מדגם אחיד (20)': '06 · Uniform Sample (20)',
     '06 · מקרי אי-שיוך (86)': '06 · Unassociated Cases (86)',
-    '<strong>המחיר בפגיעות קיר:</strong> Raw תפס <span class="mono">63.1%</span> (41/65, 0 FP), בזמן ש-Kalman ירד ל-<span class="mono">55.9%</span> ב-Train, <span class="mono">50.0%</span> ב-Val ו-<span class="mono">42.9%</span> ב-05.': '<strong>Wall impact cost:</strong> Raw captured <span class="mono">63.1%</span> (41/65, 0 FP), whereas Kalman dropped to <span class="mono">55.9%</span> in Train, <span class="mono">50.0%</span> in Val, and <span class="mono">42.9%</span> in 05.',
-    'זיהוי אירועים: השוואת <bdi dir="ltr">Raw</bdi> ו־<bdi dir="ltr">Kalman</bdi>': 'Event Detection: <bdi dir="ltr">Raw</bdi> vs. <bdi dir="ltr">Kalman</bdi>',
+    '<strong>המחיר בפגיעות קיר:</strong> RF-DETR תפס <span class="mono">63.1%</span> (41/65, 0 FP), בזמן ש-Kalman ירד ל-<span class="mono">55.9%</span> ב-Train, <span class="mono">50.0%</span> ב-Val ו-<span class="mono">42.9%</span> ב-05.': '<strong>Wall impact cost:</strong> RF-DETR captured <span class="mono">63.1%</span> (41/65, 0 FP), whereas Kalman dropped to <span class="mono">55.9%</span> in Train, <span class="mono">50.0%</span> in Val, and <span class="mono">42.9%</span> in 05.',
+    'זיהוי אירועים: השוואת <bdi dir="ltr">RF-DETR</bdi> ו־<bdi dir="ltr">Kalman</bdi>': 'Event Detection: <bdi dir="ltr">RF-DETR</bdi> vs. <bdi dir="ltr">Kalman</bdi>',
     'אירועים שזוהו מתוך אירועי האמת בקבוצת הוולידציה. כל פס מייצג שיעור מתוך 100%.': 'Detected events out of validation ground truth. Each bar represents a percentage out of 100%.',
     'פגיעות בקיר': 'Wall Impacts',
-    '<span>ללא קלמן · <bdi dir="ltr">Raw</bdi></span><strong><bdi dir="ltr">15/24 · 62.5%</bdi></strong>': '<span>Without Kalman · <bdi dir="ltr">Raw</bdi></span><strong><bdi dir="ltr">15/24 · 62.5%</bdi></strong>',
+    '<span>ללא קלמן · <bdi dir="ltr">RF-DETR</bdi></span><strong><bdi dir="ltr">15/24 · 62.5%</bdi></strong>': '<span>Without Kalman · <bdi dir="ltr">RF-DETR</bdi></span><strong><bdi dir="ltr">15/24 · 62.5%</bdi></strong>',
     '<span>עם קלמן</span><strong><bdi dir="ltr">12/24 · 50%</bdi></strong>': '<span>With Kalman</span><strong><bdi dir="ltr">12/24 · 50%</bdi></strong>',
     'ירידה של 12.5 נקודות אחוז עם קלמן': 'Drop of 12.5 percentage points with Kalman',
     'מגעי מחבט': 'Racket Contacts',
-    '<span>ללא קלמן · <bdi dir="ltr">Raw</bdi></span><strong><bdi dir="ltr">11/24 · 45.8%</bdi></strong>': '<span>Without Kalman · <bdi dir="ltr">Raw</bdi></span><strong><bdi dir="ltr">11/24 · 45.8%</bdi></strong>',
+    '<span>ללא קלמן · <bdi dir="ltr">RF-DETR</bdi></span><strong><bdi dir="ltr">11/24 · 45.8%</bdi></strong>': '<span>Without Kalman · <bdi dir="ltr">RF-DETR</bdi></span><strong><bdi dir="ltr">11/24 · 45.8%</bdi></strong>',
     '<span>עם קלמן</span><strong><bdi dir="ltr">3/24 · 12.5%</bdi></strong>': '<span>With Kalman</span><strong><bdi dir="ltr">3/24 · 12.5%</bdi></strong>',
     'ירידה של 33.3 נקודות אחוז עם קלמן': 'Drop of 33.3 percentage points with Kalman',
-    'מסלול חלק יותר אינו בהכרח שימושי יותר לזיהוי אירועים; התוצאות תומכות בבחירה ב־Raw, אך אינן מוכיחות לבדן את הסיבה לירידה.': 'A smoother trajectory is not necessarily more useful for event detection; results support choosing Raw, though they do not alone prove the cause of the drop.',
+    'מסלול חלק יותר אינו בהכרח שימושי יותר לזיהוי אירועים; התוצאות תומכות בבחירה ב־RF-DETR, אך אינן מוכיחות לבדן את הסיבה לירידה.': 'A smoother trajectory is not necessarily more useful for event detection; results support choosing RF-DETR, though they do not alone prove the cause of the drop.',
     'מה קורה למסלול בפועל?': 'What Happens to the Trajectory?',
     'Frame 590 · לחצו להגדלה': 'Frame 590 · Click to enlarge',
-    'למה נשארנו עם הזיהוי הישיר (<bdi dir="ltr">Raw</bdi>) ולא עם <bdi dir="ltr">Kalman + Recovery</bdi>:': 'Why we kept direct detections (<bdi dir="ltr">Raw</bdi>) over <bdi dir="ltr">Kalman + Recovery</bdi>:',
+    'למה נשארנו עם הזיהוי הישיר (<bdi dir="ltr">RF-DETR</bdi>) ולא עם <bdi dir="ltr">Kalman + Recovery</bdi>:': 'Why we kept direct detections (<bdi dir="ltr">RF-DETR</bdi>) over <bdi dir="ltr">Kalman + Recovery</bdi>:',
     'מנגנון <bdi dir="ltr">Recovery</bdi> אמנם משלים פריימים חסרים (כיסוי שעלה מ־<bdi dir="ltr">48.9%</bdi> ל־<bdi dir="ltr">60.8%</bdi> ב־<bdi dir="ltr">session05</bdi>) ועוצר את הסטיות החריגות של <bdi dir="ltr">Kalman</bdi> (מעל <bdi dir="ltr" style="white-space:nowrap;">500 px</bdi>).': 'While <bdi dir="ltr">Recovery</bdi> fills missing frames (raising coverage from <bdi dir="ltr">48.9%</bdi> to <bdi dir="ltr">60.8%</bdi> in <bdi dir="ltr">session05</bdi>) and stops <bdi dir="ltr">Kalman</bdi> runaway drift (&gt; <bdi dir="ltr" style="white-space:nowrap;">500 px</bdi>),',
     'מנגד, החלקת המסלול של <bdi dir="ltr">Kalman</bdi> משטחת את הקפיצה החדה במהירות (<code dir="ltr" style="padding:0.05rem 0.3rem;">Δvy</code>) ברגע הפגיעה בקיר ומאחרת אותה בפריים, וזה בדיוק האות שגלאי הקיר מחפש.': 'smoothing flattens the sharp velocity jump (<code dir="ltr" style="padding:0.05rem 0.3rem;">Δvy</code>) at wall impact and delays it by a frame-the exact signal the wall detector relies on.',
     'לכן המנוע נשען על הזיהויים הישירים של <bdi dir="ltr">RF-DETR</bdi> בלבד, ו־<bdi dir="ltr">Recovery</bdi> נשאר כבוי כברירת מחדל.': 'Hence the engine uses direct <bdi dir="ltr">RF-DETR</bdi> detections only, with <bdi dir="ltr">Recovery</bdi> disabled by default.',
@@ -321,7 +321,7 @@
     'בזוג משויך: 45% למגע, 35% לפגיעה בקיר ו-20% לביטחון הצד (במגע בלי קיר: 65%/35%). ב-05 חבטות מדודות קיבלו <strong class="mono">0.726-0.874</strong> לעומת <span class="mono">0.320</span> בחוסר Pose.': 'In a paired stroke: 45% contact, 35% wall impact, 20% side confidence (unpaired contact: 65%/35%). In 05, measured strokes scored <strong class="mono">0.726-0.874</strong> vs. <span class="mono">0.320</span> when Pose was missing.',
     'MediaPipe Pose 2D · לחצו להגדלה': 'MediaPipe Pose 2D · Click to enlarge',
     'זמינות שכבת התפיסה (כדור, מחבט ושלד) בששת סשני המחקר': 'Perception Layer Availability (Ball, Racket & Pose) Across All 6 Study Sessions',
-    '<span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>כיסוי כדור (<bdi dir="ltr">Raw ≥ 0.50</bdi>)</span> <span><i class="availability-key" style="--key-color: var(--sky-blue);"></i>כיסוי מחבט</span> <span><i class="availability-key" style="--key-color: var(--court-emerald);"></i>כיסוי Pose (כשזוהה שחקן)</span>': '<span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>Ball Coverage (Raw ≥ 0.50)</span> <span><i class="availability-key" style="--key-color: var(--sky-blue);"></i>Racket Coverage</span> <span><i class="availability-key" style="--key-color: var(--court-emerald);"></i>Pose Coverage (when player detected)</span>',
+    '<span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>כיסוי כדור (<bdi dir="ltr">RF-DETR ≥ 0.50</bdi>)</span> <span><i class="availability-key" style="--key-color: var(--sky-blue);"></i>כיסוי מחבט</span> <span><i class="availability-key" style="--key-color: var(--court-emerald);"></i>כיסוי Pose (כשזוהה שחקן)</span>': '<span><i class="availability-key" style="--key-color: var(--amber-warn);"></i>Ball Coverage (RF-DETR ≥ 0.50)</span> <span><i class="availability-key" style="--key-color: var(--sky-blue);"></i>Racket Coverage</span> <span><i class="availability-key" style="--key-color: var(--court-emerald);"></i>Pose Coverage (when player detected)</span>',
     'זמינות שכבת התפיסה באחוזים לפי סשן': 'Perception availability (%) by session',
     'כדור': 'Ball',
     'מחבט': 'Racket',
@@ -337,10 +337,10 @@
     'מגע מחבט · תיוג': 'Contact · Ground Truth',
     'מגע מחבט · Kalman': 'Contact · Kalman',
     'פגיעה בקיר · תיוג': 'Wall · Ground Truth',
-    'פגיעת קיר · Wall Impulse (Raw)': 'Wall · Wall Impulse (Raw)',
-    'מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06), Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד 03-05 וטבלת הסשנים המלאה מציגים את תצורת Raw / NMS הנעולה.': 'Racket contacts and wall impacts (Wall Impulse) plotted over time across Train (01, 02, 06), Validation (03, 04), and Final Test (05). Train timelines historically show the Kalman baseline run, while 03-05 and the full session table reflect the frozen Raw / NMS configuration.',
-    'מגע מחבט · RF-DETR (Raw)': 'Contact · RF-DETR (Raw)',
-    'מגע מחבט · RF-DETR (Raw, NMS)': 'Contact · RF-DETR (Raw, NMS)',
+    'פגיעת קיר · Wall Impulse (RF-DETR)': 'Wall · Wall Impulse (RF-DETR)',
+    'מגעי המחבט ופגיעות הקיר (Wall Impulse) מוצגים לפי זמן על סשני האימון (01, 02, 06), Validation (03, 04) ו-Final Test (05). סשני האימון מציגים היסטורית את ריצת הבסיס (Kalman), בעוד 03-05 וטבלת הסשנים המלאה מציגים את תצורת RF-DETR / NMS הנעולה.': 'Racket contacts and wall impacts (Wall Impulse) plotted over time across Train (01, 02, 06), Validation (03, 04), and Final Test (05). Train timelines historically show the Kalman baseline run, while 03-05 and the full session table reflect the frozen RF-DETR / NMS configuration.',
+    'מגע מחבט · RF-DETR': 'Contact · RF-DETR',
+    'מגע מחבט · RF-DETR (NMS)': 'Contact · RF-DETR (NMS)',
     '<a href="#event-session-results-dialog" id="event-session-results-link" aria-haspopup="dialog" aria-controls="event-session-results-dialog">פתיחת תוצאות לפי סשן</a>': '<a href="#event-session-results-dialog" id="event-session-results-link" aria-haspopup="dialog" aria-controls="event-session-results-dialog">Open per-session results</a>',
     '<a href="#contact-error-review-dialog" id="contact-error-review-link" aria-haspopup="dialog" aria-controls="contact-error-review-dialog" data-bound="true">פתיחת סקירת השגיאות · 4 מקרים</a>': '<a href="#contact-error-review-dialog" id="contact-error-review-link" aria-haspopup="dialog" aria-controls="contact-error-review-dialog" data-bound="true">Open Error Review · 4 Cases</a>',
     '<a href="#contact-error-review-dialog" id="contact-error-review-link" aria-haspopup="dialog" aria-controls="contact-error-review-dialog">פתיחת סקירת השגיאות · 4 מקרים</a>': '<a href="#contact-error-review-dialog" id="contact-error-review-link" aria-haspopup="dialog" aria-controls="contact-error-review-dialog">Open Error Review · 4 Cases</a>',
@@ -361,11 +361,11 @@
     'לפי הבהרת מיכל, אינו חלק מזוג חבטה-קיר. המועמד נעלם בגלל קיבוץ, ולא בעקבות אימות פגיעה בקיר.': 'Per Michal\'s review, not part of a stroke-wall pair. The candidate disappeared due to clustering, not wall verification.',
     'הבהרת השייכות לזיווג התקבלה ממיכל. אין שינוי בתיוגים, בספים או במדדים; ביקורת התיוג המלאה עדיין פתוחה. לחיצה על מספר פריים פותחת ראיות מקור מול תיבות זיהוי.': 'Pairing clarifications were provided by Michal. Labels, thresholds, and metrics remain unchanged; full label audit is still open. Clicking a frame number opens source frames with detection boxes.',
     'מסקנות בדיקת המגעים': 'Contact Test Takeaways',
-    'Train · Session01 (5 מגעים) ו־Session02 (8 מגעים): ב־01 נמצאו 3/5 (Precision 60% ב־Raw, 75% בקלמן וב־Recovery); ב־02 נמצאו 5/8 (62.5% ב־Raw, 71.4% בקלמן/Recovery). התוצאות ב־NMS זהות ל־legacy.': 'Train · Session01 (5 contacts) &amp; Session02 (8 contacts): 01 found 3/5 (60% Precision Raw, 75% Kalman/Recovery); 02 found 5/8 (62.5% Raw, 71.4% Kalman/Recovery). NMS matches legacy.',
-    'Train · Session06 (24 מגעים): ב־legacy נמצאו 11/24 ב־Raw (Precision 91.7%, Recall 45.8%), 7/24 בקלמן ו־9/24 ב־Recovery. מעבר ל־Contact NMS העלה את Raw ל־13/24 (Recall 54.2%, F1 65.0%, Precision 81.2%).': 'Train · Session06 (24 contacts): legacy found 11/24 Raw (91.7% P, 45.8% R), 7/24 Kalman, 9/24 Recovery. Switching to Contact NMS raised Raw to 13/24 (54.2% R, 65.0% F1, 81.2% P).',
-    'Validation · Session03 (15 מגעים): Raw השיג 5/15 (Precision 71.4% ב־legacy ו־55.6% ב־NMS), בעוד Kalman נפל ל־2/15 (28.6%) ו־Recovery ל־4/15 (66.7%). עיקר ההחמצות ב־03 נבע מחוסר כדור/מחבט ב־RF-DETR ומקבוצות מועמדים.': 'Validation · Session03 (15 contacts): Raw scored 5/15 (71.4% P legacy, 55.6% NMS), while Kalman fell to 2/15 (28.6%) and Recovery to 4/15 (66.7%). Most misses in 03 stemmed from missing ball/racket detections and candidate clustering.',
-    'Validation · Session04 (9 מגעים): Raw השיג 6/9 (Precision 75.0%, F1 70.6%) ב־legacy ועלה ל־7/9 (Recall 77.8%, F1 73.7%, Precision 70.0%) ב־Contact NMS, בעוד Kalman השיג 1/9 ו־Recovery ‏5/9.': 'Validation · Session04 (9 contacts): Raw scored 6/9 (75.0% P, 70.6% F1) in legacy and rose to 7/9 (77.8% R, 73.7% F1, 70.0% P) with Contact NMS, while Kalman hit 1/9 and Recovery 5/9.',
-    'Final Test · Session05 (9 מגעים, ללא כוונון): Contact NMS הנעול השיג ב־Raw ‏5/9 TP ב־±3 (Precision 71.4%, Recall 55.6%, F1 62.5%) ו־6/9 TP ב־±5 (Precision 85.7%, Recall 66.7%, F1 75.0%), מול legacy שנותר ב־4/9 TP (F1 57.1%) בשני הטווחים; Kalman ירד ל־4/9 ו־Recovery ל־3/9.': 'Final Test · Session05 (9 contacts, zero tuning): frozen Contact NMS scored 5/9 TP at ±3 (71.4% P, 55.6% R, 62.5% F1) and 6/9 TP at ±5 (85.7% P, 66.7% R, 75.0% F1) on Raw, vs. legacy at 4/9 TP (57.1% F1); Kalman dropped to 4/9 and Recovery to 3/9.',
+    'Train · Session01 (5 מגעים) ו־Session02 (8 מגעים): ב־01 נמצאו 3/5 (Precision 60% ב־RF-DETR, 75% בקלמן וב־Recovery); ב־02 נמצאו 5/8 (62.5% ב־RF-DETR, 71.4% בקלמן/Recovery). התוצאות ב־NMS זהות ל־legacy.': 'Train · Session01 (5 contacts) &amp; Session02 (8 contacts): 01 found 3/5 (60% Precision RF-DETR, 75% Kalman/Recovery); 02 found 5/8 (62.5% RF-DETR, 71.4% Kalman/Recovery). NMS matches legacy.',
+    'Train · Session06 (24 מגעים): ב־legacy נמצאו 11/24 ב־RF-DETR (Precision 91.7%, Recall 45.8%), 7/24 בקלמן ו־9/24 ב־Recovery. מעבר ל־Contact NMS העלה את RF-DETR ל־13/24 (Recall 54.2%, F1 65.0%, Precision 81.2%).': 'Train · Session06 (24 contacts): legacy found 11/24 RF-DETR (91.7% P, 45.8% R), 7/24 Kalman, 9/24 Recovery. Switching to Contact NMS raised RF-DETR to 13/24 (54.2% R, 65.0% F1, 81.2% P).',
+    'Validation · Session03 (15 מגעים): RF-DETR השיג 5/15 (Precision 71.4% ב־legacy ו־55.6% ב־NMS), בעוד Kalman נפל ל־2/15 (28.6%) ו־Recovery ל־4/15 (66.7%). עיקר ההחמצות ב־03 נבע מחוסר כדור/מחבט ב־RF-DETR ומקבוצות מועמדים.': 'Validation · Session03 (15 contacts): RF-DETR scored 5/15 (71.4% P legacy, 55.6% NMS), while Kalman fell to 2/15 (28.6%) and Recovery to 4/15 (66.7%). Most misses in 03 stemmed from missing ball/racket detections and candidate clustering.',
+    'Validation · Session04 (9 מגעים): RF-DETR השיג 6/9 (Precision 75.0%, F1 70.6%) ב־legacy ועלה ל־7/9 (Recall 77.8%, F1 73.7%, Precision 70.0%) ב־Contact NMS, בעוד Kalman השיג 1/9 ו־Recovery ‏5/9.': 'Validation · Session04 (9 contacts): RF-DETR scored 6/9 (75.0% P, 70.6% F1) in legacy and rose to 7/9 (77.8% R, 73.7% F1, 70.0% P) with Contact NMS, while Kalman hit 1/9 and Recovery 5/9.',
+    'Final Test · Session05 (9 מגעים, ללא כוונון): Contact NMS הנעול השיג ב־RF-DETR 5/9 TP ב־±3 (Precision 71.4%, Recall 55.6%, F1 62.5%) ו־6/9 TP ב־±5 (Precision 85.7%, Recall 66.7%, F1 75.0%), מול legacy שנותר ב־4/9 TP (F1 57.1%) בשני הטווחים; Kalman ירד ל־4/9 ו־Recovery ל־3/9.': 'Final Test · Session05 (9 contacts, zero tuning): frozen Contact NMS scored 5/9 TP at ±3 (71.4% P, 55.6% R, 62.5% F1) and 6/9 TP at ±5 (85.7% P, 66.7% R, 75.0% F1) on RF-DETR, vs. legacy at 4/9 TP (57.1% F1); Kalman dropped to 4/9 and Recovery to 3/9.',
     'התוצאות מבוססות על Train (01, 02, 06), Validation (03, 04) ו־Final Test החד־פעמי (session05) ללא כוונון על תוצאות Test.': 'Results are based on Train (01, 02, 06), Validation (03, 04), and the one-shot Final Test (session05) with zero tuning on Test.',
     'תוצאות פגיעה בקיר לפי סשן': 'Wall Impact Results by Session',
     'סרטון': 'Session',
@@ -426,8 +426,8 @@
     '<strong>התגלית:</strong> <code>player</code> ו-<code>racket</code> ב-100%, בזמן ש-<code>tennis_ball</code> יורד ל-93% בטשטוש תנועה.': '<strong>Finding:</strong> <code>player</code> and <code>racket</code> at 100%, while <code>tennis_ball</code> drops to 93% under motion blur.',
     '<strong>הגבול:</strong> כיסוי פלט בווידאו אינו Recall כי אין תיבות GT לכל פריים.': '<strong>Boundary:</strong> video output coverage is not Recall because per-frame GT boxes do not exist.',
     '<span class="acc-left"><span class="acc-stage">שלבים 09-10</span><span class="acc-title">MediaPipe Pose ומבחן המיקום של Kalman</span></span> <span class="acc-chevron">▾</span>': '<span class="acc-left"><span class="acc-stage">Stages 09-10</span><span class="acc-title">MediaPipe Pose &amp; Kalman Localization Benchmark</span></span> <span class="acc-chevron">▾</span>',
-    'MediaPipe Pose הגיע לכיסוי של <span class="mono">88.3%-99.3%</span> על שחקן, עם מדיניות <code>null</code> מתחת ל-0.65. במעקב כדור (Kalman 4-מצבים + Recovery, Gate 180px, Coasting 8fr), מדידה ידנית של 292 פריימים הראתה ש-Raw מדויק בהרבה.': 'MediaPipe Pose reached <span class="mono">88.3%-99.3%</span> player coverage with a <code>null</code> policy below 0.65. In ball tracking (4-state Kalman + Recovery, 180px gate, 8fr coasting), manual review of 292 frames showed Raw is far more accurate.',
-    '<strong>ההחלטה:</strong> אירועים רצים על Raw בלבד; Recovery נשאר ניסויי וכבוי.': '<strong>Decision:</strong> events run on Raw only; Recovery remains experimental and off.',
+    'MediaPipe Pose הגיע לכיסוי של <span class="mono">88.3%-99.3%</span> על שחקן, עם מדיניות <code>null</code> מתחת ל-0.65. במעקב כדור (Kalman 4-מצבים + Recovery, Gate 180px, Coasting 8fr), מדידה ידנית של 292 פריימים הראתה ש-RF-DETR מדויק בהרבה.': 'MediaPipe Pose reached <span class="mono">88.3%-99.3%</span> player coverage with a <code>null</code> policy below 0.65. In ball tracking (4-state Kalman + Recovery, 180px gate, 8fr coasting), manual review of 292 frames showed RF-DETR is far more accurate.',
+    '<strong>ההחלטה:</strong> אירועים רצים על RF-DETR בלבד; Recovery נשאר ניסויי וכבוי.': '<strong>Decision:</strong> events run on RF-DETR only; Recovery remains experimental and off.',
     '<strong>הגבול:</strong> הפלט הוא 2D וזוויות המפרקים עדיין מחכות לתיקוף ביומכני.': '<strong>Boundary:</strong> output is 2D and joint angles await biomechanical validation.',
     '<span class="acc-left"><span class="acc-stage">שלבים 11-18</span><span class="acc-title">הכרעת פריים 613, נוסחת Wall Impulse ומעבר ל-Contact NMS</span></span> <span class="acc-chevron">▾</span>': '<span class="acc-left"><span class="acc-stage">Stages 11-18</span><span class="acc-title">Frame 613 Adjudication, Wall Impulse &amp; Contact NMS</span></span> <span class="acc-chevron">▾</span>',
     'כללי היפוך אנכי וקוסינוס 0.55 נכשלו (0/4 ב-01). אחרי שזיהינו ידנית שפריים 613 הוא רצפה (<code>r3</code>), ניסחנו את <strong>Wall Impulse</strong> (0 FP ב-Train וב-Val). בשלב 18 גילינו ששרשור טרנזיטיבי בלע 7 מ-13 החמצות מגע, ועברנו ל-<strong>Contact NMS</strong> שמדכא רק שכנים ישירים ב-±25.': 'Vertical-reversal and 0.55-cosine rules failed (0/4 in 01). After adjudicating frame 613 as floor (<code>r3</code>), we formulated <strong>Wall Impulse</strong> (0 FP in Train &amp; Val). In Stage 18 we found transitive chaining swallowed 7/13 missed contacts and switched to <strong>Contact NMS</strong> suppressing direct neighbors within ±25 frames.',
@@ -775,7 +775,7 @@
     'כל שלוש פגיעות הקיר שפוספסו ב-<code>session05</code> (פריימים 11, 262 ו-344) קרו בגלל 0 זיהויי כדור ב-RF-DETR. משחק בספים לא יתקן זאת - מסקנה שהובילה להרחבת הדאטהסט לסביבות חדשות ופריימים מטושטשים בפרק 08.': 'All three missed wall impacts in <code>session05</code> (frames 11, 262, and 344) happened due to 0 RF-DETR ball detections. Threshold tweaking cannot fix missing inputs-a finding that motivated expanding the dataset with blurred frames and new environments in Chapter 08.',
     'כיסוי 40.8%-78.0%': '40.8%-78.0% coverage',
     'ויתרנו על Kalman בזיהוי אירועים': 'Dropped Kalman for Event Detection',
-    'המסנן העלה את זמינות מיקום הכדור ל-60.8% ב-05, אבל שגיאת המיקום שלו קפצה ל-20.8-595.4px (מול 4.0-6.3px ב-Raw) וההחלקה מחקה פגיעות חדות. כל האירועים רצים על תצפיות Raw.': 'The filter raised ball availability to 60.8% in 05, but localization error jumped to 20.8-595.4px (vs. 4.0-6.3px in Raw) and smoothing erased sharp impacts. All events run on Raw detections.',
+    'המסנן העלה את זמינות מיקום הכדור ל-60.8% ב-05, אבל שגיאת המיקום שלו קפצה ל-20.8-595.4px (מול 4.0-6.3px ב-RF-DETR) וההחלקה מחקה פגיעות חדות. כל האירועים רצים על תצפיות RF-DETR.': 'The filter raised ball availability to 60.8% in 05, but localization error jumped to 20.8-595.4px (vs. 4.0-6.3px in RF-DETR) and smoothing erased sharp impacts. All events run on RF-DETR detections.',
     'אין דליפת מידע בין האימון למבחן': 'Zero Data Leakage Between Train & Test',
     'פיצלנו את הדאטה לפי סשן שלם, תייגנו ידנית בלי לראות את פלט המודל, הכרענו ידנית על פריים 613 כרצפה, ושמרנו את <code>session05</code> נעול עד להקפאת הספים.': 'We split by whole session, labeled blindly without seeing model outputs, adjudicated frame 613 manually as floor, and kept <code>session05</code> sealed until all thresholds were frozen.',
     '0 כוונון על Test': '0 Tuning on Test',
@@ -1305,7 +1305,7 @@
   };
 
   // Regex for the 217 SVG timeline tooltips
-  const TIMELINE_TIP_RE = /^(מגע מחבט|פגיעה בקיר|פגיעת קיר) · (תיוג|Kalman|RF-DETR \(Raw\)|RF-DETR \(Raw, NMS\)|Wall Impulse \(Raw\)): פריים (\d+) \(([0-9.]+) שניות\)$/;
+  const TIMELINE_TIP_RE = /^(מגע מחבט|פגיעה בקיר|פגיעת קיר) · (תיוג|Kalman|RF-DETR|RF-DETR \(NMS\)|Wall Impulse \(RF-DETR\)): פריים (\d+) \(([0-9.]+) שניות\)$/;
   function translateTimelineTip(text) {
     const m = TIMELINE_TIP_RE.exec(text);
     if (!m) return null;
@@ -1400,14 +1400,14 @@
   const DOC_REPORTS_EN = {
     'YOUTUBE_KALMAN_RECOVERY_2026-11-30.md': {
       badge: 'Tracking & Events · 30.11.2026',
-      title: 'Kalman + Recovery vs. Raw Evaluation on New Model YouTube Detections',
+      title: 'Kalman + Recovery vs. RF-DETR Evaluation on New Model YouTube Detections',
       path: 'docs/YOUTUBE_KALMAN_RECOVERY_2026-11-30.md',
       html: `
-        <p>Controlled comparison of <code>Raw</code> vs. <code>Kalman</code> vs. <code>Kalman + Recovery</code> (<span class="mono">recovery_enabled=True</span>) on the New Model outputs using the locked <code>Contact NMS</code>, <code>Wall Impulse</code>, and <code>Pairing</code> thresholds.</p>
+        <p>Controlled comparison of <code>RF-DETR</code> vs. <code>Kalman</code> vs. <code>Kalman + Recovery</code> (<span class="mono">recovery_enabled=True</span>) on the New Model outputs using the locked <code>Contact NMS</code>, <code>Wall Impulse</code>, and <code>Pairing</code> thresholds.</p>
         <div class="table-wrap">
           <table class="table-compact">
             <thead>
-              <tr><th>Video / Split</th><th>Track Avail · Raw → Recovery</th><th>Contacts · Raw → Recovery</th><th>Wall Impacts · Raw → Recovery</th></tr>
+              <tr><th>Video / Split</th><th>Track Avail · RF-DETR → Recovery</th><th>Contacts · RF-DETR → Recovery</th><th>Wall Impacts · RF-DETR → Recovery</th></tr>
             </thead>
             <tbody>
               <tr class="row-highlight"><td><strong>YouTube 04</strong> (<span class="mono">381</span>f)</td><td class="mono">278/381 → 329/381 (86.4%)</td><td class="mono">4/1/2 (F1 72.7%) → 4/0/2 (F1 80.0%)</td><td class="mono">0/0/6 → 0/0/6</td></tr>
@@ -1417,7 +1417,7 @@
             </tbody>
           </table>
         </div>
-        <p><strong>Conclusion:</strong> On <code>YouTube 04</code>, <code>Kalman + Recovery</code> improved track continuity and eliminated the false contact (<span class="mono">100% Precision</span>), yet without cleaning distractors and boosting ball observations near the wall it cannot replace <code>Raw</code> for <code>Wall Impulse</code>.</p>
+        <p><strong>Conclusion:</strong> On <code>YouTube 04</code>, <code>Kalman + Recovery</code> improved track continuity and eliminated the false contact (<span class="mono">100% Precision</span>), yet without cleaning distractors and boosting ball observations near the wall it cannot replace <code>RF-DETR</code> for <code>Wall Impulse</code>.</p>
       `
     },
     'EXACT_ORIGINAL_RETRAIN_2026-11-29.md': {
@@ -1506,10 +1506,10 @@
     },
     'SESSION07_HOLDOUT_COMPARISON_2026-11-28.md': {
       badge: 'Separate Holdout Test · 28.11.2026',
-      title: 'Event Test - session07 (467 Frames · Raw)',
+      title: 'Event Test - session07 (467 Frames · RF-DETR)',
       path: 'docs/SESSION07_HOLDOUT_COMPARISON_2026-11-28.md',
       html: `
-        <p>At the user's request, a copy of archive video <code>20261105_192357.mp4</code> was prepared as a separate holdout test without altering the historical split where <code>session07</code> was excluded. Both ablation models were frozen before labeling and run locally with identical settings (<code>RF-DETR</code>, threshold <span class="mono">0.50</span>, <span class="mono">Raw</span> ball track, <code>Contact NMS</code>, <code>Wall Impulse</code>, and pairing). Estimated wall distance is <span class="mono">2.0 m</span> and dominant hand is left; Pose and stroke classification are not scored here.</p>
+        <p>At the user's request, a copy of archive video <code>20261105_192357.mp4</code> was prepared as a separate holdout test without altering the historical split where <code>session07</code> was excluded. Both ablation models were frozen before labeling and run locally with identical settings (<code>RF-DETR</code>, threshold <span class="mono">0.50</span>, direct <span class="mono">RF-DETR</span> ball track, <code>Contact NMS</code>, <code>Wall Impulse</code>, and pairing). Estimated wall distance is <span class="mono">2.0 m</span> and dominant hand is left; Pose and stroke classification are not scored here.</p>
         <p><strong>10 racket contacts and 8 wall impacts</strong> were labeled and verified, all high-certainty. The 8 paired events serve as ground truth for pairing; contacts at frames <span class="mono">19</span> and <span class="mono">328</span> have no labeled wall impact and are counted in contact metrics only.</p>
         <div class="table-wrap">
           <table class="table-compact">
@@ -1532,7 +1532,7 @@
       title: 'YouTube Data Ablation on session05 (111 vs. 111+38)',
       path: 'docs/SESSION05_YOUTUBE_ABLATION_2026-11-28.md',
       html: `
-        <p>To isolate the effect of adding YouTube frames, two <code>RF-DETR</code> models were trained from the exact same starting checkpoint, settings, and random seed (<span class="mono">42</span>): Original-only on <span class="mono">111</span> images from <code>01, 02, 06</code>, and Combined on those <span class="mono">111</span> plus <span class="mono">38</span> YouTube frames (<span class="mono">149</span> total). Both selected checkpoints on the same <span class="mono">48</span> validation images and were evaluated locally on <span class="mono">569</span> frames of <code>session05</code> at <span class="mono">0.50</span> confidence with <span class="mono">Raw</span> tracking.</p>
+        <p>To isolate the effect of adding YouTube frames, two <code>RF-DETR</code> models were trained from the exact same starting checkpoint, settings, and random seed (<span class="mono">42</span>): Original-only on <span class="mono">111</span> images from <code>01, 02, 06</code>, and Combined on those <span class="mono">111</span> plus <span class="mono">38</span> YouTube frames (<span class="mono">149</span> total). Both selected checkpoints on the same <span class="mono">48</span> validation images and were evaluated locally on <span class="mono">569</span> frames of <code>session05</code> at <span class="mono">0.50</span> confidence with direct <span class="mono">RF-DETR</span> tracking.</p>
         <div class="table-wrap">
           <table class="table-compact">
             <thead>
@@ -1556,7 +1556,7 @@
       title: 'Event Comparison - YouTube 04 (381 Frames · 4.5 m Calibration)',
       path: 'docs/YOUTUBE04_EVENT_COMPARISON_2026-11-28.md',
       html: `
-        <p>Both pre-frozen models were run locally on all <span class="mono">381</span> frames of <code>YouTube 04</code> at <span class="mono">0.50</span> confidence with identical settings (<span class="mono">Raw</span> ball detection, <code>Contact NMS</code>, <code>Wall Impulse</code>, and pairing). Calibration used an estimated <span class="mono">4.5 m</span> distance, with <span class="mono">6</span> contacts and <span class="mono">6</span> wall impacts forming <span class="mono">6</span> ground-truth pairs (wall ROI ~<span class="mono">7.8%</span> of frame area).</p>
+        <p>Both pre-frozen models were run locally on all <span class="mono">381</span> frames of <code>YouTube 04</code> at <span class="mono">0.50</span> confidence with identical settings (direct <span class="mono">RF-DETR</span> ball detection, <code>Contact NMS</code>, <code>Wall Impulse</code>, and pairing). Calibration used an estimated <span class="mono">4.5 m</span> distance, with <span class="mono">6</span> contacts and <span class="mono">6</span> wall impacts forming <span class="mono">6</span> ground-truth pairs (wall ROI ~<span class="mono">7.8%</span> of frame area).</p>
         <div class="table-wrap">
           <table class="table-compact">
             <thead>
@@ -1601,7 +1601,7 @@
       title: 'session05 Check: Previous Cloud Model vs. New Local Model',
       path: 'docs/SESSION05_NEW_MODEL_EVALUATION_2026-11-27.md',
       html: `
-        <p>Regression test across <span class="mono">569</span> frames of <code>session05</code> with the frozen new local model (<span class="mono">149</span> training images) at <span class="mono">0.50</span> threshold, <span class="mono">Raw</span> tracking, and existing event, calibration, and Pose data.</p>
+        <p>Regression test across <span class="mono">569</span> frames of <code>session05</code> with the frozen new local model (<span class="mono">149</span> training images) at <span class="mono">0.50</span> threshold, direct <span class="mono">RF-DETR</span> tracking, and existing event, calibration, and Pose data.</p>
         <div class="table-wrap">
           <table class="table-compact">
             <thead>
@@ -1628,7 +1628,7 @@
       title: 'Per-Session Event Comparison (01, 02, 06, 03)',
       path: 'docs/SESSION_EVENT_COMPARISON_2026-11-27.md',
       html: `
-        <p>Full-video runs on Train (<code>01, 02, 06</code>) and Val (<code>03</code>) comparing the frozen new model against historical reference runs using identical labels, calibrations, thresholds, and Pose data. (This point comparison used historical Kalman runs; production and generalization evaluations use direct Raw tracking).</p>
+        <p>Full-video runs on Train (<code>01, 02, 06</code>) and Val (<code>03</code>) comparing the frozen new model against historical reference runs using identical labels, calibrations, thresholds, and Pose data. (This point comparison used historical Kalman runs; production and generalization evaluations use direct RF-DETR tracking).</p>
         <div class="table-wrap">
           <table class="table-compact">
             <thead>
