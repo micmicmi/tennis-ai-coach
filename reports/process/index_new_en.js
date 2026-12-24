@@ -12,8 +12,8 @@
   const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 
   const META_EN = {
-    title: 'Tennis AI Coach | Unified Research & Engineering Report',
-    description: 'Tennis AI Coach - Research and Engineering Report'
+    title: 'Tennis AI Coach | Research & Engineering Report',
+    description: 'Tennis AI Coach - Computer Vision & Deep Learning'
   };
 
   // Normalized innerHTML (as serialized by browser DOM) -> English innerHTML
