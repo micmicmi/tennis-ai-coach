@@ -13,7 +13,7 @@
 
   const META_EN = {
     title: 'Tennis AI Coach | Unified Research & Engineering Report',
-    description: 'Tennis AI Coach - Unified Research and Engineering Report (synthesis of the Process Report and Structured Report)'
+    description: 'Tennis AI Coach - Research and Engineering Report'
   };
 
   // Normalized innerHTML (as serialized by browser DOM) -> English innerHTML
