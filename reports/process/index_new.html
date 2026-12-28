@@ -12036,6 +12036,7 @@
         path: 'reports/process/stages/25-exact-original-retrain/full-pipeline-all-gt.json',
         html: `
           <p>השוואה מקצה לקצה בין המערכת הקודמת (<code>old_system</code>), גלאי <code>v2</code> בלבד (<code>new_v2_detector_only</code>), והמערכת המשודרגת המלאה (<code>new_system</code>: משקל <code>v2</code> + תיקון #1 נרמול 2D + תיקון #2 <code>Wall-Crop</code> מותנה ב־<span class="mono">1,048</span> פריימים) על כל <span class="mono">11</span> סרטוני ה־GT (<span class="mono">7,516</span> פריימים).</p>
+          <p style="margin:0.5rem 0 0.35rem; font-size:0.88rem; color:var(--text-muted);"><strong>מקרא מדדי <bdi dir="ltr">F1</bdi> בטבלה (טווח <bdi dir="ltr" class="mono">±5</bdi> פריימים):</strong> <strong class="mono">C</strong> = מגעי מחבט (<bdi dir="ltr">Contacts</bdi>) · <strong class="mono">W</strong> = פגיעות קיר (<bdi dir="ltr">Walls</bdi>) · <strong class="mono">P</strong> = זיווג חבטה–קיר (<bdi dir="ltr">Pairs</bdi>).</p>
           <div class="table-wrap">
             <table class="table-compact">
               <thead>

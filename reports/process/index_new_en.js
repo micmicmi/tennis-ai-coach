@@ -1712,6 +1712,7 @@
       path: 'reports/process/stages/25-exact-original-retrain/full-pipeline-all-gt.json',
       html: `
         <p>End-to-end comparison between <code>old_system</code>, <code>new_v2_detector_only</code>, and <code>new_system</code> (<code>v2</code> + Fix #1 2D normalization + Fix #2 conditional <code>Wall-Crop</code> on <span class="mono">1,048</span> frames) across all <span class="mono">11</span> GT videos (<span class="mono">7,516</span> frames).</p>
+        <p style="margin:0.5rem 0 0.35rem; font-size:0.88rem; color:var(--text-muted);"><strong><bdi dir="ltr">F1</bdi> Legend (<bdi dir="ltr" class="mono">±5</bdi> frames tolerance):</strong> <strong class="mono">C</strong> = Racket Contacts · <strong class="mono">W</strong> = Wall Impacts · <strong class="mono">P</strong> = Stroke–Wall Pairing.</p>
         <div class="table-wrap">
           <table class="table-compact">
             <thead>
